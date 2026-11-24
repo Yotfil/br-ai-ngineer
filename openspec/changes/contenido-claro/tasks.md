@@ -73,19 +73,20 @@ Las tareas 4.10 a 4.16 las añadió Fable 5.2 el 2026-11-14, con las decisiones 
 
 ## 6. Python: errores, módulos y entornos
 
-- [ ] 6.1 [opus] Partir `errores-y-context-managers` en `excepciones` y `context-managers` (como 4.2) y reescribir ambos
-- [ ] 6.2 [opus] Partir `modulos-y-entornos` en `modulos-y-paquetes` y `entornos-y-dependencias` (como 4.2) y reescribir ambos; actualizar el `related` de `estructura-del-proyecto` según `content-map.md`
-- [ ] 6.3 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 6.4 [opus] Verificación del grupo, como 4.8
+- [x] 6.1 [opus] Partir `errores-y-context-managers` en `excepciones` y `context-managers` (como 4.2) y reescribir ambos
+- [x] 6.2 [opus] Partir `modulos-y-entornos` en `modulos-y-paquetes` y `entornos-y-dependencias` (como 4.2) y reescribir ambos; actualizar el `related` de `estructura-del-proyecto` según `content-map.md`
+- [x] 6.3 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
+- [x] 6.4 [opus] Verificación del grupo, como 4.8
 
 ## 7. Python: concurrencia, modelos de datos y segundo proyecto
 
-- [ ] 7.1 [opus] Partir `concurrencia` en `async-y-event-loop` y `hilos-procesos-y-gil` (como 4.2) y reescribir ambos
-- [ ] 7.2 [opus] Reescribir `dataclasses-y-pydantic`
-- [ ] 7.3 [opus] Reescribir `identidad-copias-mutabilidad`
-- [ ] 7.4 [opus] Escribir la entrada `proyecto-importar-catalogo` en español (como 4.6)
-- [ ] 7.5 [sonnet: como 4.1] Traducir las cinco piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 7.6 [opus] Verificación del grupo, como 4.8
+- [x] 7.0 [opus] Preparar con el usuario el entorno de verificación (decidido por el usuario el 2026-11-17: lo teclea él, guiado por Opus, para aprender). Opus da cada comando en su propio bloque, explica antes qué hace y por qué, espera a que el usuario lo ejecute en su terminal, lee la salida y la explica; no ejecuta él los comandos que instalan. Pasos: instalar uv en la máquina por uno de los métodos de su documentación oficial (https://docs.astral.sh/uv/getting-started/installation/), que elige el usuario; crear en el repositorio un proyecto de uv solo para verificar el contenido, con `httpx` y `pydantic`, con `pyproject.toml` y `uv.lock` versionados y `.venv` fuera de Git (la carpeta es decisión no crítica de Opus; se sugiere `scripts/check/entorno/`); y comprobar que `import httpx, pydantic` funciona dentro de él. No añade nada a `package.json` ni a la app. Dejar en `decisiones.md` los comandos ejecutados, las versiones instaladas y cómo se reconstruye el entorno; verificar que `git status` no muestra `.venv`. Si el usuario no está disponible para hacerlo, Opus sigue con 7.1 a 7.3 y deja 7.4 bloqueada
+- [x] 7.1 [opus] Partir `concurrencia` en `async-y-event-loop` y `hilos-procesos-y-gil` (como 4.2) y reescribir ambos
+- [x] 7.2 [opus] Reescribir `dataclasses-y-pydantic`; el tema explica la conversión de Pydantic, la sorpresa de `"25.000"` y su corrección con `field_validator` en modo `before`, según los cuatro puntos de `content-map.md` sección 3 (resuelto por Fable 5.2 con el usuario el 2026-11-23), y su paso de proyecto es el `ProductoImportado` de "El validador de `precio`" de `proyecto-tienda.md`
+- [x] 7.3 [opus] Reescribir `identidad-copias-mutabilidad`
+- [x] 7.4 [opus] Escribir la entrada `proyecto-importar-catalogo` en español (como 4.6); el script es el de "Versión final de `scripts/importar_catalogo.py`" de `proyecto-tienda.md` (resuelto por Fable 5.2 con el usuario el 2026-11-17): descarga asíncrona con `httpx` a disco, `leer_catalogo` sin cambios y `validar_filas` con el modelo de Pydantic `ProductoImportado`, que lleva el validador de "El validador de `precio`" del mismo archivo (resuelto el 2026-11-23). La entrada usa el modelo ya corregido y enlaza `dataclasses-y-pydantic`, sin repetir la sorpresa de `"25.000"`. La entrada dice en una frase que es la última versión del script que muestran `excepciones`, `context-managers` y `modulos-y-paquetes`, que no se cambian, y en otra que la dirección es de ejemplo. Ejecutar el script entero, con la descarga contra un servidor local, y pegar la salida real, que debe ser `descartada: taza` y `productos listos para guardar: 1`; si no sale así, detenerse: es una pregunta para Fable 5.2
+- [x] 7.5 [sonnet: como 4.1] Traducir las cinco piezas del grupo; un subagente por pieza, en paralelo
+- [x] 7.6 [opus] Verificación del grupo, como 4.8
 
 ## 8. FastAPI: rutas, modelos y errores
 

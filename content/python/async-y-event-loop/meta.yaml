@@ -1,4 +1,4 @@
-id: concurrencia
+id: async-y-event-loop
 track: python
 order: 13
 freq: always
@@ -6,7 +6,6 @@ group: lenguaje
 concepts:
   - async-await
   - event-loop
-  - gil
-  - hilos-vs-procesos
 related:
+  - hilos-procesos-y-gil
   - endpoints-async-vs-sync

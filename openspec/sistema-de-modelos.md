@@ -64,7 +64,7 @@ Opus puede corregir la etiqueta en los dos sentidos:
 
 ## Sesiones de Opus
 
-Una sesión por grupo de `tasks.md` (cada encabezado `## N.`), siempre. Así el contexto no crece, que es donde está el costo. Al terminar el grupo, Opus muestra el resumen de cierre y hace el relevo:
+Una sesión por grupo de `tasks.md` (cada encabezado `## N.`), siempre. Así el contexto no crece, que es donde está el costo. Si un grupo queda a medias por una pregunta para Fable, Opus escribe el relevo para Fable en cuanto aparece el bloqueo, y una segunda sesión de Opus termina ese mismo grupo cuando esté resuelta. Al terminar el grupo, Opus muestra el resumen de cierre y hace el relevo:
 
 - tareas hechas y por quién, y las que Sonnet devolvió;
 - tareas bloqueadas, con la pregunta para Fable;
@@ -150,6 +150,7 @@ Respondo, Fable corrige la spec, `/relevo`, y vuelvo a Opus, que al retomar ve l
 | `.claude/commands/relevo.md`, `retomar.md` | Los dos comandos |
 | `.claude/agents/repetidor.md` | Sonnet con sus reglas fijas |
 | Memoria del proyecto | Reglas, plan de cambios, estado |
+| `openspec/metodologia-relevo-retomar.md` | La metodología sin lo propio de este proyecto, con lo aprendido y las preguntas abiertas, para llevarla a otro e iterarla |
 
 ## Por qué está hecho así
 

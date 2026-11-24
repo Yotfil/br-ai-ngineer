@@ -1,12 +1,10 @@
-id: modulos-y-entornos
+id: entornos-y-dependencias
 track: python
-order: 11
+order: 12
 freq: often
 group: lenguaje
 concepts:
-  - modulo
-  - paquete
   - entorno-virtual
   - uv
 related:
-  - estructura-del-proyecto
+  - modulos-y-paquetes

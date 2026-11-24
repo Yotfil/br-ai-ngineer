@@ -1,0 +1,12 @@
+id: proyecto-importar-catalogo
+track: python
+order: 17
+group: lenguaje
+kind: project
+covers:
+  - excepciones
+  - context-managers
+  - modulos-y-paquetes
+  - async-y-event-loop
+  - dataclasses-y-pydantic
+  - identidad-copias-mutabilidad

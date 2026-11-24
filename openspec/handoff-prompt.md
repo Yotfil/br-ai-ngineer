@@ -1,64 +1,50 @@
-Este prompt es para **Opus 5.5**. El cambio de OpenSpec en curso es `contenido-claro`, en la rama `feature/contenido-claro`. Te toca **el grupo 6** de `tasks.md` ("Python: errores, módulos y entornos", tareas 6.1 a 6.4), sin empezar el 7. Respóndeme en español.
+Este prompt es para **Opus 5.5**. El cambio de OpenSpec en curso es `contenido-claro`, en la rama `feature/contenido-claro`. Te toca **el grupo 8** de `openspec/changes/contenido-claro/tasks.md` ("FastAPI: rutas, modelos y errores"), y solo ese grupo. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` y `explicaciones-sin-numeros-de-tarea.md`. En resumen:
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md`, `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md` y `aprender-tecleando-guiado-por-opus.md`. En resumen: haces las tareas `[opus]` y delegas las `[sonnet]` al subagente `repetidor`. Anotas en `decisiones.md` cada decisión no crítica. Ante una crítica te detienes en esa tarea, la dejas aquí como pregunta para Fable y sigues con lo que no dependa de ella. Un solo grupo por sesión. Commits, solo si el usuario los pide. La regla "no se inventa información" de `tasks.md` va copiada en cada encargo a Sonnet. Al hablar con el usuario, nombra las tareas por lo que hacen, no por su número.
 
-- Eres Opus 5.5: orquestas e implementas. Haces las tareas `[opus]` y delegas las `[sonnet]` al subagente `repetidor`.
-- Las decisiones no críticas las anotas en `decisiones.md` y sigues. Ante una crítica te detienes en esa tarea, la dejas en este archivo como pregunta para Fable 5.2 y sigues con lo que no dependa de ella.
-- La regla "no se inventa información" del inicio de `tasks.md` vale para todo lo que escribas o traduzcas; cópiala entera en cada encargo a Sonnet.
-- Una sesión, un grupo. Al terminar, resumen de cierre y `/relevo`.
-- Commits, push y pull requests, solo cuando el usuario los pida.
-- Al usuario, el estado se le explica con palabras: qué se hizo, qué debe revisar y qué sigue, sin citar números de tarea. Los números van en los archivos.
+**Antes de nada.** `git branch --show-current` debe dar `feature/contenido-claro`, con último commit el de los grupos 6 y 7 ("feat: errores, módulos, entornos, concurrencia y segundo proyecto de Python…", hecho el 2026-11-23 encima de `432da4c`; el usuario puede haberlo subido o integrado en `develop` después), y `git status --short` debe salir vacío. Cualquier otra cosa: detente y díselo al usuario. Después ejecuta `npm run typecheck`, `npm test`, `npm run lint` y `npm run build`. La última vez (Opus, 2026-11-23) dieron: `typecheck` en verde, 327 pruebas en 16 archivos, `lint` con 0 errores y 14 avisos, y `build` con 49 temas, 164 nodos y 284 enlaces.
 
-**Antes de escribir nada.**
+**Estado.**
 
-1. `git branch --show-current` debe dar `feature/contenido-claro`.
-2. `git status --short` debe mostrar, sin commit sobre `52244bd`, exactamente esto (o el árbol limpio con un commit del usuario encima). Cualquier otra cosa: detente y díselo al usuario.
-   - Borrados: `content/python/comprehensions-y-generadores/` (`en.md`, `es.md`, `meta.yaml`).
-   - Modificados: `content/python/estructuras-de-datos/` y `content/python/tipado-y-type-hints/` (`en.md` y `es.md`), `scripts/check/exercises.ts`, `scripts/check/python-blocks.py`, `openspec/handoff-prompt.md` y, en `openspec/changes/contenido-claro/`, `content-map.md`, `decisiones.md`, `proyecto-tienda.md` y `tasks.md`.
-   - Nuevos: `content/python/comprehensions/`, `content/python/generadores/` y `content/python/proyecto-total-del-pedido/`.
-3. `npm run typecheck`, `npm test`, `npm run lint` y `npm run build` en verde. Última ejecución, del 2026-11-17: 327 pruebas en 16 archivos; lint con 0 errores y 14 avisos; build con 45 temas, 160 nodos y 250 enlaces.
+- Grupos 1 a 7 terminados y verificados (45 de 94 tareas), todos con commit. Los grupos 6 y 7 van en un solo commit, hecho a petición del usuario el 2026-11-23, sin push.
+- El grupo 7 se verificó entero el 2026-11-23, también en el navegador: lista, pasos, Practicar y entrada de proyecto en los dos idiomas, sin errores en la consola.
+- Nada sin verificar de lo hecho.
 
-**Estado.** El grupo 5 está terminado y verificado (34 de 93 tareas): `tipado-y-type-hints`, `estructuras-de-datos`, `comprehensions`, `generadores` y la entrada `proyecto-total-del-pedido`, en español e inglés. Pasaron `scripts/check/`, las cuatro comprobaciones y la revisión en el navegador (`decisiones.md`, sección 5.6). Todo el grupo 5 sigue sin commit. No queda nada sin verificar.
+## Qué hacer, en orden (grupo 8)
 
-**Lo que haces en esta sesión.**
+1. **8.1** `rutas-y-parametros` (tú).
+2. **8.2** `modelos-y-response-model` (tú). Lee antes el aviso de abajo sobre `EmailStr`.
+3. **8.3** `errores-y-httpexception` (tú).
+4. **8.4** `endpoints-async-vs-sync` (tú).
+5. **8.5** (repetidor): traducir las cuatro piezas, un subagente por pieza, en paralelo, en cuanto esté el español de cada una. El encargo, como el de la 7.5: está descrito en `decisiones.md`, secciones 6.3 y "7.5 Traducciones de Sonnet (las dos piezas que faltaban)".
+6. **8.6** (tú): verificación del grupo, como 4.8, y comprobar que `proyecto-crear-pedido` sigue coherente con los cuatro temas (mismos nombres y mismas rutas).
+7. Resumen de cierre y `/relevo`.
 
-1. **6.1 [opus].** Partir `errores-y-context-managers` en `excepciones` (orden 9) y `context-managers` (orden 10), como la 4.2 y la 5.3, y reescribir ambos.
-   - Todo lo de la partición está en `content-map.md` sección 1: conceptos (`try-except` y `eafp` van a `excepciones`; `context-manager`, a `context-managers`), títulos ("Títulos de los temas nuevos"), ejercicios (el grupo "¿Qué imprime este código?" va a `excepciones`; la "Pregunta rápida" de `with open(...)`, a `context-managers`) y `related`.
-   - El enlace `[[context-manager]]` de `inyeccion-con-depends` sigue valiendo: es un concepto y cambia de hogar.
-   - `proyecto-importar-catalogo` (grupo 7) reunirá `excepciones`, `context-managers` y `modulos-y-paquetes`: los pasos de proyecto deben coincidir con `proyecto-tienda.md`.
-2. **6.2 [opus].** Partir `modulos-y-entornos` en `modulos-y-paquetes` (orden 11) y `entornos-y-dependencias` (orden 12), y reescribir ambos.
-   - Conceptos: `modulo` y `paquete` frente a `entorno-virtual` y `uv`. Ejercicios: el de `if __name__ == "__main__":` va a `modulos-y-paquetes`; el del archivo de bloqueo de uv, a `entornos-y-dependencias`.
-   - Actualiza el `related` de `content/python/estructura-del-proyecto/meta.yaml`, que hoy apunta a `modulos-y-entornos`, según `content-map.md`.
-   - `entornos-y-dependencias` no lleva paso de proyecto (`proyecto-tienda.md`, convención 5); anótalo en `decisiones.md`.
-   - Lo de uv y venv no se puede ejecutar como Python: confírmalo en la documentación oficial de uv y de Python antes de escribirlo, y deja las fuentes en `decisiones.md`.
-3. **6.3 [sonnet: como 4.1].** Traducir las cuatro piezas, un subagente `repetidor` por pieza, en paralelo. Lanza cada encargo en cuanto termines el español de esa pieza, mientras sigues con la otra partición. El encargo es como el de la 5.5 (`decisiones.md`): la definición de "traducir", una mitad ya traducida como referencia, qué se conserva del `en.md` antiguo (sacado de `52244bd`), la regla "no se inventa información" entera y cómo verificar con `python-blocks.py` y `content-es.ts`. Revisa cada diff tú.
-4. **6.4 [opus].** Verificación del grupo, como la 4.8 y la 5.6:
-   - una línea por pieza y la pregunta 14 ejercicio por ejercicio;
-   - `scripts/check/` en los dos idiomas, con `exercises.ts <tema>=<origen>` en las mitades;
-   - las cuatro comprobaciones;
-   - el navegador. Si `scripts/content/pista-python.test.ts` nombra los temas antiguos, adáptalo (design.md decisión 14) y anótalo.
-5. Marca 6.1 a 6.4 en `tasks.md`, da el resumen de cierre y haz `/relevo`. El siguiente relevo es para Opus 5.5 (grupo 7), salvo que quede una pregunta para Fable.
+**Herramientas.** Los scripts de `scripts/check/` y cómo se usan están en `decisiones.md` (4.10 y siguientes). Los bloques que importan Pydantic o httpx se ejecutan solo dentro del entorno de uv: `uv run --project scripts/check/entorno python scripts/check/python-blocks.py <archivos>`. FastAPI, SQLModel y `app.` siguen sin ejecutarse: se confirman en su documentación oficial.
 
-**Navegador.** Pídele al usuario que levante su servidor de desarrollo en el puerto 5173. Ábrelo con `preview_start` con `url` (`http://localhost:5173/...`), que solo abre una pestaña; nunca `preview_start` con `name`, que arranca un segundo servidor.
+**Servidor de desarrollo.** Si el puerto 5173 responde, es el servidor del usuario: navega a `http://localhost:5173` con el navegador de la app y no uses `preview_start` con `name`, que abre un segundo servidor (lección repetida el 2026-11-23).
 
-**Herramientas y patrones.** `scripts/check/` (tabla en `decisiones.md`, sección 4.10). Partición: 4.2 y 5.3. Reescritura: 4.1. Traducción: 4.1, 4.7 y 5.5. Pregunta 14: 4.15 y 5.6.
+**Aviso para la 8.2 (posible pregunta para Fable).** El `modelos-y-response-model` antiguo usa `EmailStr`, que pide la librería `email-validator`. Ni la tienda (`proyecto-tienda.md`) ni el entorno de verificación la tienen. Con el entorno de uv, el bloque antiguo da `ImportError: email-validator is not installed` (`decisiones.md`, "7.2 `python-blocks.py`…"). Si la reescritura necesita `EmailStr`, añadir esa dependencia a la tienda o al entorno es decisión crítica: detente en la 8.2, deja aquí la pregunta para Fable ("¿`modelos-y-response-model` conserva `EmailStr`, con `email-validator` como dependencia de la tienda y del entorno de verificación, o el email de `Cliente` se declara como `str`?") y sigue con las demás tareas. Si el tema se explica bien sin `EmailStr`, decidirlo así ya cambia lo que estudia el usuario: también es pregunta para Fable. No lo resuelvas por tu cuenta.
 
-**Preguntas abiertas para Fable 5.2.** Ninguna te bloquea. Quedan dos marcas, para revisar antes de archivar, en `decisiones.md`, "5.4 `proyecto-total-del-pedido`: cómo se escribió":
+## Preguntas abiertas para Fable
 
-- La parte 4 de la entrada no empieza por la ruta de un archivo, como pide la sección "Entradas de proyecto" de `openspec/guia-de-contenido.md`. Empieza por `# en la consola de Python, abierta en la carpeta tienda-api/`, porque ningún archivo de la tienda ejecuta los pedidos de ejemplo. ¿Se acepta, se quita la parte o se fija un archivo?
-- Ids de ejemplo nuevos en esa parte: taza 43, molinillo 44, pedidos 1201 y 1202 (café 42 ya estaba en `cache-http`). ¿Se fijan en "Detalles ya fijados" de `proyecto-tienda.md` o se cambian?
+Ninguna que bloquee. La del aviso de arriba aparece solo si la 8.2 la necesita.
 
-**Entradas de `decisiones.md` sin revisar por Fable** (no te bloquean; se revisan antes de archivar):
+## Entradas de `decisiones.md` que Fable aún no ha revisado
+
+Son para antes de archivar, no para esta sesión; el relevo siguiente conserva la lista.
 
 - Confirmaciones del grupo 1 y grupo 1: 1.2 a 1.4.
 - Grupo 2: 2.1 a 2.4. Tres marcadas para Fable: `kind`/`covers` en el nodo del grafo; una entrada aparece en los relacionados de sus temas; el tamaño del nodo sin frecuencia.
 - Grupo 3: 3.1.
 - Grupo 4: 4.1 a 4.9, salvo lo resuelto el 2026-11-14, y 4.10 a 4.16. La 4.11 está marcada para Fable: el email repetido como ejemplo del 409.
-- Grupo 5: 5.1, 5.3, 5.4 ("cómo se escribió", con las dos marcas de arriba, y sus fuentes), 5.5 y 5.6 (con la verificación de la entrada y el navegador). La 5.2 y la pregunta de la 5.4 quedaron resueltas el 2026-11-17.
+- Grupo 5: 5.1, 5.3, 5.4 ("cómo se escribió" y sus fuentes, salvo las dos marcas resueltas el 2026-11-17), 5.5 y 5.6.
+- Grupo 6: el cambio de `python-blocks.py`, las dos particiones, cómo se escribió cada tema (también la frase sobre `async with` de `context-managers`), las fuentes, las traducciones (6.3) y la verificación (6.4).
+- Grupo 7, primera sesión (2026-11-22): 7.0 (el entorno); 7.1 (el cambio de `python-blocks.py` para las direcciones de memoria, la partición, cómo se escribió cada mitad y la pregunta 14); 7.3; las fuentes de 7.1 y 7.3; 7.5 y 7.6 parciales. Cuatro marcas "para que Fable lo revise": el paso de proyecto de `async-y-event-loop` (`descargar_catalogo`, sin mostrar `URL_CATALOGO`), el de `hilos-procesos-y-gil` (el endpoint `def` de `GET /v1/productos` y el threadpool de FastAPI, aunque `content-map.md` deja este tema fuera de las entradas de proyecto), el de `identidad-copias-mutabilidad` (`validar_filas` con diccionarios) y las salidas de `hilos-procesos-y-gil` que dependen de la máquina.
+- Grupo 7, segunda sesión (2026-11-23), sección "Grupo 7, segunda sesión de Opus": `python-blocks.py` con el entorno de uv (y su efecto en `modelos-y-response-model`); cómo se escribió `dataclasses-y-pydantic` (la corrección y el paso de proyecto en un mismo paso, `@classmethod`, lo que no se conserva y el enunciado reescrito del ejercicio 2); cómo se escribió `proyecto-importar-catalogo` (`validar_filas` sin `**fila`); las fuentes; las traducciones (7.5); y la verificación (7.6). Dos marcas "para que Fable lo revise": el comando `uv run python scripts/importar_catalogo.py` de la parte 6 de la entrada, en lugar del `python3 …` fijado el 2026-11-17 para las versiones sin librerías; y que el paso de proyecto de `dataclasses-y-pydantic` enlaza `[[proyecto-importar-catalogo]]`.
+- Las secciones "Resoluciones de Fable 5.2 con el usuario" no necesitan revisión: las escribió Fable.
 
 **Recordatorios.**
 
-- Los merges a `develop` van con squash; los de `develop` a `main`, con merge commit (`openspec/git-workflow.md`). El pull request a `develop` va al final, con el cambio archivado.
-- Al terminar todo el cambio, la tabla de versiones de ese archivo debe apuntar `v0.2.3`.
-
-**Pendiente fuera de este cambio.** Después de archivar `contenido-claro`, Fable define la pista SQL (punto 3 del plan), redactada directamente con la guía, con la regla "no se inventa información" y con la sección "Los ejercicios". Sus compromisos (N+1, inyección SQL, transacciones) están en la memoria `plan-de-cambios`.
+- Al terminar todo el cambio, la tabla de versiones de `openspec/git-workflow.md` debe apuntar `v0.2.3`.
+- Después de archivar `contenido-claro`, Fable define la pista SQL (punto 3 del plan); sus compromisos están en la memoria `plan-de-cambios`.

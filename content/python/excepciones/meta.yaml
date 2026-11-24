@@ -1,11 +1,11 @@
-id: errores-y-context-managers
+id: excepciones
 track: python
 order: 9
 freq: always
 group: lenguaje
 concepts:
-  - context-manager
   - try-except
   - eafp
 related:
+  - context-managers
   - errores-y-httpexception
