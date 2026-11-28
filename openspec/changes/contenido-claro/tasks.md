@@ -99,12 +99,15 @@ Las tareas 4.10 a 4.16 las añadió Fable 5.2 el 2026-11-14, con las decisiones 
 
 ## 9. FastAPI: base de datos, login y tercer proyecto
 
-- [ ] 9.1 [opus] Partir `base-de-datos` en `orm-y-sesiones` y `migraciones-con-alembic` (como 4.2) y reescribir ambos; actualizar el `related` de `inyeccion-con-depends` según `content-map.md`
-- [ ] 9.2 [opus] Reescribir `autenticacion-en-fastapi`
-- [ ] 9.3 [opus] Partir `middleware-cors-background` en `middleware-y-cors` y `tareas-en-segundo-plano` (como 4.2) y reescribir ambos
-- [ ] 9.4 [opus] Escribir la entrada `proyecto-pedidos-con-login` en español (como 4.6); `ClienteActual`, `get_cliente_actual`, `Pedido` y el monto del pago coinciden con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`
-- [ ] 9.5 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 9.6 [opus] Verificación del grupo, como 4.8
+Antes de empezar, leer en `proyecto-tienda.md` las secciones que Fable fijó con el usuario el 2026-11-27 para este grupo: de "Base de datos, login y pago: lo que vale para las seis secciones siguientes" a "Dependencias de la tienda y entorno de verificación", más las reglas 3 y 4 y las filas nuevas de "Detalles ya fijados". Fable no ejecutó ninguno de esos bloques: cada tarea los ejecuta o los confirma en su fuente, y se detiene si la librería no permite algo de lo fijado.
+
+- [x] 9.0 [opus] Preparar el entorno de verificación: guiar al usuario para que instale en `scripts/check/entorno/` `fastapi`, `sqlmodel`, `alembic`, `pyjwt`, `pwdlib[argon2]` y `python-multipart` (él teclea; Opus explica cada comando), y adaptar `scripts/check/python-blocks.py` si hace falta para ejecutar bloques con esas librerías contra SQLite. Como 7.0
+- [x] 9.1 [opus] Partir `base-de-datos` en `orm-y-sesiones` y `migraciones-con-alembic` (como 4.2) y reescribir ambos; actualizar el `related` de `inyeccion-con-depends` según `content-map.md`. Las tablas, `app/db.py` y el paso de proyecto de `orm-y-sesiones` (el interior de `guardar_cliente`) son los de "Las tablas y la conexión" y "El hash, el registro y el email repetido"; el N+1 se cuenta con `Pedido.lineas` y, como la inyección SQL, se nombra sin enlace. `migraciones-con-alembic` sigue "Las migraciones": una sola migración, ejecutada de verdad contra SQLite
+- [x] 9.2 [opus] Reescribir `autenticacion-en-fastapi` con "El hash, el registro y el email repetido" y "El login y el token": `pwdlib` con Argon2, el formulario de OAuth2 en `POST /v1/login`, el id del cliente en `sub`, el hash de relleno, los dos 401 y, como ejemplo de 403, `GET /v1/clientes/{id}` con el id de otro cliente; `requiere_admin` y `es_admin` no se conservan
+- [x] 9.3 [opus] Partir `middleware-cors-background` en `middleware-y-cors` y `tareas-en-segundo-plano` (como 4.2) y reescribir ambos, con "CORS y el middleware" y "El pago y el correo de confirmación": el origen `https://app.tienda.co`, sin `allow_credentials`, y el correo de confirmación al pagar, no al crear el pedido
+- [x] 9.4 [opus] Escribir la entrada `proyecto-pedidos-con-login` en español (como 4.6); `ClienteActual`, `get_cliente_actual`, `Pedido` y el monto del pago coinciden con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`, y el resto del código, con las secciones del 2026-11-27: las tablas, la migración, `security.py`, el login, el middleware de CORS y `crear_pago` con la regla 4, la clave de idempotencia y el correo
+- [x] 9.5 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
+- [x] 9.6 [opus] Verificación del grupo, como 4.8
 
 ## 10. FastAPI: estructura, pruebas, despliegue y cuarto proyecto
 

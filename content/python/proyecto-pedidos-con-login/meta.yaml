@@ -1,0 +1,14 @@
+id: proyecto-pedidos-con-login
+track: python
+order: 29
+group: fastapi
+kind: project
+covers:
+  - orm-y-sesiones
+  - migraciones-con-alembic
+  - autenticacion-en-fastapi
+  - middleware-y-cors
+  - tareas-en-segundo-plano
+  - autenticacion-autorizacion
+  - cors
+  - idempotencia-en-la-practica

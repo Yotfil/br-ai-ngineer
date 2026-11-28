@@ -1,0 +1,9 @@
+id: migraciones-con-alembic
+track: python
+order: 25
+freq: always
+group: fastapi
+concepts:
+  - alembic
+related:
+  - orm-y-sesiones

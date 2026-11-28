@@ -1,4 +1,4 @@
-id: middleware-cors-background
+id: middleware-y-cors
 track: python
 order: 27
 freq: often
@@ -6,7 +6,6 @@ group: fastapi
 concepts:
   - middleware
   - cors-middleware
-  - background-tasks
 related:
   - cors-concepto
   - preflight

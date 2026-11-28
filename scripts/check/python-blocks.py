@@ -6,12 +6,13 @@ Uso: python3 scripts/check/python-blocks.py content/python/decoradores/es.md [m�
 - En `code:example` los bloques se ejecutan acumulados: cada paso ve lo definido en los anteriores.
   Un bloque que termina en error se acumula como en una sesión interactiva: lo asignado antes del error sigue.
   Los bloques de las demás secciones se ejecutan solos.
-- Un bloque que importa de `app.`, FastAPI, SQLModel u otro paquete externo no se ejecuta: solo se revisa su sintaxis.
+- Un bloque que importa de `app.`, FastAPI, Alembic u otro paquete externo no se ejecuta: solo se revisa su sintaxis.
   Tampoco uno que no escribe salida y falla solo por un nombre de otro paso o del proyecto (NameError).
   En `code:example`, después de un paso de FastAPI que no se ejecutó, tampoco uno que falla por NameError aunque
   lleve salida escrita: es la respuesta HTTP de un endpoint (`# GET /v1/...`), que no se puede comparar.
-- Pydantic, httpx y AnyIO (que llega con httpx y que FastAPI usa para su threadpool) son la excepción: viven en el
-  entorno de uv de `scripts/check/entorno/`, y un bloque que los importa se ejecuta si el intérprete los tiene. Para eso, el script se lanza dentro de ese entorno:
+- Pydantic, httpx, AnyIO (que llega con httpx y que FastAPI usa para su threadpool), SQLModel, SQLAlchemy, PyJWT y
+  pwdlib son la excepción: viven en el entorno de uv de `scripts/check/entorno/`, y un bloque que los importa se
+  ejecuta si el intérprete los tiene. Para eso, el script se lanza dentro de ese entorno:
       uv run --project scripts/check/entorno python scripts/check/python-blocks.py <archivos>
   Con un `python3` sin ellos, ese bloque no se ejecuta (se revisa su sintaxis), ni tampoco, en `code:example`, los
   que le siguen, porque usarían lo que ese bloque define.
@@ -26,6 +27,11 @@ Uso: python3 scripts/check/python-blocks.py content/python/decoradores/es.md [m�
 - En un bloque `bash`, cada línea que no empieza por `#` es un comando, y las líneas `# ...` que le siguen, su
   salida. Se ejecutan, en la carpeta temporal y sin shell, solo `python3`/`python` (con `-c` o con un archivo que
   exista allí) y `mkdir`, `touch` y `mv` con rutas relativas. Los demás comandos (`uv`, `pip`...) no se ejecutan.
+- Un bloque cuya primera línea es la ruta de un archivo de la tienda y cuya segunda está sangrada sigue una función
+  que empezó en el bloque anterior (una entrada de proyecto que parte una función larga). No se ejecuta: se revisa
+  su sintaxis como el cuerpo de una función.
+- Base de datos: el contenido habla de PostgreSQL, pero no hay uno contra el que ejecutar. Al ejecutar un bloque,
+  cada dirección `postgresql+psycopg://...` escrita entre comillas se cambia por `sqlite://` (SQLite en memoria).
 """
 import ast
 import importlib.util
@@ -39,14 +45,16 @@ import tempfile
 import textwrap
 
 NO_EJECUTABLE = re.compile(
-    r"^\s*(from|import)\s+(app\b|fastapi|sqlmodel|sqlalchemy|starlette|alembic|jwt|pwdlib|passlib)",
+    r"^\s*(from|import)\s+(app\b|fastapi|starlette|alembic|passlib)",
     re.M,
 )
-DEL_ENTORNO = re.compile(r"^\s*(from|import)\s+(pydantic|httpx|anyio)\b", re.M)   # las de scripts/check/entorno/
-ENTORNO = all(importlib.util.find_spec(m) for m in ("pydantic", "httpx", "anyio"))   # ¿las tiene este intérprete?
+LIBS_ENTORNO = ("pydantic", "httpx", "anyio", "sqlmodel", "sqlalchemy", "jwt", "pwdlib")   # las de scripts/check/entorno/
+DEL_ENTORNO = re.compile(r"^\s*(from|import)\s+(" + "|".join(LIBS_ENTORNO) + r")\b", re.M)
+ENTORNO = all(importlib.util.find_spec(m) for m in LIBS_ENTORNO)   # ¿las tiene este intérprete?
 RUTA = re.compile(r"# (app|tests|scripts|migrations)/")
 ARCHIVO = re.compile(r"# ((?:[\w-]+/)*[\w-]+\.py)\b")
 HEX = re.compile(r"0x[0-9a-fA-F]+")   # una dirección de memoria: cambia en cada ejecución
+POSTGRES = re.compile(r"""(["'])postgresql\+psycopg://[^"']*\1""")   # se ejecuta contra SQLite en memoria
 LIMITE = {"walkthrough": 25}
 WORKDIR = {"path": None}   # carpeta temporal del archivo que se está comprobando
 
@@ -120,6 +128,7 @@ def run(code: str) -> list[str]:
 
 
 def run_status(code: str) -> tuple[list[str], bool]:
+    code = POSTGRES.sub('"sqlite://"', code)
     r = subprocess.run(
         [sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=20, cwd=WORKDIR["path"]
     )
@@ -162,7 +171,7 @@ def check_sections(path: str) -> int:
         name = sec.split("\n", 1)[0].strip()
         limit = LIMITE.get(name, 15)
         acc = ""
-        sin_entorno = False   # un bloque anterior de la sección necesitaba Pydantic o httpx y no están
+        sin_entorno = False   # un bloque anterior de la sección necesitaba una librería del entorno y no está
         framework = False     # un paso anterior de code:example importaba FastAPI (u otro paquete no ejecutable)
         for i, (lang, b) in enumerate(re.findall(r"^```(\w*)\n(.*?)^```", sec, re.S | re.M)):
             lines = b.rstrip("\n").split("\n")
@@ -193,6 +202,17 @@ def check_sections(path: str) -> int:
                     bad += 1
                 save_example(example.group(1), b)
                 print(f"{where}: {n} líneas, archivo de ejemplo {example.group(1)}, {syntax}{flag}")
+                continue
+            if RUTA.match(lines[0]) and len(lines) > 1 and lines[1][:1] in (" ", "\t"):
+                # "# app/... (sigue)" seguido de código sangrado: el resto de una función de la parte
+                # anterior. No se ejecuta; su sintaxis se revisa como el cuerpo de una función.
+                try:
+                    ast.parse("def _sigue():\n" + "\n".join(lines[1:]))
+                    syntax = "sintaxis OK"
+                except SyntaxError as e:
+                    syntax = f"SINTAXIS MAL: {e}"
+                    bad += 1
+                print(f"{where}: {n} líneas, continuación de una función, {syntax}{flag}")
                 continue
             necesita = bool(DEL_ENTORNO.search(b) and not ENTORNO)
             sin_entorno = (sin_entorno and name == "code:example") or necesita   # solo code:example acumula
@@ -228,7 +248,7 @@ def check_sections(path: str) -> int:
 
 
 if __name__ == "__main__":
-    print(f"python {sys.version.split()[0]}, Pydantic, httpx y AnyIO: {'sí' if ENTORNO else 'no (falta el entorno de uv)'}")
+    print(f"python {sys.version.split()[0]}, librerías del entorno: {'sí' if ENTORNO else 'no (falta el entorno de uv)'}")
     total = sum(check(p) for p in sys.argv[1:])
     print("TODO OK" if total == 0 else f"{total} PROBLEMAS")
     sys.exit(1 if total else 0)

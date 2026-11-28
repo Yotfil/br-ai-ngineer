@@ -1,4 +1,4 @@
-id: base-de-datos
+id: orm-y-sesiones
 track: python
 order: 24
 freq: always
@@ -8,7 +8,7 @@ concepts:
   - sqlalchemy
   - sqlmodel
   - session-orm
-  - alembic
 related:
   - depends
   - context-manager
+  - migraciones-con-alembic
