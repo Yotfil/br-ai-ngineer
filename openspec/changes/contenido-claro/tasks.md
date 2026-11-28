@@ -90,12 +90,12 @@ Las tareas 4.10 a 4.16 las añadió Fable 5.2 el 2026-11-14, con las decisiones 
 
 ## 8. FastAPI: rutas, modelos y errores
 
-- [ ] 8.1 [opus] Reescribir `rutas-y-parametros`
-- [ ] 8.2 [opus] Reescribir `modelos-y-response-model`
-- [ ] 8.3 [opus] Reescribir `errores-y-httpexception`
-- [ ] 8.4 [opus] Reescribir `endpoints-async-vs-sync`
-- [ ] 8.5 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 8.6 [opus] Verificación del grupo, como 4.8; comprobar además que `proyecto-crear-pedido` sigue siendo coherente con los cuatro temas reescritos (mismos nombres y mismas rutas)
+- [x] 8.1 [opus] Reescribir `rutas-y-parametros`. Hecho el 2026-11-23 salvo el orden de las rutas, resuelto por Fable 5.2 con el usuario el 2026-11-27: `bad`, `good`, un malentendido y una frase de la respuesta de entrevista lo cuentan con `GET /v1/clientes/me` y `GET /v1/clientes/{id}` (`id: int`), según la fila de `app/clientes/router.py` en "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`. `bad` declara primero la ruta del parámetro y `good`, primero `/me`. Como el tema va antes que `inyeccion-con-depends`, los dos bloques usan código mínimo, sin `ClienteActual`. Qué responde exactamente `GET /v1/clientes/me` en `bad` (código y cuerpo) se confirma en la documentación de FastAPI antes de escribirlo
+- [x] 8.2 [opus] Reescribir `modelos-y-response-model` con "Los modelos de clientes y el registro" de `proyecto-tienda.md` (resuelto por Fable 5.2 con el usuario el 2026-11-27): `ClienteBase`, `ClienteCrear` y `ClientePublico` en `app/clientes/schemas.py`, y `POST /v1/clientes`, que recibe una contraseña y no la devuelve. Antes de escribir, el usuario añade `email-validator` al entorno de verificación (`scripts/check/entorno/`) tecleando él, guiado por Opus, como en 7.0; Opus no ejecuta el comando que instala, y deja en `decisiones.md` el comando, la versión instalada y el cambio de `python-blocks.py` si hace falta. Si el usuario no está disponible, Opus sigue con 8.1 y 8.3 y deja 8.2 para cuando lo esté. El tema dice en una frase que `EmailStr` necesita esa librería y cómo se añade. Confirmar en la fuente lo de `from_attributes` que pide esa sección; si hace falta, detenerse
+- [x] 8.3 [opus] Reescribir `errores-y-httpexception`. Hecho el 2026-11-23 salvo el `exception handler`, resuelto por Fable 5.2 con el usuario el 2026-11-27: un paso nuevo, antes del de proyecto (que pasa de 4 a 5), lo explica con "La regla del stock y su manejador" de `proyecto-tienda.md`: `StockInsuficiente` y `comprobar_stock` en `app/pedidos/service.py`, y el manejador de `app/main.py` que responde 409. Si no cabe en un paso sin pasar de 15 líneas por bloque, se parte en dos. Añadir la frase de la respuesta de entrevista (la lógica de negocio lanza excepciones propias y un solo lugar las convierte en respuestas) y, si la fuente los sostiene, los malentendidos que hablen del manejador. Una frase dice que esta comprobación se añade al `crear_pedido` de `[[proyecto-crear-pedido]]`, que no se cambia
+- [x] 8.4 [opus] Reescribir `endpoints-async-vs-sync`
+- [x] 8.5 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
+- [x] 8.6 [opus] Verificación del grupo, como 4.8; comprobar además que `proyecto-crear-pedido` sigue siendo coherente con los cuatro temas reescritos (mismos nombres y mismas rutas)
 
 ## 9. FastAPI: base de datos, login y tercer proyecto
 
@@ -111,7 +111,7 @@ Las tareas 4.10 a 4.16 las añadió Fable 5.2 el 2026-11-14, con las decisiones 
 - [ ] 10.1 [opus] Reescribir `estructura-del-proyecto`; su árbol de carpetas es el de `proyecto-tienda.md`
 - [ ] 10.2 [opus] Reescribir `pytest-y-testclient`
 - [ ] 10.3 [opus] Partir `openapi-y-despliegue` en `openapi-automatico` y `despliegue-uvicorn-docker` (como 4.2) y reescribir ambos
-- [ ] 10.4 [opus] Escribir la entrada `proyecto-api-completa` en español (como 4.6); reúne también `errores-problem-details`, con el manejador de `app/main.py`, y su listado de productos coincide con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`
+- [ ] 10.4 [opus] Escribir la entrada `proyecto-api-completa` en español (como 4.6); reúne también `errores-problem-details`, con el manejador de `app/main.py`, y su listado de productos coincide con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`; `app/main.py` muestra también el manejador de `StockInsuficiente` de "La regla del stock y su manejador", y el `crear_pedido` que la entrada muestre o describa llama a `comprobar_stock` (resuelto el 2026-11-27)
 - [ ] 10.5 [sonnet: como 4.1] Traducir las cinco piezas del grupo; un subagente por pieza, en paralelo
 - [ ] 10.6 [opus] Verificación del grupo, como 4.8
 

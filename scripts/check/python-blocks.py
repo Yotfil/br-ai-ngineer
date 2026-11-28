@@ -8,8 +8,10 @@ Uso: python3 scripts/check/python-blocks.py content/python/decoradores/es.md [m�
   Los bloques de las demás secciones se ejecutan solos.
 - Un bloque que importa de `app.`, FastAPI, SQLModel u otro paquete externo no se ejecuta: solo se revisa su sintaxis.
   Tampoco uno que no escribe salida y falla solo por un nombre de otro paso o del proyecto (NameError).
-- Pydantic y httpx son la excepción: viven en el entorno de uv de `scripts/check/entorno/`, y un bloque que los importa
-  se ejecuta si el intérprete los tiene. Para eso, el script se lanza dentro de ese entorno:
+  En `code:example`, después de un paso de FastAPI que no se ejecutó, tampoco uno que falla por NameError aunque
+  lleve salida escrita: es la respuesta HTTP de un endpoint (`# GET /v1/...`), que no se puede comparar.
+- Pydantic, httpx y AnyIO (que llega con httpx y que FastAPI usa para su threadpool) son la excepción: viven en el
+  entorno de uv de `scripts/check/entorno/`, y un bloque que los importa se ejecuta si el intérprete los tiene. Para eso, el script se lanza dentro de ese entorno:
       uv run --project scripts/check/entorno python scripts/check/python-blocks.py <archivos>
   Con un `python3` sin ellos, ese bloque no se ejecuta (se revisa su sintaxis), ni tampoco, en `code:example`, los
   que le siguen, porque usarían lo que ese bloque define.
@@ -40,8 +42,8 @@ NO_EJECUTABLE = re.compile(
     r"^\s*(from|import)\s+(app\b|fastapi|sqlmodel|sqlalchemy|starlette|alembic|jwt|pwdlib|passlib)",
     re.M,
 )
-DEL_ENTORNO = re.compile(r"^\s*(from|import)\s+(pydantic|httpx)\b", re.M)   # las de scripts/check/entorno/
-ENTORNO = all(importlib.util.find_spec(m) for m in ("pydantic", "httpx"))   # ¿las tiene este intérprete?
+DEL_ENTORNO = re.compile(r"^\s*(from|import)\s+(pydantic|httpx|anyio)\b", re.M)   # las de scripts/check/entorno/
+ENTORNO = all(importlib.util.find_spec(m) for m in ("pydantic", "httpx", "anyio"))   # ¿las tiene este intérprete?
 RUTA = re.compile(r"# (app|tests|scripts|migrations)/")
 ARCHIVO = re.compile(r"# ((?:[\w-]+/)*[\w-]+\.py)\b")
 HEX = re.compile(r"0x[0-9a-fA-F]+")   # una dirección de memoria: cambia en cada ejecución
@@ -161,6 +163,7 @@ def check_sections(path: str) -> int:
         limit = LIMITE.get(name, 15)
         acc = ""
         sin_entorno = False   # un bloque anterior de la sección necesitaba Pydantic o httpx y no están
+        framework = False     # un paso anterior de code:example importaba FastAPI (u otro paquete no ejecutable)
         for i, (lang, b) in enumerate(re.findall(r"^```(\w*)\n(.*?)^```", sec, re.S | re.M)):
             lines = b.rstrip("\n").split("\n")
             n = len(lines)
@@ -194,6 +197,7 @@ def check_sections(path: str) -> int:
             necesita = bool(DEL_ENTORNO.search(b) and not ENTORNO)
             sin_entorno = (sin_entorno and name == "code:example") or necesita   # solo code:example acumula
             if NO_EJECUTABLE.search(b) or sin_entorno:
+                framework = framework or (name == "code:example" and bool(NO_EJECUTABLE.search(b)))
                 try:
                     ast.parse(b)
                     syntax = "sintaxis OK"
@@ -211,7 +215,7 @@ def check_sections(path: str) -> int:
             else:
                 out = run(b)
             exp = expected(lines)
-            if not exp and out and out[-1].startswith("NameError"):
+            if (not exp or framework) and out and out[-1].startswith("NameError"):
                 ast.parse(b)
                 print(f"{where}: {n} líneas, no ejecutable ({out[-1]}), sintaxis OK{flag}")
                 continue
@@ -224,7 +228,7 @@ def check_sections(path: str) -> int:
 
 
 if __name__ == "__main__":
-    print(f"python {sys.version.split()[0]}, Pydantic y httpx: {'sí' if ENTORNO else 'no (falta el entorno de uv)'}")
+    print(f"python {sys.version.split()[0]}, Pydantic, httpx y AnyIO: {'sí' if ENTORNO else 'no (falta el entorno de uv)'}")
     total = sum(check(p) for p in sys.argv[1:])
     print("TODO OK" if total == 0 else f"{total} PROBLEMAS")
     sys.exit(1 if total else 0)

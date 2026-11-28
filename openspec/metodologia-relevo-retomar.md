@@ -1,6 +1,6 @@
 # Metodología de relevo y retomar
 
-> Versión 0.2 (2026-11-23); la primera se escribió el 2026-11-17 a partir de lo usado en este proyecto desde el 2026-11-13 (cambios `rendimiento-movil`, `despliegue-automatico` y los seis primeros grupos de `contenido-claro`). Es un documento para llevar a otro proyecto e iterar. La chuleta de uso diario de este proyecto es `openspec/sistema-de-modelos.md`; las reglas que obedecen los modelos están en la memoria (`reglas-fable-specs-opus-implementa`).
+> Versión 0.3 (2026-11-27); la primera se escribió el 2026-11-17 a partir de lo usado en este proyecto desde el 2026-11-13 (cambios `rendimiento-movil`, `despliegue-automatico` y los seis primeros grupos de `contenido-claro`). Es un documento para llevar a otro proyecto e iterar. La chuleta de uso diario de este proyecto es `openspec/sistema-de-modelos.md`; las reglas que obedecen los modelos están en la memoria (`reglas-fable-specs-opus-implementa`).
 
 ## Qué problema resuelve
 
@@ -140,6 +140,8 @@ Prácticas que no estaban en el diseño inicial y salieron del uso. Las tres pri
 11. **Los documentos de proceso se desactualizan.** El flujo de Git escrito dejó de reflejar lo que se hacía. Cuando la práctica cambia, alguien tiene que llevarlo como pregunta al definidor.
 12. **El relevo para el definidor se escribe en cuanto aparece el bloqueo**, no al cerrar la sesión. Así el usuario puede abrir al definidor en paralelo mientras el implementador sigue con lo que no depende de la pregunta. Al cerrar, el implementador actualiza ese mismo relevo con el estado final.
 13. **Un grupo a medias por un bloqueo lo termina una segunda sesión del implementador.** "Una sesión, un grupo" significa que una sesión no pasa al grupo siguiente, no que un grupo quepa siempre en una sesión. La segunda sesión cubre solo lo que quedó bloqueado y la verificación del grupo.
+14. **El implementador lee todo el grupo antes de escribir y junta sus preguntas.** Antes de la primera tarea, repasa las fuentes de todas las tareas del grupo contra los documentos vinculantes. Así los bloqueos salen juntos, en un solo relevo, y el definidor los resuelve en una sesión cuidando que las respuestas encajen entre sí. Encontrarlos uno a uno habría costado una sesión del definidor por cada uno.
+15. **Antes del detalle de una pregunta, el definidor sitúa al usuario.** Las preguntas llegan al definidor escritas para un modelo: con nombres de archivos, opciones A, B y C y datos de la bitácora. Presentadas así, el usuario no supo de qué se le hablaba. Primero van dos cosas en lenguaje llano: en qué parte del plan está el trabajo y a qué se refiere la pregunta (qué verá distinto según lo que elija). Después, la recomendación y la alternativa. El detalle queda en los archivos.
 
 ## Qué es de este proyecto y qué se lleva
 
@@ -181,3 +183,4 @@ Las cuatro primeras son las que el proyecto se propuso evaluar tras la pista SQL
 |---|---|---|
 | 0.1 | 2026-11-17 | Primera redacción, a partir de este proyecto. |
 | 0.2 | 2026-11-23 | Dos prácticas nuevas en "Lo aprendido hasta hoy" (12 y 13): el relevo al definidor en cuanto aparece el bloqueo y la segunda sesión del implementador sobre un grupo a medias. |
+| 0.3 | 2026-11-27 | Dos prácticas nuevas (14 y 15): leer todo el grupo antes de escribir para juntar las preguntas, y situar al usuario antes del detalle de una pregunta. |
