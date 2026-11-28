@@ -1,0 +1,14 @@
+id: orm-y-sesiones
+track: python
+order: 24
+freq: always
+group: fastapi
+concepts:
+  - orm
+  - sqlalchemy
+  - sqlmodel
+  - session-orm
+related:
+  - depends
+  - context-manager
+  - migraciones-con-alembic

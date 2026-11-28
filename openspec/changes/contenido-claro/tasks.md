@@ -73,44 +73,48 @@ Las tareas 4.10 a 4.16 las añadió Fable 5.2 el 2026-11-14, con las decisiones 
 
 ## 6. Python: errores, módulos y entornos
 
-- [ ] 6.1 [opus] Partir `errores-y-context-managers` en `excepciones` y `context-managers` (como 4.2) y reescribir ambos
-- [ ] 6.2 [opus] Partir `modulos-y-entornos` en `modulos-y-paquetes` y `entornos-y-dependencias` (como 4.2) y reescribir ambos; actualizar el `related` de `estructura-del-proyecto` según `content-map.md`
-- [ ] 6.3 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 6.4 [opus] Verificación del grupo, como 4.8
+- [x] 6.1 [opus] Partir `errores-y-context-managers` en `excepciones` y `context-managers` (como 4.2) y reescribir ambos
+- [x] 6.2 [opus] Partir `modulos-y-entornos` en `modulos-y-paquetes` y `entornos-y-dependencias` (como 4.2) y reescribir ambos; actualizar el `related` de `estructura-del-proyecto` según `content-map.md`
+- [x] 6.3 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
+- [x] 6.4 [opus] Verificación del grupo, como 4.8
 
 ## 7. Python: concurrencia, modelos de datos y segundo proyecto
 
-- [ ] 7.1 [opus] Partir `concurrencia` en `async-y-event-loop` y `hilos-procesos-y-gil` (como 4.2) y reescribir ambos
-- [ ] 7.2 [opus] Reescribir `dataclasses-y-pydantic`
-- [ ] 7.3 [opus] Reescribir `identidad-copias-mutabilidad`
-- [ ] 7.4 [opus] Escribir la entrada `proyecto-importar-catalogo` en español (como 4.6)
-- [ ] 7.5 [sonnet: como 4.1] Traducir las cinco piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 7.6 [opus] Verificación del grupo, como 4.8
+- [x] 7.0 [opus] Preparar con el usuario el entorno de verificación (decidido por el usuario el 2026-11-17: lo teclea él, guiado por Opus, para aprender). Opus da cada comando en su propio bloque, explica antes qué hace y por qué, espera a que el usuario lo ejecute en su terminal, lee la salida y la explica; no ejecuta él los comandos que instalan. Pasos: instalar uv en la máquina por uno de los métodos de su documentación oficial (https://docs.astral.sh/uv/getting-started/installation/), que elige el usuario; crear en el repositorio un proyecto de uv solo para verificar el contenido, con `httpx` y `pydantic`, con `pyproject.toml` y `uv.lock` versionados y `.venv` fuera de Git (la carpeta es decisión no crítica de Opus; se sugiere `scripts/check/entorno/`); y comprobar que `import httpx, pydantic` funciona dentro de él. No añade nada a `package.json` ni a la app. Dejar en `decisiones.md` los comandos ejecutados, las versiones instaladas y cómo se reconstruye el entorno; verificar que `git status` no muestra `.venv`. Si el usuario no está disponible para hacerlo, Opus sigue con 7.1 a 7.3 y deja 7.4 bloqueada
+- [x] 7.1 [opus] Partir `concurrencia` en `async-y-event-loop` y `hilos-procesos-y-gil` (como 4.2) y reescribir ambos
+- [x] 7.2 [opus] Reescribir `dataclasses-y-pydantic`; el tema explica la conversión de Pydantic, la sorpresa de `"25.000"` y su corrección con `field_validator` en modo `before`, según los cuatro puntos de `content-map.md` sección 3 (resuelto por Fable 5.2 con el usuario el 2026-11-23), y su paso de proyecto es el `ProductoImportado` de "El validador de `precio`" de `proyecto-tienda.md`
+- [x] 7.3 [opus] Reescribir `identidad-copias-mutabilidad`
+- [x] 7.4 [opus] Escribir la entrada `proyecto-importar-catalogo` en español (como 4.6); el script es el de "Versión final de `scripts/importar_catalogo.py`" de `proyecto-tienda.md` (resuelto por Fable 5.2 con el usuario el 2026-11-17): descarga asíncrona con `httpx` a disco, `leer_catalogo` sin cambios y `validar_filas` con el modelo de Pydantic `ProductoImportado`, que lleva el validador de "El validador de `precio`" del mismo archivo (resuelto el 2026-11-23). La entrada usa el modelo ya corregido y enlaza `dataclasses-y-pydantic`, sin repetir la sorpresa de `"25.000"`. La entrada dice en una frase que es la última versión del script que muestran `excepciones`, `context-managers` y `modulos-y-paquetes`, que no se cambian, y en otra que la dirección es de ejemplo. Ejecutar el script entero, con la descarga contra un servidor local, y pegar la salida real, que debe ser `descartada: taza` y `productos listos para guardar: 1`; si no sale así, detenerse: es una pregunta para Fable 5.2
+- [x] 7.5 [sonnet: como 4.1] Traducir las cinco piezas del grupo; un subagente por pieza, en paralelo
+- [x] 7.6 [opus] Verificación del grupo, como 4.8
 
 ## 8. FastAPI: rutas, modelos y errores
 
-- [ ] 8.1 [opus] Reescribir `rutas-y-parametros`
-- [ ] 8.2 [opus] Reescribir `modelos-y-response-model`
-- [ ] 8.3 [opus] Reescribir `errores-y-httpexception`
-- [ ] 8.4 [opus] Reescribir `endpoints-async-vs-sync`
-- [ ] 8.5 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 8.6 [opus] Verificación del grupo, como 4.8; comprobar además que `proyecto-crear-pedido` sigue siendo coherente con los cuatro temas reescritos (mismos nombres y mismas rutas)
+- [x] 8.1 [opus] Reescribir `rutas-y-parametros`. Hecho el 2026-11-23 salvo el orden de las rutas, resuelto por Fable 5.2 con el usuario el 2026-11-27: `bad`, `good`, un malentendido y una frase de la respuesta de entrevista lo cuentan con `GET /v1/clientes/me` y `GET /v1/clientes/{id}` (`id: int`), según la fila de `app/clientes/router.py` en "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`. `bad` declara primero la ruta del parámetro y `good`, primero `/me`. Como el tema va antes que `inyeccion-con-depends`, los dos bloques usan código mínimo, sin `ClienteActual`. Qué responde exactamente `GET /v1/clientes/me` en `bad` (código y cuerpo) se confirma en la documentación de FastAPI antes de escribirlo
+- [x] 8.2 [opus] Reescribir `modelos-y-response-model` con "Los modelos de clientes y el registro" de `proyecto-tienda.md` (resuelto por Fable 5.2 con el usuario el 2026-11-27): `ClienteBase`, `ClienteCrear` y `ClientePublico` en `app/clientes/schemas.py`, y `POST /v1/clientes`, que recibe una contraseña y no la devuelve. Antes de escribir, el usuario añade `email-validator` al entorno de verificación (`scripts/check/entorno/`) tecleando él, guiado por Opus, como en 7.0; Opus no ejecuta el comando que instala, y deja en `decisiones.md` el comando, la versión instalada y el cambio de `python-blocks.py` si hace falta. Si el usuario no está disponible, Opus sigue con 8.1 y 8.3 y deja 8.2 para cuando lo esté. El tema dice en una frase que `EmailStr` necesita esa librería y cómo se añade. Confirmar en la fuente lo de `from_attributes` que pide esa sección; si hace falta, detenerse
+- [x] 8.3 [opus] Reescribir `errores-y-httpexception`. Hecho el 2026-11-23 salvo el `exception handler`, resuelto por Fable 5.2 con el usuario el 2026-11-27: un paso nuevo, antes del de proyecto (que pasa de 4 a 5), lo explica con "La regla del stock y su manejador" de `proyecto-tienda.md`: `StockInsuficiente` y `comprobar_stock` en `app/pedidos/service.py`, y el manejador de `app/main.py` que responde 409. Si no cabe en un paso sin pasar de 15 líneas por bloque, se parte en dos. Añadir la frase de la respuesta de entrevista (la lógica de negocio lanza excepciones propias y un solo lugar las convierte en respuestas) y, si la fuente los sostiene, los malentendidos que hablen del manejador. Una frase dice que esta comprobación se añade al `crear_pedido` de `[[proyecto-crear-pedido]]`, que no se cambia
+- [x] 8.4 [opus] Reescribir `endpoints-async-vs-sync`
+- [x] 8.5 [sonnet: como 4.1] Traducir las cuatro piezas del grupo; un subagente por pieza, en paralelo
+- [x] 8.6 [opus] Verificación del grupo, como 4.8; comprobar además que `proyecto-crear-pedido` sigue siendo coherente con los cuatro temas reescritos (mismos nombres y mismas rutas)
 
 ## 9. FastAPI: base de datos, login y tercer proyecto
 
-- [ ] 9.1 [opus] Partir `base-de-datos` en `orm-y-sesiones` y `migraciones-con-alembic` (como 4.2) y reescribir ambos; actualizar el `related` de `inyeccion-con-depends` según `content-map.md`
-- [ ] 9.2 [opus] Reescribir `autenticacion-en-fastapi`
-- [ ] 9.3 [opus] Partir `middleware-cors-background` en `middleware-y-cors` y `tareas-en-segundo-plano` (como 4.2) y reescribir ambos
-- [ ] 9.4 [opus] Escribir la entrada `proyecto-pedidos-con-login` en español (como 4.6); `ClienteActual`, `get_cliente_actual`, `Pedido` y el monto del pago coinciden con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`
-- [ ] 9.5 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 9.6 [opus] Verificación del grupo, como 4.8
+Antes de empezar, leer en `proyecto-tienda.md` las secciones que Fable fijó con el usuario el 2026-11-27 para este grupo: de "Base de datos, login y pago: lo que vale para las seis secciones siguientes" a "Dependencias de la tienda y entorno de verificación", más las reglas 3 y 4 y las filas nuevas de "Detalles ya fijados". Fable no ejecutó ninguno de esos bloques: cada tarea los ejecuta o los confirma en su fuente, y se detiene si la librería no permite algo de lo fijado.
+
+- [x] 9.0 [opus] Preparar el entorno de verificación: guiar al usuario para que instale en `scripts/check/entorno/` `fastapi`, `sqlmodel`, `alembic`, `pyjwt`, `pwdlib[argon2]` y `python-multipart` (él teclea; Opus explica cada comando), y adaptar `scripts/check/python-blocks.py` si hace falta para ejecutar bloques con esas librerías contra SQLite. Como 7.0
+- [x] 9.1 [opus] Partir `base-de-datos` en `orm-y-sesiones` y `migraciones-con-alembic` (como 4.2) y reescribir ambos; actualizar el `related` de `inyeccion-con-depends` según `content-map.md`. Las tablas, `app/db.py` y el paso de proyecto de `orm-y-sesiones` (el interior de `guardar_cliente`) son los de "Las tablas y la conexión" y "El hash, el registro y el email repetido"; el N+1 se cuenta con `Pedido.lineas` y, como la inyección SQL, se nombra sin enlace. `migraciones-con-alembic` sigue "Las migraciones": una sola migración, ejecutada de verdad contra SQLite
+- [x] 9.2 [opus] Reescribir `autenticacion-en-fastapi` con "El hash, el registro y el email repetido" y "El login y el token": `pwdlib` con Argon2, el formulario de OAuth2 en `POST /v1/login`, el id del cliente en `sub`, el hash de relleno, los dos 401 y, como ejemplo de 403, `GET /v1/clientes/{id}` con el id de otro cliente; `requiere_admin` y `es_admin` no se conservan
+- [x] 9.3 [opus] Partir `middleware-cors-background` en `middleware-y-cors` y `tareas-en-segundo-plano` (como 4.2) y reescribir ambos, con "CORS y el middleware" y "El pago y el correo de confirmación": el origen `https://app.tienda.co`, sin `allow_credentials`, y el correo de confirmación al pagar, no al crear el pedido
+- [x] 9.4 [opus] Escribir la entrada `proyecto-pedidos-con-login` en español (como 4.6); `ClienteActual`, `get_cliente_actual`, `Pedido` y el monto del pago coinciden con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`, y el resto del código, con las secciones del 2026-11-27: las tablas, la migración, `security.py`, el login, el middleware de CORS y `crear_pago` con la regla 4, la clave de idempotencia y el correo
+- [x] 9.5 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
+- [x] 9.6 [opus] Verificación del grupo, como 4.8
 
 ## 10. FastAPI: estructura, pruebas, despliegue y cuarto proyecto
 
 - [ ] 10.1 [opus] Reescribir `estructura-del-proyecto`; su árbol de carpetas es el de `proyecto-tienda.md`
 - [ ] 10.2 [opus] Reescribir `pytest-y-testclient`
 - [ ] 10.3 [opus] Partir `openapi-y-despliegue` en `openapi-automatico` y `despliegue-uvicorn-docker` (como 4.2) y reescribir ambos
-- [ ] 10.4 [opus] Escribir la entrada `proyecto-api-completa` en español (como 4.6); reúne también `errores-problem-details`, con el manejador de `app/main.py`, y su listado de productos coincide con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`
+- [ ] 10.4 [opus] Escribir la entrada `proyecto-api-completa` en español (como 4.6); reúne también `errores-problem-details`, con el manejador de `app/main.py`, y su listado de productos coincide con "Detalles ya fijados por el contenido publicado" de `proyecto-tienda.md`; `app/main.py` muestra también el manejador de `StockInsuficiente` de "La regla del stock y su manejador", y el `crear_pedido` que la entrada muestre o describa llama a `comprobar_stock` (resuelto el 2026-11-27)
 - [ ] 10.5 [sonnet: como 4.1] Traducir las cinco piezas del grupo; un subagente por pieza, en paralelo
 - [ ] 10.6 [opus] Verificación del grupo, como 4.8
 

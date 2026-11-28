@@ -1,0 +1,9 @@
+id: tareas-en-segundo-plano
+track: python
+order: 28
+freq: often
+group: fastapi
+concepts:
+  - background-tasks
+related:
+  - endpoints-async-vs-sync

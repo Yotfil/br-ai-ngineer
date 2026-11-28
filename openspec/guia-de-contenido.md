@@ -56,6 +56,7 @@ Si el tema depende de un concepto que vive en otro tema, se enlaza con `[[id]]` 
 - Cada bloque se puede copiar y ejecutar tal cual, salvo que dependa de un servidor o una base de datos. En ese caso un comentario dice qué se da por hecho.
 - 15 líneas como máximo por bloque. Si no cabe, es otro paso.
 - Lo que imprime o devuelve va debajo, como comentario: `# hola`.
+- Excepción (decidida por el usuario el 2026-11-17): un comando de terminal que instala algo o necesita la red (`pip install`, `uv add`, `uv sync`) no muestra su salida, porque cambia con la versión y con la máquina. Lleva un comentario que dice qué hace.
 - Los nombres son del mundo real y están en español (`sumar`, `pedido`, `carrito`), no `f`, `x`, `foo`.
 - Nada de `...` en lugar del cuerpo de una función si el lector necesita ver qué hace.
 
@@ -182,6 +183,7 @@ Una entrada de proyecto no explica un concepto: muestra varios temas trabajando 
 | `walkthrough` | El código real, dividido en partes (`### Parte 1. …`, `### Part 1. …`). Cada parte es un bloque de código que empieza con un comentario con la ruta del archivo, y una nota que explica qué hace y enlaza con `[[id]]` el tema donde se estudia. | 3 a 6 partes, bloques de 25 líneas como máximo, notas de 1 a 3 frases |
 
 - Todo el código es de la tienda; aquí no hay pasos con código aislado.
+- Excepción a la ruta del archivo (decidida por el usuario el 2026-11-17): una parte que no es un archivo de la tienda, sino algo que el lector ejecuta a mano para ver el resultado, empieza con un comentario que dice dónde se ejecuta (`# en la consola de Python, abierta en la carpeta tienda-api/`). Una entrada tiene como máximo una parte así, y es la última.
 - Cada tema que la entrada declara reunir aparece enlazado al menos una vez.
 - La nota no vuelve a explicar el concepto: dice qué hace esa parte y envía al tema.
 - Las reglas 2, 3 y 4 se aplican igual: términos explicados o enlazados, código corto y comentarios que dicen el porqué.
@@ -637,7 +639,7 @@ Antes de dar un tema por terminado, quien lo redacta comprueba cada punto. Si al
 4. ¿El primer paso del ejemplo es más simple que el código real?
 5. ¿Cada paso añade una sola idea?
 6. ¿Ningún bloque pasa de 15 líneas?
-7. ¿Cada bloque que imprime o devuelve algo muestra el resultado debajo?
+7. ¿Cada bloque que imprime o devuelve algo muestra el resultado debajo? (Salvo los comandos que instalan o necesitan la red: regla 3.)
 8. ¿Los comentarios explican el porqué, y no repiten lo que dice la línea?
 9. ¿Cada malentendido dice qué se cree, qué pasa de verdad y por qué?
 10. ¿La respuesta de entrevista usa solo términos que el tema ya explicó?
@@ -663,6 +665,8 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Paso avanzado | Un paso más al final, con el título "Avanzado", siempre visible. |
 | Ejemplos de proyecto real | Un solo proyecto, la tienda en línea. Último paso de cada tema en el proyecto (regla 6) y entradas de proyecto cada cierto número de temas. |
 | Dónde van las entradas de proyecto | Cinco en la pista Python y FastAPI; ninguna en HTTP y REST, que explica el protocolo y cuyo código real es la API. En las pistas siguientes se decide al definir cada una. |
+| Salida de los comandos (2026-11-17) | Los comandos que instalan o necesitan la red no muestran su salida; llevan un comentario que dice qué hacen. |
+| Parte que se ejecuta a mano (2026-11-17) | Una entrada de proyecto puede cerrar con una parte que no es un archivo de la tienda, si empieza diciendo dónde se ejecuta. |
 | Ejercicios | Solo preguntan lo que el tema explica en prosa, con nombres ya presentados. Si no, se amplía el tema o se reescribe el enunciado; la respuesta no cambia. |
 
 ## Para quien retome esto

@@ -14,7 +14,10 @@ describe('6.1 búsqueda', () => {
     expect(byId.get('idempotencia-en-la-practica')).toMatchObject({ type: 'topic', summary: expect.any(String) })
     expect(byId.get('idempotencia')).toMatchObject({ type: 'concept', topic: 'metodos-seguros-idempotentes', topicName: 'Métodos seguros e idempotentes' })
     expect(byId.get('clave-de-idempotencia')).toMatchObject({ type: 'concept', topicName: 'Idempotencia en la práctica: claves y pagos duplicados' })
-    for (const h of hits) expect(h.track).toBe('rest')
+    // Los cuatro son de HTTP y REST; otros resultados pueden ser de otra pista (la entrada
+    // proyecto-pedidos-con-login, de Python, habla de la clave de idempotencia).
+    for (const id of ['metodos-seguros-idempotentes', 'idempotencia-en-la-practica', 'idempotencia', 'clave-de-idempotencia'])
+      expect(byId.get(id)?.track).toBe('rest')
   })
 
   it('sin coincidencias devuelve una lista vacía', () => {

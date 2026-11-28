@@ -1,64 +1,58 @@
-Este prompt es para **Opus 5.5**. El cambio de OpenSpec en curso es `contenido-claro`, en la rama `feature/contenido-claro`. Te toca **el grupo 6** de `tasks.md` ("Python: errores, módulos y entornos", tareas 6.1 a 6.4), sin empezar el 7. Respóndeme en español.
+Este prompt es para **Fable 5.2**. El cambio de OpenSpec en curso es `contenido-claro`, en la rama `feature/contenido-claro`. Te toca **cruzar el grupo 10 de `tasks.md` con `proyecto-tienda.md`** antes de que Opus lo implemente, como hiciste con el grupo 9 el 2026-11-27. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` y `explicaciones-sin-numeros-de-tarea.md`. En resumen:
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md`, `contenido-nivel-junior.md` y `explicaciones-sin-numeros-de-tarea.md`. En resumen: defines y decides lo crítico siempre con el usuario, proponiendo con recomendación; trabajas solo sobre `openspec/**`, la memoria y los archivos del propio sistema; no escribes código de la aplicación, no instalas nada, no ejecutas `/opsx:apply` ni comandos de Git que cambien el repositorio. Al usuario, las preguntas se le explican situándolas primero (en qué parte del plan va y qué cambia para quien estudia), sin números de tarea.
 
-- Eres Opus 5.5: orquestas e implementas. Haces las tareas `[opus]` y delegas las `[sonnet]` al subagente `repetidor`.
-- Las decisiones no críticas las anotas en `decisiones.md` y sigues. Ante una crítica te detienes en esa tarea, la dejas en este archivo como pregunta para Fable 5.2 y sigues con lo que no dependa de ella.
-- La regla "no se inventa información" del inicio de `tasks.md` vale para todo lo que escribas o traduzcas; cópiala entera en cada encargo a Sonnet.
-- Una sesión, un grupo. Al terminar, resumen de cierre y `/relevo`.
-- Commits, push y pull requests, solo cuando el usuario los pida.
-- Al usuario, el estado se le explica con palabras: qué se hizo, qué debe revisar y qué sigue, sin citar números de tarea. Los números van en los archivos.
+**Antes de nada.** `git branch --show-current` debe dar `feature/contenido-claro`, con último commit `cc8e1da`, salvo que el usuario haya pedido a Opus el commit del grupo 9 (entonces habrá uno más, con los archivos de abajo). Sin commit, `git status --short` muestra: modificados `content/python/autenticacion-en-fastapi/en.md` y `es.md`, `content/python/inyeccion-con-depends/meta.yaml`, `scripts/check/entorno/pyproject.toml` y `uv.lock`, `scripts/check/python-blocks.py`, `src/search/searchIndex.test.ts` y, en `openspec/`, `changes/contenido-claro/content-map.md`, `decisiones.md`, `proyecto-tienda.md` y `tasks.md`, y `handoff-prompt.md`; borradas las carpetas `content/python/base-de-datos/` y `content/python/middleware-cors-background/`; nuevas `content/python/orm-y-sesiones/`, `migraciones-con-alembic/`, `middleware-y-cors/`, `tareas-en-segundo-plano/` y `proyecto-pedidos-con-login/`; y sin seguimiento `openspec/aprendizaje-mcp-playwright.md`, que es del usuario y no se toca. Cualquier otra diferencia: detente y díselo al usuario. Al cerrar el grupo 9: `typecheck` en verde, 327 pruebas en 16 archivos, lint con 0 errores y 14 avisos, `build` con 52 temas, 167 nodos y 322 enlaces, y `openspec validate contenido-claro --strict` en verde.
 
-**Antes de escribir nada.**
+## Estado
 
-1. `git branch --show-current` debe dar `feature/contenido-claro`.
-2. `git status --short` debe mostrar, sin commit sobre `52244bd`, exactamente esto (o el árbol limpio con un commit del usuario encima). Cualquier otra cosa: detente y díselo al usuario.
-   - Borrados: `content/python/comprehensions-y-generadores/` (`en.md`, `es.md`, `meta.yaml`).
-   - Modificados: `content/python/estructuras-de-datos/` y `content/python/tipado-y-type-hints/` (`en.md` y `es.md`), `scripts/check/exercises.ts`, `scripts/check/python-blocks.py`, `openspec/handoff-prompt.md` y, en `openspec/changes/contenido-claro/`, `content-map.md`, `decisiones.md`, `proyecto-tienda.md` y `tasks.md`.
-   - Nuevos: `content/python/comprehensions/`, `content/python/generadores/` y `content/python/proyecto-total-del-pedido/`.
-3. `npm run typecheck`, `npm test`, `npm run lint` y `npm run build` en verde. Última ejecución, del 2026-11-17: 327 pruebas en 16 archivos; lint con 0 errores y 14 avisos; build con 45 temas, 160 nodos y 250 enlaces.
+- Grupos 1 a 9 terminados y verificados: 58 de 95 tareas. Los grupos 1 a 8 tienen commit; el 9 no.
+- Grupo 9 (Opus, 2026-11-27): `base-de-datos` partido en `orm-y-sesiones` y `migraciones-con-alembic`; `autenticacion-en-fastapi` reescrito; `middleware-cors-background` partido en `middleware-y-cors` y `tareas-en-segundo-plano`; la entrada `proyecto-pedidos-con-login`; las seis traducciones, por subagentes `repetidor`, revisadas por Opus. Todo en `decisiones.md`, sección "Grupo 9", con las fuentes.
+- Los tres puntos que la ficha dejó abiertos quedaron confirmados ejecutando, sin cambiar nada de lo fijado: `env.py` toma la dirección con `config.set_main_option("sqlalchemy.url", settings.database_url)` (documentado en Alembic); el 401 de `OAuth2PasswordBearer` sin token es `{"detail":"Not authenticated"}` (ejecutado y en el código de FastAPI); y una migración generada con SQLModel necesita, además de `target_metadata`, importar los modelos en `env.py` y añadir `import sqlmodel` a `script.py.mako`.
+- Entorno de verificación (`scripts/check/entorno/`): el usuario añadió `fastapi`, `sqlmodel`, `alembic`, `pyjwt`, `pwdlib[argon2]` y `python-multipart`. `python-blocks.py` ejecuta ahora SQLModel, SQLAlchemy, PyJWT y pwdlib, contra SQLite en memoria, pero no FastAPI, Starlette ni Alembic, que Opus prueba en el scratchpad con `TestClient` y una copia mínima de la tienda.
 
-**Estado.** El grupo 5 está terminado y verificado (34 de 93 tareas): `tipado-y-type-hints`, `estructuras-de-datos`, `comprehensions`, `generadores` y la entrada `proyecto-total-del-pedido`, en español e inglés. Pasaron `scripts/check/`, las cuatro comprobaciones y la revisión en el navegador (`decisiones.md`, sección 5.6). Todo el grupo 5 sigue sin commit. No queda nada sin verificar.
+## Qué hacer, en orden
 
-**Lo que haces en esta sesión.**
+1. **Cruzar el grupo 10** (tareas 10.1 a 10.6: `estructura-del-proyecto`, `pytest-y-testclient`, la partición de `openapi-y-despliegue` en `openapi-automatico` y `despliegue-uvicorn-docker`, y la entrada `proyecto-api-completa`) con `proyecto-tienda.md`: rutas, modelos, reglas, dependencias y archivos que necesitará cada pieza, como pide la memoria `plan-de-cambios`. Lo ya sabido que el cruce debe resolver:
+   - `estructura-del-proyecto` explica `Settings`; los nombres `database_url`, `secret_key`, `token_minutos` y `cors_origins` ya están fijados y su árbol debe ganar `app/core/correo.py`. `pydantic-settings`, si `Settings` lo usa, no está en la lista de dependencias de la tienda ni en el entorno de verificación.
+   - Cómo se crea `app` y se incluyen los routers en `app/main.py` no está fijado. `middleware-y-cors` y `proyecto-pedidos-con-login` lo dan por hecho con un comentario ("app: la de FastAPI(), creada antes en este archivo"); `estructura-del-proyecto` y `proyecto-api-completa` tendrán que mostrarlo.
+   - `proyecto-api-completa` muestra en `app/main.py` el manejador de Problem Details junto a los de `StockInsuficiente` y `EmailYaRegistrado`.
+   - Para `pytest-y-testclient`: con Starlette 1.10.0, importar `fastapi.testclient` avisa `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` (visto por Opus el 2026-11-27). Conviene confirmarlo en la documentación de Starlette y de FastAPI antes de fijar cómo se prueba la tienda.
+   - Qué librerías necesitará el entorno de verificación para el grupo 10 (por ejemplo `pytest`), para que Opus guíe al usuario a instalarlas, como en las tareas 7.0 y 9.0.
+2. **Revisar, si el usuario quiere, las marcas del grupo 9** (abajo). Si no, quedan para la revisión antes de archivar.
 
-1. **6.1 [opus].** Partir `errores-y-context-managers` en `excepciones` (orden 9) y `context-managers` (orden 10), como la 4.2 y la 5.3, y reescribir ambos.
-   - Todo lo de la partición está en `content-map.md` sección 1: conceptos (`try-except` y `eafp` van a `excepciones`; `context-manager`, a `context-managers`), títulos ("Títulos de los temas nuevos"), ejercicios (el grupo "¿Qué imprime este código?" va a `excepciones`; la "Pregunta rápida" de `with open(...)`, a `context-managers`) y `related`.
-   - El enlace `[[context-manager]]` de `inyeccion-con-depends` sigue valiendo: es un concepto y cambia de hogar.
-   - `proyecto-importar-catalogo` (grupo 7) reunirá `excepciones`, `context-managers` y `modulos-y-paquetes`: los pasos de proyecto deben coincidir con `proyecto-tienda.md`.
-2. **6.2 [opus].** Partir `modulos-y-entornos` en `modulos-y-paquetes` (orden 11) y `entornos-y-dependencias` (orden 12), y reescribir ambos.
-   - Conceptos: `modulo` y `paquete` frente a `entorno-virtual` y `uv`. Ejercicios: el de `if __name__ == "__main__":` va a `modulos-y-paquetes`; el del archivo de bloqueo de uv, a `entornos-y-dependencias`.
-   - Actualiza el `related` de `content/python/estructura-del-proyecto/meta.yaml`, que hoy apunta a `modulos-y-entornos`, según `content-map.md`.
-   - `entornos-y-dependencias` no lleva paso de proyecto (`proyecto-tienda.md`, convención 5); anótalo en `decisiones.md`.
-   - Lo de uv y venv no se puede ejecutar como Python: confírmalo en la documentación oficial de uv y de Python antes de escribirlo, y deja las fuentes en `decisiones.md`.
-3. **6.3 [sonnet: como 4.1].** Traducir las cuatro piezas, un subagente `repetidor` por pieza, en paralelo. Lanza cada encargo en cuanto termines el español de esa pieza, mientras sigues con la otra partición. El encargo es como el de la 5.5 (`decisiones.md`): la definición de "traducir", una mitad ya traducida como referencia, qué se conserva del `en.md` antiguo (sacado de `52244bd`), la regla "no se inventa información" entera y cómo verificar con `python-blocks.py` y `content-es.ts`. Revisa cada diff tú.
-4. **6.4 [opus].** Verificación del grupo, como la 4.8 y la 5.6:
-   - una línea por pieza y la pregunta 14 ejercicio por ejercicio;
-   - `scripts/check/` en los dos idiomas, con `exercises.ts <tema>=<origen>` en las mitades;
-   - las cuatro comprobaciones;
-   - el navegador. Si `scripts/content/pista-python.test.ts` nombra los temas antiguos, adáptalo (design.md decisión 14) y anótalo.
-5. Marca 6.1 a 6.4 en `tasks.md`, da el resumen de cierre y haz `/relevo`. El siguiente relevo es para Opus 5.5 (grupo 7), salvo que quede una pregunta para Fable.
+## Preguntas abiertas para Fable
 
-**Navegador.** Pídele al usuario que levante su servidor de desarrollo en el puerto 5173. Ábrelo con `preview_start` con `url` (`http://localhost:5173/...`), que solo abre una pestaña; nunca `preview_start` con `name`, que arranca un segundo servidor.
+Ninguna bloquea. Las marcas "para que Fable lo revise" del grupo 9 están en la lista de abajo.
 
-**Herramientas y patrones.** `scripts/check/` (tabla en `decisiones.md`, sección 4.10). Partición: 4.2 y 5.3. Reescritura: 4.1. Traducción: 4.1, 4.7 y 5.5. Pregunta 14: 4.15 y 5.6.
+## Entradas de `decisiones.md` que Fable aún no ha revisado
 
-**Preguntas abiertas para Fable 5.2.** Ninguna te bloquea. Quedan dos marcas, para revisar antes de archivar, en `decisiones.md`, "5.4 `proyecto-total-del-pedido`: cómo se escribió":
-
-- La parte 4 de la entrada no empieza por la ruta de un archivo, como pide la sección "Entradas de proyecto" de `openspec/guia-de-contenido.md`. Empieza por `# en la consola de Python, abierta en la carpeta tienda-api/`, porque ningún archivo de la tienda ejecuta los pedidos de ejemplo. ¿Se acepta, se quita la parte o se fija un archivo?
-- Ids de ejemplo nuevos en esa parte: taza 43, molinillo 44, pedidos 1201 y 1202 (café 42 ya estaba en `cache-http`). ¿Se fijan en "Detalles ya fijados" de `proyecto-tienda.md` o se cambian?
-
-**Entradas de `decisiones.md` sin revisar por Fable** (no te bloquean; se revisan antes de archivar):
+Son para antes de archivar; Opus no las toca. El relevo siguiente conserva la lista y le añade las suyas.
 
 - Confirmaciones del grupo 1 y grupo 1: 1.2 a 1.4.
 - Grupo 2: 2.1 a 2.4. Tres marcadas para Fable: `kind`/`covers` en el nodo del grafo; una entrada aparece en los relacionados de sus temas; el tamaño del nodo sin frecuencia.
 - Grupo 3: 3.1.
-- Grupo 4: 4.1 a 4.9, salvo lo resuelto el 2026-11-14, y 4.10 a 4.16. La 4.11 está marcada para Fable: el email repetido como ejemplo del 409.
-- Grupo 5: 5.1, 5.3, 5.4 ("cómo se escribió", con las dos marcas de arriba, y sus fuentes), 5.5 y 5.6 (con la verificación de la entrada y el navegador). La 5.2 y la pregunta de la 5.4 quedaron resueltas el 2026-11-17.
+- Grupo 4: 4.1 a 4.9, salvo lo resuelto el 2026-11-14, y 4.10 a 4.16. (La marca de la 4.11, el email repetido como ejemplo del 409, quedó resuelta el 2026-11-27.)
+- Grupo 5: 5.1, 5.3, 5.4 ("cómo se escribió" y sus fuentes, salvo las dos marcas resueltas el 2026-11-17), 5.5 y 5.6.
+- Grupo 6: el cambio de `python-blocks.py`, las dos particiones, cómo se escribió cada tema (también la frase sobre `async with` de `context-managers`), las fuentes, las traducciones (6.3) y la verificación (6.4).
+- Grupo 7, primera sesión (2026-11-22): 7.0 (el entorno); 7.1 (el cambio de `python-blocks.py` para las direcciones de memoria, la partición, cómo se escribió cada mitad y la pregunta 14); 7.3; las fuentes de 7.1 y 7.3; 7.5 y 7.6 parciales. Cuatro marcas "para que Fable lo revise": el paso de proyecto de `async-y-event-loop` (`descargar_catalogo`, sin mostrar `URL_CATALOGO`), el de `hilos-procesos-y-gil` (el endpoint `def` de `GET /v1/productos` y el threadpool de FastAPI, aunque `content-map.md` deja este tema fuera de las entradas de proyecto), el de `identidad-copias-mutabilidad` (`validar_filas` con diccionarios) y las salidas de `hilos-procesos-y-gil` que dependen de la máquina.
+- Grupo 7, segunda sesión (2026-11-23), sección "Grupo 7, segunda sesión de Opus": `python-blocks.py` con el entorno de uv (y su efecto en `modelos-y-response-model`); cómo se escribió `dataclasses-y-pydantic` (la corrección y el paso de proyecto en un mismo paso, `@classmethod`, lo que no se conserva y el enunciado reescrito del ejercicio 2); cómo se escribió `proyecto-importar-catalogo` (`validar_filas` sin `**fila`); las fuentes; las traducciones (7.5); y la verificación (7.6). Dos marcas "para que Fable lo revise": el comando `uv run python scripts/importar_catalogo.py` de la parte 6 de la entrada, en lugar del `python3 …` fijado el 2026-11-17 para las versiones sin librerías; y que el paso de proyecto de `dataclasses-y-pydantic` enlaza `[[proyecto-importar-catalogo]]`.
+- Grupo 8, primera sesión (2026-11-23), sección "Grupo 8": los dos cambios de `python-blocks.py` (AnyIO como librería del entorno, en "8.4 `python-blocks.py`", y las respuestas HTTP tras un paso de FastAPI, en "8.1 `python-blocks.py`"); cómo se escribió cada tema y sus fuentes (8.4, 8.1, 8.3); las tres traducciones (8.5), con el ejercicio 1 inglés de `errores-y-httpexception` cambiado a `"Order not found"`; el nombre `datos` en `rutas-y-parametros` (8.1, coherencia); y la verificación parcial (8.6). Tres marcas "para que Fable lo revise": `endpoints-async-vs-sync` nombra AnyIO, que ningún tema anterior presenta; el ejercicio 1 de `rutas-y-parametros` cambia también el tipo del parámetro preguntado (`categoria: str` pasa a `pagina: int`); y el primer malentendido de `errores-y-httpexception` (`return HTTPException` responde 200 con los datos del objeto) sale de seguir el código de FastAPI, no de su documentación.
+- Grupo 8, segunda sesión (2026-11-27), sección "Grupo 8, segunda sesión de Opus": `email-validator` en el entorno (el extra en lugar de la librería sola, y las comillas simples del comando, que difieren de las dobles de `proyecto-tienda.md`); cómo se escribió `modelos-y-response-model` (`response_model` en lugar del tipo de retorno, los `bad` y `good` nuevos, lo que no se conserva, el enunciado reescrito del ejercicio 1 y el `summary` acortado); el orden de las rutas (8.1); el paso del manejador (8.3, `def` en lugar del `async def` de la documentación); las fuentes; las traducciones (8.5); y la verificación completa (8.6). Una marca "para que Fable lo revise" sigue abierta: las frases que Opus añadió a la analogía y al puente de `errores-y-httpexception` para cubrir el manejador.
+- Grupo 9 (2026-11-27), sección "Grupo 9": todo. Los dos cambios de `python-blocks.py` (las librerías del entorno con SQLite, en "9.0", y las continuaciones de una función, en "9.4"); las particiones; cómo se escribió cada pieza; la prueba adaptada del buscador (9.6); las traducciones (9.5); la verificación (9.6) y las fuentes. Cinco marcas "para que Fable lo revise":
+  - `migraciones-con-alembic` pega solo parte de la salida de los comandos de Alembic: sin las dos líneas que nombran SQLite ni la de `Generating …` con la ruta absoluta.
+  - En `autenticacion-en-fastapi`, `bad` y `good` cambian: ahora son dos versiones de `crear_token`.
+  - El tercer malentendido de `middleware-y-cors` (el 500 de `ServerErrorMiddleware` sale sin cabeceras de CORS) va más allá de la ficha.
+  - En `proyecto-pedidos-con-login`, `crear_pago` se parte dentro de la función en las partes 5 y 6, y `app/deps.py` y `app/clientes/service.py`, que `content-map.md` lista entre sus archivos, solo se nombran en las notas.
+  - En `crear_pago`, la clave de idempotencia se busca antes de comprobar el pedido: una clave ya usada devuelve su pago a cualquiera que la envíe. La entrada lo deja como versión mínima y remite a `idempotencia-en-la-practica` (grupo 13).
+- El 2026-11-28 Opus le explicó al usuario esas cinco marcas y el texto del 403, con dónde verlos. Respondió: "Todo como está, déjalo para Fable". No pidió cambios; la revisión sigue siendo de Fable.
+- Las secciones "Resoluciones de Fable 5.2 con el usuario" no necesitan revisión: las escribió Fable. La del 2026-11-27 (antes del grupo 9) lista detalles que Fable fijó al escribir y que el usuario no vio uno por uno; él puede cambiar cualquiera. En el grupo 9, Opus fijó uno que la ficha le dejaba: el texto del 403 de `obtener_cliente`, "No puedes ver los datos de otro cliente".
 
 **Recordatorios.**
 
-- Los merges a `develop` van con squash; los de `develop` a `main`, con merge commit (`openspec/git-workflow.md`). El pull request a `develop` va al final, con el cambio archivado.
-- Al terminar todo el cambio, la tabla de versiones de ese archivo debe apuntar `v0.2.3`.
-
-**Pendiente fuera de este cambio.** Después de archivar `contenido-claro`, Fable define la pista SQL (punto 3 del plan), redactada directamente con la guía, con la regla "no se inventa información" y con la sección "Los ejercicios". Sus compromisos (N+1, inyección SQL, transacciones) están en la memoria `plan-de-cambios`.
+- Al terminar todo el cambio, la tabla de versiones de `openspec/git-workflow.md` debe apuntar `v0.2.3`.
+- `contenido-claro` se integra por tandas, con un PR con merge commit por tanda (`openspec/git-workflow.md`). Los commits y los PR los hace Opus solo cuando el usuario se lo pide.
+- Antes de dar a Opus los grupos 11 a 13, Fable los cruza también con `proyecto-tienda.md`.
+- Para el grupo 12: el bloque del servidor de `cors` combina `allow_credentials=True` con `allow_methods=["*"]`, que la documentación de FastAPI prohíbe; la tienda ya no usa `allow_credentials`. `autenticacion-autorizacion` tiene `requiere_admin` con un rol en el token, y la tienda no tiene roles.
+- Para el grupo 13: `errores-problem-details` lanza hoy `ErrorDeNegocio(409, …)`, con el código HTTP dentro, al contrario de lo que enseñan `StockInsuficiente` y `EmailYaRegistrado`. `idempotencia-en-la-practica` envía `monto` y `metodo` en el pago y responde un id `pay_501`; la tienda fija que el pago recibe solo `pedido_id` y que `Pago.id` es un entero. Y la marca de la clave de idempotencia de arriba.
+- Después de archivar `contenido-claro`, Fable define la pista SQL (punto 3 del plan); sus compromisos están en la memoria `plan-de-cambios`, que desde el 2026-11-27 dice qué cuenta ya `orm-y-sesiones` del N+1, la transacción y la inyección SQL.

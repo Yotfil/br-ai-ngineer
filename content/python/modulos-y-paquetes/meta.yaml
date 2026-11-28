@@ -1,0 +1,11 @@
+id: modulos-y-paquetes
+track: python
+order: 11
+freq: often
+group: lenguaje
+concepts:
+  - modulo
+  - paquete
+related:
+  - entornos-y-dependencias
+  - estructura-del-proyecto

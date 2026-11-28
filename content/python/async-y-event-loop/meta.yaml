@@ -1,0 +1,11 @@
+id: async-y-event-loop
+track: python
+order: 13
+freq: always
+group: lenguaje
+concepts:
+  - async-await
+  - event-loop
+related:
+  - hilos-procesos-y-gil
+  - endpoints-async-vs-sync
