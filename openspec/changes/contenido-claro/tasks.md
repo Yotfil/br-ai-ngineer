@@ -121,34 +121,40 @@ Antes de empezar, leer en `proyecto-tienda.md` las secciones que Fable fijó con
 
 ## 11. HTTP y REST: de la URL a las cabeceras
 
-- [ ] 11.1 [opus] Reescribir `url-a-respuesta`
-- [ ] 11.2 [opus] Reescribir `anatomia-peticion-respuesta`
-- [ ] 11.3 [opus] Reescribir `anatomia-url`
-- [ ] 11.4 [opus] Reescribir `metodos-http`
-- [ ] 11.5 [opus] Reescribir `metodos-seguros-idempotentes`
-- [ ] 11.6 [opus] Reescribir `cabeceras`
-- [ ] 11.7 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 11.8 [opus] Verificación del grupo, como 4.8
+Antes de empezar, leer en `proyecto-tienda.md` lo que Fable fijó con el usuario el 2026-12-05 para este grupo: las reglas 5 y 6, las filas nuevas de la tabla de rutas y de "Detalles ya fijados", y las secciones de "HTTP y REST, de la URL a las cabeceras" a "Qué muestra cada tema de este bloque". Fable ejecutó contra SQLite lo que esas secciones marcan como ejecutado y no abrió ninguna fuente: cada tarea vuelve a ejecutar lo que pegue, confirma en su fuente lo demás y se detiene si algo de lo fijado no se sostiene. El entorno de verificación no necesita nada nuevo.
+
+- [x] 11.1 [opus] Reescribir `url-a-respuesta`, con su apartado de "Qué muestra cada tema de este bloque": el viaje de `https://api.tienda.co/v1/productos/42`, la IP de documentación `203.0.113.10`, sin salida pegada de herramientas de red, y `obtener_producto` como bloque del servidor
+- [x] 11.2 [opus] Reescribir `anatomia-peticion-respuesta`: la conversación es el registro de Ana (`POST /v1/clientes`) y el bloque del servidor, `crear_cliente`; un JSON sin `Content-Type` responde 422 en la tienda
+- [x] 11.3 [opus] Reescribir `anatomia-url`: `?pagina=2&tamano=10` en todos los ejemplos, sin filtros, y los dos endpoints de productos de `rutas-y-parametros` como bloque del servidor
+- [x] 11.4 [opus] Reescribir `metodos-http` con "Reemplazar y modificar un cliente": `PUT` y `PATCH` sobre `/v1/clientes/1`, `ClienteActualizar`, `reemplazar_cliente` y `actualizar_cliente`; `HEAD` y `OPTIONS` como parte del estándar. En la misma tarea, el retoque de dos piezas publicadas, en español e inglés: `allow_methods` gana `"PUT"` en `middleware-y-cors` (tres bloques) y en `proyecto-pedidos-con-login` (un bloque), y se corrige cualquier frase de esas dos piezas que enumere los métodos
+- [x] 11.5 [opus] Reescribir `metodos-seguros-idempotentes` con "Cancelar un pedido": los tres reintentos (`DELETE /v1/pedidos/1093`, `PUT /v1/clientes/1` y `POST /v1/pedidos`, que crea el 1093 y el 1094) y `cancelar_pedido` como bloque del servidor; el pago repetido deja de ser el ejemplo
+- [x] 11.6 [opus] Reescribir `cabeceras`: el producto con sus cabeceras, el login como formulario y la negociación contada como es (la tienda solo sirve JSON); `login` como bloque del servidor; el 406 y `Vary`, en prosa
+- [x] 11.7 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
+- [x] 11.8 [opus] Verificación del grupo, como 4.8
 
 ## 12. HTTP y REST: estado, seguridad del transporte y REST
 
-- [ ] 12.1 [opus] Reescribir `http-sin-estado`
-- [ ] 12.2 [opus] Reescribir `autenticacion-autorizacion`
-- [ ] 12.3 [opus] Reescribir `cors`
-- [ ] 12.4 [opus] Reescribir `https-tls`
-- [ ] 12.5 [opus] Reescribir `versiones-http`
-- [ ] 12.6 [opus] Reescribir `rest-richardson`
+Antes de empezar, leer en `proyecto-tienda.md` lo que Fable fijó con el usuario el 2026-12-05 para los grupos 12 y 13: la convención 9 (ejemplo fuera de la tienda), la regla 7, las filas nuevas de "Detalles ya fijados" y las secciones "HTTP y REST, del estado a la seguridad", "Versión final de `crear_pago`" y "Qué muestra cada tema de estos dos bloques". Fable ejecutó contra SQLite lo que esas secciones marcan como ejecutado y no abrió ninguna fuente: cada tarea vuelve a ejecutar lo que pegue, confirma en su fuente lo demás y se detiene si algo de lo fijado no se sostiene. Los errores se muestran con `{"detail": …}`. El entorno de verificación no necesita nada nuevo.
+
+- [ ] 12.1 [opus] Reescribir `http-sin-estado`, con su apartado de "Qué muestra cada tema de estos dos bloques": el recorrido de Ana (401 sin token, login, 200 con token), la sesión con cookie como ejemplo fuera de la tienda y `get_cliente_actual` como bloque del servidor
+- [ ] 12.2 [opus] Reescribir `autenticacion-autorizacion`: el token por dentro, el 401 de un token vencido o alterado y el 403 de `GET /v1/clientes/1` con el token de Luis; el refresh token como ejemplo fuera de la tienda, con lo que define el RFC 6749; `crear_token` y `obtener_cliente` como bloque del servidor; sin roles en la tienda, que se cuentan en prosa porque un ejercicio los pregunta
+- [ ] 12.3 [opus] Reescribir `cors`: el preflight de `POST /v1/pedidos` desde `https://app.tienda.co` (responde 200), la petición real, y lo que pasa desde un origen que no está en la lista; el bloque del servidor es el middleware de la tienda, con `PUT` en la lista y sin `allow_credentials`
+- [ ] 12.4 [opus] Reescribir `https-tls`: el login tal como viaja sin TLS, el handshake como esquema y lo que queda a la vista con TLS; sin bloque de servidor y sin salida pegada de herramientas
+- [ ] 12.5 [opus] Reescribir `versiones-http`: la misma petición de un producto en HTTP/1.1 y en HTTP/2, y `Alt-Svc` para HTTP/3, todo confirmado en los RFC; sin bloque de servidor
+- [ ] 12.6 [opus] Reescribir `rest-richardson`: el nivel 0 y el nivel 3 como ejemplos fuera de la tienda y `DELETE /v1/pedidos/1093` como nivel 2; el bloque del servidor son los cuatro decoradores de `app/pedidos/router.py`, sin prefijo
 - [ ] 12.7 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
 - [ ] 12.8 [opus] Verificación del grupo, como 4.8
 
 ## 13. HTTP y REST: diseño y operación de una API
 
-- [ ] 13.1 [opus] Reescribir `diseno-api-rest`
-- [ ] 13.2 [opus] Reescribir `errores-problem-details`
-- [ ] 13.3 [opus] Reescribir `idempotencia-en-la-practica`
-- [ ] 13.4 [opus] Reescribir `rate-limiting`
-- [ ] 13.5 [opus] Reescribir `rest-vs-alternativas`
-- [ ] 13.6 [opus] Reescribir `seguridad-api`
+Antes de empezar, leer lo mismo que pide el grupo 12. En este grupo los errores se muestran con `{"detail": …}` en `diseno-api-rest`, con el antes y el después en `errores-problem-details`, y en Problem Details en los cuatro temas siguientes. El entorno de verificación no necesita nada nuevo.
+
+- [ ] 13.1 [opus] Reescribir `diseno-api-rest`, con su apartado de "Qué muestra cada tema de estos dos bloques": las rutas de la tienda, la paginación con `pagina` y `tamano` (la lista, sin sobre) y el cursor como ejemplo fuera de la tienda; el bloque del servidor son los decoradores de `app/clientes/router.py`; lo que los ejercicios preguntan y la tienda no tiene, en prosa
+- [ ] 13.2 [opus] Reescribir `errores-problem-details`: el 409 del stock antes y después, un 404 sin tipo propio y el 422 que no se convierte; el bloque del servidor es el de "Los errores en formato Problem Details", el mismo de `proyecto-api-completa`; sin `trace_id` ni `ErrorDeNegocio`
+- [ ] 13.3 [opus] Reescribir `idempotencia-en-la-practica` con "Versión final de `crear_pago`" (regla 7): el pago sin clave y su reintento (409), el pago con clave y su reintento (el mismo pago) y la misma clave con otro pedido (422); las dos peticiones a la vez, en prosa, como límite del ejemplo. En la misma tarea, el retoque de una pieza publicada, en español e inglés: la frase de aviso al final del párrafo de la parte 5 de `proyecto-pedidos-con-login`, sin tocar su código
+- [ ] 13.4 [opus] Reescribir `rate-limiting`: la tienda no limita peticiones; la conversación es "si la tienda limitara el login" (el 429 con `Retry-After`, en Problem Details) y el bloque del servidor, el algoritmo token bucket en Python puro, ejecutado; las cabeceras del cupo, solo como diga el borrador vigente
+- [ ] 13.5 [opus] Reescribir `rest-vs-alternativas`: el pedido 1093 visto con la tienda y, fuera de ella, con GraphQL, SSE y un webhook; gRPC y WebSockets en prosa; el bloque del servidor es un endpoint mínimo de SSE con `fastapi.sse`, ejecutado
+- [ ] 13.6 [opus] Reescribir `seguridad-api`: tres ataques que la tienda rechaza (inyección SQL en el login, `PATCH` al cliente de otro y campos de más) y CSRF como ejemplo fuera de la tienda; el bloque del servidor son cuatro fragmentos ya publicados
 - [ ] 13.7 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
 - [ ] 13.8 [opus] Verificación del grupo, como 4.8
 

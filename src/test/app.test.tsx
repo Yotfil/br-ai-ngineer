@@ -180,7 +180,7 @@ describe('5.3 lector central', () => {
     expect(tab('Entender')).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('article')).toHaveStyle('--track: #22d3ee')
     const panel = screen.getByRole('tabpanel')
-    expect(panel).toHaveTextContent('Un método es seguro si no modifica')
+    expect(panel).toHaveTextContent('Un método es seguro si solo lee')
     expect(within(panel).getByRole('heading', { name: 'Analogía' })).toBeInTheDocument()
     expect(within(panel).getByRole('heading', { name: 'Qué problema resuelve' })).toBeInTheDocument()
   })
@@ -294,7 +294,7 @@ describe('5.7 ejercicios y pestaña Practicar', () => {
     const q = screen.getByText('Quieres cambiar solo la dirección de envío de un pedido existente.').parentElement!
     fireEvent.click(within(q).getByRole('button', { name: 'GET' }))
     expect(within(q).getByRole('button', { name: 'GET' })).toHaveClass('no')
-    expect(within(q).getByRole('status')).toHaveTextContent('No es esa. Es una modificación parcial')
+    expect(within(q).getByRole('status')).toHaveTextContent('No es esa. Cambias una parte de un recurso que ya existe')
   })
   it('veredicto: "Está bien" en un endpoint con error se marca incorrecto con su explicación', async () => {
     renderApp('/es/rest/diseno-api-rest')
@@ -436,7 +436,8 @@ describe('9.1 enlaces a otros temas dentro del texto', () => {
     renderApp('/es/rest/metodos-http')
     await screen.findByRole('heading', { level: 1, name: /\S/ })
     fireEvent.click(tab('En código'))
-    const link = await within(screen.getByRole('tabpanel')).findByRole('link', { name: 'CORS y el preflight con OPTIONS' })
+    // el tema enlaza CORS en el momento 4 y en el puente: el del puente es el último
+    const link = (await within(screen.getByRole('tabpanel')).findAllByRole('link', { name: 'CORS y el preflight con OPTIONS' })).at(-1)!
     fireEvent.click(link)
     expect(loc()).toBe('/es/rest/cors')
     expect(await screen.findByRole('heading', { level: 1, name: 'CORS y el preflight con OPTIONS' })).toBeInTheDocument()
@@ -447,7 +448,7 @@ describe('9.1 enlaces a otros temas dentro del texto', () => {
     renderApp('/en/rest/metodos-http')
     await screen.findByRole('heading', { level: 1, name: /\S/ })
     fireEvent.click(tab('In code'))
-    expect(await within(screen.getByRole('tabpanel')).findByRole('link', { name: 'CORS and the OPTIONS preflight' })).toBeInTheDocument()
+    expect((await within(screen.getByRole('tabpanel')).findAllByRole('link', { name: 'CORS and the OPTIONS preflight' })).at(-1)).toBeInTheDocument()
   })
 })
 
