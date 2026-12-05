@@ -1,11 +1,9 @@
-id: openapi-y-despliegue
+id: openapi-automatico
 track: python
 order: 32
 freq: often
 group: fastapi
 concepts:
   - openapi
-  - uvicorn
-  - docker
 related:
   - modelos-y-response-model

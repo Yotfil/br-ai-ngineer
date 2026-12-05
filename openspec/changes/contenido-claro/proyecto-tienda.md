@@ -49,7 +49,7 @@ Son las únicas. Si un tema necesita otra, es una pregunta para Fable 5.2.
 
 1. **Descuento de la tienda** (decidido por el usuario el 2026-11-17). Un pedido cuyas líneas suman 100000 pesos o más paga un 10 % menos. La regla es fija y vale para todos los clientes: no hay cupones, ni campo de descuento en `Pedido` o en `Pago`, ni otro porcentaje. La aplica `calcular_total`, por dentro, con la función que devuelve `crear_descuento(10)`; su forma exacta está en "Detalles ya fijados por el contenido publicado". Con los datos de ejemplo: café y taza suman 63000 y no llevan descuento; molinillo y café suman 158000 y el total es 142200.
 
-2. **Stock suficiente** (decidido por el usuario el 2026-11-27). Una línea de un pedido no puede pedir más unidades de un producto que su `stock`. Si lo hace, `POST /v1/pedidos` responde 409 y no crea el pedido. La regla vive en `app/pedidos/service.py`, que lanza una excepción propia, `StockInsuficiente`, sin nada de HTTP; el manejador de `app/main.py` la convierte en el 409. Su forma está en "La regla del stock y su manejador". No está fijado si crear un pedido descuenta el stock, ni cuándo: ningún tema lo muestra ni lo afirma, y si uno lo necesita es una pregunta para Fable 5.2.
+2. **Stock suficiente** (decidido por el usuario el 2026-11-27). Una línea de un pedido no puede pedir más unidades de un producto que su `stock`. Si lo hace, `POST /v1/pedidos` responde 409 y no crea el pedido. La regla vive en `app/pedidos/service.py`, que lanza una excepción propia, `StockInsuficiente`, sin nada de HTTP; el manejador de `app/main.py` la convierte en el 409. Su forma está en "La regla del stock y su manejador"; desde `proyecto-api-completa`, el cuerpo del 409 pasa al formato de "Los errores en formato Problem Details". No está fijado si crear un pedido descuenta el stock, ni cuándo: ningún tema lo muestra ni lo afirma, y si uno lo necesita es una pregunta para Fable 5.2.
 3. **Email único** (decidido por el usuario el 2026-11-27). No puede haber dos clientes con el mismo email. `POST /v1/clientes` con un email que ya existe responde 409. Es el ejemplo de 409 que `codigos-de-estado` ya publica ("registrar un cliente con un email que ya usa otro"). Lo comprueba `guardar_cliente`, en `app/clientes/service.py`, que lanza `EmailYaRegistrado`, sin nada de HTTP; un manejador de `app/main.py` responde el 409 con `{"detail": "Ya existe un cliente con ese email"}`. La columna `email` es además única en la tabla, como última defensa. Su forma está en "El hash, el registro y el email repetido" (decidido por el usuario el 2026-11-27, al cruzar el grupo 9).
 4. **Solo se paga un pedido propio y pendiente** (decidido por el usuario el 2026-11-27). `POST /v1/pagos` responde 404 con `"Pedido no encontrado"` si el pedido no existe, 403 con `"No es tu pedido"` si es de otro cliente (los dos textos son los que ya publican `codigos-de-estado` y `errores-y-httpexception`) y 409 con `"El pedido ya no está pendiente"` si su estado no es `pendiente`. Un pago aprobado deja el pedido en `pagado`; uno rechazado no lo cambia. Su forma está en "El pago y el correo de confirmación".
 
@@ -60,11 +60,16 @@ tienda-api/
 ├── pyproject.toml
 ├── uv.lock
 ├── .env                    # nunca al repositorio
+├── .dockerignore
+├── Dockerfile
+├── compose.yaml
 ├── alembic.ini
 ├── migrations/
 ├── app/
+│   ├── __init__.py         # vacío: hace de app/ un paquete
 │   ├── main.py             # crea la app, incluye los routers, registra los manejadores de errores y añade los middlewares
 │   ├── core/
+│   │   ├── __init__.py     # vacío
 │   │   ├── config.py       # Settings
 │   │   ├── correo.py       # enviar_confirmacion (su interior no se muestra)
 │   │   ├── registro.py     # decorador registrar (logs)
@@ -72,6 +77,7 @@ tienda-api/
 │   ├── db.py               # engine y get_session
 │   ├── deps.py             # SessionDep, ClienteActual
 │   ├── pedidos/
+│   │   ├── __init__.py     # vacío; también lo tienen productos/, clientes/ y pagos/
 │   │   ├── router.py       # endpoints
 │   │   ├── schemas.py      # PedidoCrear, PedidoPublico
 │   │   ├── models.py       # Pedido, LineaPedido
@@ -85,7 +91,11 @@ tienda-api/
 ├── scripts/
 │   └── importar_catalogo.py
 └── tests/
+    ├── conftest.py         # las fixtures session y client
+    └── test_clientes.py
 ```
+
+**Los `__init__.py`** (decidido por el usuario el 2026-12-03). `app/` y cada una de sus carpetas (`core/`, `pedidos/`, `productos/`, `clientes/` y `pagos/`) tienen un `__init__.py` vacío: seis archivos. Es lo que enseña `modulos-y-paquetes` ("Una carpeta con un archivo `__init__.py` es un paquete") y lo que muestra el árbol de la documentación de FastAPI (https://fastapi.tiangolo.com/tutorial/bigger-applications/, leída el 2026-12-03: "There are several `__init__.py` files: one in each directory or subdirectory"). `tests/`, `scripts/` y `migrations/` no lo llevan. Ningún bloque de código cambia: son archivos vacíos y los `import` son los mismos. El único tema que muestra el árbol es `estructura-del-proyecto`: su árbol abreviado gana la línea de `app/` y la de `pedidos/`, y una frase que diga que cada carpeta de `app/` lleva el suyo, con el enlace `[[modulos-y-paquetes]]`. No se enseña que Python admite paquetes sin ese archivo: ni `modulos-y-paquetes` ni la documentación de FastAPI lo dicen.
 
 ## Convenciones de los ejemplos
 
@@ -120,6 +130,9 @@ El piloto (grupo 4) fijó los primeros de estos detalles al escribir sus siete p
 | En `app/clientes/router.py`, la función de `GET /v1/clientes/{id}` se llama `obtener_cliente` y la de `GET /v1/clientes/me`, `obtener_cliente_actual`; la del registro, `crear_cliente`, y la del login, `login`. Ids de ejemplo de los clientes: Ana 1, Luis 2 (fijados por el usuario el 2026-11-27). | `rutas-y-parametros`; `modelos-y-response-model`, pasos 2 a 4 (Ana, id 1) | `autenticacion-en-fastapi` (9.2), `proyecto-pedidos-con-login` (9.4), `proyecto-api-completa` (10.4) |
 | El campo de `Cliente` se llama `password_hash`. El objeto de `pwdlib` que calcula los hashes se llama `hasher`, y las dos funciones que lo usan, `crear_hash` y `verificar_password` (decidido por el usuario el 2026-11-27). La documentación de FastAPI llama `hashed_password` al campo y `password_hash` al objeto: en la tienda no se usan esos nombres. | `modelos-y-response-model` (el campo) | `orm-y-sesiones` (9.1), `autenticacion-en-fastapi` (9.2), `proyecto-pedidos-con-login` (9.4) |
 | Los nombres de la configuración que el contenido usa: `settings.database_url`, `settings.secret_key`, `settings.token_minutos` (30) y `settings.cors_origins`. Son los del tema `estructura-del-proyecto` anterior a su reescritura. Hasta ese tema, `settings` se da por hecho con un comentario (convención 7). | — | todos los temas del grupo 9; `estructura-del-proyecto` (10.1), que los explica |
+| `app/main.py` crea la aplicación con `FastAPI(title="API de la tienda", version="1.0.0")` e incluye los cuatro routers con `app.include_router(productos_router, tags=["productos"])` y sus iguales; la configuración es la de "La configuración" (decidido por el usuario el 2026-12-02). | — | `estructura-del-proyecto` (10.1), `openapi-automatico` (10.3), `proyecto-api-completa` (10.4) |
+| Las pruebas viven en `tests/conftest.py` (fixtures `session` y `client`) y `tests/test_clientes.py`, con `pytest` y `httpx2`; la tienda arranca con Uvicorn y se empaqueta con el `Dockerfile` y el `compose.yaml` de "El despliegue" (decidido por el usuario el 2026-12-02). | — | `pytest-y-testclient` (10.2), `despliegue-uvicorn-docker` (10.3), `proyecto-api-completa` (10.4) |
+| Desde `proyecto-api-completa`, los errores salen como `application/problem+json`, con los manejadores de "Los errores en formato Problem Details" (decidido por el usuario el 2026-12-02). | — | `proyecto-api-completa` (10.4), `errores-problem-details` (13.2), que hoy usa `ErrorDeNegocio` y un `trace_id` que la tienda no tiene |
 | `scripts/importar_catalogo.py` se muestra por piezas: `leer_catalogo(ruta: str) -> list[dict]`, con `open(ruta, newline="", encoding="utf-8")` y `csv.DictReader`; `validar_filas(filas: list[dict]) -> list[dict]`, que descarta con `print(f"descartada: {fila['nombre']}")` la fila cuyo precio no es un entero; y el bloque `if __name__ == "__main__":`, que imprime `productos listos para guardar: N`. El archivo es un CSV con la cabecera `nombre,precio`, se llama `catalogo.csv`, está en `tienda-api/` y sus filas de ejemplo son `café,38000` y `taza,25.000`. El script se ejecuta desde `tienda-api/` con `python3 scripts/importar_catalogo.py` (fijado por el usuario el 2026-11-17). Estos temas no se cambian. | `excepciones`, `context-managers` y `modulos-y-paquetes`, paso de proyecto | `proyecto-importar-catalogo` (7.4), que presenta la versión final de debajo y lo dice en una frase |
 
 ### Los modelos de clientes y el registro
@@ -551,6 +564,332 @@ def crear_pago(datos: PagoCrear, cliente: ClienteActual, session: SessionDep,
 - **Entorno de verificación** (`scripts/check/entorno/`). El usuario instala, guiado por Opus como en las ocasiones anteriores (memoria `aprender-tecleando-guiado-por-opus`): `fastapi`, `sqlmodel`, `alembic`, `pyjwt`, `pwdlib[argon2]` y `python-multipart`. Así Opus ejecuta el hash, el token, los modelos, la sesión y la migración en lugar de solo leer la documentación. `psycopg` no se instala: no hay un PostgreSQL contra el que ejecutar.
 - **SQLite para verificar.** Lo que necesite una base de datos se ejecuta contra SQLite. El contenido sigue hablando de PostgreSQL y no pega salida que nombre SQLite. Las salidas que cambian en cada ejecución (un hash, un token, el identificador de una migración) se muestran como lo hacen los temas ya publicados con las salidas que dependen de la máquina.
 - **Versiones vistas el 2026-11-27 en PyPI:** `pwdlib` 0.4.2 y `PyJWT` 2.15.1. El contenido no las escribe salvo que haga falta; si las escribe, son las que queden instaladas.
+
+### Estructura, pruebas, documentación y despliegue: lo que vale para las siete secciones siguientes
+
+Decidido por el usuario el 2026-12-02 ("Todo como recomiendas"), al cruzar con esta ficha los temas `estructura-del-proyecto`, `pytest-y-testclient`, `openapi-automatico` y `despliegue-uvicorn-docker` y la entrada `proyecto-api-completa`.
+
+- **Qué ejecutó Fable y qué no.** Ejecutó el 2026-12-02 en `scripts/check/entorno/` (FastAPI 0.165.0, Starlette 1.10.0, SQLModel 0.0.50, Python 3.14.7), con una tienda mínima en el scratchpad: los manejadores de "Los errores en formato Problem Details", `app.include_router(..., tags=[...])`, el cliente de pruebas con SQLite en memoria y `StaticPool`, y la sustitución de `get_session` y de `get_cliente_actual`. No ejecutó `Settings` (falta `pydantic-settings`), ni pytest, ni Uvicorn, ni Docker. Como en el bloque anterior, se fijan los nombres, los archivos, las firmas, los códigos y los textos; la forma exacta de cada llamada la confirma Opus ejecutándola o, si no se puede, en su documentación oficial. Si la librería no permite algo de lo fijado, Opus se detiene: es una pregunta para Fable 5.2.
+- **Fuentes que Fable consultó el 2026-11-28**, a través de un subagente de lectura, con citas literales cortas; Opus las abre otra vez al escribir. FastAPI: https://fastapi.tiangolo.com/tutorial/testing/, https://fastapi.tiangolo.com/advanced/testing-dependencies/, https://fastapi.tiangolo.com/advanced/settings/, https://fastapi.tiangolo.com/tutorial/bigger-applications/, https://fastapi.tiangolo.com/tutorial/handling-errors/, https://fastapi.tiangolo.com/tutorial/metadata/, https://fastapi.tiangolo.com/tutorial/path-operation-configuration/, https://fastapi.tiangolo.com/advanced/additional-responses/, https://fastapi.tiangolo.com/tutorial/first-steps/, https://fastapi.tiangolo.com/deployment/docker/, https://fastapi.tiangolo.com/deployment/manually/, https://fastapi.tiangolo.com/deployment/server-workers/, https://fastapi.tiangolo.com/fastapi-cli/, https://fastapi.tiangolo.com/release-notes/ y su `pyproject.toml` (https://raw.githubusercontent.com/fastapi/fastapi/master/pyproject.toml). Starlette: https://starlette.dev/testclient/, https://starlette.dev/release-notes/ y el código de `starlette/testclient.py`. SQLModel: https://sqlmodel.tiangolo.com/tutorial/fastapi/tests/. Pydantic: https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/. uv: https://docs.astral.sh/uv/guides/integration/docker/ y https://docs.astral.sh/uv/guides/integration/fastapi/. RFC 9457: https://www.rfc-editor.org/rfc/rfc9457.html. `httpx2`: https://pypi.org/project/httpx2/.
+- **Los comentarios** de los bloques los escribe quien redacta.
+- **`lifespan` no se enseña** (decidido por el usuario el 2026-12-02). La tienda no tiene nada que hacer al arrancar ni al apagar: el engine se crea al importar `app/db.py`. Desaparecen del contenido `lifespan`, `@app.on_event` y el malentendido de `with TestClient(app)`; el tema de despliegue no dice que la forma del `CMD` afecte al `lifespan`.
+
+### La configuración
+
+Para `estructura-del-proyecto`.
+
+```python
+# app/core/config.py
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env")
+
+    database_url: str
+    secret_key: str
+    token_minutos: int = 30
+    cors_origins: list[str]
+
+settings = Settings()
+```
+
+```text
+# .env
+DATABASE_URL=postgresql+psycopg://tienda:<contraseña>@localhost:5432/tienda
+SECRET_KEY=<clave>
+CORS_ORIGINS=["https://app.tienda.co","http://localhost:4200"]
+```
+
+- **Dependencia nueva de la tienda: `pydantic-settings`.** `uv add fastapi`, sin extras, no la trae; la documentación de FastAPI la añade con `uv add pydantic-settings`. El tema lo dice en una frase.
+- **`settings = Settings()` en el módulo**, que es lo que ya importan los temas publicados (`from app.core.config import settings`). La documentación de FastAPI acaba recomendando una función `get_settings` con `@lru_cache`, pedida como dependencia; la tienda no la usa, y el tema no la muestra.
+- **Los nombres.** La documentación de Pydantic dice que los nombres de las variables de entorno no distinguen mayúsculas de minúsculas: `DATABASE_URL` llena `database_url`. Un campo `list[str]` se lee de la variable como JSON; por eso `CORS_ORIGINS` lleva corchetes y comillas.
+- **`token_minutos`** es el único campo con valor por defecto; los otros tres son obligatorios y, si falta uno, `Settings()` falla al arrancar. El error que el tema muestre es el real de la ejecución.
+- **La contraseña y la clave de `.env`** las elige quien redacta, a todas luces de ejemplo, como en `orm-y-sesiones`.
+- **Lo que Opus debe confirmar ejecutando.** La documentación de FastAPI dice que leer `.env` necesita además `python-dotenv` ("add python-dotenv to your project"). Si al ejecutar hace falta, pasa a ser dependencia de la tienda y del entorno, con el comando de esa página, y se anota; si no hace falta, no se nombra.
+
+### `app/main.py`: la aplicación y sus routers
+
+Para `estructura-del-proyecto`, `openapi-automatico` y `proyecto-api-completa`.
+
+```python
+# app/main.py
+from fastapi import FastAPI
+
+from app.clientes.router import router as clientes_router
+from app.pagos.router import router as pagos_router
+from app.pedidos.router import router as pedidos_router
+from app.productos.router import router as productos_router
+
+app = FastAPI(title="API de la tienda", version="1.0.0")
+
+app.include_router(productos_router, tags=["productos"])
+app.include_router(clientes_router, tags=["clientes"])
+app.include_router(pedidos_router, tags=["pedidos"])
+app.include_router(pagos_router, tags=["pagos"])
+```
+
+- **El orden del archivo:** la aplicación, los routers, los manejadores de errores y los middlewares. Es el "creada antes en este archivo" de `middleware-y-cors` y de `proyecto-pedidos-con-login`.
+- **Cada router se importa con un nombre propio** (`productos_router`), porque los cuatro archivos llaman `router` a su variable. La documentación de FastAPI importa el módulo (`from .routers import items, users`) por ese mismo motivo; aquí se usa `as`, que deja a la vista de qué carpeta sale cada uno.
+- **Las etiquetas van en `include_router`,** no en `APIRouter(...)`: los routers publicados son `router = APIRouter()` y no se cambian. La etiqueta agrupa los endpoints en la documentación automática. El login queda bajo `clientes`, porque vive en su router.
+- **Sin prefijo.** `APIRouter(prefix=...)` existe y la documentación de FastAPI lo usa; la tienda escribe la ruta completa en cada decorador (detalle ya fijado). El tema puede decirlo en una frase.
+- **En inglés** se traducen el título y, si se muestran en una respuesta, las etiquetas no: son nombres del código (convención 1).
+
+### Las capas y `crear_pedido` con la regla del stock
+
+Para `estructura-del-proyecto` y `proyecto-api-completa`.
+
+```python
+# app/pedidos/router.py (dentro de crear_pedido, después de buscar_productos)
+    productos = buscar_productos(datos, session)
+    for linea, producto in zip(datos.lineas, productos):
+        comprobar_stock(producto, linea.cantidad)
+```
+
+- **Las capas de la tienda son funciones y módulos,** no clases: `service.py` tiene funciones (`calcular_total`, `comprobar_stock`, `guardar_cliente`) y `repository` es un módulo. `PedidoService` y `PedidoServiceDep`, del tema antiguo, no se conservan.
+- **El ejemplo del reparto** es este: el router recibe la petición y llama a `comprobar_stock`; el servicio decide y lanza `StockInsuficiente`, sin nada de HTTP; `app/main.py` lo convierte en respuesta. `crear_pedido` es el de `proyecto-crear-pedido` con esas dos líneas añadidas antes de crear el `Pedido`; lo demás no cambia.
+- **El interior de `repository` sigue sin mostrarse.** Los temas publicados llaman a `repository.listar(pagina, tamano)` y a `repository.buscar(id)` sin sesión, así que su interior no se puede mostrar sin contradecirlos. La capa se explica en prosa. La tienda es desigual a propósito y el tema lo dice: `productos/` y `pedidos/` tienen `repository.py`; `clientes/` y `pagos/` no, y `crear_pedido` usa la sesión directamente. Es la idea del malentendido antiguo sobre el exceso de capas.
+- **`bad` y `good`.** `bad`: todo en el endpoint (la contraseña de la base de datos en el código, el SQL y la regla juntos), con una ruta de la tienda. `good`: el endpoint que delega la regla en el servicio.
+
+### Las pruebas
+
+Para `pytest-y-testclient` y `proyecto-api-completa`.
+
+```python
+# tests/conftest.py
+import pytest
+from fastapi.testclient import TestClient
+from sqlmodel import Session, SQLModel, create_engine
+from sqlmodel.pool import StaticPool
+
+from app.db import get_session
+from app.main import app
+
+@pytest.fixture
+def session():
+    engine = create_engine("sqlite://", connect_args={"check_same_thread": False},
+                           poolclass=StaticPool)
+    SQLModel.metadata.create_all(engine)
+    with Session(engine) as session:
+        yield session
+
+@pytest.fixture
+def client(session):
+    def get_session_de_prueba():
+        return session
+    app.dependency_overrides[get_session] = get_session_de_prueba
+    yield TestClient(app)
+    app.dependency_overrides = {}
+```
+
+```python
+# tests/test_clientes.py
+import pytest
+
+from app.clientes.models import Cliente
+from app.core.security import get_cliente_actual
+from app.main import app
+
+ANA = {"nombre": "Ana", "email": "ana@example.com", "password": "<contraseña de ejemplo>"}
+
+def test_registrar_cliente(client):
+    respuesta = client.post("/v1/clientes", json=ANA)
+    assert respuesta.status_code == 201
+    assert respuesta.json() == {"id": 1, "nombre": "Ana", "email": "ana@example.com"}
+
+def test_email_repetido(client):
+    client.post("/v1/clientes", json=ANA)
+    respuesta = client.post("/v1/clientes", json=ANA)
+    assert respuesta.status_code == 409
+
+@pytest.mark.parametrize("campo, valor", [
+    ("nombre", "A"),
+    ("email", "no-es-un-email"),
+    ("password", "corta"),
+])
+def test_datos_invalidos(client, campo, valor):
+    respuesta = client.post("/v1/clientes", json={**ANA, campo: valor})
+    assert respuesta.status_code == 422
+
+def test_cliente_actual(client):
+    ana = Cliente(id=1, nombre="Ana", email="ana@example.com", password_hash="sin-usar")
+    app.dependency_overrides[get_cliente_actual] = lambda: ana
+    respuesta = client.get("/v1/clientes/me")
+    assert respuesta.status_code == 200
+    assert respuesta.json()["nombre"] == "Ana"
+```
+
+- **Qué se prueba y por qué eso.** El registro (`POST /v1/clientes`: 201, 409 por email repetido y 422 por datos inválidos) y `GET /v1/clientes/me`. Son rutas que usan `SessionDep` y `ClienteActual`, las dos dependencias que una prueba sustituye. Las rutas de productos consultan con `repository`, sin sesión: sustituir `get_session` no las alcanza, y por eso no son el ejemplo. `POST /productos` y el parámetro `limite`, del tema antiguo, no existen en la tienda.
+- **La librería del cliente de pruebas: `httpx2`.** La documentación de Starlette dice que `TestClient` se apoya en `httpx2` y que `httpx` sigue funcionando, pero obsoleto; con `httpx`, importar el cliente avisa `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` (ejecutado por Fable con Starlette 1.10.0). El tutorial de FastAPI aún dice `uv add httpx`. El tema instala `pytest` y `httpx2` como dependencias de desarrollo y cuenta esa diferencia en una frase. El comando para añadirlas como dependencias de desarrollo lo confirma Opus en la documentación de uv. `httpx` sigue siendo dependencia de la tienda por `scripts/importar_catalogo.py`, que no se cambia.
+- **Los nombres** `session`, `client` y `get_session_de_prueba` (el de `inyeccion-con-depends`) se fijan. La forma de las fixtures es la de la guía de SQLModel, que las declara con `@pytest.fixture(name="session")`; si la forma sin `name` da problemas al ejecutar, Opus usa la de la guía y lo anota.
+- **SQLite en memoria para las pruebas, PostgreSQL para la tienda.** Es lo que hace la guía de SQLModel, con `StaticPool` y `check_same_thread`, que el tema explica con las frases de esa guía. Aquí sí se usa `SQLModel.metadata.create_all`: la base de datos de prueba nace vacía en cada prueba, y no hay migración que aplicarle.
+- **Las pruebas comprueban el código de estado** y, del cuerpo, solo las respuestas correctas. No comprueban el cuerpo de un error: así valen igual antes y después de que `proyecto-api-completa` cambie el formato de los errores.
+- **Se limpia con `app.dependency_overrides = {}`,** la forma de la documentación de FastAPI y la que ya publica `inyeccion-con-depends`.
+- **Cómo encuentra pytest la carpeta `app`** (decidido por el usuario el 2026-12-03; pregunta de Opus del 2026-12-02). `pyproject.toml` gana estas dos líneas, y el tema las muestra y las explica en un paso:
+
+  ```toml
+  # pyproject.toml
+  [tool.pytest.ini_options]
+  pythonpath = ["."]
+  ```
+
+  Sin ellas, `uv run pytest` termina en `ModuleNotFoundError: No module named 'app'` al cargar `tests/conftest.py`: pytest añade a su ruta de búsqueda la carpeta del `conftest.py`, que es `tests/`, y no la raíz del proyecto (https://docs.pytest.org/en/stable/explanation/pythonpath.html); y uv no instala la tienda en su entorno, porque no tiene build system. La opción `pythonpath` añade las carpetas que se le den, relativas a la raíz (https://docs.pytest.org/en/stable/reference/reference.html#confval-pythonpath). El tema puede mostrar el error real antes de la solución, si Opus lo ejecuta. Se descartaron un `tests/__init__.py` vacío (falla con `--import-mode=importlib`) y el comando `uv run python -m pytest`. Los `__init__.py` de `app/` no arreglan esto: con ellos y sin `pythonpath`, el error es el mismo (ejecutado por Fable el 2026-12-03 en una copia mínima: una app con `app/__init__.py` y `app/core/__init__.py`, un `conftest.py` y una prueba; con `pythonpath`, la prueba pasa, también con `--import-mode=importlib`). Con la tienda completa lo ejecutó Opus el 2026-12-02, sin los `__init__.py`: seis pruebas en verde. Opus lo vuelve a ejecutar con la copia completa y los seis `__init__.py`.
+- **Cómo se ejecutan:** `uv run pytest`, desde `tienda-api/`. La salida que se pega es la real. La regla de nombres que usa pytest para encontrar las pruebas se confirma en la documentación de pytest: la de FastAPI no la enuncia.
+- **Para verificar.** Importar `app.main` crea el engine con `settings.database_url`, y `postgresql+psycopg` necesita `psycopg`, que no está en el entorno. La copia de la tienda del scratchpad usa un `.env` con una dirección de SQLite; el contenido no lo muestra.
+- **La entrada `proyecto-api-completa`** muestra `tests/conftest.py` y una o dos de estas pruebas, las que hagan falta para ver la base de datos sustituida.
+
+### La documentación automática
+
+Para `openapi-automatico` y `proyecto-api-completa`.
+
+```python
+# app/pedidos/router.py
+@router.get(
+    "/v1/pedidos/{id}",
+    response_model=PedidoPublico,
+    summary="Obtener un pedido",
+    responses={
+        403: {"description": "El pedido es de otro cliente"},
+        404: {"description": "El pedido no existe"},
+    },
+)
+def obtener_pedido(id: int, cliente: ClienteActual, session: SessionDep):
+    ...
+```
+
+- **El paso de proyecto** es `app/main.py` (el título, la versión y las etiquetas) y este decorador. El interior de `obtener_pedido` es el ya publicado en `errores-y-httpexception` y `codigos-de-estado`, y no se repite si no hace falta. El ejemplo antiguo era `GET /productos/{producto_id}` con un 404, que el `obtener_producto` publicado no tiene.
+- **Las tres direcciones** son las de por defecto: `/docs`, `/redoc` y `/openapi.json`. La tienda no las cambia ni las cierra. FastAPI genera OpenAPI 3.1.0 (ejecutado por Fable: `app.openapi()["openapi"]`).
+- **Lo que el esquema ya trae sin escribir nada:** el 422 de validación aparece solo en cada endpoint con datos de entrada (ejecutado: las respuestas de `POST /v1/clientes` son `201` y `422`). Los 403, 404 y 409 que el código lanza con `raise` no aparecen si no se declaran en `responses`: es lo que justifica el parámetro.
+- **El tema no tiene ejercicios** (`content-map.md`, sección 1) y no muestra la pestaña Practicar.
+
+### El despliegue
+
+Para `despliegue-uvicorn-docker` y `proyecto-api-completa`.
+
+```dockerfile
+# Dockerfile
+FROM python:3.14-slim
+
+COPY --from=ghcr.io/astral-sh/uv:<versión> /uv /uvx /bin/
+
+COPY . /app
+ENV UV_NO_DEV=1
+WORKDIR /app
+RUN uv sync --locked
+
+CMD ["/app/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]
+```
+
+```yaml
+# compose.yaml
+services:
+  api:
+    build: .
+    ports: ["8000:80"]
+    env_file: .env
+    depends_on: [db]
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: tienda
+      POSTGRES_PASSWORD: <contraseña>
+      POSTGRES_DB: tienda
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:
+```
+
+- **Dependencia nueva de la tienda: Uvicorn** (decidido por el usuario el 2026-12-02). `uv add fastapi`, sin extras, no trae ningún servidor: ni Uvicorn ni el comando `fastapi` están entre sus dependencias base (su `pyproject.toml`). Se añade con `uv add "uvicorn[standard]"`, el comando de la documentación de FastAPI. En desarrollo: `uv run uvicorn app.main:app --reload`. En el contenedor: el `CMD` de arriba.
+- **`fastapi dev` y `fastapi run`** se cuentan en un paso, porque el ejercicio del tema los pregunta: son los comandos del extra `standard` (`uv add "fastapi[standard]"`), usan Uvicorn por debajo, `dev` recarga al guardar y escucha en `127.0.0.1`, y `run` no recarga y escucha en `0.0.0.0`. El tema dice que la tienda no instala ese extra y arranca Uvicorn directamente. Se descartó pasar la tienda a `fastapi[standard]`: tres temas publicados explican instalar cada pieza por separado.
+- **El Dockerfile es el de la guía de uv,** no el de la documentación de FastAPI, que usa `pip` y un `requirements.txt`: la tienda tiene `uv.lock`. Las piezas (`COPY --from=ghcr.io/astral-sh/uv`, `ENV UV_NO_DEV=1`, `uv sync --locked`) salen de esa guía. La imagen base y la versión de uv las fija Opus con lo que esa guía y la de FastAPI muestren el día que escriba, y el tema dice por qué se fija una versión. El `CMD` va en forma de lista, como pide la documentación de FastAPI.
+- **`.dockerignore`** con `.venv` (lo recomienda la guía de uv) y `.env`, para que los secretos no entren en la imagen: llegan como variables de entorno con `env_file`.
+- **Dentro de Compose, la base de datos se llama `db`,** no `localhost`: es lo que pregunta el otro ejercicio. La `DATABASE_URL` del `.env` que usa Compose termina en `@db:5432/tienda`; la de `estructura-del-proyecto`, para trabajar sin contenedores, en `@localhost:5432/tienda`. El tema lo dice.
+- **La base de datos es `postgres:17`** (elegida por Opus el 2026-12-02 y aceptada por el usuario el 2026-12-03). Desde PostgreSQL 18 la imagen guarda los datos en una ruta que depende de la versión y el volumen se monta en `/var/lib/postgresql` (https://hub.docker.com/_/postgres, consultado por Opus); la línea `pgdata:/var/lib/postgresql/data` de arriba vale hasta la 17, que es la que se levantó de verdad. Pasar a una versión posterior cambia la imagen y la ruta del volumen, y hay que volver a levantarlo.
+- **Un proceso por contenedor, `--workers` y `--proxy-headers`** se cuentan en prosa, con lo que dice la documentación de FastAPI; no van en el `CMD` de la tienda.
+- **Las migraciones dentro del contenedor.** Las tablas las crea `alembic upgrade head` (`migraciones-con-alembic`). Cómo se ejecuta contra la base de datos de Compose se muestra solo si Opus lo ejecuta de verdad; si no, el tema dice en una frase que falta ese paso y enlaza el tema de migraciones.
+- **Para verificar.** La máquina del usuario tiene Docker (29.8.0, visto el 2026-12-02). Construir la imagen y levantar Compose descarga imágenes y abre un puerto: lo teclea el usuario, guiado por Opus, como las instalaciones. Las salidas que se peguen son las reales. Si algo no se puede ejecutar, se confirma en la documentación y se anota.
+
+### Los errores en formato Problem Details
+
+Para `proyecto-api-completa`. Es la versión final de los manejadores de `app/main.py`: sustituye a los dos de "La regla del stock y su manejador" y "El hash, el registro y el email repetido", que respondían `{"detail": …}`, y añade el que convierte las `HTTPException`. La entrada lo presenta como el paso que cambia el formato de los errores vistos hasta entonces. Los temas publicados no se cambian.
+
+```python
+# app/main.py
+from http import HTTPStatus
+
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from app.clientes.service import EmailYaRegistrado
+from app.pedidos.service import StockInsuficiente
+
+def problema(request: Request, status: int, detalle: str,
+             tipo: str = "about:blank", titulo: str | None = None,
+             cabeceras: dict | None = None, **extra) -> JSONResponse:
+    return JSONResponse(
+        status_code=status,
+        media_type="application/problem+json",
+        headers=cabeceras,
+        content={"type": tipo, "title": titulo or HTTPStatus(status).phrase,
+                 "status": status, "detail": detalle,
+                 "instance": request.url.path, **extra},
+    )
+
+@app.exception_handler(StarletteHTTPException)
+def responder_error_http(request: Request, exc: StarletteHTTPException):
+    return problema(request, exc.status_code, exc.detail, cabeceras=exc.headers)
+
+@app.exception_handler(StockInsuficiente)
+def responder_stock_insuficiente(request: Request, exc: StockInsuficiente):
+    return problema(
+        request, 409,
+        f"Solo quedan {exc.disponible} unidades del producto {exc.producto_id}",
+        tipo="https://api.tienda.co/errores/stock-insuficiente",
+        titulo="Stock insuficiente",
+        producto_id=exc.producto_id, disponible=exc.disponible,
+    )
+
+@app.exception_handler(EmailYaRegistrado)
+def responder_email_ya_registrado(request: Request, exc: EmailYaRegistrado):
+    return problema(
+        request, 409, "Ya existe un cliente con ese email",
+        tipo="https://api.tienda.co/errores/email-ya-registrado",
+        titulo="Email ya registrado",
+    )
+```
+
+- **Ejecutado por Fable el 2026-12-02** (FastAPI 0.165.0), con estos resultados:
+  - Stock: `409`, `Content-Type: application/problem+json`, `{"type":"https://api.tienda.co/errores/stock-insuficiente","title":"Stock insuficiente","status":409,"detail":"Solo quedan 2 unidades del producto 42","instance":"/v1/pedidos","producto_id":42,"disponible":2}`.
+  - Una `HTTPException` con cabeceras: `401`, con `WWW-Authenticate: Bearer` conservada, `{"type":"about:blank","title":"Unauthorized","status":401,"detail":"Credenciales inválidas","instance":"/v1/clientes/me"}`.
+  - Una ruta que no existe: `404`, `{"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"/v1/nada"}`.
+  - El manejador de `EmailYaRegistrado` no lo ejecutó: tiene la misma forma que el del stock.
+- **Por qué `StarletteHTTPException`.** La documentación de FastAPI dice que un manejador de `HTTPException` se registra para la de Starlette, para que atrape también las que lanza Starlette por dentro (el 404 de una ruta que no existe); en los endpoints se sigue lanzando la de FastAPI.
+- **`about:blank` y el título.** El RFC 9457 dice que `type` vale `about:blank` cuando no se indica, y que entonces `title` debería ser la frase estándar del código HTTP. Por eso los errores sin tipo propio llevan el título en inglés ("Not Found"), en los dos idiomas: sale de `HTTPStatus(status).phrase`, de la biblioteca estándar.
+- **Los campos propios** `producto_id` y `disponible` son los que ya publica `errores-problem-details`. El `trace_id` de ese tema no existe en la tienda.
+- **Los 422 de validación no se convierten** (decidido por el usuario el 2026-12-02): siguen con el formato de FastAPI, `{"detail": [...]}` (ejecutado). La entrada lo dice en una frase y nombra `RequestValidationError`, la excepción para la que habría que registrar otro manejador.
+- **`def` y no `async def`,** como los manejadores ya publicados.
+- **En inglés** se traducen `detail` y los títulos propios (convención 1); las direcciones de `type` y los nombres no cambian.
+
+### El listado de productos del cuarto proyecto
+
+Para `proyecto-api-completa`, que reúne también `diseno-api-rest` y `cache-http`.
+
+```python
+# app/productos/router.py
+@router.get("/v1/productos")
+def listar_productos(response: Response, pagina: int = 1, tamano: int = 20):
+    response.headers["Cache-Control"] = "public, max-age=60"
+    return repository.listar(pagina, tamano)
+```
+
+- **Es el endpoint publicado** (`pagina`, `tamano`, `repository.listar`) con una línea más: la cabecera que deja a cualquier caché guardar la lista 60 segundos, la misma de `cache-http` para un producto. Sin `ETag`: el de `cache-http` necesita el producto como diccionario y un cálculo que aquí no añade nada.
+- **De `diseno-api-rest`** la entrada señala lo que el endpoint ya cumple: el recurso en plural, la versión en la ruta y la paginación en la query string. La respuesta es la lista, sin sobre ni cursor: `diseno-api-rest` enseña hoy `limit` y `cursor`, y se alinea con la tienda cuando se reescriba.
+
+### Dependencias y entorno de verificación de este bloque
+
+- **Dependencias nuevas de la tienda** (decidido por el usuario el 2026-12-02): `pydantic-settings` y `uvicorn[standard]`; y, de desarrollo, `pytest` y `httpx2`.
+- **Entorno de verificación** (`scripts/check/entorno/`). El usuario instala, guiado por Opus: `pydantic-settings`, `uvicorn[standard]`, `pytest` y `httpx2`. Con `httpx2` instalado, el aviso del cliente de pruebas deja de salir también en los scripts de verificación.
+- **Versiones vistas:** `httpx2` 2.16.2 en PyPI (2026-11-28); FastAPI exige `starlette>=1.6.0`. El contenido no las escribe salvo que haga falta.
 
 ### Versión final de `scripts/importar_catalogo.py`
 
