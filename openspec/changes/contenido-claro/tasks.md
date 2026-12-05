@@ -136,14 +136,14 @@ Antes de empezar, leer en `proyecto-tienda.md` lo que Fable fijó con el usuario
 
 Antes de empezar, leer en `proyecto-tienda.md` lo que Fable fijó con el usuario el 2026-12-05 para los grupos 12 y 13: la convención 9 (ejemplo fuera de la tienda), la regla 7, las filas nuevas de "Detalles ya fijados" y las secciones "HTTP y REST, del estado a la seguridad", "Versión final de `crear_pago`" y "Qué muestra cada tema de estos dos bloques". Fable ejecutó contra SQLite lo que esas secciones marcan como ejecutado y no abrió ninguna fuente: cada tarea vuelve a ejecutar lo que pegue, confirma en su fuente lo demás y se detiene si algo de lo fijado no se sostiene. Los errores se muestran con `{"detail": …}`. El entorno de verificación no necesita nada nuevo.
 
-- [ ] 12.1 [opus] Reescribir `http-sin-estado`, con su apartado de "Qué muestra cada tema de estos dos bloques": el recorrido de Ana (401 sin token, login, 200 con token), la sesión con cookie como ejemplo fuera de la tienda y `get_cliente_actual` como bloque del servidor
-- [ ] 12.2 [opus] Reescribir `autenticacion-autorizacion`: el token por dentro, el 401 de un token vencido o alterado y el 403 de `GET /v1/clientes/1` con el token de Luis; el refresh token como ejemplo fuera de la tienda, con lo que define el RFC 6749; `crear_token` y `obtener_cliente` como bloque del servidor; sin roles en la tienda, que se cuentan en prosa porque un ejercicio los pregunta
-- [ ] 12.3 [opus] Reescribir `cors`: el preflight de `POST /v1/pedidos` desde `https://app.tienda.co` (responde 200), la petición real, y lo que pasa desde un origen que no está en la lista; el bloque del servidor es el middleware de la tienda, con `PUT` en la lista y sin `allow_credentials`
-- [ ] 12.4 [opus] Reescribir `https-tls`: el login tal como viaja sin TLS, el handshake como esquema y lo que queda a la vista con TLS; sin bloque de servidor y sin salida pegada de herramientas
-- [ ] 12.5 [opus] Reescribir `versiones-http`: la misma petición de un producto en HTTP/1.1 y en HTTP/2, y `Alt-Svc` para HTTP/3, todo confirmado en los RFC; sin bloque de servidor
-- [ ] 12.6 [opus] Reescribir `rest-richardson`: el nivel 0 y el nivel 3 como ejemplos fuera de la tienda y `DELETE /v1/pedidos/1093` como nivel 2; el bloque del servidor son los cuatro decoradores de `app/pedidos/router.py`, sin prefijo
-- [ ] 12.7 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 12.8 [opus] Verificación del grupo, como 4.8
+- [x] 12.1 [opus] Reescribir `http-sin-estado`, con su apartado de "Qué muestra cada tema de estos dos bloques": el recorrido de Ana (401 sin token, login, 200 con token), la sesión con cookie como ejemplo fuera de la tienda y `get_cliente_actual` como bloque del servidor
+- [x] 12.2 [opus] Reescribir `autenticacion-autorizacion`: el token por dentro, el 401 de un token vencido o alterado y el 403 de `GET /v1/clientes/1` con el token de Luis; el refresh token como ejemplo fuera de la tienda, con lo que define el RFC 6749; `crear_token` y `obtener_cliente` como bloque del servidor; sin roles en la tienda, que se cuentan en prosa porque un ejercicio los pregunta
+- [x] 12.3 [opus] Reescribir `cors`: el preflight de `POST /v1/pedidos` desde `https://app.tienda.co` (responde 200), la petición real, y lo que pasa desde un origen que no está en la lista; el bloque del servidor es el middleware de la tienda, con `PUT` en la lista y sin `allow_credentials`
+- [x] 12.4 [opus] Reescribir `https-tls`: el login tal como viaja sin TLS, el handshake como esquema y lo que queda a la vista con TLS; sin bloque de servidor y sin salida pegada de herramientas
+- [x] 12.5 [opus] Reescribir `versiones-http`: la misma petición de un producto en HTTP/1.1 y en HTTP/2, y `Alt-Svc` para HTTP/3, todo confirmado en los RFC; sin bloque de servidor
+- [x] 12.6 [opus] Reescribir `rest-richardson`: el nivel 0 y el nivel 3 como ejemplos fuera de la tienda y `DELETE /v1/pedidos/1093` como nivel 2; el bloque del servidor son los cuatro decoradores de `app/pedidos/router.py`, sin prefijo
+- [x] 12.7 [sonnet: como 4.1] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
+- [x] 12.8 [opus] Verificación del grupo, como 4.8
 
 ## 13. HTTP y REST: diseño y operación de una API
 
