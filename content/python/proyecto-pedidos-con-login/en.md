@@ -156,7 +156,7 @@ def crear_pago(datos: PagoCrear, cliente: ClienteActual, session: SessionDep,
             return previo
 ```
 
-The customer sends only `pedido_id`, in `PagoCrear`. `Header()` reads the `Idempotency-Key` header: FastAPI turns the underscore in `idempotency_key` into a hyphen. If the key already has a payment, it returns it as it is; this is the minimal version, and what happens with the same key and a different order, or with two requests at the same time, is covered in [[idempotencia-en-la-practica]].
+The customer sends only `pedido_id`, in `PagoCrear`. `Header()` reads the `Idempotency-Key` header: FastAPI turns the underscore in `idempotency_key` into a hyphen. If the key already has a payment, it returns it as it is; this is the minimal version, and what happens with the same key and a different order, or with two requests at the same time, is covered in [[idempotencia-en-la-practica]]. This version looks up the key before checking whose order it is, so it returns the payment to anyone who sends the key; that topic fixes it.
 
 ### Part 6. Charging only an order that is yours and pending, and confirming by email
 

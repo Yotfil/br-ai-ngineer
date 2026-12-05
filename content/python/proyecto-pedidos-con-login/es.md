@@ -156,7 +156,7 @@ def crear_pago(datos: PagoCrear, cliente: ClienteActual, session: SessionDep,
             return previo
 ```
 
-El cliente envía solo `pedido_id`, en `PagoCrear`. `Header()` lee la cabecera `Idempotency-Key`: FastAPI cambia el guion bajo de `idempotency_key` por un guion. Si la clave ya tiene un pago, lo devuelve tal cual; es la versión mínima, y lo que pasa con la misma clave y otro pedido, o con dos peticiones a la vez, se ve en [[idempotencia-en-la-practica]].
+El cliente envía solo `pedido_id`, en `PagoCrear`. `Header()` lee la cabecera `Idempotency-Key`: FastAPI cambia el guion bajo de `idempotency_key` por un guion. Si la clave ya tiene un pago, lo devuelve tal cual; es la versión mínima, y lo que pasa con la misma clave y otro pedido, o con dos peticiones a la vez, se ve en [[idempotencia-en-la-practica]]. Esta versión busca la clave antes de comprobar de quién es el pedido, así que devuelve el pago a cualquiera que envíe la clave; ese tema lo corrige.
 
 ### Parte 6. Cobrar solo un pedido propio y pendiente, y confirmar por correo
 
