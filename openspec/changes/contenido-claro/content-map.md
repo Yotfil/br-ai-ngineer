@@ -197,6 +197,8 @@ Decidido por el usuario el 2026-11-17: el descuento de `proyecto-total-del-pedid
 
 Decidido por el usuario el 2026-11-27: el código de `proyecto-pedidos-con-login` y de los cinco temas que reúne es el de las secciones "Las tablas y la conexión" a "Dependencias de la tienda y entorno de verificación" de `proyecto-tienda.md`. El login vive en `app/clientes/router.py`, por eso se añaden a sus archivos ese y `app/clientes/service.py`. El pago recibe solo `pedido_id`; el correo de confirmación sale al pagar.
 
+Decidido por el usuario el 2026-12-02: el código de `proyecto-api-completa` y de los cuatro temas de FastAPI que reúne es el de las secciones "Estructura, pruebas, documentación y despliegue" a "Dependencias y entorno de verificación de este bloque" de `proyecto-tienda.md`. Sus archivos son `app/main.py`, `app/pedidos/router.py` (las dos líneas de `comprobar_stock`), `app/productos/router.py`, `tests/conftest.py`, `tests/test_clientes.py` y `Dockerfile`; `app/core/config.py` y `compose.yaml` se muestran solo si el recorrido los necesita, y si no, se nombran con el enlace a su tema. `lifespan` no se enseña en ningún tema.
+
 Decidido por el usuario el 2026-11-23: lo que `dataclasses-y-pydantic` debe explicar para que `ProductoImportado` se entienda. Es materia del tema, no de la entrada.
 
 1. **La conversión de Pydantic en su modo normal**: un campo `int` acepta un texto como `"38000"` y lo convierte.
@@ -277,3 +279,11 @@ Ampliar el tema para que explique lo que un ejercicio pregunta es redacción del
 | `inyeccion-con-depends` | "Dos dependencias del mismo endpoint piden `SessionDep`…" | Se amplía el tema: una frase del paso 2 presenta `get_session` y una del paso 3 presenta `SessionDep`, por su nombre. El enunciado puede además recordar en pocas palabras qué es cada uno. |
 
 Las demás preguntas de las siete piezas se repasan con la misma regla; lo que no la cumpla se corrige igual y se anota en `decisiones.md`.
+
+### Correcciones fijadas después del piloto
+
+| Tema | Ejercicio | Qué se hace |
+|---|---|---|
+| `estructura-del-proyecto` | "Definir prefix /pedidos y status_code 201" (categoría `router`) | Se reescribe el enunciado, en los dos idiomas: nombra la ruta `/v1/pedidos` en lugar del prefijo, porque los routers de la tienda no usan `prefix`. La categoría correcta no cambia (decidido por el usuario el 2026-12-02). |
+| `estructura-del-proyecto` | "Ejecutar un SELECT con filtros y paginación" (categoría `repositorio`) | Se amplía el tema: la capa de repositorio se explica en prosa, sin mostrar el interior de `repository`. |
+| `despliegue-uvicorn-docker` | "¿Qué diferencia a `fastapi run` de `fastapi dev`?" | Se amplía el tema: un paso presenta los dos comandos del extra `standard`, aunque la tienda arranca Uvicorn directamente. |

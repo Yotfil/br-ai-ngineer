@@ -10,9 +10,9 @@ Uso: python3 scripts/check/python-blocks.py content/python/decoradores/es.md [m�
   Tampoco uno que no escribe salida y falla solo por un nombre de otro paso o del proyecto (NameError).
   En `code:example`, después de un paso de FastAPI que no se ejecutó, tampoco uno que falla por NameError aunque
   lleve salida escrita: es la respuesta HTTP de un endpoint (`# GET /v1/...`), que no se puede comparar.
-- Pydantic, httpx, AnyIO (que llega con httpx y que FastAPI usa para su threadpool), SQLModel, SQLAlchemy, PyJWT y
-  pwdlib son la excepción: viven en el entorno de uv de `scripts/check/entorno/`, y un bloque que los importa se
-  ejecuta si el intérprete los tiene. Para eso, el script se lanza dentro de ese entorno:
+- Pydantic, pydantic-settings, httpx, AnyIO (que llega con httpx y que FastAPI usa para su threadpool), SQLModel,
+  SQLAlchemy, PyJWT y pwdlib son la excepción: viven en el entorno de uv de `scripts/check/entorno/`, y un bloque que
+  los importa se ejecuta si el intérprete los tiene. Para eso, el script se lanza dentro de ese entorno:
       uv run --project scripts/check/entorno python scripts/check/python-blocks.py <archivos>
   Con un `python3` sin ellos, ese bloque no se ejecuta (se revisa su sintaxis), ni tampoco, en `code:example`, los
   que le siguen, porque usarían lo que ese bloque define.
@@ -32,6 +32,8 @@ Uso: python3 scripts/check/python-blocks.py content/python/decoradores/es.md [m�
   su sintaxis como el cuerpo de una función.
 - Base de datos: el contenido habla de PostgreSQL, pero no hay uno contra el que ejecutar. Al ejecutar un bloque,
   cada dirección `postgresql+psycopg://...` escrita entre comillas se cambia por `sqlite://` (SQLite en memoria).
+- Un bloque que no es de Python y cuya primera línea es `# .env` se guarda como `.env` en la carpeta temporal, para
+  que un bloque posterior que lee la configuración (`Settings` de pydantic-settings) encuentre sus valores.
 """
 import ast
 import importlib.util
@@ -48,7 +50,7 @@ NO_EJECUTABLE = re.compile(
     r"^\s*(from|import)\s+(app\b|fastapi|starlette|alembic|passlib)",
     re.M,
 )
-LIBS_ENTORNO = ("pydantic", "httpx", "anyio", "sqlmodel", "sqlalchemy", "jwt", "pwdlib")   # las de scripts/check/entorno/
+LIBS_ENTORNO = ("pydantic", "pydantic_settings", "httpx", "anyio", "sqlmodel", "sqlalchemy", "jwt", "pwdlib")   # las de scripts/check/entorno/
 DEL_ENTORNO = re.compile(r"^\s*(from|import)\s+(" + "|".join(LIBS_ENTORNO) + r")\b", re.M)
 ENTORNO = all(importlib.util.find_spec(m) for m in LIBS_ENTORNO)   # ¿las tiene este intérprete?
 RUTA = re.compile(r"# (app|tests|scripts|migrations)/")
@@ -190,6 +192,10 @@ def check_sections(path: str) -> int:
                 bad += wrong
                 continue
             if lang not in ("python", "py"):
+                if lines[0].strip() == "# .env":
+                    save_example(".env", b)   # lo lee el Settings de un bloque posterior
+                    print(f"{where}: {lang or 'sin lenguaje'}, {n} líneas, guardado como .env{flag}")
+                    continue
                 print(f"{where}: {lang or 'sin lenguaje'}, {n} líneas{flag}")
                 continue
             example = ARCHIVO.fullmatch(lines[0].split(" (")[0].strip())

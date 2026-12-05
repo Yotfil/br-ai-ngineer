@@ -1,0 +1,13 @@
+id: proyecto-api-completa
+track: python
+order: 34
+group: fastapi
+kind: project
+covers:
+  - estructura-del-proyecto
+  - pytest-y-testclient
+  - openapi-automatico
+  - despliegue-uvicorn-docker
+  - diseno-api-rest
+  - errores-problem-details
+  - cache-http
