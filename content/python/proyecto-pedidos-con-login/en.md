@@ -120,7 +120,7 @@ async def medir_tiempo(request: Request, call_next):
 app.add_middleware(                     # the last one: it ends up outside medir_tiempo
     CORSMiddleware,
     allow_origins=settings.cors_origins,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
 )
 ```

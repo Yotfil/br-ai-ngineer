@@ -22,7 +22,7 @@ Su dominio es `api.tienda.co` (decidido por el usuario el 2026-11-14).
 
 Cómo se declara cada entidad como tabla (nombres de tabla, claves, la relación `Pedido.lineas`) está en "Las tablas y la conexión".
 
-Modelos de entrada y salida, cuando hagan falta: `PedidoCrear`, `LineaCrear`, `PedidoPublico`, `ProductoPublico`, `ClienteBase`, `ClienteCrear`, `ClientePublico`, `Token`, `PagoCrear`, `PagoPublico`. Son los nombres que el contenido ya usa; los tres de clientes están en "Los modelos de clientes y el registro", `Token` en "El login y el token" y los dos de pagos en "El pago y el correo de confirmación".
+Modelos de entrada y salida, cuando hagan falta: `PedidoCrear`, `LineaCrear`, `PedidoPublico`, `ProductoPublico`, `ClienteBase`, `ClienteCrear`, `ClientePublico`, `ClienteActualizar`, `Token`, `PagoCrear`, `PagoPublico`. Son los nombres que el contenido ya usa, salvo `ClienteActualizar`, fijado el 2026-12-05; los tres primeros de clientes están en "Los modelos de clientes y el registro", `ClienteActualizar` en "Reemplazar y modificar un cliente", `Token` en "El login y el token" y los dos de pagos en "El pago y el correo de confirmación".
 
 ## Rutas
 
@@ -33,12 +33,13 @@ Modelos de entrada y salida, cuando hagan falta: `PedidoCrear`, `LineaCrear`, `P
 | `POST /v1/pedidos` | Crea un pedido del cliente autenticado | 201, con `Location`; 409 si una línea pide más unidades de las que hay (regla 2) |
 | `GET /v1/pedidos` | Pedidos del cliente autenticado | 200 |
 | `GET /v1/pedidos/{id}` | Un pedido suyo | 200, 403 o 404 |
-| `DELETE /v1/pedidos/{id}` | Cancela un pedido pendiente | 204 |
-| `POST /v1/pagos` | Paga un pedido; admite `Idempotency-Key`. El `monto` es lo que devuelve `calcular_total`, con el descuento de la tienda ya aplicado cuando corresponde (ver "Reglas de negocio") | 201; 404 si el pedido no existe, 403 si es de otro cliente, 409 si ya no está pendiente (regla 4) |
+| `DELETE /v1/pedidos/{id}` | Cancela un pedido pendiente: lo deja en `cancelado`, no lo borra (regla 5) | 204; 404 si no existe, 403 si es de otro cliente, 409 si ya no está pendiente |
+| `POST /v1/pagos` | Paga un pedido; admite `Idempotency-Key`. El `monto` es lo que devuelve `calcular_total`, con el descuento de la tienda ya aplicado cuando corresponde (ver "Reglas de negocio") | 201; 404 si el pedido no existe, 403 si es de otro cliente, 409 si ya no está pendiente (regla 4); desde `idempotencia-en-la-practica`, 422 si la clave de idempotencia ya se usó con otro pedido (regla 7) |
 | `POST /v1/clientes` | Registra un cliente nuevo; no pide token (decidido por el usuario el 2026-11-27) | 201, o 409 si el email ya existe (regla 3) |
 | `GET /v1/clientes/me` | Datos del cliente autenticado | 200 |
 | `GET /v1/clientes/{id}` | Datos de un cliente; solo los del propio cliente autenticado (decidido por el usuario el 2026-11-27) | 200, o 403 si el `id` es de otro |
-| `PATCH /v1/clientes/{id}` | Modifica datos del cliente | 200 |
+| `PUT /v1/clientes/{id}` | Reemplaza los datos del cliente: recibe `nombre` y `email`, los dos obligatorios (decidido por el usuario el 2026-12-05; regla 6) | 200; 422 si falta un campo, 403 si el `id` es de otro, 409 si el email ya lo usa otro cliente |
+| `PATCH /v1/clientes/{id}` | Modifica datos del cliente: recibe solo los campos que cambian, `nombre`, `email` o los dos (regla 6) | 200; 403 si el `id` es de otro, 409 si el email ya lo usa otro cliente |
 | `POST /v1/login` | Devuelve el token de acceso. Recibe el email y la contraseña como formulario, no como JSON (ver "El login y el token") | 200, o 401 si el email o la contraseña no coinciden |
 
 Los ejemplos de "riesgoso" pueden mostrar rutas mal diseñadas (por ejemplo `POST /v1/crearPedido`): ese es su propósito. Fuera de ahí, las rutas son las de esta tabla.
@@ -52,6 +53,9 @@ Son las únicas. Si un tema necesita otra, es una pregunta para Fable 5.2.
 2. **Stock suficiente** (decidido por el usuario el 2026-11-27). Una línea de un pedido no puede pedir más unidades de un producto que su `stock`. Si lo hace, `POST /v1/pedidos` responde 409 y no crea el pedido. La regla vive en `app/pedidos/service.py`, que lanza una excepción propia, `StockInsuficiente`, sin nada de HTTP; el manejador de `app/main.py` la convierte en el 409. Su forma está en "La regla del stock y su manejador"; desde `proyecto-api-completa`, el cuerpo del 409 pasa al formato de "Los errores en formato Problem Details". No está fijado si crear un pedido descuenta el stock, ni cuándo: ningún tema lo muestra ni lo afirma, y si uno lo necesita es una pregunta para Fable 5.2.
 3. **Email único** (decidido por el usuario el 2026-11-27). No puede haber dos clientes con el mismo email. `POST /v1/clientes` con un email que ya existe responde 409. Es el ejemplo de 409 que `codigos-de-estado` ya publica ("registrar un cliente con un email que ya usa otro"). Lo comprueba `guardar_cliente`, en `app/clientes/service.py`, que lanza `EmailYaRegistrado`, sin nada de HTTP; un manejador de `app/main.py` responde el 409 con `{"detail": "Ya existe un cliente con ese email"}`. La columna `email` es además única en la tabla, como última defensa. Su forma está en "El hash, el registro y el email repetido" (decidido por el usuario el 2026-11-27, al cruzar el grupo 9).
 4. **Solo se paga un pedido propio y pendiente** (decidido por el usuario el 2026-11-27). `POST /v1/pagos` responde 404 con `"Pedido no encontrado"` si el pedido no existe, 403 con `"No es tu pedido"` si es de otro cliente (los dos textos son los que ya publican `codigos-de-estado` y `errores-y-httpexception`) y 409 con `"El pedido ya no está pendiente"` si su estado no es `pendiente`. Un pago aprobado deja el pedido en `pagado`; uno rechazado no lo cambia. Su forma está en "El pago y el correo de confirmación".
+5. **Solo se cancela un pedido propio y pendiente** (decidido por el usuario el 2026-12-05). `DELETE /v1/pedidos/{id}` hace las mismas tres comprobaciones que el pago, con los mismos textos: 404 con `"Pedido no encontrado"`, 403 con `"No es tu pedido"` y 409 con `"El pedido ya no está pendiente"`. Si pasa las tres, el pedido queda en `cancelado` y la respuesta es 204, sin cuerpo. El pedido no se borra: `GET /v1/pedidos/{id}` lo sigue devolviendo, con `estado` `cancelado`. Cancelar otra vez un pedido ya cancelado responde 409, porque ya no está pendiente, y el pedido sigue igual. Cancelar no toca el stock (regla 2: no está fijado si un pedido lo descuenta). Su forma está en "Cancelar un pedido".
+6. **Un cliente solo modifica sus propios datos** (decidido por el usuario el 2026-12-05). `PUT /v1/clientes/{id}` y `PATCH /v1/clientes/{id}` cambian `nombre` y `email`, nada más: ni la contraseña ni el `id`. Con el `id` de otro cliente responden 403 con `"No puedes modificar los datos de otro cliente"`. Si el email nuevo ya lo usa otro cliente, responden 409 con el texto de la regla 3. Su forma está en "Reemplazar y modificar un cliente".
+7. **Una clave de idempotencia vale para un solo pedido** (decidido por el usuario el 2026-12-05, al cruzar los grupos 12 y 13). `POST /v1/pagos` comprueba primero que el pedido existe y es del cliente (404 y 403, regla 4) y solo después busca la clave. Si la clave ya tiene un pago de ese mismo pedido, lo devuelve con 201, sin cobrar otra vez. Si ya tiene un pago de otro pedido, responde 422 con `"Esa clave ya se usó para pagar otro pedido"`. La comprobación de que el pedido sigue pendiente (409) va después de la clave: un reintento con la misma clave recibe su pago aunque el pedido ya esté `pagado`. Es la versión final de `crear_pago`, la de "Versión final de `crear_pago`"; la que publican `proyecto-pedidos-con-login` y `tareas-en-segundo-plano` busca la clave antes de mirar el pedido y no se reescribe: la entrada gana una frase de aviso.
 
 ## Carpetas
 
@@ -84,9 +88,9 @@ tienda-api/
 │   │   ├── service.py      # reglas de negocio: calcular_total, crear_descuento, comprobar_stock y StockInsuficiente
 │   │   └── repository.py   # consultas
 │   ├── productos/          # misma forma que pedidos/
-│   ├── clientes/           # models.py tiene Cliente; schemas.py, ClienteBase, ClienteCrear, ClientePublico y Token;
-│   │                       # service.py, guardar_cliente, buscar_por_email, autenticar y EmailYaRegistrado;
-│   │                       # router.py, el registro, el login y las dos rutas de consulta
+│   ├── clientes/           # models.py tiene Cliente; schemas.py, ClienteBase, ClienteCrear, ClientePublico, ClienteActualizar y Token;
+│   │                       # service.py, guardar_cliente, modificar_cliente, buscar_por_email, autenticar y EmailYaRegistrado;
+│   │                       # router.py, el registro, el login, las dos rutas de consulta y las dos de modificación
 │   └── pagos/              # models.py tiene Pago; schemas.py, PagoCrear y PagoPublico; service.py, cobrar; router.py, crear_pago
 ├── scripts/
 │   └── importar_catalogo.py
@@ -107,6 +111,7 @@ tienda-api/
 6. **Datos de ejemplo.** Clientes: Ana (id 1) y Luis (id 2). Productos: café (38000), taza (25000), molinillo (120000). Así los resultados son comparables entre temas.
 7. **Lo que se da por hecho se dice.** Si un bloque usa `engine`, `repo` o `settings` sin definirlos, un comentario dice de qué archivo salen.
 8. **La cabecera `Host` solo cuando hace falta** (decidido por el usuario el 2026-11-14). Las peticiones de ejemplo llevan `Host: api.tienda.co` en los temas que explican esa cabecera o la necesitan para lo que cuentan (por ejemplo la anatomía de una petición, la de una URL, CORS o TLS). En los demás se omite, para ahorrar líneas.
+9. **Ejemplo fuera de la tienda** (decidido por el usuario el 2026-12-05). Cuando un tema de HTTP y REST enseña algo que la tienda no tiene, puede mostrarlo en un momento o en un paso aparte. Solo en los casos que lista "Qué muestra cada tema de estos dos bloques"; cualquier otro es una pregunta para Fable 5.2. Sus condiciones: el título del momento o del paso dice que no es la tienda ("En otra API: …", "Si la tienda lo hiciera: …", "Así sería: …") y la frase que lo acompaña dice qué hace la tienda en su lugar; muestra solo lo que define el estándar o la librería, confirmado en su fuente, o lo que Opus ejecutó; no añade rutas, campos ni reglas a la tienda, y ningún otro tema lo trata después como si existiera. Un ejemplo de este tipo no sustituye al de la tienda: el resto del tema sigue usándola.
 
 ## Detalles ya fijados por el contenido publicado
 
@@ -133,6 +138,12 @@ El piloto (grupo 4) fijó los primeros de estos detalles al escribir sus siete p
 | `app/main.py` crea la aplicación con `FastAPI(title="API de la tienda", version="1.0.0")` e incluye los cuatro routers con `app.include_router(productos_router, tags=["productos"])` y sus iguales; la configuración es la de "La configuración" (decidido por el usuario el 2026-12-02). | — | `estructura-del-proyecto` (10.1), `openapi-automatico` (10.3), `proyecto-api-completa` (10.4) |
 | Las pruebas viven en `tests/conftest.py` (fixtures `session` y `client`) y `tests/test_clientes.py`, con `pytest` y `httpx2`; la tienda arranca con Uvicorn y se empaqueta con el `Dockerfile` y el `compose.yaml` de "El despliegue" (decidido por el usuario el 2026-12-02). | — | `pytest-y-testclient` (10.2), `despliegue-uvicorn-docker` (10.3), `proyecto-api-completa` (10.4) |
 | Desde `proyecto-api-completa`, los errores salen como `application/problem+json`, con los manejadores de "Los errores en formato Problem Details" (decidido por el usuario el 2026-12-02). | — | `proyecto-api-completa` (10.4), `errores-problem-details` (13.2), que hoy usa `ErrorDeNegocio` y un `trace_id` que la tienda no tiene |
+| La respuesta de `GET /v1/productos/{id}` es `{"id":42,"nombre":"café","precio":38000}`: `id`, `nombre` y `precio`, sin `stock`. El nombre del producto 42 es `café`, no "Café de origen Tolima". | `cache-http`, momento 1 | los temas de HTTP y REST que muestren un producto (11.1, 11.6 y los de los grupos 12 y 13) |
+| El pedido 1093 es de Ana (id 1) y tiene una línea: 2 unidades del producto 42. Se crea con `{"lineas":[{"producto_id":42,"cantidad":2}]}`. Un pedido no tiene `total`, ni `cliente_id` en lo que envía el cliente, ni `items`. | `codigos-de-estado`, momento 1 | los temas de HTTP y REST que usen ese pedido |
+| En la pista HTTP y REST, el cuerpo de un error se muestra con `{"detail": …}` hasta `diseno-api-rest` (orden 15); `errores-problem-details` (16) muestra el antes y el después; y de `idempotencia-en-la-practica` a `seguridad-api` (17 a 20), en Problem Details. Los 422 de validación, siempre con el formato de FastAPI (decidido por el usuario el 2026-12-05). | `codigos-de-estado` y los temas del grupo 11 (`detail`) | todos los temas de los grupos 12 y 13 |
+| La versión final de `crear_pago` es la de "Versión final de `crear_pago`" (regla 7; decidido por el usuario el 2026-12-05). `proyecto-pedidos-con-login` y `tareas-en-segundo-plano` muestran la versión anterior. | — | `idempotencia-en-la-practica` (13.3), que la presenta como la corrección y lo dice en una frase |
+| `GET /v1/productos` con una página más allá de la última responde 200 con `[]`. `tamano` no tiene máximo. El interior de `repository.listar` sigue sin mostrarse (fijado por Fable el 2026-12-05). | — | `diseno-api-rest` (13.1) |
+| Cancelar un pedido, reemplazar y modificar un cliente son los de "Cancelar un pedido" y "Reemplazar y modificar un cliente" (decidido por el usuario el 2026-12-05). | — | `metodos-http` (11.4), `metodos-seguros-idempotentes` (11.5) y los temas de los grupos 12 y 13 que usen esas rutas |
 | `scripts/importar_catalogo.py` se muestra por piezas: `leer_catalogo(ruta: str) -> list[dict]`, con `open(ruta, newline="", encoding="utf-8")` y `csv.DictReader`; `validar_filas(filas: list[dict]) -> list[dict]`, que descarta con `print(f"descartada: {fila['nombre']}")` la fila cuyo precio no es un entero; y el bloque `if __name__ == "__main__":`, que imprime `productos listos para guardar: N`. El archivo es un CSV con la cabecera `nombre,precio`, se llama `catalogo.csv`, está en `tienda-api/` y sus filas de ejemplo son `café,38000` y `taza,25.000`. El script se ejecuta desde `tienda-api/` con `python3 scripts/importar_catalogo.py` (fijado por el usuario el 2026-11-17). Estos temas no se cambian. | `excepciones`, `context-managers` y `modulos-y-paquetes`, paso de proyecto | `proyecto-importar-catalogo` (7.4), que presenta la versión final de debajo y lo dice en una frase |
 
 ### Los modelos de clientes y el registro
@@ -479,6 +490,7 @@ app.add_middleware(
 
 - **Los orígenes.** `settings.cors_origins` vale `["https://app.tienda.co", "http://localhost:4200"]`: el frontend de la tienda, que es el origen que ya usa el tema `cors` de la pista HTTP y REST, y el de desarrollo. El tema antiguo decía `https://tienda.co`: se corrige.
 - **Sin `allow_credentials`.** El token viaja en la cabecera `Authorization`, no en una cookie, y `allow_credentials` es para las cookies ("Indicate that cookies should be supported for cross-origin requests", por defecto `False`). El tema lo dice en una frase.
+- **`PUT` se añade a `allow_methods`** (decidido por el usuario el 2026-12-05): la lista pasa a ser `["GET", "POST", "PUT", "PATCH", "DELETE"]`, porque la tabla de rutas gana `PUT /v1/clientes/{id}`. El bloque de arriba conserva la lista con la que se publicaron `middleware-y-cors` y `proyecto-pedidos-con-login`; esas dos piezas se retocan en español e inglés (tarea 11.4). Ejecutado por Fable el 2026-12-05 con la lista sin `PUT`: el preflight de un `PUT` desde `https://app.tienda.co` responde 400 con `Disallowed CORS method`.
 - **Listas explícitas.** Los métodos son los de la tabla de rutas. Las cabeceras, las que el frontend envía: `Authorization`, `Content-Type` e `Idempotency-Key`.
 - **El `bad` del tema** sigue siendo `allow_origins=["*"]` con `allow_credentials=True`. La documentación dice que ninguno de `allow_origins`, `allow_methods` y `allow_headers` puede ser `["*"]` si `allow_credentials` es `True`. El ejemplo principal del tema antiguo combinaba `allow_credentials=True` con `allow_methods=["*"]` y `allow_headers=["*"]`: no se conserva.
 - **El orden de los middlewares.** La documentación de FastAPI dice que el último que se añade es el más externo. La de Starlette recomienda que CORS envuelva a toda la aplicación para que también las respuestas de error lleven sus cabeceras. El malentendido antiguo ("registrar CORS después de otros middlewares que pueden responder antes") se reescribe a partir de esas dos fuentes; el orden de los dos bloques de arriba lo confirma Opus con ellas, y si hay que cambiarlo, lo cambia y lo anota.
@@ -549,7 +561,7 @@ def crear_pago(datos: PagoCrear, cliente: ClienteActual, session: SessionDep,
     return pago
 ```
 
-- **Qué envía el cliente.** Solo `pedido_id`. El `monto` lo calcula el servidor con `calcular_total`, como ya está fijado. El tema `idempotencia-en-la-practica` de la pista HTTP y REST envía hoy también `monto` y `metodo`, y responde un id `pay_501`: se alinea cuando se reescriba (grupo 13); este grupo no lo toca.
+- **Qué envía el cliente.** Solo `pedido_id`. El `monto` lo calcula el servidor con `calcular_total`, como ya está fijado. El tema `idempotencia-en-la-practica` de la pista HTTP y REST envía hoy también `monto` y `metodo`, y responde un id `pay_501`: se alinea cuando se reescriba (grupo 13); este grupo no lo toca. Desde el 2026-12-05, ese tema muestra la "Versión final de `crear_pago`" (regla 7).
 - **La clave de idempotencia.** La cabecera `Idempotency-Key` es opcional ("admite", en la tabla de rutas). `Header()` convierte los guiones bajos del nombre del parámetro en guiones (documentación de FastAPI, "Header Parameters"), así que `idempotency_key` lee esa cabecera. Si llega una clave que ya tiene un pago, se devuelve ese pago y no se cobra otra vez. Es la versión mínima: la misma clave con un pedido distinto y dos peticiones simultáneas son materia de `idempotencia-en-la-practica`, y la entrada lo dice en una frase con el enlace. La columna única es la última defensa, como dice ese tema.
 - **`cobrar(pedido_id: int, monto: int) -> bool`** vive en `app/pagos/service.py` y representa a la pasarela de pagos: devuelve si el cobro se aprobó. Su interior no se muestra (convención 7). La tienda no nombra ninguna pasarela real.
 - **Un pago rechazado también responde 201,** con `estado` `rechazado`: el pago se creó y ese es su resultado. Es una simplificación y la entrada puede decirlo.
@@ -890,6 +902,275 @@ def listar_productos(response: Response, pagina: int = 1, tamano: int = 20):
 - **Dependencias nuevas de la tienda** (decidido por el usuario el 2026-12-02): `pydantic-settings` y `uvicorn[standard]`; y, de desarrollo, `pytest` y `httpx2`.
 - **Entorno de verificación** (`scripts/check/entorno/`). El usuario instala, guiado por Opus: `pydantic-settings`, `uvicorn[standard]`, `pytest` y `httpx2`. Con `httpx2` instalado, el aviso del cliente de pruebas deja de salir también en los scripts de verificación.
 - **Versiones vistas:** `httpx2` 2.16.2 en PyPI (2026-11-28); FastAPI exige `starlette>=1.6.0`. El contenido no las escribe salvo que haga falta.
+
+### HTTP y REST, de la URL a las cabeceras: lo que vale para las tres secciones siguientes
+
+Decidido por el usuario el 2026-12-05 ("Todo como recomiendas"), al cruzar con esta ficha los temas `url-a-respuesta`, `anatomia-peticion-respuesta`, `anatomia-url`, `metodos-http`, `metodos-seguros-idempotentes` y `cabeceras`.
+
+- **Qué ejecutó Fable y qué no.** Ejecutó el 2026-12-05 con el intérprete de `scripts/check/entorno/` (FastAPI 0.165.0, Starlette 1.10.0, SQLModel 0.0.50, Pydantic 2.14.4, `httpx2` 2.17.0, Python 3.14.7) una copia de la tienda en un solo archivo, contra SQLite en memoria y con el cliente de pruebas: los modelos, el hash, el token, el registro, el login, las rutas de productos y de pedidos ya publicadas, el middleware de CORS, y lo nuevo de las dos secciones siguientes. Cada resultado de abajo que dice "ejecutado" sale de ahí. No ejecutó nada contra PostgreSQL ni con un servidor real: lo que añade Uvicorn a una respuesta (por ejemplo `date` y `server`) no se vio y no se escribe sin verlo. Opus vuelve a ejecutar lo que pegue. La copia vivía en el scratchpad de la sesión de Fable y desaparece con ella.
+- **Lo que no se pudo ejecutar se confirma en su fuente**, y Fable no abrió ninguna en esta sesión: DNS, TCP y TLS; las partes de una URL (RFC 3986); el formato de un mensaje HTTP/1.1 (RFC 9112); los métodos, cuáles son seguros y cuáles idempotentes, `Content-Type`, `Accept`, `Vary`, `Host`, el 405, el 406 y el 415 (RFC 9110); `PATCH` (RFC 5789); los nombres de cabecera en minúsculas de HTTP/2 (RFC 9113); qué respuestas guarda una caché (RFC 9111); y lo que haga falta de MDN. Opus abre cada una al escribir, como pide la regla, y deja en `decisiones.md` la dirección y la fecha.
+- **Datos de ejemplo de los seis temas.** Ana (id 1, `ana@example.com`) y Luis (id 2, `luis@example.com`); la contraseña de ejemplo ya publicada, `clave-de-ejemplo`; el token, como `<token de Ana>` y `<token de Luis>`, igual que en `codigos-de-estado`; el café (42), el pedido 1093. El cliente 7, el teléfono, la categoría, el carrito, las cuentas con saldo, `POST /v1/productos`, el `total` del pedido y `ana@mail.co` no existen en la tienda y desaparecen. El email nuevo de Ana en los ejemplos de modificación es `ana@nuevo.example` (`.example` está reservado, RFC 2606).
+- **La IP de ejemplo** es `203.0.113.10`, del rango `203.0.113.0/24`, reservado para documentación (RFC 5737; Opus lo confirma). La del tema antiguo, `104.21.33.10`, es de un rango en uso.
+- **La cabecera `Host`** (convención 8) va en `url-a-respuesta`, `anatomia-peticion-respuesta` y `anatomia-url`, y en el primer momento de `cabeceras`. En `metodos-http` y `metodos-seguros-idempotentes` se omite.
+- **Los tamaños de los cuerpos** son los reales, en bytes: `{"id":42,"nombre":"café","precio":38000}` mide 41 (la `é` ocupa dos); `{"lineas":[{"producto_id":42,"cantidad":2}]}`, 44; el registro de Ana con `clave-de-ejemplo`, 72, y su respuesta, 49. Un `Content-Length` que no se haya contado no se escribe.
+- **Lo que FastAPI responde en la tienda, ejecutado.** Las respuestas llevan `content-type: application/json`, sin `charset`. `HEAD /v1/productos/42` responde 405 con `allow: GET`: FastAPI no añade `HEAD` a una ruta declarada con `get`. `OPTIONS /v1/productos/42` sin `Origin` responde 405; un preflight (con `Origin` y `Access-Control-Request-Method`) lo responde el middleware de CORS con 200. `PUT /v1/pedidos/1093` responde 405 con `allow: GET`. Una petición sin token a una ruta protegida responde 401 con `{"detail":"Not authenticated"}` y `www-authenticate: Bearer`.
+- **`HEAD` y `OPTIONS` se explican como parte del estándar** y no como rutas de la tienda. Los dos temas de métodos dicen en una frase que la tienda no responde `HEAD` (el 405 de arriba) y que el `OPTIONS` que se ve en el navegador es el preflight, con el enlace `[[cors]]`. No se añade ninguna ruta `HEAD`.
+- **La demo `idempotency-retry`** usa el cliente 7, `ana@mail.co` y un `DELETE` que quita el pedido de la lista. No se toca en este cambio (`content-map.md`, sección 6): se alinea en el cambio de las demos. El tema no describe la demo.
+- **Los comentarios** de los bloques los escribe quien redacta. Los bloques de servidor de abajo caben en 15 líneas contando el comentario de la ruta del archivo; si los comentarios que hagan falta los sacan de ahí, se parten en dos pasos.
+
+### Reemplazar y modificar un cliente
+
+Para `metodos-http` y `metodos-seguros-idempotentes`. Es la regla 6.
+
+```python
+# app/clientes/schemas.py (sigue)
+class ClienteActualizar(BaseModel):
+    nombre: str | None = Field(default=None, min_length=2)
+    email: EmailStr | None = None
+```
+
+```python
+# app/clientes/service.py (sigue)
+def modificar_cliente(session: Session, cliente: Cliente, cambios: dict) -> Cliente:
+    email = cambios.get("email")
+    if email is not None and email != cliente.email and buscar_por_email(session, email) is not None:
+        raise EmailYaRegistrado()
+    cliente.sqlmodel_update(cambios)
+    session.add(cliente)
+    session.commit()
+    session.refresh(cliente)
+    return cliente
+```
+
+```python
+# app/clientes/router.py
+@router.put("/v1/clientes/{id}", response_model=ClientePublico)
+def reemplazar_cliente(id: int, datos: ClienteBase, cliente: ClienteActual, session: SessionDep):
+    if id != cliente.id:
+        raise HTTPException(status_code=403, detail="No puedes modificar los datos de otro cliente")
+    return modificar_cliente(session, cliente, datos.model_dump())
+
+@router.patch("/v1/clientes/{id}", response_model=ClientePublico)
+def actualizar_cliente(id: int, datos: ClienteActualizar, cliente: ClienteActual, session: SessionDep):
+    if id != cliente.id:
+        raise HTTPException(status_code=403, detail="No puedes modificar los datos de otro cliente")
+    return modificar_cliente(session, cliente, datos.model_dump(exclude_none=True))
+```
+
+- **La diferencia está en el modelo de entrada.** `PUT` recibe `ClienteBase`, el modelo ya publicado, con `nombre` y `email` obligatorios: es la representación completa de lo que un cliente puede cambiar. `PATCH` recibe `ClienteActualizar`, con los mismos campos opcionales. La contraseña y el `id` no se cambian por estas rutas.
+- **Ejecutado.** Con el token de Ana: `PUT /v1/clientes/1` con `{"nombre":"Ana","email":"ana@nuevo.example"}` responde 200 con `{"nombre":"Ana","email":"ana@nuevo.example","id":1}`, y repetido, lo mismo. `PUT` con solo `{"email":"ana@nuevo.example"}` responde 422, con un error de tipo `missing` en `["body","nombre"]`. `PATCH` con `{"nombre":"Ana María"}` cambia solo el nombre; con `{}`, nada, y responde 200. Con el token de Luis, `PATCH /v1/clientes/1` responde 403 con el texto de arriba. `PATCH` con `{"email":"luis@example.com"}` responde 409 con `{"detail":"Ya existe un cliente con ese email"}`, el manejador ya publicado.
+- **Lo que el tema cuenta de `PUT`.** Reemplaza la representación entera, así que hay que enviarla entera: en la tienda, si falta un campo, la respuesta es 422. La frase clásica "los campos que no envíes se pierden" vale para una API cuyo modelo tenga campos opcionales, y el tema puede decirlo en prosa; la tienda no tiene ninguno y no se muestra un ejemplo de pérdida. El `telefono` del tema antiguo no existe.
+- **`exclude_none=True` y no `exclude_unset=True`.** La documentación de FastAPI ("Body - Updates") usa `exclude_unset=True`, que deja solo los campos que el cliente envió. Con esa forma, `PATCH` con `{"nombre": null}` termina en un error 500 (ejecutado: `IntegrityError`, `NOT NULL constraint failed: cliente.nombre`), porque el `null` llega hasta la tabla. `exclude_none=True` descarta lo que no llegó y lo que llegó como `null`: ningún dato de un cliente puede quedar vacío. El tema explica la forma de la tienda y nombra la otra en una frase, con su diferencia; Opus confirma las dos en la documentación de Pydantic y de FastAPI.
+- **`modificar_cliente` no se muestra**: el bloque del servidor la da por hecha con un comentario (convención 7) que dice qué hace: aplica los cambios, rechaza un email que ya usa otro cliente y guarda. `sqlmodel_update` es el método de la guía de SQLModel para actualizar (https://sqlmodel.tiangolo.com/tutorial/fastapi/update/; Opus lo confirma).
+- **El `cliente` que se modifica es el de `ClienteActual`**: como el `id` de la ruta tiene que ser el suyo, no hace falta buscarlo otra vez. `get_cliente_actual` y el endpoint reciben la misma sesión, porque FastAPI ejecuta `get_session` una vez por petición (`inyeccion-con-depends`).
+- **`Content-Type` del `PATCH`: `application/json`.** El tema antiguo usaba `application/merge-patch+json`; FastAPI también lo acepta (ejecutado), pero el tema no lo enseña.
+- **Nombres fijados:** `ClienteActualizar`, `modificar_cliente`, `reemplazar_cliente`, `actualizar_cliente`. En inglés se traduce el texto del 403 (convención 1).
+
+### Cancelar un pedido
+
+Para `metodos-seguros-idempotentes` y, como ejemplo de `DELETE`, para `metodos-http`. Es la regla 5.
+
+```python
+# app/pedidos/router.py
+@router.delete("/v1/pedidos/{id}", status_code=204)
+def cancelar_pedido(id: int, cliente: ClienteActual, session: SessionDep):
+    pedido = session.get(Pedido, id)
+    if pedido is None:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+    if pedido.cliente_id != cliente.id:
+        raise HTTPException(status_code=403, detail="No es tu pedido")
+    if pedido.estado != "pendiente":
+        raise HTTPException(status_code=409, detail="El pedido ya no está pendiente")
+    pedido.estado = "cancelado"
+    session.commit()
+```
+
+- **Ejecutado**, con el pedido 1093 de Ana: con el token de Luis, 403; con el de Ana, 204 sin cuerpo; repetido, 409 con `{"detail":"El pedido ya no está pendiente"}`; después, `GET /v1/pedidos/1093` responde 200 con `"estado":"cancelado"`. `DELETE /v1/pedidos/9999` responde 404. Un pedido en `enviado` responde 409.
+- **Es el ejemplo de la idempotencia.** La primera petición responde 204 y la segunda 409, y el pedido queda igual las dos veces: cancelado. Idempotente habla del estado del servidor, no de la respuesta. El "204 y luego 404" del tema antiguo vale para una API que borra de verdad; el tema puede nombrarlo en prosa, sin ruta.
+- **Las tres comprobaciones y sus textos** son los de `obtener_pedido` y `crear_pago`, ya publicados.
+- **El nombre** `cancelar_pedido` se fija. La función no devuelve nada: con `status_code=204` la respuesta va sin cuerpo.
+
+### Qué muestra cada tema de este bloque
+
+Cada tema sigue el Modelo 3 de la guía: la conversación en momentos (de 2 a 4) y un bloque de servidor que es código de la tienda. Lo que sigue fija el ejemplo de cada uno; la redacción es de Opus.
+
+**`url-a-respuesta`.**
+- La conversación: la dirección es `https://api.tienda.co/v1/productos/42`. Los momentos recorren el viaje: el nombre se convierte en una IP (`203.0.113.10`), se abre la conexión (puerto 443), se cifra, y viajan la petición y la respuesta. La petición lleva `Host: api.tienda.co`; la respuesta es `200 OK` con `Content-Type: application/json`, `Content-Length: 41` y el cuerpo del café. Si los pasos no caben en cuatro momentos, la conexión y el cifrado van en uno.
+- DNS, TCP y TLS no son HTTP ni se pueden ejecutar para un dominio de ejemplo: se cuentan en prosa o con un esquema dentro del bloque, y no se pega la salida de ninguna herramienta (`dig`, `curl -v`) como si fuera de la tienda. El detalle de TLS es de `[[https-tls]]`: aquí, una frase y el enlace.
+- El bloque del servidor es `obtener_producto`, de `app/productos/router.py`, en la forma de `rutas-y-parametros` (`repository.buscar(id)`, sin el caso 404). La frase que lo acompaña dice que, cuando ese código se ejecuta, todo lo anterior ya ocurrió. Que delante suele haber un proxy que termina TLS se dice en general, con la documentación de FastAPI (https://fastapi.tiangolo.com/deployment/https/), sin afirmar qué hay delante de la tienda: su despliegue (`despliegue-uvicorn-docker`) no lo fija.
+- Los tres conceptos (`dns`, `tcp`, `ttfb`) se explican en prosa; hoy `ttfb` solo aparece en el puente.
+
+**`anatomia-peticion-respuesta`.**
+- La conversación es el registro de Ana, ya publicado en `modelos-y-response-model`: `POST /v1/clientes` con `Host`, `Content-Type: application/json`, `Accept: application/json`, `Content-Length: 72` y el cuerpo `{"nombre":"Ana","email":"ana@example.com","password":"clave-de-ejemplo"}`; la respuesta es `201 Created` con `Content-Type: application/json`, `Content-Length: 49` y `{"nombre":"Ana","email":"ana@example.com","id":1}` (ejecutado). Los momentos señalan las partes: la línea inicial, las cabeceras, la línea en blanco y el cuerpo.
+- Por qué el registro y no crear un pedido: la respuesta de `POST /v1/pedidos` lleva `creado_en`, y el formato de esa fecha solo se vio contra SQLite. El pedido se nombra con un enlace a `[[codigos-de-estado]]`, que muestra su 201 con `Location`.
+- El bloque del servidor es `crear_cliente`, de `app/clientes/router.py`, tal como está publicado, con comentarios que digan de qué parte del mensaje sale cada cosa: el decorador, del método y la ruta; `datos: ClienteCrear`, del cuerpo; `status_code=201`, a la línea inicial de la respuesta; lo que devuelve, al cuerpo. `PedidoIn`, `Item`, `Request` y `user_agent` no se conservan.
+- Un JSON enviado sin `Content-Type: application/json` responde 422 en la tienda, no 415 (ejecutado, sin la cabecera y con `text/plain`: el error es de tipo `model_attributes_type`, "Input should be a valid dictionary or object to extract fields from"). El tema cuenta el 422; el 415 solo se nombra si Opus lo confirma en el RFC 9110 como lo que el estándar prevé.
+
+**`anatomia-url`.**
+- La dirección de ejemplo es `https://api.tienda.co:443/v1/productos?pagina=2&tamano=10#taza`. Viaja `GET /v1/productos?pagina=2&tamano=10` con `Host: api.tienda.co`; el fragmento no viaja (ejecutado con el cliente de pruebas: la petición sale sin `#taza`; Opus confirma en el RFC 3986 que es así para cualquier cliente). El parámetro de ruta se muestra con `/v1/productos/42`.
+- La tienda solo pagina: `categoria`, `orden` y `precio_max` no existen. Que la query también sirve para filtrar y ordenar se dice en prosa, sin ruta. Un parámetro que el endpoint no declara se ignora (ejecutado: `&orden=precio` no cambia la respuesta); el tema no necesita contarlo.
+- El bloque del servidor es el de `rutas-y-parametros`: `listar_productos(pagina: int = 1, tamano: int = 20)` y `obtener_producto(id)`.
+- `bad`: `GET /v1/productos/pagina/2/tamano/10` y `GET /v1/obtenerProducto?id=42`. `good`: `GET /v1/productos?pagina=2&tamano=10` y `GET /v1/productos/42`.
+- La codificación se cuenta con datos de la tienda: `café` viaja como `caf%C3%A9` y un espacio como `%20` (ejecutado con `urllib.parse.quote`).
+
+**`metodos-http`.**
+- La conversación compara `PUT` y `PATCH` sobre `/v1/clientes/1`, con el token de Ana y los resultados ejecutados de "Reemplazar y modificar un cliente": el `PUT` completo, el `PUT` al que le falta el nombre (422) y el `PATCH` con solo el email.
+- El bloque del servidor son los dos endpoints de esa sección. Si hace falta mostrar `ClienteActualizar`, va en un paso aparte del mismo bloque de servidor (el formato lo admite; `design.md`, decisión 2), con una frase que recuerde que `ClienteBase` es el de `[[modelos-y-response-model]]`.
+- `bad`: `POST /v1/cancelarPedido` y `POST /v1/actualizarCliente`. `good`: `DELETE /v1/pedidos/1093` y `PATCH /v1/clientes/1`.
+- La respuesta de entrevista dice que `PUT` es idempotente y `PATCH` no siempre: la idea se resume en una frase con el enlace `[[metodos-seguros-idempotentes]]`.
+- Que con `PUT` el cliente puede crear un recurso en una dirección que él elige se dice en prosa, sin la ruta `PUT /archivos/foto.png`. "Los cachés solo guardan GET" se confirma en el RFC 9111 antes de conservarlo, y se escribe lo que diga.
+- En la misma tarea, el retoque de las dos piezas publicadas que listan los métodos de CORS (ver "CORS y el middleware").
+
+**`metodos-seguros-idempotentes`.**
+- La conversación recorre tres reintentos, con el token de Ana: `DELETE /v1/pedidos/1093` (204 y, repetido, 409: el pedido sigue cancelado); `PUT /v1/clientes/1` con el mismo cuerpo (200 las dos veces, el cliente queda igual); y `POST /v1/pedidos` (201 con `Location: /v1/pedidos/1093` y, repetido, 201 con `Location: /v1/pedidos/1094`: dos pedidos; ejecutado).
+- El pago ya no es el ejemplo: en la tienda, pagar dos veces el mismo pedido responde 409 (regla 4), no cobra dos veces. Una frase lo dice y envía a `[[idempotencia-en-la-practica]]`, que cuenta la clave de idempotencia.
+- El bloque del servidor es `cancelar_pedido`.
+- `bad`: `GET /v1/pedidos/1093/cancelar`, un `GET` con efecto. `good`: `DELETE /v1/pedidos/1093`. El par del `PUT` que suma al saldo no se conserva: la tienda no tiene cuentas. Que un `PATCH` puede no ser idempotente se cuenta en prosa, en el malentendido que ya lo dice.
+
+**`cabeceras`.**
+- La conversación tiene tres momentos. Uno: `GET /v1/productos/42` con `Host` y `Accept: application/json`, y su respuesta con `Content-Type: application/json`, `Content-Length: 41`, `Cache-Control: public, max-age=60` y `ETag` (los de `[[cache-http]]`, con el mismo `"a1b2c3"`). Dos: el login, `POST /v1/login` con `Content-Type: application/x-www-form-urlencoded` y el cuerpo `username=ana%40example.com&password=clave-de-ejemplo` (52 bytes, ejecutado), que responde JSON: el mismo servidor recibe dos formatos y `Content-Type` dice cuál llega. Tres: la negociación, con `Accept: application/xml`: la tienda responde 200 con JSON, porque solo sirve JSON y FastAPI no mira `Accept` (ejecutado).
+- La negociación de contenido se explica como mecanismo del estándar: qué pide `Accept`, qué puede hacer el servidor cuando no tiene ese formato (el 406, o responder con el que tiene; Opus lo confirma en el RFC 9110) y para qué sirve `Vary`. Todo en prosa: la tienda no negocia ni formato ni idioma, y no se añade un 406. `Accept-Language`, `Content-Language`, `User-Agent`, el XML y los valores `q` no aparecen en la conversación; los que el tema quiera nombrar van en prosa, confirmados.
+- El bloque del servidor es `login`, de `app/clientes/router.py`, tal como está publicado en `autenticacion-en-fastapi`: el formulario (`OAuth2PasswordRequestForm`) es lo que hace que espere `application/x-www-form-urlencoded` (ejecutado: con JSON responde 422, con `username` y `password` como campos que faltan), y el 401 lleva la cabecera `WWW-Authenticate`. `POST /v1/productos`, `ProductoIn`, `repo.crear` y el 406 a mano no se conservan.
+- El malentendido de `Location` en el 201 se conserva con `POST /v1/pedidos` y el enlace a `[[codigos-de-estado]]`.
+
+### HTTP y REST, del estado a la seguridad: lo que vale para las dos secciones siguientes
+
+Decidido por el usuario el 2026-12-05 ("Todo como recomiendas"), al cruzar con esta ficha los seis temas del grupo 12 (`http-sin-estado`, `autenticacion-autorizacion`, `cors`, `https-tls`, `versiones-http`, `rest-richardson`) y los seis del grupo 13 (`diseno-api-rest`, `errores-problem-details`, `idempotencia-en-la-practica`, `rate-limiting`, `rest-vs-alternativas`, `seguridad-api`).
+
+- **Qué ejecutó Fable y qué no.** Ejecutó el 2026-12-05, con el intérprete de `scripts/check/entorno/` (FastAPI 0.165.0, Starlette 1.10.0, SQLModel 0.0.50, Pydantic 2.14.4, PyJWT 2.15.1, `httpx2` 2.17.0), una copia de la tienda en un solo archivo, contra SQLite en memoria y con el cliente de pruebas: lo publicado, lo del grupo 11, los dos juegos de manejadores (con `detail` y con Problem Details) y las dos versiones de `crear_pago`. Cada resultado de abajo que dice "ejecutado" sale de ahí. Fuera de la tienda ejecutó dos cosas, para saber que el ejemplo es posible: `response.set_cookie` de Starlette y `EventSourceResponse` de `fastapi.sse`. No ejecutó nada contra PostgreSQL ni con un servidor real, y no abrió ninguna fuente. Opus vuelve a ejecutar lo que pegue. La copia vivía en el scratchpad de la sesión de Fable y desaparece con ella; para armar otra, `decisiones.md`, "10.2 La copia de la tienda con los seis `__init__.py`".
+- **Lo que no se pudo ejecutar se confirma en su fuente** antes de escribirlo, y Opus deja en `decisiones.md` la dirección y la fecha: las cookies y sus atributos (RFC 6265 y MDN); JWT (RFC 7519); Basic (RFC 7617); OAuth2, su flujo de contraseña y el refresh token (RFC 6749, secciones 4.3, 5.1 y 6), PKCE (RFC 7636), las recomendaciones de seguridad vigentes (RFC 9700) y OpenID Connect; CORS, las peticiones que no llevan preflight y la regla del comodín con credenciales (el estándar Fetch y MDN); TLS 1.3 (RFC 8446), SNI (RFC 6066) y HSTS (RFC 6797); HTTP/2 (RFC 9113), HTTP/3 (RFC 9114), QUIC (RFC 9000) y `Alt-Svc` (RFC 7838); qué versiones habla Uvicorn (su documentación); las restricciones de REST (la tesis de Fielding, capítulo 5) y el modelo de Richardson (el artículo de Martin Fowler); HAL, si se nombra; Problem Details (RFC 9457); el 429 (RFC 6585) y `Retry-After` (RFC 9110); las cabeceras `RateLimit` y la cabecera `Idempotency-Key`, que son borradores del IETF y se citan como borradores, con el nombre que tengan el día que se escriba; GraphQL (su especificación), gRPC y gRPC-Web (su documentación), WebSocket (RFC 6455) y SSE (el estándar HTML y la documentación de FastAPI); y la lista OWASP API Security Top 10 vigente. Si una fuente contradice algo fijado aquí, Opus se detiene en ese tema.
+- **Formato de los errores.** Es la fila de "Detalles ya fijados": `detail` en los seis temas del grupo 12 y en `diseno-api-rest`; el antes y el después en `errores-problem-details`; Problem Details en los cuatro últimos. Los resultados de abajo dicen con cuál de los dos se ejecutó; el otro lo ejecuta Opus.
+- **Datos de ejemplo.** Los del grupo 11: Ana (id 1, `ana@example.com`) y Luis (id 2, `luis@example.com`), la contraseña `clave-de-ejemplo`, `<token de Ana>` y `<token de Luis>`, el café (42, del que quedan 2 unidades), el pedido 1093 de Ana (2 cafés, 76000 pesos). Nuevos: el pedido 1094 de Ana (una taza, 25000), solo donde haga falta un segundo pedido; el pago 501; la clave de idempotencia `8f14e45f-ceea-467a-9575-0b0d1b2c3a4f`, la del tema antiguo; y un origen ajeno, `https://otra-tienda.example`.
+- **Lo que desaparece** por no existir en la tienda: el cliente 7 (`usuario 7`), los roles (`role`, `requiere_admin`), `X-API-Key` como cabecera de la tienda, `/v1/auth/refresh`, el `total` del pedido, `/v1/pedidos/1093/pagos`, `/v1/pedidos/1093/cancelacion`, `/v1/pedidos/1093/items`, `/v1/clientes/7/pedidos`, los filtros `categoria`, `precio_max` y `orden`, `limit` y `cursor` como parámetros de la tienda, el sobre `{"data": …}`, `trace_id`, `ErrorDeNegocio`, `pay_501`, `monto` y `metodo` en lo que envía el pago, `Idempotent-Replayed`, `slowapi`, Redis como código, `GET /v1/pagos/501`, `/v1/clientes/me/email`, `ClienteIn`, `ClienteOut`, la tabla `productos` y `psycopg2`. Los que el tema quiera nombrar como cosas que otras API tienen van en prosa o en un ejemplo fuera de la tienda (convención 9).
+- **`creado_en` sigue sin mostrarse.** La respuesta de `POST /v1/pedidos` y de `GET /v1/pedidos/{id}` lleva esa fecha, y su formato solo se vio contra SQLite. Los temas de estos dos grupos muestran un pedido sin su cuerpo (la línea de estado y `Location`, como `codigos-de-estado`) o usan un cliente o un pago. Si un tema necesita el cuerpo de un pedido, se confirma contra el PostgreSQL de Compose, que teclea el usuario, o no se escribe.
+- **Los tamaños de los cuerpos**, en bytes, ejecutados: los datos de Ana, 49; `{"detail":"Not authenticated"}`, 30; el 401 del login, 44; el 403 de `obtener_cliente`, 52; el 403 de modificar, 58; un pago, 61; `{"pedido_id":1093}`, 18; la lista de café y taza, 84. En Problem Details: el 409 del stock, 208; el 404 del pedido 9999, 117; el 409 del email, 175; el 409 de un pedido que ya no está pendiente, en `/v1/pagos`, 120; el 422 de la clave, 145. El 422 de validación de `cantidad: 0`, entero, 137. Un `Content-Length` que no esté aquí ni lo cuente Opus no se escribe.
+- **Sin bloque de servidor** (decidido por el usuario el 2026-12-05): `https-tls` y `versiones-http` no llevan `code:server`. La tienda no tiene código para eso, y el formato lo permite (las secciones obligatorias son `definition`, `analogy`, `problem`, `interview` y `myths`). El tema lo dice en una frase. Es el caso que prevé la convención 5.
+- **Los comentarios** de los bloques los escribe quien redacta. Un bloque de más de 15 líneas se parte en dos pasos.
+
+### Versión final de `crear_pago`
+
+Para `idempotencia-en-la-practica`. Es la regla 7. Sustituye a la versión de "El pago y el correo de confirmación", que publican `proyecto-pedidos-con-login` y `tareas-en-segundo-plano`.
+
+```python
+# app/pagos/router.py
+@router.post("/v1/pagos", status_code=201, response_model=PagoPublico)
+def crear_pago(datos: PagoCrear, cliente: ClienteActual, session: SessionDep,
+               tareas: BackgroundTasks,
+               idempotency_key: Annotated[str | None, Header()] = None):
+    pedido = session.get(Pedido, datos.pedido_id)
+    if pedido is None:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+    if pedido.cliente_id != cliente.id:
+        raise HTTPException(status_code=403, detail="No es tu pedido")
+    if idempotency_key is not None:
+        previo = session.exec(select(Pago).where(Pago.clave_idempotencia == idempotency_key)).first()
+        if previo is not None and previo.pedido_id != pedido.id:
+            raise HTTPException(status_code=422, detail="Esa clave ya se usó para pagar otro pedido")
+        if previo is not None:
+            return previo
+    if pedido.estado != "pendiente":
+        raise HTTPException(status_code=409, detail="El pedido ya no está pendiente")
+    # desde aquí, igual que la versión publicada: calcular_total, cobrar, guardar el pago,
+    # dejar el pedido en "pagado" si se aprobó y encolar el correo
+```
+
+- **Qué cambia respecto a la versión publicada.** Solo el orden y una comprobación: primero el pedido (existe y es tuyo), después la clave, y al final que siga pendiente. Los `import`, la firma y todo lo que va desde `monto = calcular_total(pedido.lineas)` son los publicados. El bloque del servidor del tema lo muestra en dos pasos: hasta la clave, y el resto.
+- **El fallo de la versión publicada, ejecutado.** Busca la clave antes de mirar el pedido, así que devuelve el pago de esa clave a quien la envíe. Luis, con su token, la clave de Ana y un pedido suyo, recibe 201 con el pago 501 de Ana (`pedido_id` 1093, `monto` 76000). Ana, con la misma clave y el pedido 1094, recibe ese mismo pago 501: parece que pagó el 1094 y no lo pagó.
+- **La versión final, ejecutada con Problem Details.** Ana paga el 1093 con la clave: 201 con `{"id":501,"pedido_id":1093,"monto":76000,"estado":"aprobado"}`. Repetido con la misma clave: el mismo 201 y el mismo cuerpo, y `cobrar` se llamó una sola vez. La misma clave con el pedido 1094: 422 con `{"type":"about:blank","title":"Unprocessable Content","status":422,"detail":"Esa clave ya se usó para pagar otro pedido","instance":"/v1/pagos"}`. Luis con la clave de Ana y el pedido de Ana: 403. Luis con la clave de Ana y un pedido suyo: el mismo 422, sin ver nada de Ana. Ana con una clave nueva y el 1093 ya pagado: 409 con `"El pedido ya no está pendiente"`.
+- **Sin clave, ejecutado con `detail`.** El primer pago responde 201; repetido, 409 con `{"detail":"El pedido ya no está pendiente"}`, y `cobrar` se llamó una vez. No hay doble cobro, pero quien perdió la primera respuesta recibe un 409 y no su pago: no sabe con certeza qué pasó. Es el problema que la clave resuelve, y lo que `metodos-seguros-idempotentes` deja pendiente para este tema.
+- **Un pago rechazado, ejecutado.** Responde 201 con `estado` `rechazado` y deja el pedido pendiente. Repetido con la misma clave, devuelve ese mismo rechazo, sin volver a cobrar. Para intentarlo otra vez hace falta una clave nueva: la clave identifica una intención de pago, no un pedido. Con la clave nueva, 201 con un pago nuevo y `aprobado`.
+- **Por qué 422.** La clave es válida y el pedido también; lo que no se puede procesar es la combinación. Si el borrador del IETF sobre `Idempotency-Key` propone ese código para una clave reutilizada con otra petición, el tema lo dice citándolo como borrador; si propone otro, el tema no lo cita y el código de la tienda no cambia. Fable no lo abrió.
+- **Dos peticiones a la vez: el límite del ejemplo** (decidido por el usuario el 2026-12-05). Si dos peticiones con la misma clave llegan a la vez, las dos pueden pasar la búsqueda antes de que ninguna guarde su pago, y las dos llaman a `cobrar`. La columna única de `clave_idempotencia` hace fallar el segundo `commit`, así que solo se guarda un pago, pero el cobro se intentó dos veces. El tema lo cuenta en prosa, como el límite de esta versión, y explica la solución sin código: reservar la clave antes de cobrar (guardar la fila con la clave y solo entonces cobrar; quien no consiga guardarla no cobra) y pasar la clave a la pasarela. La tienda no lo hace, y no se añade un estado nuevo a `Pago`. Qué responde exactamente la segunda petición no se afirma: no se ejecutó.
+- **Lo que no tiene la tienda:** la clave no caduca, no se compara el cuerpo entero de la petición (solo el pedido) y la cabecera es opcional. Lo que se diga de una pasarela real (por ejemplo, de Stripe) se confirma en su documentación o no se escribe.
+- **En inglés** se traduce el texto del 422 (convención 1).
+- **La frase de aviso en `proyecto-pedidos-con-login`** (tarea 13.3), en español e inglés, al final del párrafo de la parte 5, después de "se ve en [[idempotencia-en-la-practica]]": dice que esta versión busca la clave antes de comprobar de quién es el pedido, que por eso devuelve el pago a quien envíe la clave, y que ese tema lo corrige. Una frase; el código de la entrada no se toca. `tareas-en-segundo-plano` solo muestra el final del endpoint y no se cambia.
+
+### Qué muestra cada tema de estos dos bloques
+
+Como en el grupo 11, cada tema sigue el Modelo 3 de la guía: la conversación en momentos (de 2 a 4) y, salvo en los dos temas sin él, un bloque de servidor. Lo que sigue fija el ejemplo de cada uno; la redacción es de Opus. "Fuera de la tienda" es la convención 9.
+
+**`http-sin-estado`.**
+- La conversación es el recorrido de Ana, ejecutado. Uno: `GET /v1/clientes/me` sin `Authorization` responde 401 con `WWW-Authenticate: Bearer` y `{"detail":"Not authenticated"}`. Dos: `POST /v1/login` responde 200 con `{"access_token":"<token de Ana>","token_type":"bearer"}`; que los datos viajan como formulario se dice en una frase con el enlace `[[cabeceras]]`. Tres: el mismo `GET`, ahora con `Authorization: Bearer <token de Ana>`, responde 200 con `{"nombre":"Ana","email":"ana@example.com","id":1}`. La idea que debe quedar: el servidor no recordó el login; si la petición siguiente no lleva el token, vuelve el 401.
+- Cuatro, fuera de la tienda ("En otra API: una sesión con cookie"): la respuesta del login lleva `Set-Cookie: sid=a8f3c2; HttpOnly; Path=/; SameSite=lax; Secure` y el navegador envía solo `Cookie: sid=a8f3c2` en cada petición siguiente. Es lo que escribe `response.set_cookie("sid", "a8f3c2", httponly=True, secure=True, samesite="lax")` (ejecutado con Starlette, fuera de la tienda). Cada atributo se explica con su fuente. La frase dice que la tienda no usa cookies: su estado viaja en el token.
+- El bloque del servidor es `get_cliente_actual`, de `app/core/security.py`, tal como lo publica `autenticacion-en-fastapi` (paso 5): se ejecuta en cada petición, lee el token y busca al cliente. No hay ninguna variable donde el servidor guarde quién entró. El detalle de JWT es de ese tema y de `[[jwt]]`: aquí, el enlace.
+- `bad`: guardar a los clientes que entraron en un diccionario en la memoria del proceso; con varios procesos, el que no atendió el login no lo conoce. `good`: lo que hace la tienda, `cliente: ClienteActual` en cada endpoint. `usuario_por_sesion`, `sesiones` y `verificar_jwt` no se conservan.
+- En prosa: un almacén compartido para las sesiones (Redis se puede nombrar como ejemplo, sin código); que un token no se puede anular antes de que venza, y que el de la tienda dura 30 minutos y no hay forma de anularlo; y los tres malentendidos actuales, con el enlace `[[jwt]]` en el de "está firmado, no cifrado".
+
+**`autenticacion-autorizacion`.**
+- La conversación. Uno: el token por dentro: tres partes separadas por puntos; la primera es `{"alg":"HS256","typ":"JWT"}` y la segunda lleva `sub` (`"1"`) y `exp`, nada más (ejecutado). El valor de `exp` es el que salga al ejecutar, o se describe. Dos: un token vencido, o con el `sub` cambiado, responde 401 con `WWW-Authenticate: Bearer` y `{"detail":"Credenciales inválidas"}` (ejecutados los dos). Tres: Luis pide `GET /v1/clientes/1` y recibe 403 con `{"detail":"No puedes ver los datos de otro cliente"}` (ejecutado). El 401 y el 403 del pedido 1093 ya los muestra `[[codigos-de-estado]]`: por eso aquí el ejemplo es el cliente.
+- Cuatro, fuera de la tienda ("En otra API: renovar con un refresh token"): la petición y la respuesta que define el RFC 6749 (secciones 6 y 5.1), con el formulario `grant_type=refresh_token&refresh_token=…` y la respuesta con `access_token`, `token_type`, `expires_in` y `refresh_token`. Solo los campos que el RFC define. La frase dice que la tienda no tiene refresh token: cuando el token vence, a los 30 minutos, el cliente vuelve a hacer login.
+- El bloque del servidor tiene dos pasos, los dos publicados en `autenticacion-en-fastapi`: `crear_token` (qué se firma) y `obtener_cliente` (el 403). Verificar el token es el bloque de `[[http-sin-estado]]`: se enlaza.
+- `bad`: `jwt.decode(token, options={"verify_signature": False})`, que acepta un token con el `sub` cambiado (ejecutado: devuelve `{'sub': '2'}`). `good`: el `jwt.decode` de la tienda, con la clave y `algorithms`. El rol y la contraseña dentro del payload no se conservan como ejemplo; que el payload no lleva datos sensibles se dice en prosa.
+- En prosa, confirmado: Basic y las API keys, en una frase cada una; los roles como otra forma de autorizar, diciendo que la tienda no tiene y que su única regla es "solo lo tuyo"; OAuth2 como autorización delegada, con Authorization Code y PKCE, y OpenID Connect; y qué es el formulario del login de la tienda respecto a OAuth2 (su flujo de contraseña) y qué dicen hoy de ese flujo las recomendaciones vigentes. No se escribe una duración "recomendada" para un token sin fuente.
+- `requiere_admin`, `crear_access_token` con rol y `/v1/auth/refresh` no se conservan. A una petición con `Authorization: Basic …`, la tienda responde 401 con `"Not authenticated"` (ejecutado); el tema no necesita contarlo.
+
+**`cors`.**
+- La conversación lleva `Host: api.tienda.co`. Uno: el preflight de crear un pedido desde el frontend, `OPTIONS /v1/pedidos` con `Origin: https://app.tienda.co`, `Access-Control-Request-Method: POST` y `Access-Control-Request-Headers: authorization, content-type`. Lo responde el middleware (ejecutado): `200 OK`, no 204, con `Access-Control-Allow-Origin: https://app.tienda.co`, `Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE`, `Access-Control-Allow-Headers: Accept, Accept-Language, Authorization, Content-Language, Content-Type, Idempotency-Key`, `Access-Control-Max-Age: 600` y el cuerpo `OK`, en texto. También lleva una cabecera `Vary` larga; si no se muestra entera, se dice que la respuesta está recortada.
+- Dos: la petición real, `POST /v1/pedidos` con `Origin`, responde 201 con `Location: /v1/pedidos/1093`, `Access-Control-Allow-Origin: https://app.tienda.co` y `Vary: Origin` (ejecutado). El cuerpo no se muestra (`creado_en`).
+- Tres: desde `https://otra-tienda.example`. El preflight responde 400 con `Disallowed CORS origin`; y un `GET /v1/productos/42`, que no lleva preflight, responde 200 con el producto pero sin `Access-Control-Allow-Origin` (ejecutados). El servidor respondió; es el navegador el que no deja leer la respuesta.
+- El bloque del servidor es el `app.add_middleware(CORSMiddleware, …)` de "CORS y el middleware", con la lista de métodos que ya lleva `PUT` y sin `allow_credentials`, como lo publica `[[middleware-y-cors]]` tras el retoque del grupo 11. `allow_methods=["*"]` con `allow_credentials=True` no se conserva.
+- `bad` y `good`, como cabeceras: `bad` devuelve en `Access-Control-Allow-Origin` el origen que llegue (`https://sitio-malo.example`) junto a `Access-Control-Allow-Credentials: true`; `good`, la lista de orígenes conocidos.
+- El `PUT /v1/pedidos/1093` del tema antiguo no existe. Qué peticiones no llevan preflight se escribe con lo que diga el estándar Fetch o MDN. También ejecutado, por si sirve: un preflight que pide una cabecera que no está en la lista responde 400 con `Disallowed CORS headers`, y un 401 a un origen permitido lleva `Access-Control-Allow-Origin`.
+
+**`https-tls`.**
+- La conversación. Uno, sin TLS: el login de Ana tal como viaja, `POST /v1/login` con `Host`, `Content-Type: application/x-www-form-urlencoded` y `username=ana%40example.com&password=clave-de-ejemplo`. Eso es lo que lee cualquiera que esté en la misma red. Dos: el handshake de TLS 1.3, como esquema dentro del bloque, con `api.tienda.co` en el SNI y un certificado para `api.tienda.co` emitido por una autoridad certificadora, sin nombrar ninguna. Tres, con TLS: qué sigue a la vista (el nombre del dominio y la IP) y qué no (la ruta, las cabeceras, el cuerpo).
+- No se pega la salida de ninguna herramienta (`openssl s_client`, `curl -v`) como si fuera de la tienda: para un dominio de ejemplo no se puede ejecutar. Cada paso del esquema se confirma en el RFC 8446.
+- Sin bloque de servidor. En prosa: TLS no se configura en el código de la tienda; suele terminarlo un proxy delante de la aplicación (documentación de FastAPI, https://fastapi.tiangolo.com/deployment/https/), sin afirmar qué hay delante de la tienda; HSTS se explica como cabecera del estándar, sin decir que la tienda la envía; y `HTTPSRedirectMiddleware` se nombra en una frase solo si se confirma en la documentación de FastAPI. `--proxy-headers` es de `[[despliegue-uvicorn-docker]]`.
+- `url-a-respuesta` (grupo 11) le deja a este tema el detalle de TLS: aquí va.
+
+**`versiones-http`.**
+- La conversación. Uno: `GET /v1/productos/42` en HTTP/1.1, con `Host: api.tienda.co`. Dos: la misma petición en HTTP/2, con sus pseudocabeceras (`:method`, `:scheme`, `:authority`, `:path`), y una segunda, `GET /v1/clientes/me`, en otro stream de la misma conexión; la frase dice que es una forma de escribirlo para leerlo, porque en la red son tramas binarias. Tres: HTTP/3, con la cabecera `Alt-Svc` con que un servidor anuncia que lo ofrece.
+- Nada de esto se puede ejecutar con el cliente de pruebas, que no sale a la red: todo se confirma en los RFC. El límite de conexiones por dominio de los navegadores se escribe solo si se confirma, y como costumbre de los navegadores, no como parte del estándar.
+- Sin bloque de servidor. En prosa: el código de la tienda es el mismo con cualquier versión; qué versiones habla Uvicorn, con su documentación; y que HTTP/2 y HTTP/3 los suele ofrecer lo que haya delante, sin afirmar qué hay delante de la tienda.
+
+**`rest-richardson`.**
+- La conversación recorre los niveles. Uno, fuera de la tienda ("Nivel 0, en otra API"): `POST /api` con `{"accion":"cancelarPedido","id":1093}`. Dos, la tienda, nivel 2: `DELETE /v1/pedidos/1093` con el token de Ana responde `204 No Content` (ejecutado en el grupo 11). Tres, fuera de la tienda ("Así sería el nivel 3"): la respuesta de `GET /v1/pedidos/1093` con enlaces a lo que se puede hacer con un pedido pendiente: él mismo (`/v1/pedidos/1093`), pagarlo (`/v1/pagos`) y cancelarlo (`/v1/pedidos/1093`). Solo `id`, `estado` y los enlaces; la frase dice que es un ejemplo recortado, que la tienda no envía enlaces, y que con el pedido cancelado los enlaces de pagar y cancelar no estarían. El nivel 1 se cuenta en prosa.
+- La forma de los enlaces: si se nombra un formato (HAL), se usa solo lo que su documento define, consultado, y no se le añaden miembros (el `"method"` del tema antiguo no es de HAL si su documento no lo define). Si no se confirma un formato, los enlaces van como ejemplo sin nombrar ninguno ni escribir un `Content-Type` propio.
+- El bloque del servidor son los cuatro decoradores de `app/pedidos/router.py` con la línea `def` de cada uno y `...` como cuerpo: `crear_pedido`, `listar_pedidos`, `obtener_pedido` y `cancelar_pedido`. Cada decorador, como está publicado (`proyecto-crear-pedido`, `inyeccion-con-depends`, `codigos-de-estado` y el tema `metodos-seguros-idempotentes` del grupo 11). Sin `APIRouter(prefix=…)`: la tienda escribe la ruta completa.
+- `bad` y `good` se conservan, con el nivel 0 y las dos rutas de la tienda.
+- En prosa: las restricciones, con la tesis de Fielding, y qué hace la tienda con cada una (sin estado: el token; cacheable: el `Cache-Control` de los productos; interfaz uniforme: sus rutas y métodos). Que un recurso puede ser un proceso se cuenta con `POST /v1/pagos`.
+
+**`diseno-api-rest`.**
+- La conversación. Uno: las rutas de la tienda, como lista de método y ruta (las de la tabla de rutas). Dos: la paginación, `GET /v1/productos?pagina=1&tamano=2`, que responde 200 con `Cache-Control: public, max-age=60` y `[{"id":42,"nombre":"café","precio":38000},{"id":43,"nombre":"taza","precio":25000}]`; y una página más allá del final, que responde 200 con `[]` (ejecutado con un `repository` mínimo, que el contenido no muestra). Tres, fuera de la tienda ("En otra API: paginar con cursor"): una petición con un cursor y una respuesta que trae los datos y el cursor siguiente. Los nombres de ese ejemplo son de ejemplo y el tema lo dice: no hay un estándar que los fije.
+- El bloque del servidor son los decoradores de `app/clientes/router.py`, en el orden del archivo, con la línea `def` de cada uno y `...`: `crear_cliente`, `login`, `obtener_cliente_actual` (antes que la ruta con parámetro), `obtener_cliente`, `reemplazar_cliente` y `actualizar_cliente`. El listado de productos ya lo muestran `anatomia-url` y `proyecto-api-completa`: se enlaza.
+- `bad`: `GET /v1/obtenerClientes`, `POST /v1/cliente/crear` y `GET /v1/clientes/1/pedidos/1093/lineas/42/producto`. `good`: `POST /v1/clientes`, `GET /v1/pedidos/1093` y `GET /v1/productos?pagina=2&tamano=10`.
+- En prosa, porque los ejercicios lo preguntan y la tienda no lo tiene: filtrar y ordenar en la query string; anidar un nivel (`/clientes/{id}/pedidos`), diciendo que la tienda no anida porque los pedidos son siempre los del cliente del token; un sub-recurso frente a una ruta propia con el id en el cuerpo, diciendo que la tienda eligió `POST /v1/pagos` y que las dos formas son válidas; que paginar por número de página es paginar por desplazamiento (offset), y qué cuesta en tablas grandes; el cursor; y el versionado por cabecera. Que `tamano` no tiene máximo en la tienda y que una API real lo limita se dice en una frase.
+- Los ocho ejercicios se conservan (`content-map.md`, sección 7).
+
+**`errores-problem-details`.**
+- La conversación, con Ana pidiendo 5 cafés cuando quedan 2. Uno, el antes: `409 Conflict`, `Content-Type: application/json`, `{"detail":"Solo quedan 2 unidades del producto 42"}`, como en `[[errores-y-httpexception]]`. Dos, el después: `409 Conflict`, `Content-Type: application/problem+json` y el cuerpo ejecutado de "Los errores en formato Problem Details" (208 bytes). Tres: un error sin tipo propio, `GET /v1/pedidos/9999`, que responde 404 con `{"type":"about:blank","title":"Not Found","status":404,"detail":"Pedido no encontrado","instance":"/v1/pedidos/9999"}` (ejecutado). Cuatro: el 422 de validación, que sigue con el formato de FastAPI (ejecutado); puede ir en prosa, con `RequestValidationError`, si los momentos no caben.
+- El bloque del servidor es el de "Los errores en formato Problem Details", en dos pasos: `problema`, y los manejadores `responder_error_http` y `responder_stock_insuficiente`. Es el mismo código de `[[proyecto-api-completa]]`. `ErrorDeNegocio`, con el código HTTP dentro de la excepción, y `async def` no se conservan.
+- `bad`: `200 OK` con `{"ok":false,"error":"sin stock"}`, un error escondido en un 200. `good`: el 409 del email repetido, `{"type":"https://api.tienda.co/errores/email-ya-registrado","title":"Email ya registrado","status":409,"detail":"Ya existe un cliente con ese email","instance":"/v1/clientes"}` (ejecutado).
+- Sin `trace_id` (decidido por el usuario el 2026-12-05). En prosa: el RFC permite campos propios, como `producto_id` y `disponible`, y algunas API añaden un identificador para encontrar el error en sus logs. La frase de la respuesta de entrevista y el malentendido que lo nombran se reescriben.
+- Que un error no debe enseñar el interior del servidor se dice en prosa. No se pega el texto de un error de la base de datos: no se ejecutó contra PostgreSQL.
+
+**`idempotencia-en-la-practica`.**
+- La conversación, con el token de Ana, el cuerpo `{"pedido_id":1093}` y los errores en Problem Details; los resultados son los de "Versión final de `crear_pago`". Uno, el problema: sin clave, el pago responde 201, la respuesta se pierde, y el reintento recibe 409: no se cobró dos veces, pero el cliente no recibe su pago. Dos, empezando de nuevo y con `Idempotency-Key`: 201 con el pago 501. Tres: el reintento con la misma clave, el mismo 201 y el mismo pago, cobrado una sola vez. Cuatro: la misma clave con el pedido 1094, 422.
+- El bloque del servidor es la versión final de `crear_pago`, en dos pasos. Una frase dice qué corrige respecto a `[[proyecto-pedidos-con-login]]`.
+- `bad`: reintentar con una clave nueva (en la tienda, 409: el cliente sigue sin su pago). `good`: reintentar con la misma (201, el pago).
+- En prosa: el pago rechazado y la clave nueva; las dos peticiones a la vez, como límite del ejemplo; y los reintentos con espera creciente, que es el concepto `reintentos`.
+- El `monto` y el `metodo` en lo que envía el cliente, `pay_501`, `Idempotent-Replayed`, `claves.get`, `hash_de` y `pasarela.cobrar` no se conservan.
+
+**`rate-limiting`.**
+- La tienda no limita peticiones, y no se le añade (decidido por el usuario el 2026-12-05). Toda la conversación va fuera de la tienda ("Si la tienda limitara el login"), y el tema lo dice al empezar. Uno: un login fallido, el 401 real de la tienda. Dos: el intento que pasa del límite, `429 Too Many Requests` con `Retry-After: 60` y un cuerpo en Problem Details, `{"type":"about:blank","title":"Too Many Requests","status":429,"detail":"Demasiados intentos. Espera 60 segundos.","instance":"/v1/login"}`. La forma está ejecutada: una `HTTPException(429, …, headers={"Retry-After": "60"})` lanzada en la copia sale así por `responder_error_http`, con la cabecera conservada. El límite (cuántos intentos, en cuánto tiempo) es de ejemplo.
+- Las cabeceras que informan del cupo: se escriben con el nombre que tengan en el borrador vigente del IETF, citado como borrador, o no se escriben. `X-API-Key` no se conserva.
+- El bloque del servidor es un paso fuera de la tienda: el algoritmo token bucket en Python puro, sin FastAPI, ejecutado y con su salida. Nombres en español, 15 líneas como máximo, y con el tiempo como dato de entrada en lugar de esperas reales, para que la salida sea siempre la misma. La frase dice que no es código de la tienda y que en una API real esto lo hace una librería o lo que haya delante. `slowapi` y Redis no se muestran; que el contador tiene que estar en un almacén compartido cuando hay varios procesos se dice en prosa.
+- `bad` y `good`: responder 503 o 500 al pasar el límite, frente a 429 con `Retry-After`.
+- La demo `token-bucket` no se toca (`content-map.md`, sección 6).
+
+**`rest-vs-alternativas`.**
+- La tienda no usa ninguna alternativa. La conversación muestra el mismo dato, el pedido 1093 de Ana, con cada una. Uno, la tienda: `GET /v1/pedidos/1093`, 200, sin el cuerpo. Dos a cuatro, fuera de la tienda: GraphQL, con una consulta que pide `estado` y el `nombre` del cliente y la respuesta con la forma que define su especificación; SSE, con dos eventos de cambio de estado, `pagado` y `enviado` (los estados de la tienda; `en_preparacion` no existe); y un webhook, la pasarela avisando de un pago aprobado. La cabecera de firma del webhook no tiene un nombre estándar: se dice en prosa, o con un nombre que el tema declare de ejemplo. gRPC y WebSockets, en prosa.
+- El formato de SSE, ejecutado fuera de la tienda con `fastapi.sse`: `Content-Type: text/event-stream; charset=utf-8` y, por evento, `event: estado`, `data: {"estado": "pagado"}` y una línea en blanco.
+- El bloque del servidor es un paso fuera de la tienda: un endpoint de SSE mínimo con `EventSourceResponse` y `ServerSentEvent`, de `fastapi.sse` (existen en FastAPI 0.165.0; Opus confirma su uso en la documentación de FastAPI), ejecutado con el cliente de pruebas. El endpoint de WebSocket no se conserva.
+- `pay_501`, el `total` y `X-Signature` como si fuera de la tienda no se conservan. Que el pago de la tienda es síncrono (`cobrar` devuelve si se aprobó) se dice en la frase del webhook.
+
+**`seguridad-api`.**
+- La conversación son tres ataques a la tienda, que los rechaza, con los errores en Problem Details. Uno, inyección SQL en el login: `username` y `password` con `' OR '1'='1`, codificados como formulario; responde 401 con "Email o contraseña incorrectos" (ejecutado con `detail`). Dos, cambiar el id: Luis envía `PATCH /v1/clientes/1` y recibe 403 con "No puedes modificar los datos de otro cliente" (ejecutado con `detail`). Tres, campos de más: Ana envía `PATCH /v1/clientes/1` con `{"id":2,"password_hash":"x","rol":"admin"}` y recibe 200 con sus datos sin cambiar (ejecutado): el modelo de entrada solo declara `nombre` y `email`.
+- Cuatro, fuera de la tienda ("En otra API, que identifica con cookies: CSRF"): el formulario de otra página que envía una petición con las cookies de la víctima. La frase dice que la tienda no usa cookies y por eso este ataque no le alcanza.
+- El bloque del servidor son cuatro fragmentos ya publicados, en uno o dos pasos: `ClienteCrear` (validar la entrada), `buscar_por_email` (la consulta con parámetros), la comprobación de `actualizar_cliente` (autorizar el objeto, no solo la ruta) y `response_model=ClientePublico` (no devolver `password_hash`).
+- `bad`: armar el SQL con el texto que llega, `text(f"SELECT * FROM cliente WHERE email = '{email}'")`. `good`: `select(Cliente).where(Cliente.email == email)`. La inyección SQL se nombra sin enlace: su concepto se declara en la pista SQL (memoria `plan-de-cambios`).
+- En prosa, confirmado: dónde guarda el frontend el token (el concepto `almacenamiento-del-token`) y XSS; el patrón del token corto en memoria con el refresh token en una cookie, como consejo general, diciendo que la tienda no tiene refresh token; las cabeceras defensivas, sin decir que la tienda las envía; y la lista de OWASP, con el orden y los nombres de la edición vigente.
+- El 404 en lugar del 403 para no revelar que algo existe ya lo cuenta `[[codigos-de-estado]]`; la tienda responde 403.
 
 ### Versión final de `scripts/importar_catalogo.py`
 

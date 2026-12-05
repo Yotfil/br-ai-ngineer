@@ -98,9 +98,9 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://app.tienda.co"],            # quién puede leer las respuestas
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],   # por defecto, solo GET
-    allow_headers=["Authorization", "Content-Type"],    # las que la página puede enviar
+    allow_origins=["https://app.tienda.co"],                   # quién puede leer las respuestas
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],   # por defecto, solo GET
+    allow_headers=["Authorization", "Content-Type"],           # las que la página puede enviar
 )
 # GET /v1/productos   Origin: https://app.tienda.co
 # Access-Control-Allow-Origin: https://app.tienda.co
@@ -134,7 +134,7 @@ async def medir_tiempo(request: Request, call_next):
 app.add_middleware(                     # se añade después: queda por fuera de medir_tiempo
     CORSMiddleware,
     allow_origins=settings.cors_origins,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],                       # los de la tienda
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],                # los de la tienda
     allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],   # las del frontend
 )
 ```
@@ -159,7 +159,7 @@ Con esta combinación, la respuesta devuelve como permitido el origen que llegue
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,   # el frontend de la tienda y el de desarrollo
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
 )
 ```
