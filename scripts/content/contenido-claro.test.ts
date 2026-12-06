@@ -154,14 +154,14 @@ describe('1.4 paridad de código entre idiomas', () => {
   })
 
   it('Falta un bloque en un idioma: nombra el tema y la sección', () => {
-    const es = [block('a'), block('b'), block('c'), block('d')].join('\n\n')
-    const en = [block('a'), block('b'), block('c')].join('\n\n')
+    const es = ['### Paso 1. Uno', block('a'), block('b'), '### Paso 2. Dos', block('c'), block('d')].join('\n\n')
+    const en = ['### Step 1. One', block('a'), block('b'), '### Step 2. Two', block('c')].join('\n\n')
     expect(problemsOf(check(es, en))).toEqual(['tema "decoradores": la sección "code:example" tiene 4 bloques de código en "es" y 3 en "en"'])
   })
 
   it('Lenguaje distinto: el segundo bloque es Python en español y texto en inglés; nombra el tema y la sección', () => {
-    const es = [block('a'), block('b'), block('c')].join('\n\n')
-    const en = [block('a'), block('b', 'text'), block('c')].join('\n\n')
+    const es = ['### Paso 1. Uno', block('a'), block('b'), '### Paso 2. Dos', block('c')].join('\n\n')
+    const en = ['### Step 1. One', block('a'), block('b', 'text'), '### Step 2. Two', block('c')].join('\n\n')
     expect(problemsOf(check(es, en))).toEqual(['tema "decoradores": en la sección "code:example", el bloque 2 es python en "es" y text en "en"'])
   })
 
@@ -463,5 +463,45 @@ describe('2.2 entradas de proyecto: salida, buscador y grafo', () => {
       expect({ id: t.id, kind: t.kind, conFreq: t.freq !== undefined }).toEqual({ id: t.id, ...esperado })
     }
     expect(out.graph.nodes.filter((n) => n.kind !== undefined).every((n) => n.kind === 'project' && PROJECTS.has(n.id))).toBe(true)
+  })
+})
+
+describe('14.2 mínimo de pasos en el ejemplo principal', () => {
+  const read = (example: string) => () => readContent(makeContent([topic('decoradores', { sections: { ...BASE_SECTIONS, 'code:example': example } })]))
+  const code = '```python\nx = 1\nprint(x)\n```'
+
+  it('Ejemplo principal sin pasos: un único bloque sin títulos de paso hace fallar la compilación y el mensaje nombra el tema', () => {
+    expect(problemsOf(read(code))).toEqual([
+      'rest/decoradores/es.md: la sección "code:example" tiene 0 títulos de paso y necesita al menos 2',
+      'rest/decoradores/en.md: la sección "code:example" tiene 0 títulos de paso y necesita al menos 2',
+    ])
+  })
+
+  it('un solo paso tampoco basta', () => {
+    expect(problemsOf(read(`### Paso 1. Uno\n\n${code}`))).toEqual([
+      'rest/decoradores/es.md: la sección "code:example" tiene 1 título de paso y necesita al menos 2',
+      'rest/decoradores/en.md: la sección "code:example" tiene 1 título de paso y necesita al menos 2',
+    ])
+  })
+
+  it('con dos pasos compila', () => {
+    expect(read(`### Paso 1. Uno\n\n${code}\n\n### Paso 2. Dos\n\n${code}`)).not.toThrow()
+  })
+
+  it('la conversación por la red y el lado del servidor no tienen mínimo', () => {
+    const sections = { ...BASE_SECTIONS, 'code:wire': '```http\nGET / HTTP/1.1\n```', 'code:server': '```python\nx = 1\n```' }
+    expect(() => readContent(makeContent([topic('a', { sections })]))).not.toThrow()
+  })
+
+  it('Todos los temas con ejemplo principal lo cumplen: el contenido completo compila y cada ejemplo principal tiene dos pasos o más', async () => {
+    const out = await buildContent(new URL('../../content', import.meta.url).pathname)
+    for (const lang of ['es', 'en'] as const) {
+      const examples = out.topics[lang].filter((t) => t.sections['code:example'] !== undefined)
+      expect(examples.length).toBeGreaterThan(0)
+      for (const t of examples) {
+        const steps = pieces(t.sections['code:example']!).filter((p) => p.startsWith('h4:')).length
+        expect(steps, `${lang}/${t.id}`).toBeGreaterThanOrEqual(2)
+      }
+    }
   })
 })

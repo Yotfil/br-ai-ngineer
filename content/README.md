@@ -2,6 +2,8 @@
 
 Todo lo que se estudia en la app vive en esta carpeta. Al compilar (`npm run content`, que también se ejecuta solo antes de `npm run dev` y `npm run build`), el contenido se valida y se genera en `src/generated/` el grafo del cerebro, el índice del buscador y un archivo por tema e idioma. **Añadir un tema no exige tocar código**: aparece solo en el cerebro, en el buscador y en el sidebar.
 
+Este documento explica el formato: qué archivos hay y qué comprueba la compilación. **Cómo se escribe** un tema (nivel de las explicaciones, pasos, código comentado, proyecto de ejemplo, ejercicios) lo fija la guía de redacción, [`openspec/guia-de-contenido.md`](../openspec/guia-de-contenido.md), que es la norma para todo el contenido. `content/` es la única fuente: se edita a mano.
+
 ## Estructura
 
 ```
@@ -70,6 +72,8 @@ group: fastapi              # solo en pistas con grupos, y entonces obligatorio
 ```
 
 **Concepto único:** cada concepto tiene un solo tema hogar (aparece en `concepts` de un solo tema). Si otro tema lo necesita, lo enlaza en `related` o con `[[id]]` en el texto; no lo vuelve a declarar.
+
+Una carpeta de tema puede ser también una **entrada de proyecto** (`kind: project`): ver [Entradas de proyecto](#entradas-de-proyecto).
 
 ## `es.md` y `en.md`
 
@@ -146,7 +150,7 @@ Tres tipos de grupo, cada uno con su `prompt` (enunciado del grupo). En los tres
 | `definition` | sí | Entender | definición (sin rótulo, párrafo inicial) |
 | `analogy` | sí | Entender | analogía |
 | `problem` | sí | Entender | qué problema resuelve |
-| `code:example` | no | En código | ejemplo principal: uno o más bloques de código consecutivos, sin texto entre ellos |
+| `code:example` | no | En código | ejemplo principal ("Paso a paso"): al menos dos [pasos con título](#pasos-con-título), con bloques de código y texto entre ellos |
 | `code:wire` | no | En código | la petición tal como viaja por la red |
 | `code:server` | no | En código | el ejemplo del lado del servidor (FastAPI) |
 | `bad` y `good` | no, pero van juntas | En código | ejemplo riesgoso y ejemplo correcto; cada uno puede llevar, debajo del código, un párrafo con una nota que lo explica |
@@ -158,7 +162,7 @@ Tres tipos de grupo, cada uno con su `prompt` (enunciado del grupo). En los tres
 - Los bloques de código van entre vallas de tres comillas invertidas. Lenguaje de resaltado:
   - Si la valla declara un lenguaje (` ```python `), ese lenguaje manda, en cualquier sección. Admitidos: `python` (`py`), `http`, `json`, `bash` (`sh`), `typescript` (`ts`) y `text` (`txt`), que se muestra con la tipografía y el fondo de código pero sin colores. Cualquier otro lenguaje en la valla es un error de compilación que nombra el archivo y el lenguaje.
   - Si no lo declara: en `code:server`, Python; en `code:wire`, `bad` y `good`, Python si el bloque contiene `def `, `@app.` o `import `, y HTTP en otro caso; en el resto, HTTP.
-  - En `code:example` cada valla debe declarar su lenguaje; si no, la compilación falla.
+  - En `code:example` (y en `walkthrough` de una entrada de proyecto) cada valla debe declarar su lenguaje; si no, la compilación falla.
 - La nota de `bad` o `good` es Markdown normal tras el bloque de código:
 
   ````markdown
@@ -173,9 +177,66 @@ Tres tipos de grupo, cada uno con su `prompt` (enunciado del grupo). En los tres
 - Los rótulos visibles ("Analogía", "Así viaja por la red"…) salen de `src/locales/*.json`, no del contenido.
 - La pestaña Practicar solo aparece si el tema tiene ejercicios o una demo.
 
+### Pasos con título
+
+En `code:example`, `code:wire` y `code:server` (y en las dos secciones de una entrada de proyecto), un encabezado de nivel 3 es el título de un paso. Debajo puede llevar texto, uno o más bloques de código y más texto. El lector lo muestra como un subtítulo encima de su contenido.
+
+````markdown
+## code:example
+
+### Paso 1. Una función se puede pasar a otra función
+
+Texto opcional antes del bloque.
+
+```python
+def saludar():
+    print("hola")
+```
+
+Texto opcional después del bloque.
+
+### Paso 2. Un decorador hecho a mano
+````
+
+- El título se escribe completo, con su número: `Paso 1.` y `Step 1.`; en la conversación por la red de un tema de HTTP y REST, `Momento 1.` y `Moment 1.`; en una entrada de proyecto, `Parte 1.` y `Part 1.`. La compilación no numera ni comprueba la numeración.
+- El paso de proyecto lleva "En el proyecto:" tras el número (`### Paso 5. En el proyecto: …`; en inglés, "In the project:"). Un paso avanzado va al final y empieza por `Avanzado.` (`Advanced.`) en lugar del número.
+- `code:example` necesita **al menos dos pasos**; si tiene menos, la compilación falla y nombra el archivo. `code:wire` y `code:server` no tienen mínimo.
+- Un `###` dentro de un bloque de código no es un título de paso. En cualquier otra sección, un `###` es un error de compilación que nombra el archivo y la sección.
+
 ### Paridad entre idiomas
 
-`es.md` y `en.md` deben tener las mismas secciones, los mismos conceptos y los mismos ejercicios (mismo número de grupos e ítems, y las mismas respuestas; en `classify`, el mismo número de categorías y, en cada caso, la categoría correcta en la misma posición). Si un idioma tiene `short`, el otro también. El código de los ejemplos es idéntico en ambos idiomas.
+`es.md` y `en.md` deben tener las mismas secciones, los mismos conceptos y los mismos ejercicios (mismo número de grupos e ítems, y las mismas respuestas; en `classify`, el mismo número de categorías y, en cada caso, la categoría correcta en la misma posición). Si un idioma tiene `short`, el otro también.
+
+**Paridad de código.** En cada sección, los dos idiomas tienen el mismo número de bloques de código, en el mismo orden y con el mismo lenguaje resuelto, y el mismo número de títulos de paso; si no, la compilación falla y nombra el tema y la sección. No se comprueba que el código sea idéntico: por convención, entre idiomas solo cambian los comentarios y los textos que el código imprime o devuelve al usuario, que van traducidos; los nombres de variables, funciones, clases y rutas son los mismos.
+
+## Entradas de proyecto
+
+Una entrada de proyecto muestra, parte por parte, una funcionalidad completa del proyecto de ejemplo (la tienda) y enlaza el tema donde se estudia cada parte. Es una carpeta más de la pista, con su `meta.yaml`, `es.md` y `en.md`, y `kind: project`:
+
+```yaml
+id: proyecto-crear-pedido
+track: python
+order: 23
+group: fastapi
+kind: project
+covers:                 # temas que reúne, de cualquier pista
+  - rutas-y-parametros
+  - modelos-y-response-model
+  - codigos-de-estado
+```
+
+- `covers` es obligatorio, con al menos dos temas distintos. Cada uno debe existir y no puede ser un concepto, otra entrada de proyecto ni la propia entrada.
+- No puede declarar `freq`, `concepts`, `related` ni `demo`. Su `es.md` y su `en.md` llevan `title`, `summary` y, si se quiere, `short`, pero no `concepts` ni `exercises`.
+- Su cuerpo tiene exactamente dos secciones, las dos obligatorias, y ninguna de las de un tema:
+
+| Clave | Rótulo | Contenido |
+|---|---|---|
+| `context` | Qué vamos a construir | Qué funcionalidad es, quién la usa y qué archivos se van a ver. Sin código. |
+| `walkthrough` | El código, parte por parte | Partes con título (`### Parte N. …`), cada una con un bloque de código que declara su lenguaje y empieza con un comentario con la ruta del archivo, y una nota que enlaza con `[[id]]` el tema donde se estudia. |
+
+- Cada tema de `covers` debe aparecer enlazado con `[[id]]` en `walkthrough`, en los dos idiomas; si falta alguno, la compilación falla y lo nombra.
+- La paridad de código entre idiomas se aplica igual.
+- En la app se abre en el mismo panel que un tema, sin pestañas: `context`, `walkthrough` y la lista "Temas que reúne este proyecto". En el sidebar aparece en la posición de su `order`, sin marca de frecuencia; en el cerebro es un nodo de su pista unido a cada tema de `covers`; el buscador lo indexa como un tema.
 
 ## Pasos para añadir un tema
 
