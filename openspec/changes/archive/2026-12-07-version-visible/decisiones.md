@@ -46,3 +46,14 @@ Bitácora de Opus 5.5 (`openspec/changes/pista-sql/decisiones.md` usa el mismo f
 
 - `npm run typecheck` en verde; `npm test`: 18 archivos, **353 pruebas** (339 + 14 nuevas); `npm run lint`: 0 errores y 14 avisos, ninguno en archivos de este cambio; `npm run build` en verde, con la línea real `v0.2.4 · feature/version-visible · 4481652 · 7 dic 2026` (todavía sin commit propio: `4481652` es `develop`).
 - Navegador (servidor de desarrollo, puerto 5174), **1280 px**: en español, con HTTP y REST desplegada la línea queda después de POO y se alcanza desplazando el sidebar; con la pista plegada baja al pie (13 px por encima del borde del `nav`). Contraído, no está; al expandir, vuelve. En inglés, `Dec 7, 2026`. **390 px**: en español y en inglés, la hoja de HTTP y REST termina en la línea, debajo del último tema ("Seguridad básica de una API") y sin taparlo. Sin errores en la consola. Las animaciones no se detuvieron; la app quedó en `/en`, como estaba.
+
+### 1.7 Vista previa
+
+- Commit `220d50f` ("feat: línea de versión en la app (v0.2.4)") y push de `feature/version-visible`, pedidos por el usuario. Workers Builds: `completed`, `success` (comprobación "Workers Builds: br-ai-ngineer" del commit en GitHub).
+- `https://feature-version-visible-br-ai-ngineer.jefryeguevarav.workers.dev/es`: la línea dice `v0.2.4 · feature/version-visible · 220d50f · 7 dic 2026`. **Las dos variables llegan a la vista previa**; escenario "Vista previa" de specs/deployment cumplido. Producción (`https://br-ai-ngineer.jefryeguevarav.workers.dev/es`) sigue sin línea de versión, como corresponde hasta el merge en `main`.
+
+### 1.8 Archivado
+
+- `openspec validate --specs --strict`: 6 de 6 válidas, antes y después. `openspec archive version-visible --yes`: un requisito añadido en `openspec/specs/app-shell/spec.md` ("Versión visible") y otro en `openspec/specs/deployment/spec.md` ("Versión identificable en lo publicado"); cambio movido a `openspec/changes/archive/2026-12-07-version-visible/`.
+- Se archivó con tres tareas sin marcar (esta, el tag y traer `develop` a `feature/pista-sql`), porque por diseño van después del archivado. El archivado avisa y sigue con `--yes`. Se marcan en la copia archivada cuando estén hechas; las dos últimas, ya en `feature/pista-sql`, después de traer `develop`.
+- Tras archivar: `npm run typecheck` y `npm run build` en verde; `npm test`, 353 pruebas.
