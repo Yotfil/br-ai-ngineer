@@ -15,7 +15,7 @@ Pedida por el usuario el 2026-11-13. Vale para toda tarea que escriba o traduzca
 
 ## Cuándo sigue Opus y cuándo se detiene
 
-`design.md`, decisión 2. Si la ejecución o la fuente contradicen un detalle de una ficha, Opus escribe la versión fiel, la anota en `decisiones.md` con la marca `[por ratificar]` y sigue. Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambiar la tienda publicada o un tema de otra pista más allá de la decisión 13; (b) quitar materia de entrevista de la ficha; (c) cambiar el formato de la app más allá de las decisiones 8 a 10.
+`design.md`, decisión 2. Si la ejecución o la fuente contradicen un detalle de una ficha, Opus escribe la versión fiel, la anota en `decisiones.md` con la marca `[por ratificar]` y sigue. Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambiar la tienda publicada o un tema de otra pista más allá de la decisión 13; (b) quitar materia de entrevista de la ficha; (c) cambiar el formato de la app más allá de las decisiones 8 a 10 y 17.
 
 ## Qué significa cada tarea de contenido
 
@@ -38,7 +38,19 @@ Pedida por el usuario el 2026-11-13. Vale para toda tarea que escriba o traduzca
 - [x] 1.9 [opus] Escribir y traducir `claves-y-constraints`; fija el patrón de un tema de diseño, el del ejemplo fuera de la tienda y el del paso de proyecto
 - [x] 1.10 [opus] Actualizar `content/README.md` con el lenguaje `sql`, `lang` en los ejercicios, la sección `engines`, la convención del resultado bajo la consulta y el comando del script de verificación; verificar siguiéndolo para crear un tema de prueba con todo ello, y borrarlo después
 - [x] 1.11 [opus] Verificación del grupo
-- [ ] 1.12 [opus] Parada del piloto (`design.md`, decisión 3): pedir al usuario que publique la rama y lea los dos temas en la vista previa; leerle el guion de siete preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si todas son favorables, la sesión 2 puede empezar; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
+- [x] 1.12 [opus] Parada del piloto (`design.md`, decisión 3): pedir al usuario que publique la rama y lea los dos temas en la vista previa; leerle el guion de siete preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si todas son favorables, la sesión 2 puede empezar; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
+
+## 1B. Correcciones del piloto
+
+Sesión propia de Opus, después del cambio `version-visible` y antes del grupo 2 (`design.md`, decisiones 16 a 18). No lleva pull request propio: va con la tanda del grupo 1.
+
+- [ ] 1.13 [opus] Admitir la marca ` {fuera}` al final de un título de paso (`design.md`, decisión 17): quitarla del título compilado, señalar el paso, exigir paridad entre idiomas y rechazar cualquier otra palabra entre llaves; verificar con pruebas los seis escenarios de "Paso marcado como ejemplo fuera de la tienda" de specs/content-model, y comparando la salida generada de la pista Python y FastAPI antes y después
+- [ ] 1.14 [opus] Mostrar la etiqueta "Fuera de la tienda" / "Not the store" (rótulos en `src/locales/`) y el borde lateral del paso marcado, con un color que el tema visual ya tenga; verificar con pruebas los cinco escenarios de "Etiqueta del ejemplo fuera de la tienda" de specs/app-shell
+- [ ] 1.15 [opus] Marcar los pasos 4 y 5 de `claves-y-constraints` y los once momentos de HTTP y REST de la tabla de la decisión 17, en los dos idiomas, sin cambiar ninguna otra palabra; verificar con `git diff` que en `content/rest/` solo cambian esas 22 líneas de título, y anotar en `decisiones.md` qué pasa con el bloque de servidor de `rate-limiting` y el de `rest-vs-alternativas` (decisión 17, "Lo que no es un paso no se marca")
+- [ ] 1.16 [opus] Corregir el paso 4 de `select-y-orden-de-ejecucion` en los dos idiomas, según su ficha ("Paso 4, corregido tras el piloto"); verificar con `verificar.ts` que las ocho consultas siguen coincidiendo, que el segundo ejercicio sigue preguntando solo lo que el tema explica, y actualizar la tabla de enlaces pendientes de `decisiones.md`
+- [ ] 1.17 [opus] Actualizar `content/README.md` con la marca ` {fuera}`; verificar que lo que dice coincide con lo que hace la compilación
+- [ ] 1.18 [opus] Verificación del grupo, sobre los dos temas del piloto y los siete temas de HTTP y REST tocados; abrir en el navegador, a 1280 px y a 390 px, `claves-y-constraints` y `rest-vs-alternativas`, en español y en inglés
+- [ ] 1.19 [opus] Segunda lectura del piloto (`design.md`, decisión 18): con la rama publicada, pedir al usuario que relea en la vista previa el paso 4 de `select-y-orden-de-ejecucion` y los pasos 4 y 5 de `claves-y-constraints`, y hacerle dos preguntas: "¿Se entiende ahora el paso 4 sin echar en falta un ejemplo?" y "¿Se distingue a la vista el ejemplo que no es la tienda?"; registrar sus respuestas literales en `decisiones.md`. Si las dos son favorables, el grupo 2 puede empezar; si alguna no lo es, dejarlo en el relevo como pregunta para Fable 5.2
 
 ## 2. Consultas
 
@@ -72,5 +84,5 @@ Pedida por el usuario el 2026-11-13. Vale para toda tarea que escriba o traduzca
 - [ ] 4.4 [opus] Enlazar desde las pistas publicadas (`design.md`, decisión 13): en `orm-y-sesiones`, la transacción, la inyección SQL y el problema N+1, con sus tres `related`; en `seguridad-api`, la inyección SQL, con su `related`; en los dos idiomas y sin cambiar ninguna otra palabra; añadir los enlaces pendientes de las sesiones anteriores y comprobar que la lista de `decisiones.md` quedó vacía; adaptar las pruebas que cuenten enlaces o relacionados de esos temas; verificar los escenarios "Hogar del problema N+1", "Hogar de la inyección SQL" y "Concepto compartido con Python" de specs/content-model y "Enlace entre Python y SQL" de specs/concept-graph
 - [ ] 4.5 [opus] Comprobar la pista entera contra specs/content-model: los escenarios "Cobertura de la pista", "Comparaciones repartidas", "Temas partidos", "Entradas de proyecto de la pista", "Tablas del proyecto de ejemplo", "La pista deja de estar pendiente" y "Sin menciones a frameworks de frontend"; añadir una prueba de la pista, como la de la pista Python, que fije el número de piezas, los grupos y el hogar de los conceptos
 - [ ] 4.6 [opus] Recorrer en el navegador, en español e inglés: desplegar la pista SQL con sus cuatro subtítulos, abrir un tema de cada grupo y las dos entradas de proyecto, responder un ejercicio con código SQL, saltar a `orm-y-sesiones` desde el panel de relacionados de `n-mas-1-y-orm` y volver; repetir a 390 px; comprobar en el cerebro los escenarios "La pista SQL ya tiene contenido" y "Enlace entre Python y SQL" de specs/concept-graph; reanudar las animaciones al terminar
-- [ ] 4.7 [opus] Actualizar `README.md` y `content/README.md` con la pista SQL; verificar que lo que dicen coincide con lo que hay
+- [ ] 4.7 [opus] Actualizar `README.md` y `content/README.md` con la pista SQL; verificar que lo que dicen coincide con lo que hay; y subir `version` en `package.json` a `0.3.0` (`design.md`, decisión 15)
 - [ ] 4.8 [opus] Verificación del grupo, sobre la pista entera en los dos idiomas; dejar en el relevo, para Fable 5.2, la lista completa de entradas `[por ratificar]` que el usuario aún no haya ratificado

@@ -12,7 +12,7 @@
 
 - Documentos vinculantes: este `design.md`, `content-map.md` de este cambio, `openspec/proyecto-tienda.md` y `openspec/guia-de-contenido.md`.
 - La regla de no inventar información está al inicio de `tasks.md` y vale para toda tarea de contenido.
-- Lo que este cambio no menciona no se toca: ningún tema de las pistas publicadas cambia, salvo los enlaces de la decisión 13.
+- Lo que este cambio no menciona no se toca: ningún tema de las pistas publicadas cambia, salvo los enlaces de la decisión 13 y la marca de la decisión 17.
 
 ## Goals / Non-Goals
 
@@ -44,7 +44,7 @@ En `contenido-claro` Opus se detuvo varias veces porque un detalle fijado por Fa
 
 - Cuando PostgreSQL 17, al ejecutar, o la documentación oficial contradicen un detalle de `content-map.md` o de la sección de SQL de `proyecto-tienda.md`, **Opus escribe la versión fiel a lo ejecutado o a la fuente, la anota en `decisiones.md` con la marca `[por ratificar]` y sigue**. La entrada dice: tema, qué decía la ficha, qué salió, la fuente o el comando, y qué escribió.
 - Lo mismo vale para elegir entre dos formas equivalentes de una consulta, para un ejemplo aparte del mismo tipo que los de la tabla "Ejemplos fuera de la tienda", y para repartir un par de entrevista entre dos temas vecinos.
-- **Opus se detiene en esa tarea, y sigue con las demás, solo en tres casos**: (a) habría que cambiar la tienda publicada (una tabla, una columna, una ruta, una regla de negocio o un tema de otra pista más allá de la decisión 13); (b) habría que quitar materia de entrevista listada en la ficha del tema, porque no cabe o porque no se pudo confirmar; (c) habría que cambiar el formato de la app más allá de las decisiones 9 a 11.
+- **Opus se detiene en esa tarea, y sigue con las demás, solo en tres casos**: (a) habría que cambiar la tienda publicada (una tabla, una columna, una ruta, una regla de negocio o un tema de otra pista más allá de la decisión 13); (b) habría que quitar materia de entrevista listada en la ficha del tema, porque no cabe o porque no se pudo confirmar; (c) habría que cambiar el formato de la app más allá de las decisiones 8 a 10 y 17.
 - El usuario ratifica las entradas `[por ratificar]` una vez por pull request, en la sesión corta en la que Fable revisa `decisiones.md` de esa tanda. Una entrada que el usuario no acepte se corrige en la sesión siguiente de Opus.
 
 Esta decisión vale para este cambio. Si funciona, se lleva a las reglas del proyecto al cerrar la pista.
@@ -158,6 +158,62 @@ Si alguna prueba cuenta los enlaces o los relacionados de esos temas, se adapta.
 - Rama `feature/pista-sql`. Cambio largo, por tandas: un pull request con merge commit por sesión de Opus, cuando el usuario lo pida.
 - Tag `v0.3.0` al final, sobre el merge de `develop` en `main`.
 - Los commits de Fable sobre `openspec/` los hace Opus al empezar su sesión, con tipo `docs`, si el usuario lo pide.
+- El último commit del cambio sube `version` en `package.json` a `0.3.0` (regla del cambio `version-visible`).
+
+### 16. Resultado del piloto: una cláusula de un tema posterior no se nombra sin explicarla
+
+Decidido por el usuario el 2026-12-07, tras la parada del piloto ("Todo como recomiendas"). Su respuesta a la pregunta 1: "hay un tema que se menciona, pero no veo ejemplo entonces no me queda claro … HAVING no veo ejemplo". El párrafo que sigue al error del paso 4 de `select-y-orden-de-ejecucion` metía tres ideas de temas posteriores en cuatro frases: la CTE, el alias en `GROUP BY` y el alias en `HAVING`.
+
+**Regla, para toda la pista y para las siguientes** (está en la guía, regla 2 y punto 15 de la lista de comprobación): una cláusula, una sentencia o una idea que se enseña en un tema posterior solo se nombra si el paso la necesita, con una frase en palabras llanas que diga qué hace y con el enlace a su tema. Nunca se cuenta un detalle, una excepción o un caso límite suyo: eso va en su tema, con su ejemplo. Si el tema de destino es de una sesión posterior, el enlace se anota en la lista de enlaces pendientes de `decisiones.md`, como hasta ahora, y la frase tiene que bastar sola mientras tanto.
+
+**Qué cambia en `select-y-orden-de-ejecucion`** (detalle en su ficha de `content-map.md`):
+
+- La excepción del alias en `GROUP BY` y en `HAVING` sale del tema y pasa a `group-by-y-having`, con su ejemplo ejecutado. No se pierde materia.
+- La CTE queda en una sola frase con su enlace, sin ejemplo. El ejemplo va en `ctes-y-union` y continúa este mismo caso.
+- `GROUP BY` y `HAVING` siguen en el orden de ejecución, porque el orden completo es materia de entrevista; cada una lleva media frase que dice qué hace, y su enlace.
+- El segundo ejercicio no cambia: su distractor "En HAVING" se explica con el orden de ejecución (el alias nace en el `SELECT`, que va después de `HAVING`).
+
+`claves-y-constraints` nombra `BEGIN`, `ROLLBACK` y `UPDATE` con una frase cada uno: ya cumple la regla y no cambia por esta decisión.
+
+### 17. Resultado del piloto: marca visible del ejemplo fuera de la tienda
+
+Decidido por el usuario el 2026-12-07 ("Todo como recomiendas"). Su respuesta a la pregunta 3: "simplemente no es claro, debería resaltarse con un color o algo adicional cuando es el ejercicio de la tienda". El título "Si la tienda lo hiciera: …" y la frase que lo acompaña no bastan.
+
+- **Se marca la excepción, no la tienda.** En SQL casi todos los pasos consultan la tienda; marcarlos todos no distinguiría nada. Lo que lleva marca es el paso o el momento de la convención 9 de `proyecto-tienda.md`.
+- **Marca explícita en el archivo.** El título del paso termina en ` {fuera}`, igual en los dos idiomas: `### Paso 4. Si la tienda lo hiciera: \`CHECK\` {fuera}`. La compilación quita la marca del título y deja el paso señalado. No se deduce del texto del título, que varía ("En otra API: …", "Si la tienda limitara el login: …", "Así sería el nivel 3: …", "Nivel 0, en otra API: …").
+- **Qué ve quien estudia.** Junto al título del paso, la etiqueta "Fuera de la tienda" ("Not the store" en inglés), y el paso entero (título, texto y bloques, hasta el paso siguiente) con un borde lateral de un color distinto del resto. El color sale de los que el tema visual ya tiene; no se añade uno al tema `cerebro` ni cambia ningún otro paso. Se lee igual a 1280 y a 390 px.
+- **El título y la frase no cambian.** La convención 9 sigue pidiendo que el título diga que no es la tienda y que la frase diga qué hace la tienda en su lugar. La marca se suma.
+- **Paridad.** Los dos idiomas marcan los mismos pasos; si no, la compilación falla.
+- **Dónde se aplica.** En los dos pasos de `claves-y-constraints` (4 y 5), en todo ejemplo aparte de los temas de SQL que faltan, y en los once momentos ya publicados de HTTP y REST que son un ejemplo aparte, en los dos idiomas:
+
+| Tema | Momentos |
+|---|---|
+| `http-sin-estado` | 4 |
+| `autenticacion-autorizacion` | 4 |
+| `seguridad-api` | 4 |
+| `diseno-api-rest` | 4 |
+| `rest-richardson` | 1 y 3 |
+| `rate-limiting` | 2 y 3 |
+| `rest-vs-alternativas` | 2, 3 y 4 |
+
+  En esos temas solo se añade la marca al título: no cambia ninguna otra palabra.
+- **Lo que no es un paso no se marca.** El bloque de servidor de `rate-limiting` y el de `rest-vs-alternativas` son ejemplos aparte dentro de una sección. Si esa sección tiene un título de paso, se marca; si no lo tiene, queda como está y Opus lo anota en `decisiones.md` para que Fable lo revise con el usuario. No se añade un título de paso a una sección publicada para poder marcarla.
+- **La pista Python y FastAPI no tiene ninguno** (comprobado en los títulos de paso el 2026-12-07).
+
+Es el caso (c) de la decisión 2: un cambio de formato que no estaba en las decisiones 8 a 10. Sus requisitos están en `specs/content-model` ("Paso marcado como ejemplo fuera de la tienda") y `specs/app-shell` ("Etiqueta del ejemplo fuera de la tienda").
+
+### 18. Entradas ratificadas y orden del trabajo que sigue
+
+**Ratificadas por el usuario el 2026-12-07** (las cuatro `[por ratificar]` del grupo 1):
+
+1. Los números van sin color propio en el resaltado de SQL, como en los demás lenguajes.
+2. El alias en `GROUP BY` funciona en PostgreSQL: el distractor del segundo ejercicio es "En HAVING". La frase del paso 4 se mueve según la decisión 16.
+3. `bad` y `good` de `claves-y-constraints` no muestran el código que traduce el `IntegrityError` a un 409: queda en una frase. La ficha del tema ya lo dice así.
+4. La tienda solo valida la cantidad en un modelo de entrada (`LineaCrear`). Corregida la tabla "Ejemplos fuera de la tienda" de `proyecto-tienda.md`; el error era de Fable.
+
+De las decisiones sin marca del grupo 1, Fable no encontró ninguna que debiera haberse escalado.
+
+**Orden.** Una sola sesión de Opus con dos partes: primero el cambio `version-visible` (su propia rama, hasta verlo en producción) y después las correcciones del piloto en `feature/pista-sql` (grupo "1B" de `tasks.md`). Al terminar, el usuario relee en la vista previa solo el paso 4 de `select-y-orden-de-ejecucion` y la marca nueva. Si responde que sí a las dos cosas, el grupo 2 empieza sin pasar por Fable; si no, vuelve a Fable. Con ese sí, Fable añade los dos temas a la tabla de temas modelo de la guía al revisar la bitácora de la tanda siguiente (decisión 11); mientras tanto ya son la referencia de la pista (decisión 10).
 
 ## Risks / Trade-offs
 

@@ -60,6 +60,33 @@ Un tema SHALL poder ofrecer, de forma opcional, una sección con las diferencias
 - **WHEN** se compila el contenido y un tema tiene la sección de otros motores en español pero no en inglés
 - **THEN** la compilación falla y el mensaje nombra el tema y la sección
 
+### Requirement: Paso marcado como ejemplo fuera de la tienda
+Un título de paso SHALL poder terminar con la marca ` {fuera}`, que declara que ese paso es un ejemplo fuera del proyecto de ejemplo. La compilación SHALL quitar la marca del título que se muestra y conservar el paso señalado. Las versiones en español y en inglés de una sección SHALL marcar los mismos pasos. Un título de paso que termine con otra palabra entre llaves SHALL rechazarse. La salida compilada de un tema sin pasos marcados no SHALL cambiar.
+
+#### Scenario: Paso marcado
+- **WHEN** se compila el tema "Claves primarias, foráneas y constraints", cuyo cuarto paso tiene el título "Paso 4. Si la tienda lo hiciera: `CHECK`" seguido de la marca
+- **THEN** el título compilado es "Paso 4. Si la tienda lo hiciera: `CHECK`", sin la marca, y ese paso queda señalado como ejemplo fuera de la tienda
+
+#### Scenario: Paso sin marca
+- **WHEN** se compila ese mismo tema
+- **THEN** sus pasos 1, 2, 3 y 6 no quedan señalados
+
+#### Scenario: Marca distinta entre idiomas
+- **WHEN** se compila el contenido y un paso lleva la marca en español y no la lleva en inglés
+- **THEN** la compilación falla y el mensaje nombra el tema y la sección
+
+#### Scenario: Marca desconocida
+- **WHEN** se compila el contenido y un título de paso termina en ` {aparte}`
+- **THEN** la compilación falla y el mensaje nombra el archivo
+
+#### Scenario: Temas sin marca
+- **WHEN** se compila la pista Python y FastAPI, que no tiene ningún paso marcado
+- **THEN** su salida compilada es idéntica a la de antes de este cambio
+
+#### Scenario: Momentos publicados de HTTP y REST
+- **WHEN** se compila la pista HTTP y REST
+- **THEN** quedan señalados once momentos: el 4 de "http-sin-estado", el 4 de "autenticacion-autorizacion", el 4 de "seguridad-api", el 4 de "diseno-api-rest", el 1 y el 3 de "rest-richardson", el 2 y el 3 de "rate-limiting" y el 2, el 3 y el 4 de "rest-vs-alternativas", en los dos idiomas, y ningún otro
+
 ## MODIFIED Requirements
 
 ### Requirement: Lenguaje declarado por bloque de código

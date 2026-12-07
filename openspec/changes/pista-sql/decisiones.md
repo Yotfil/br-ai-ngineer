@@ -111,6 +111,29 @@ Leídas con dos subagentes `web-fetch`, con citas literales cortas; lo que el re
 - **Visto de paso, de antes de este cambio:** en el teléfono, al cambiar de pestaña con un clic hecho desde un script, la raya de la pestaña activa se queda bajo "Entender" aunque `aria-selected` es correcto; pasa igual en `cors`. No se tocó.
 - **Entradas `[por ratificar]` de la sesión:** (1) los números sin color propio en el resaltado (1.2); (2) el alias en `GROUP BY` y el distractor "En HAVING" del segundo ejercicio de `select-y-orden-de-ejecucion` (1.8); (3) `bad` y `good` de `claves-y-constraints` sin el código que traduce el error a 409 (1.9); (4) lo que la tienda valida en sus modelos de entrada (1.9). Para que Fable lo revise, sin marca: la salida parcial del registro de SQLAlchemy en el paso de proyecto de `select-y-orden-de-ejecucion` (1.8).
 
+### 1.12 Parada del piloto (2026-12-07)
+
+- Rama publicada para leerla en el teléfono: el usuario pidió el commit y el push (`506ffa9`, `feature/pista-sql` sube por primera vez a GitHub). Compilación de Workers Builds en verde; vista previa en `https://feature-pista-sql-br-ai-ngineer.jefryeguevarav.workers.dev`. Las direcciones de los temas responden 200 a una petición de navegador (`Sec-Fetch-Mode: navigate`) y 404 a un `curl` sin esa cabecera, a diferencia de producción, que responde 200 a los dos; para el usuario no cambia nada.
+- **Pregunta 1, "¿Entendiste cada consulta leyendo de arriba abajo, sin ejecutar nada?": no del todo.** Con sus palabras, sobre el párrafo que sigue al error del paso 4 de `select-y-orden-de-ejecucion`: "hay un tema que se menciona, pero no veo ejemplo entonces no me queda claro … HAVING no veo ejemplo y [no] entiendo entonces lo último que se dice". Ese párrafo nombra tres cosas sin ejemplo: la CTE como salida al alias (materia de la ficha, con un enlace que queda pendiente hasta la sesión 2), la excepción de `GROUP BY` y `HAVING` (añadida por Opus, entrada `[por ratificar]` de 1.8) y, en el párrafo anterior, `GROUP BY` y `HAVING` dentro del orden de ejecución. Opus le explicó la duda en la conversación con salida real (la agrupación por `subtotal` da 5 filas; con `HAVING subtotal > 50000`, el error; una CTE `lineas` que deja filtrar por `subtotal` y da las mismas 4 filas del paso). Pregunta para Fable en el relevo.
+- **Pregunta 2, "¿La tabla de resultado debajo de cada consulta se lee bien, también en el teléfono?": sí.** Con sus palabras: "Sí, se lee bien".
+- **Pregunta 3, "¿Quedó claro qué filas son de la tienda y cuál es el ejemplo aparte?": no.** Con sus palabras: "simplemente no es claro, debería resaltarse con un color o algo adicional cuando es el ejercicio de la tienda". Hoy la única marca es el título del paso ("Si la tienda lo hiciera: …", convención 9 de `proyecto-tienda.md`) y la frase que lo acompaña. Pide una marca visual que distinga lo que es de la tienda: es un cambio de formato de la app (caso c de la decisión 2), que no está en las decisiones 8 a 10. Pregunta para Fable en el relevo.
+- **Pregunta 4, "¿El paso «En el proyecto» te ayudó a ver dónde aparece eso en la tienda?": sí.** Con sus palabras: "Sí, me ayudó".
+- **Pregunta 5, "¿La sección «En otros motores» te sirve tal como está, o sobra o falta algo?": sí.** Con sus palabras: "Me sirve así".
+- **Pregunta 6, "¿Algún ejercicio preguntó algo que el tema no explicó?": no, ninguno** (favorable). Con sus palabras: "No, ninguno".
+- **Pregunta 7, "¿La longitud de cada tema es la adecuada?": sí.** Con sus palabras: "Sí, es adecuada".
+- **Resultado: cinco favorables y dos no (la 1 y la 3).** Como fija `design.md`, decisión 3, el grupo 2 no empieza: las dos van al relevo como preguntas para Fable 5.2. Recomendación de Opus, para que Fable la presente: (1) en el paso 4 de `select-y-orden-de-ejecucion`, quitar la frase de la excepción de `GROUP BY` y `HAVING` y llevarla a `group-by-y-having`, con su ejemplo; dejar la CTE en una frase con su enlace `[[cte]]` (regla 2 de la guía) o con un ejemplo de cuatro líneas, ya ejecutado; y, para los temas que faltan, no nombrar una cláusula de un tema posterior sin enlace y sin una frase que la explique; (2) una marca visual para los pasos que no son la tienda (por ejemplo, una etiqueta "Fuera de la tienda" en los pasos cuyo título empieza por "Si la tienda lo hiciera:", "En otra API:" o "En otra base de datos:", o una marca explícita en el archivo), que afectaría también a los temas publicados de HTTP y REST que usan la convención 9.
+
+## Revisión de Fable 5.2 del grupo 1 (2026-12-07)
+
+Con el usuario, en una sola ronda ("Todo como recomiendas"). El detalle está en `design.md`, decisiones 16 a 18.
+
+- **Ratificadas las cuatro entradas `[por ratificar]`:** los números sin color propio (1.2); el alias en `GROUP BY` y el distractor "En HAVING" (1.8); `bad` y `good` de `claves-y-constraints` sin el código que traduce el error (1.9); y lo que la tienda valida en sus modelos de entrada (1.9), con la tabla de `proyecto-tienda.md` ya corregida.
+- **Aceptada** la salida parcial del registro de SQLAlchemy en el paso de proyecto de `select-y-orden-de-ejecucion` (1.8).
+- **Ninguna de las decisiones sin marca debió escalarse.**
+- **Pregunta 1 del piloto:** la frase del alias en `GROUP BY` y `HAVING` sale del paso 4 y pasa a `group-by-y-having`, con ejemplo; la CTE queda en una frase con enlace y su ejemplo va en `ctes-y-union`; regla nueva en la guía (regla 2 y punto 15 de la lista).
+- **Pregunta 3 del piloto:** marca ` {fuera}` en el título, etiqueta "Fuera de la tienda" y borde de otro color; también en once momentos publicados de HTTP y REST.
+- **Lo que sigue:** grupo 1B de `tasks.md`, tras el cambio `version-visible`.
+
 ## Enlaces pendientes
 
 Enlaces `[[id]]` y `related` hacia piezas o conceptos de sesiones posteriores (`content-map.md`, sección 7). La tarea 4.4 comprueba que esta lista queda vacía.

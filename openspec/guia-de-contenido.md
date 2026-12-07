@@ -51,6 +51,11 @@ Los términos que el lector necesita reconocer en una entrevista (wrapper, closu
 
 Si el tema depende de un concepto que vive en otro tema, se enlaza con `[[id]]` y se resume en una frase, para que el lector pueda seguir sin salir.
 
+**Lo que se enseña en un tema posterior** (decidido por el usuario el 2026-12-07, tras el piloto de la pista SQL). Una cláusula, una sentencia o una idea que tiene su propio tema más adelante solo se nombra si el paso la necesita, con esa frase que dice qué hace y con su enlace. No se cuenta un detalle, una excepción ni un caso límite suyo: eso va en su tema, con su ejemplo.
+
+- Mal: "PostgreSQL acepta el alias también en `GROUP BY`, como excepción, pero no en `HAVING`", en un tema que no ha mostrado ni `GROUP BY` ni `HAVING`.
+- Bien: "Después junta en grupos las filas que comparten un valor (`GROUP BY`) y descarta los grupos que no cumplen una condición (`HAVING`): se ven en [[group-by-y-having]]".
+
 ### 3. Código corto, ejecutable y con su salida
 
 - Cada bloque se puede copiar y ejecutar tal cual, salvo que dependa de un servidor o una base de datos. En ese caso un comentario dice qué se da por hecho.
@@ -166,6 +171,7 @@ Un paso es un encabezado de nivel 3 dentro de `code:example`, `code:wire` o `cod
 - En la conversación por la red de un tema de HTTP y REST: `### Momento 1. …` y `### Moment 1. …`.
 - El paso avanzado va al final y su título empieza por `### Avanzado. …` (`### Advanced. …`). Es un paso más, siempre visible.
 - El paso de proyecto es el último paso numerado; su título empieza por "En el proyecto:" después del número (`### Paso 5. En el proyecto: registrar cada cálculo`; en inglés, "In the project:").
+- Un paso o un momento que es un ejemplo fuera de la tienda (convención 9 de `openspec/proyecto-tienda.md`) termina su título con la marca ` {fuera}`, la misma en los dos idiomas: `### Paso 4. Si la tienda lo hiciera: \`CHECK\` {fuera}`. La marca no se ve: la app muestra en su lugar la etiqueta "Fuera de la tienda" ("Not the store") y un borde de otro color en todo el paso. El título sigue diciendo con palabras que no es la tienda, y la frase que lo acompaña, qué hace la tienda en su lugar.
 
 En los modelos de abajo los títulos aparecen en negrita por comodidad de lectura; en el archivo del tema son encabezados `###`.
 
@@ -180,7 +186,8 @@ Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo
 - **El resultado va debajo de la consulta**, en un bloque de texto, pegado tal como lo devolvió PostgreSQL: la tabla, su número de filas o el mensaje de error. Sustituye al comentario con la salida de la regla 3. Como es salida real, queda en inglés en los dos idiomas, y el texto del paso dice qué significa.
 - **Los comentarios `--` de la consulta** siguen la regla 4 y sí se traducen.
 - **El proyecto está en todos los pasos:** las consultas usan las tablas de la tienda, con sus nombres reales y las filas de ejemplo de `openspec/proyecto-tienda.md`. El paso "En el proyecto:" existe solo cuando la tienda tiene código de Python para esa idea.
-- **Lo que la tienda no tiene** se muestra en un paso aparte cuyo título lo dice ("Si la tienda lo hiciera: …", "En otra base de datos: …").
+- **Lo que la tienda no tiene** se muestra en un paso aparte cuyo título lo dice ("Si la tienda lo hiciera: …", "En otra base de datos: …") y termina con la marca ` {fuera}` ([cómo se escriben los pasos](#cómo-se-escriben-los-pasos-en-el-archivo)).
+- **Una cláusula de un tema posterior** se nombra solo con una frase que diga qué hace y su enlace (regla 2).
 - **Cuatro columnas como máximo** en el resultado de una consulta de ejemplo, salvo que el tema necesite más, para que se lea en el teléfono.
 - **Sección `engines`, "En otros motores"**, opcional, en la pestaña En la entrevista: de 2 a 4 diferencias con MySQL, SQL Server u Oracle, de una o dos frases, confirmadas en la documentación de ese motor.
 - **No se usan** `code:wire` ni `code:server`.
@@ -660,6 +667,7 @@ Antes de dar un tema por terminado, quien lo redacta comprueba cada punto. Si al
 12. ¿Todo lo que afirma el tema está confirmado, ejecutándolo o en su fuente oficial, y nada se escribió de memoria o por suposición?
 13. ¿El último paso muestra el concepto dentro de la tienda, con la ruta del archivo y quién lo llama? (O, si no tiene lugar natural en la tienda, ¿está anotado el motivo?)
 14. ¿Cada ejercicio pregunta solo lo que el tema explica en prosa, y cada nombre que usan su enunciado y sus opciones está presentado antes en una frase del tema, no solo dentro de un bloque de código?
+15. ¿Cada cláusula o idea de un tema posterior que el tema nombra lleva una frase que dice qué hace y su enlace, y ningún detalle ni excepción suya? ¿Y cada ejemplo fuera de la tienda lleva la marca ` {fuera}` en su título?
 
 Quien redacta ejecuta cada bloque de Python ejecutable y pega la salida real, no la que supone, y anota las fuentes de lo que no pudo ejecutar.
 
@@ -681,6 +689,8 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Salida de los comandos (2026-11-17) | Los comandos que instalan o necesitan la red no muestran su salida; llevan un comentario que dice qué hacen. |
 | Parte que se ejecuta a mano (2026-11-17) | Una entrada de proyecto puede cerrar con una parte que no es un archivo de la tienda, si empieza diciendo dónde se ejecuta. |
 | Ejercicios | Solo preguntan lo que el tema explica en prosa, con nombres ya presentados. Si no, se amplía el tema o se reescribe el enunciado; la respuesta no cambia. |
+| Menciones a temas posteriores (2026-12-07) | Solo con una frase que diga qué hace y su enlace; sus detalles y excepciones van en su tema, con ejemplo. |
+| Marca del ejemplo fuera de la tienda (2026-12-07) | El título del paso termina en ` {fuera}`; la app muestra la etiqueta "Fuera de la tienda" y un borde de otro color. Vale para todas las pistas. |
 | Pista SQL (2026-12-07) | 16 temas y 2 entradas de proyecto; usa las tablas de la tienda sin cambiarla; resultado real bajo cada consulta; sección "En otros motores". Ver [Temas de SQL](#temas-de-sql). |
 
 ## Para quien retome esto
