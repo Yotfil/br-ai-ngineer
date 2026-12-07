@@ -120,3 +120,12 @@
   margin: 4px 10px;
   color: var(--muted);
 }
+/* Línea de versión (version-visible, decisión 1): al pie de la hoja, después del último tema. */
+.version {
+  margin: 14px 10px 2px;
+  font: 400 10px/1.5 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+  user-select: text;
+}

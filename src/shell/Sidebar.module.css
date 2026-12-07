@@ -8,10 +8,16 @@
   padding: 10px 8px;
   overflow: auto;
   scrollbar-width: none;
+  /* Columna para que la línea de versión quede al pie (version-visible, decisión 1). */
+  display: flex;
+  flex-direction: column;
   transition:
     width 0.3s var(--ease-std),
     transform 0.35s var(--ease-std),
     opacity 0.3s;
+}
+.side > * {
+  flex-shrink: 0;
 }
 .side h6 {
   margin: 6px 10px 8px;
@@ -142,6 +148,19 @@
 .sub.cur {
   color: #fff;
   background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+/*
+ * Línea de versión (version-visible, decisión 1): al pie cuando las listas caben; si no, después del último tema,
+ * sin tapar ninguno. Se puede seleccionar y copiar.
+ */
+.version {
+  margin: auto 10px 2px;
+  padding-top: 14px;
+  font: 400 10px/1.5 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+  user-select: text;
 }
 .collapsed h6,
 .collapsed .group,

@@ -4,6 +4,7 @@ import type { GraphNode, Locale, TrackInfo } from '../content/model.ts'
 import { centeredIndex, COPIES, ITEM, relocate, scaleFor, scrollFor, STEP, itemCenter, trackIndex } from './carousel.ts'
 import { sectionsOf } from './groups.ts'
 import styles from './BottomBar.module.css'
+import VersionLine from './VersionLine.tsx'
 
 interface Props {
   /** Fuera de teléfono la barra inferior no está disponible. */
@@ -162,6 +163,7 @@ export default function BottomBar({ inactive = false, locale, tracks, topicsOf, 
               </Fragment>
             ))
           )}
+          <VersionLine locale={locale} className={styles.version} />
         </div>
       )}
       <nav className={`${styles.bar} glass`} aria-label={t('side.tracks')}>

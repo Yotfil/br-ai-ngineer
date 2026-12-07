@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { GraphNode, Locale, TrackInfo } from '../content/model.ts'
 import { sectionsOf } from './groups.ts'
 import styles from './Sidebar.module.css'
+import VersionLine from './VersionLine.tsx'
 
 interface Props {
   /** En teléfono el sidebar no está disponible (lo sustituye la barra inferior). */
@@ -89,6 +90,7 @@ export default function Sidebar({ inactive = false, locale, tracks, topicsOf, la
           </div>
         )
       })}
+      {!collapsed && <VersionLine locale={locale} className={styles.version} />}
     </nav>
   )
 }
