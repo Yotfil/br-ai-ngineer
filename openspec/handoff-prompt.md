@@ -1,31 +1,43 @@
-Este prompt es para **Opus 5.5**. El cambio `contenido-claro` está **archivado** (2026-12-06, en `openspec/changes/archive/2026-12-06-contenido-claro/`), en la rama `feature/contenido-claro`, **sin commit**. Te toca integrarlo: commit, PR a `develop`, PR a `main` y tag `v0.2.3`, los pasos 5 a 7 del ciclo de `openspec/git-workflow.md`. Respóndeme en español.
+Este prompt es para **Fable 5.2**. Te toca **definir la pista SQL**, el punto 3 de `plan-de-cambios`, con el usuario. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` y `explicaciones-sin-numeros-de-tarea.md`, y `openspec/git-workflow.md`. Commits, push, PR, ramas y tags, solo si el usuario los pide en esta sesión, uno por uno. Los merges los hace el usuario en GitHub. Nunca push a `main` ni a `develop`.
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` (sobre todo "How to apply — cómo arranca Fable la definición de una pista" y la tabla de compromisos pendientes), `contenido-nivel-junior.md` y `explicaciones-sin-numeros-de-tarea.md`; y `openspec/guia-de-contenido.md` y `openspec/git-workflow.md`. Trabajas solo sobre `openspec/**` y la memoria; no ejecutas comandos de Git que modifiquen el repositorio. Propones con recomendación; no decides sola.
 
-**Antes de nada.** `git branch --show-current` debe dar `feature/contenido-claro`, con último commit `783fb81` (uno por delante de `origin`, sin push). `git status --short` debe mostrar, sin commit: modificados `content/rest/autenticacion-autorizacion/es.md` y `en.md`, `openspec/handoff-prompt.md` y las tres specs principales (`openspec/specs/app-shell/spec.md`, `concept-graph/spec.md` y `content-model/spec.md`); borrados los diez archivos de `openspec/changes/contenido-claro/`; y sin seguimiento `openspec/changes/archive/2026-12-06-contenido-claro/` y `openspec/aprendizaje-mcp-playwright.md`. Este último es del usuario: no se toca ni entra en ningún commit. Cualquier otra diferencia: detente y díselo al usuario.
+## Dónde estamos (2026-12-07)
 
-## Estado al archivar (2026-12-06)
+- `contenido-claro` está **cerrado**: archivado el 2026-12-06 en `openspec/changes/archive/2026-12-06-contenido-claro/`, fusionado en `develop` (PR #20, merge `4481652`) y en `main` (PR #21, merge `b62b587`), con el tag **`v0.2.3`** sobre `b62b587`, ya en GitHub. `develop` está contenido en `main`.
+- No hay ningún cambio de OpenSpec activo (`openspec list --json`).
+- Specs principales: 6 de 6 válidas con `openspec validate --specs --strict`.
 
-- Antes de archivar: `npm run typecheck` en verde; `npm test`, 339 pruebas en 16 archivos; `npm run build`, 54 temas, 169 nodos y 398 enlaces. Lint, la sesión anterior: 0 errores y 14 avisos.
-- `openspec archive contenido-claro --yes`: `app-shell` +3, `concept-graph` +1, `content-model` +4 y ~2 (los dos modificados conservan todos los escenarios de la delta). `openspec validate --specs --strict`: 6 de 6 válidas, sin texto de relleno. `openspec list --json`: ningún cambio activo.
-- Las dos decisiones no críticas de la última sesión del grupo 15 las aceptó el usuario al pedir el archivado (anotado al final de `decisiones.md`, ya en el archivo).
+**Antes de escribir nada**, comprueba la rama con `git branch --show-current`: debe ser `feature/pista-sql`. Opus la creó el 2026-12-07 desde `develop` (`4481652`), a petición del usuario, con un primer commit que anota `b62b587` en la tabla de versiones de `openspec/git-workflow.md` y trae este relevo; la rama está solo en local, sin push. Mira también `git status --short`: lo esperado es solo `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
 
-## Qué hacer, en orden (cada paso de Git, solo si el usuario lo pide)
+## Restos de la integración
 
-1. **Commit** de todo lo que hay sin commit, salvo `openspec/aprendizaje-mcp-playwright.md`: añadir con `git add -A` y quitar ese archivo, o nombrar las rutas. Conventional Commits en español. El usuario puede preferir dos commits (primero la frase del tema y el relevo; después el archivado y las specs): pregúntaselo.
-2. **Push** de `feature/contenido-claro` y **el último PR por tandas a `develop`, con merge commit** (no squash). Incluye `7ff957d`, `783fb81` y lo nuevo, que aún no tienen PR. Tras el merge, la rama `feature/contenido-claro` se puede borrar.
-3. **PR de `develop` a `main`, con merge commit.**
-4. **Tag `v0.2.3`** sobre ese merge commit en `main`, y push del tag.
-5. **El hash de `v0.2.3` en la tabla de versiones** de `openspec/git-workflow.md`. No se puede commitear en `develop` ni en `main`: con `v0.2.2` se anotó en un commit posterior de otra rama. Pregúntale al usuario dónde: en la rama de la pista SQL, cuando exista, o en una `chore/*`.
-6. **Relevo para Fable.** Lo siguiente del plan es que **Fable** defina la pista SQL (punto 3 de `plan-de-cambios`). La rama `feature/pista-sql` nace de `develop` actualizado; Fable no crea ramas, así que, si el usuario quiere, la creas tú antes de cerrar. El relevo para Fable debe llevar los dos puntos de "Para Fable" de abajo.
+- La rama `feature/contenido-claro` sigue en GitHub y en local; el usuario puede borrarla.
 
-## Para Fable, al definir la pista SQL
+## Lo primero que hay que decidir con el usuario
 
-- **La ficha de la tienda quedó en el archivo.** `proyecto-tienda.md` vive ahora en `openspec/changes/archive/2026-12-06-contenido-claro/`, y el plan dice que la pista SQL la usa y la amplía. Decidir con el usuario dónde vive desde ahora (por ejemplo, en `openspec/` fuera de un cambio) antes de ampliarla.
-- **`openspec/guia-de-contenido.md` apunta a la carpeta antigua** del cambio en tres sitios: la línea 9 (el cambio que la aplica), la 87 (dónde están las entidades, rutas y datos de la tienda) y la 674 ("el trabajo está en `openspec/changes/contenido-claro/tasks.md`"). Opus no las tocó: dependen de dónde quede la ficha.
-- Compromisos de la pista SQL: la tabla de `plan-de-cambios` (N+1 con `Pedido.lineas`; inyección SQL y transacciones, con los enlaces desde `orm-y-sesiones` y `seguridad-api`).
+1. **Dónde vive la ficha de la tienda.** `proyecto-tienda.md` quedó dentro del archivo (`openspec/changes/archive/2026-12-06-contenido-claro/proyecto-tienda.md`), y el plan dice que la pista SQL la usa y la amplía con sus tablas y consultas. Ampliar un archivo archivado no tiene sentido. Propón con recomendación dónde vive desde ahora: por ejemplo, en `openspec/` fuera de un cambio, o una copia dentro de `pista-sql` que el archivado devuelva.
+2. **Tres enlaces rotos en `openspec/guia-de-contenido.md`**, que apuntan a `openspec/changes/contenido-claro/`: la línea 9 (el cambio que aplica la guía), la 87 (dónde están las entidades, rutas y datos de la tienda) y la 674 ("el trabajo está en `openspec/changes/contenido-claro/tasks.md`"). Se arreglan según lo que se decida en el punto 1.
+
+## Lo que la pista SQL debe llevar (de `plan-de-cambios`)
+
+- Se **redacta directamente** con la guía de contenido, usando la guía HTML original de SQL solo como fuente de temas y datos (14 temas). No se migra con un script.
+- Usa la tienda. Tú decides con el usuario qué entradas de proyecto lleva la pista.
+- **Compromisos de la tabla:**
+  - **N+1:** su hogar es el tema "El problema N+1 y SQL frente a un ORM", con el mismo ejemplo que `orm-y-sesiones` (`Pedido.lineas`, 3 consultas con dos pedidos y 2 con `selectinload`). Hay que enlazarlo desde `orm-y-sesiones`.
+  - **Inyección SQL y transacciones:** su hogar es SQL. Hay que enlazarlas desde `orm-y-sesiones` (pasos 3 y 4, que hoy las definen en prosa sin enlace) y desde `seguridad-api`, que nombra la inyección SQL sin enlace.
+- Lo aprendido en `contenido-claro` para fijar fichas está en la lista "How to apply" de `plan-de-cambios`. Destacan cuatro cosas:
+  - Leer la fuente antes de afirmar qué dice.
+  - Ejecutar en el scratchpad el código y los comandos que se fijan.
+  - Listar en cada ficha la materia de entrevista del original que tiene que seguir.
+  - Revisar `decisiones.md` por tandas, al cerrar cada PR.
+- La regla de no inventar información va al inicio del `tasks.md` de la pista, y cada tarea se etiqueta `[opus]` o `[sonnet: como N.M]`.
 
 ## Recordatorios
 
-- Anotado para después, sin tarea: `app/core/correo.py` no aparece en el árbol abreviado de `estructura-del-proyecto`; algunos bloques de las entradas de proyecto obligan a desplazar en horizontal; `exercises.ts` da dos avisos permanentes revisados a mano (`async-y-event-loop` y `context-managers`); 404 frente a 410 no entró en `codigos-de-estado` por falta de sitio.
-- Hay un servidor de desarrollo del usuario escuchando en el puerto 5173: si hace falta mirar la app, se navega a él.
+- Anotado para después, sin tarea:
+  - `app/core/correo.py` no aparece en el árbol abreviado de `estructura-del-proyecto`.
+  - Algunos bloques de las entradas de proyecto obligan a desplazar en horizontal.
+  - `exercises.ts` da dos avisos permanentes, revisados a mano (`async-y-event-loop` y `context-managers`).
+  - 404 frente a 410 no entró en `codigos-de-estado` por falta de sitio.
+- Hay un servidor de desarrollo del usuario escuchando en el puerto 5173.
