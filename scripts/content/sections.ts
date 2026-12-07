@@ -9,7 +9,7 @@ import {
   type Kind,
 } from '../../src/content/model.ts'
 
-import { FENCE_ALIASES } from './markdown.ts'
+import { FENCE_ALIASES, FUERA_MARK } from './markdown.ts'
 
 const HEADING = /^##\s+(\S.*?)\s*$/
 const FENCE = /^\s*(```|~~~)\s*(\S*)/
@@ -21,6 +21,12 @@ const STEP = /^ {0,3}###(?:[ \t]+(.*?))?[ \t]*$/
  * (decisión 2) y las dos de una entrada de proyecto (decisión 6).
  */
 export const STEP_SECTIONS: readonly BodySectionKey[] = ['code:example', 'code:wire', 'code:server', 'context', 'walkthrough']
+
+/** Cualquier palabra entre llaves al final de un título de paso; la única admitida es `fuera`. */
+const BRACE_MARK = /[ \t]+\{([^{}]*)\}$/
+
+/** Si el título de paso lleva la marca ` {fuera}`. */
+export const isFuera = (title: string): boolean => FUERA_MARK.test(title)
 
 export interface CodeBlock {
   /** Lenguaje tal como lo declara la valla (vacío si no declara ninguno). */
@@ -119,8 +125,18 @@ export function splitSections(body: string, file: string, problems: string[], ki
     if (out[key] === undefined) problems.push(`${file}: falta la sección obligatoria "${key}"`)
   }
   for (const key of Object.keys(out) as BodySectionKey[]) {
-    if (STEP_SECTIONS.includes(key) || !out[key]) continue
-    if (scanSection(out[key]).steps.length) problems.push(`${file}: la sección "${key}" no admite títulos de paso (###)`)
+    if (!out[key]) continue
+    if (!STEP_SECTIONS.includes(key)) {
+      if (scanSection(out[key]).steps.length) problems.push(`${file}: la sección "${key}" no admite títulos de paso (###)`)
+      continue
+    }
+    // Decisión 17 de pista-sql: la única marca de paso es ` {fuera}`.
+    for (const title of scanSection(out[key]).steps) {
+      const mark = BRACE_MARK.exec(title)
+      if (mark && mark[1] !== 'fuera') {
+        problems.push(`${file}: el título de paso "${title}" termina en "{${mark[1]}}", que no es una marca admitida (la única es " {fuera}")`)
+      }
+    }
   }
   if (isProject) {
     if (out.walkthrough) checkFences(out.walkthrough, 'walkthrough', file, problems)

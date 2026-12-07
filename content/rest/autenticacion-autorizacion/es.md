@@ -93,7 +93,7 @@ Content-Type: application/json
 
 El token de Luis vale: la tienda sabe que es Luis. Pero el cliente 1 es Ana, y la única regla de autorización de la tienda es «solo lo tuyo»; repetir con el mismo token no cambia nada. Otra forma de autorizar es por **roles**: cada usuario tiene uno, como cliente o administrador (*admin*), y cada ruta dice qué roles la pueden usar; un cliente que llama a un `DELETE` reservado a los administradores recibe 403. La tienda no tiene roles. El 401 y el 403 de un pedido están en [[codigos-de-estado]].
 
-### Momento 4. En otra API: renovar con un refresh token
+### Momento 4. En otra API: renovar con un refresh token {fuera}
 
 ```http
 POST /token HTTP/1.1

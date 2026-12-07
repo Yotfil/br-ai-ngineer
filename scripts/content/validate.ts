@@ -3,7 +3,7 @@ import { DEMO_IDS } from '../../src/demos/ids.ts'
 import { codeLanguage, exerciseCodeLanguage } from './markdown.ts'
 import type { RawContent, RawTopic } from './reader.ts'
 import { ContentError } from './schema.ts'
-import { scanSection } from './sections.ts'
+import { isFuera, scanSection } from './sections.ts'
 
 /** Enlaces `[[id]]` dentro del texto. */
 export const MENTION = /\[\[([a-z0-9]+(?:-[a-z0-9]+)*)\]\]/g
@@ -184,6 +184,14 @@ function checkCodeParity(id: string, key: BodySectionKey, [la, mdA]: [Locale, st
   }
   if (a.steps.length !== b.steps.length) {
     problems.push(`tema "${id}": la sección "${key}" tiene ${a.steps.length} títulos de paso en "${la}" y ${b.steps.length} en "${lb}"`)
+  } else {
+    // Decisión 17 de pista-sql: los dos idiomas marcan los mismos pasos como fuera de la tienda.
+    a.steps.forEach((ta, i) => {
+      const fa = isFuera(ta)
+      if (fa !== isFuera(b.steps[i])) {
+        problems.push(`tema "${id}": en la sección "${key}", el paso ${i + 1} lleva la marca {fuera} en "${fa ? la : lb}" y no en "${fa ? lb : la}"`)
+      }
+    })
   }
 }
 

@@ -127,15 +127,40 @@ function replaceMentions(md: string, resolve: MentionResolver): string {
 }
 
 /**
+ * Marca de paso fuera del proyecto de ejemplo (design.md de pista-sql, decisión 17): el título termina en ` {fuera}`.
+ * La compilación la quita del título y señala el paso.
+ */
+export const FUERA_MARK = /[ \t]+\{fuera\}$/
+
+/**
+ * Paso fuera de la tienda (design.md de pista-sql, decisión 17): el paso entero, de su título al título siguiente,
+ * va dentro de `<div data-fuera>`, con un `<p data-fuera-tag>` vacío delante del título. El lector pone en él la
+ * etiqueta en el idioma de la app ("Fuera de la tienda").
+ */
+export const FUERA_OPEN = '<div data-fuera=""><p data-fuera-tag=""></p>'
+
+/** Cierra cada `<div data-fuera>` antes del título de paso siguiente o al final de la sección. */
+function closeFueraSteps(html: string): string {
+  if (!html.includes(FUERA_OPEN)) return html
+  return html
+    // Empieza un paso en cada `<div data-fuera>` y en cada `<h4>` que no sea el título de uno de ellos.
+    .split(/(?=<div data-fuera="">|(?<!<p data-fuera-tag=""><\/p>)<h4>)/)
+    .map((part) => (part.startsWith(FUERA_OPEN) ? part.replace(/(\s*)$/, '</div>$1') : part))
+    .join('')
+}
+
+/**
  * Convierte una sección Markdown a HTML saneado, con los bloques de código resaltados por Shiki.
  * Un título de paso (`### …`, decisión 2 de contenido-claro) sale como `<h4>`, con su texto inline saneado aparte:
- * así el saneado general sigue sin admitir encabezados y cualquier otro nivel se trata como antes.
+ * así el saneado general sigue sin admitir encabezados y cualquier otro nivel se trata como antes. Si el título
+ * termina en ` {fuera}`, la marca se quita y el paso se señala (decisión 17 de pista-sql).
  */
 export async function renderMarkdown(md: string, section: BodySectionKey | null, resolve: MentionResolver = () => null): Promise<string> {
   const hl = await getHighlighter()
   /** Fragmentos ya resueltos (código resaltado, títulos de paso) que no pasan por el saneado general. */
   const raw: string[] = []
   const hold = (htmlFragment: string) => `<pre data-raw="${raw.push(htmlFragment) - 1}"></pre>`
+  const inline = new Marked()
   const marked = new Marked({
     renderer: {
       code(token: Tokens.Code) {
@@ -144,12 +169,15 @@ export async function renderMarkdown(md: string, section: BodySectionKey | null,
       },
       heading(token: Tokens.Heading) {
         if (token.depth !== 3) return false
-        return hold(`<h4>${sanitize(this.parser.parseInline(token.tokens))}</h4>`)
+        const fuera = FUERA_MARK.exec(token.text)
+        if (!fuera) return hold(`<h4>${sanitize(this.parser.parseInline(token.tokens))}</h4>`)
+        const title = inline.parseInline(token.text.slice(0, fuera.index)) as string
+        return hold(`${FUERA_OPEN}<h4>${sanitize(title)}</h4>`)
       },
     },
   })
   const html = sanitize(await marked.parse(replaceMentions(md, resolve)))
-  return html.replace(/<pre data-raw="(\d+)"><\/pre>/g, (_, i: string) => raw[Number(i)])
+  return closeFueraSteps(html.replace(/<pre data-raw="(\d+)"><\/pre>/g, (_, i: string) => raw[Number(i)]))
 }
 
 /** Resalta un bloque de código suelto (p. ej. el `code` de un ítem de opción múltiple). */

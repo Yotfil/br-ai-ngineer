@@ -134,6 +134,53 @@ Con el usuario, en una sola ronda ("Todo como recomiendas"). El detalle está en
 - **Pregunta 3 del piloto:** marca ` {fuera}` en el título, etiqueta "Fuera de la tienda" y borde de otro color; también en once momentos publicados de HTTP y REST.
 - **Lo que sigue:** grupo 1B de `tasks.md`, tras el cambio `version-visible`.
 
+## Grupo 1B, correcciones del piloto (2026-12-07)
+
+Misma sesión de Opus que el cambio `version-visible` (su bitácora está en `openspec/changes/archive/2026-12-07-version-visible/decisiones.md`).
+
+### 1B.0 Punto de partida
+
+- `c84b661`: commit `docs` de lo que dejó Fable, pedido por el usuario. `d83340d`: merge de `develop` (con `version-visible`, `v0.2.4`) en esta rama, aceptado por el usuario; un conflicto en la tabla de versiones de `openspec/git-workflow.md`, resuelto conservando las dos filas. Después del merge: **371 pruebas en 20 archivos**, lint sin errores (14 avisos) y build en verde. Los dos sin subir.
+
+### 1.13 La marca ` {fuera}` en la compilación
+
+- La expresión de la marca (`FUERA_MARK`, ` {fuera}` al final del título, con uno o más espacios o tabuladores delante) vive en `scripts/content/markdown.ts`; `sections.ts` la importa (ya importaba de ahí) y exporta `isFuera`. Así no hay importación circular. Se deshace quitando las dos piezas.
+- **Validación.** En las secciones que admiten pasos, un título que termina en una palabra entre llaves distinta de `fuera` es un error que nombra el archivo y la palabra. **Paridad**: en `checkCodeParity`, paso a paso, solo cuando el número de pasos coincide (si no coincide, ese error ya sale).
+- **HTML.** Un paso marcado sale como `<div data-fuera=""><p data-fuera-tag=""></p><h4>título sin la marca</h4>…</div>`: el bloque abarca el título, el texto y los bloques del paso y se cierra antes del título siguiente o al final de la sección. El título se compila desde su texto sin la marca, con una instancia de `marked` sin opciones (las mismas por defecto que la principal), y pasa por el mismo saneado. La etiqueta no va en el HTML compilado: el `<p data-fuera-tag>` sale vacío y el lector pone el texto en el idioma de la app, que vive en `src/locales/` como los demás rótulos. El `h4` sigue siendo solo el título.
+- **Verificación.** `scripts/content/marca-fuera.test.ts`, 11 pruebas: los seis escenarios de "Paso marcado como ejemplo fuera de la tienda" (los de "Temas sin marca", "Momentos publicados" y `claves-y-constraints`, sobre el contenido real y en los dos idiomas), más una que marca un momento de `code:wire`. Además, `src/generated/` comparado con una copia de antes del cambio: **idéntico** con la compilación nueva y el contenido sin marcar; con las marcas puestas cambian solo los 16 archivos de los ocho temas marcados (los dos índices de búsqueda y el grafo no cambian). La pista Python y FastAPI queda idéntica.
+
+### 1.14 Etiqueta y borde en el lector
+
+- Rótulos `reader.notStore`: "Fuera de la tienda" y "Not the store". `Reader.tsx` (`stepsHtml`) los pone en el hueco de cada paso marcado en las cinco secciones con pasos.
+- **Color: `--violet`** (`#a78bfa`), a opacidad completa (primero al 75 %; en las capturas la raya se perdía). Motivos: es distinto de las rayas de los pasos de HTTP y REST (cian), Python (verde) y SQL (ámbar); el rojo ya significa "Ejemplo riesgoso" en la misma pestaña; y el violeta es el color de acento del tema (`--edge`). **Pendiente para cuando se defina POO:** el violeta es el color de esa pista (`--track-oop`), así que allí la raya del borde y la de los títulos normales coincidirían. Se deshace cambiando la variable en `Reader.module.css`.
+- **Borde sin quitar ancho.** El bloque tiene margen izquierdo de -12 px, relleno de 10 px y borde de 2 px: el borde ocupa el margen del cuerpo del lector (26 px en escritorio, 16 px en el teléfono) y el texto y el código quedan donde estaban, con el mismo ancho. En el paso marcado, el título pierde su raya del color de la pista: la sustituye el borde del paso.
+- **Etiqueta:** encima del título, una píldora pequeña (`inline-block`, monoespaciada de 11 px) en violeta. No se recorta ni se corta en dos líneas.
+- **Verificación.** `src/test/marca-fuera.test.tsx`, 5 pruebas, una por escenario de "Etiqueta del ejemplo fuera de la tienda" de specs/app-shell, con los temas reales. La de "Teléfono" comprueba las reglas de estilo; lo que se ve, en el navegador (1.18).
+
+### 1.15 Marcas en el contenido
+
+- 26 títulos: los pasos 4 y 5 de `claves-y-constraints` y los once momentos de la tabla de la decisión 17, en los dos idiomas. `git diff --word-diff` solo muestra `{fuera}` añadido 26 veces; en `content/rest/` cambian exactamente 22 líneas, todas de título.
+- Ninguna prueba de `src/test/` leía esos títulos de forma que la marca la rompiera: siguieron en verde sin tocarlas.
+- **Para Fable 5.2, sin marcar (decisión 17, "Lo que no es un paso no se marca"):** el bloque de servidor de `rate-limiting` (el algoritmo del cubo de fichas en Python puro; su frase dice "No es código de la tienda") y el de `rest-vs-alternativas` (un endpoint de SSE "en otra API, no en la tienda", con `fastapi.sse`) no tienen ningún título de paso en `code:server`. Quedan sin etiqueta ni borde, como pide la decisión; su texto ya dice que no son la tienda.
+
+### 1.16 Paso 4 de `select-y-orden-de-ejecucion`
+
+- Primer párrafo: "dos cláusulas del tema de agregaciones" pasa a "junta en grupos las filas que comparten un valor, con `GROUP BY`, y descarta los grupos que no cumplen una condición, con `HAVING`" (en inglés, "puts the rows that share a value into groups, with `GROUP BY`, and drops the groups that don't meet a condition, with `HAVING`").
+- Párrafo después del error, en tres ideas y en este orden: en `WHERE` se repite la expresión; en `ORDER BY` el alias funciona, porque se ejecuta después del `SELECT`; y "Si la expresión es larga, hay otra salida: una CTE, una consulta con nombre que se escribe antes de la principal y que esta usa como una tabla que solo existe para esa consulta." Sale la frase del alias en `GROUP BY` y `HAVING`, que ya está en la ficha de `group-by-y-having`.
+- Fuente de la frase de la CTE: <https://www.postgresql.org/docs/17/queries-with.html>, leída el 2026-12-07: "can be thought of as defining temporary tables that exist just for one query" y "the WITH clause itself is attached to a primary statement".
+- Los enlaces `[[group-by-y-having]]` y `[[cte]]` siguen pendientes (sus destinos son de la sesión 2); la tabla de abajo dice ahora en qué frase va cada uno. Las dos frases se entienden sin ellos.
+- No cambian las consultas, sus resultados, `interview`, los malentendidos ni los ejercicios. El segundo ejercicio se explica con el orden de ejecución, que el primer párrafo sigue contando (el alias nace en el `SELECT`, después de `HAVING`); el `why` del primero ("`HAVING` filtra grupos, no filas") encaja con la media frase nueva.
+- `verificar.ts --ejercicios`: `select-y-orden-de-ejecucion` 8 de 8 y `claves-y-constraints` 8 de 8, en los dos idiomas, y el código de los ejercicios con el error que anuncian: "Todo coincide".
+
+### 1.17 `content/README.md`
+
+- En "Pasos con título", el punto "Paso fuera de la tienda": la marca, lo que hace la compilación, lo que muestra el lector, que vale en cualquier sección con pasos y el error con otra palabra entre llaves. En "Paridad de código", que la marca va en los mismos pasos. Cada afirmación tiene su prueba en `marca-fuera.test.ts` o `marca-fuera.test.tsx`.
+
+### 1.18 Verificación del grupo
+
+- `verificar.ts`: los dos temas del piloto, en los dos idiomas, coinciden. `npm run typecheck` en verde; `npm test`: **387 pruebas en 22 archivos** (16 nuevas); `npm run lint`: sin errores, los mismos 14 avisos; `npm run build` en verde; `openspec validate pista-sql --strict`: válido.
+- Navegador (servidor de desarrollo), `claves-y-constraints` y `rest-vs-alternativas`, en español e inglés. **1280 px:** etiqueta y borde en los pasos 4 y 5 y en los momentos 2, 3 y 4; ninguno en los demás; todos los bloques de código de la sección miden lo mismo, dentro y fuera del borde (621 px). **390 px:** igual, con los bloques en 328 px dentro y fuera, la etiqueta entera (147 px), los títulos sin recortar y sin desplazamiento horizontal de la página. Al principio pareció que el borde se cortaba antes del último párrafo del paso 5; con un borde ancho y un fondo de prueba puestos desde la consola (y quitados después) se vio que lo abarca: era la resolución de la captura. Sin errores en la consola; las animaciones siguieron activas y la app quedó en `/en`.
+
 ## Enlaces pendientes
 
 Enlaces `[[id]]` y `related` hacia piezas o conceptos de sesiones posteriores (`content-map.md`, sección 7). La tarea 4.4 comprueba que esta lista queda vacía.
@@ -142,8 +189,8 @@ Enlaces `[[id]]` y `related` hacia piezas o conceptos de sesiones posteriores (`
 |---|---|---|---|
 | `select-y-orden-de-ejecucion` | `related` | `null-sql` | sesión 2 |
 | `select-y-orden-de-ejecucion` | `related` | `group-by` | sesión 2 |
-| `select-y-orden-de-ejecucion` | `[[group-by-y-having]]` en el paso 4 ("dos cláusulas del tema de agregaciones") | `group-by-y-having` | sesión 2 |
-| `select-y-orden-de-ejecucion` | `[[cte]]` en el paso 4 ("se ve en el tema de CTEs") | `cte` | sesión 2 |
+| `select-y-orden-de-ejecucion` | `[[group-by-y-having]]` en el paso 4, en la frase del orden de ejecución que dice qué hacen `GROUP BY` y `HAVING` | `group-by-y-having` | sesión 2 |
+| `select-y-orden-de-ejecucion` | `[[cte]]` en el paso 4, en la frase "hay otra salida: una CTE, …" | `cte` | sesión 2 |
 | `select-y-orden-de-ejecucion` | `[[null-sql]]` en "En otros motores" (`NULL`) | `null-sql` | sesión 2 |
 | `select-y-orden-de-ejecucion` | `[[inyeccion-sql]]` en el paso 6 ("la defensa contra la inyección SQL") | `inyeccion-sql` | sesión 4 |
 | `claves-y-constraints` | `related` | `uno-a-muchos` | sesión 3 |

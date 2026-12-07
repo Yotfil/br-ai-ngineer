@@ -165,7 +165,7 @@ ERROR:  duplicate key value violates unique constraint "cliente_email_key"
 DETAIL:  Key (email)=(ana@example.com) already exists.
 ```
 
-### Paso 4. Si la tienda lo hiciera: `CHECK`
+### Paso 4. Si la tienda lo hiciera: `CHECK` {fuera}
 
 La tienda no declara ningún `CHECK`: la cantidad de una línea la comprueba su modelo de entrada, `LineaCrear`, con `Field(gt=0)`, antes de llegar a la base de datos ([[proyecto-crear-pedido]]). Así sería en la tabla. `BEGIN` abre una transacción, un grupo de cambios que se guarda o se deshace entero, y `ROLLBACK` la deshace: al final, las tablas quedan como estaban. `UPDATE` cambia una fila que ya existe.
 
@@ -188,7 +188,7 @@ ROLLBACK
 
 `ALTER TABLE … ADD CONSTRAINT` añade una restricción con el nombre que eliges. Las dos se aceptan porque ninguna fila las incumple; el `UPDATE` que dejaría el stock en -1, no.
 
-### Paso 5. Si la tienda lo hiciera: borrar en cascada
+### Paso 5. Si la tienda lo hiciera: borrar en cascada {fuera}
 
 Qué pasa al borrar una fila a la que otras apuntan lo decide `ON DELETE`, en la clave foránea. Si no dices nada, es `NO ACTION`: el error del paso 2. `RESTRICT` también lo impide; la diferencia, según la documentación de PostgreSQL, es que `NO ACTION` permite aplazar la comprobación hasta el final de la transacción. `CASCADE` borra también las filas que apuntan a ella, y `SET NULL` las deja con la columna vacía. La tienda no declara ninguno; esta tabla, `pedido_en_cascada`, existe solo para ver `CASCADE`.
 

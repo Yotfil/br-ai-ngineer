@@ -48,7 +48,7 @@ Content-Type: application/json
 
 The order has its own address and the method says what is done with it ([[rest-richardson]]); the body is not shown here. The response always brings the same fields of the order. If the client also wants Ana's name, it makes another request, `GET /v1/clientes/me`: two trips for one screen.
 
-### Moment 2. In another API: GraphQL, a query with the fields you want
+### Moment 2. In another API: GraphQL, a query with the fields you want {fuera}
 
 ```http
 POST /graphql HTTP/1.1
@@ -65,7 +65,7 @@ Content-Type: application/graphql-response+json
 
 This is not the store. Everything goes to a single address, which by convention ends in `/graphql`, with a `POST` whose body carries the query in the `query` field. The query chooses the fields (the order's `estado` and its customer's `nombre`) and the response brings exactly those, inside `data`; if something fails, a list `errors` arrives as well. One trip instead of two. That an order has a `cliente` is from this example: it is defined by the schema of each GraphQL API. The `application/graphql-response+json` type comes from the GraphQL over HTTP specification, which is still a draft.
 
-### Moment 3. In another API: SSE, the server announces each change
+### Moment 3. In another API: SSE, the server announces each change {fuera}
 
 ```http
 GET /pedidos/1093/eventos HTTP/1.1
@@ -82,7 +82,7 @@ data: {"estado": "enviado"}
 
 Not the store: it has no such route. The response is a stream of events, of type `text/event-stream`, that stays open as long as there is something to report. Each event is a few lines: `event` says what kind of event it is and `data`, its content; a blank line closes it. In the browser it is received by `EventSource`, which reconnects by itself if the connection drops. Everything goes from the server to the client.
 
-### Moment 4. In another API: a webhook, the gateway announces the payment
+### Moment 4. In another API: a webhook, the gateway announces the payment {fuera}
 
 ```http
 POST /webhooks/pagos HTTP/1.1

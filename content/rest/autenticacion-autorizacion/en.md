@@ -93,7 +93,7 @@ Content-Type: application/json
 
 Luis's token is valid: the store knows it is Luis. But customer 1 is Ana, and the store's only authorization rule is "only what is yours"; repeating with the same token changes nothing. Another way to authorize is by **roles**: each user has one, such as customer or administrator (*admin*), and each route says which roles can use it; a customer who calls a `DELETE` reserved for administrators gets 403. The store has no roles. The 401 and the 403 of an order are in [[codigos-de-estado]].
 
-### Moment 4. In another API: renewing with a refresh token
+### Moment 4. In another API: renewing with a refresh token {fuera}
 
 ```http
 POST /token HTTP/1.1

@@ -214,12 +214,13 @@ Texto opcional después del bloque.
 - El paso de proyecto lleva "En el proyecto:" tras el número (`### Paso 5. En el proyecto: …`; en inglés, "In the project:"). Un paso avanzado va al final y empieza por `Avanzado.` (`Advanced.`) en lugar del número.
 - `code:example` necesita **al menos dos pasos**; si tiene menos, la compilación falla y nombra el archivo. `code:wire` y `code:server` no tienen mínimo.
 - Un `###` dentro de un bloque de código no es un título de paso. En cualquier otra sección, un `###` es un error de compilación que nombra el archivo y la sección.
+- **Paso fuera de la tienda.** Un paso o un momento que es un ejemplo fuera del proyecto de ejemplo (convención 9 de [`openspec/proyecto-tienda.md`](../openspec/proyecto-tienda.md)) termina su título con la marca ` {fuera}`, separada por un espacio: `### Paso 4. Si la tienda lo hiciera: \`CHECK\` {fuera}`. La compilación quita la marca del título y deja el paso entero, del título al paso siguiente, dentro de un bloque señalado; el lector le pone la etiqueta "Fuera de la tienda" ("Not the store") y un borde lateral de otro color. Vale en cualquier sección que admite pasos. Un título que termine con otra palabra entre llaves (` {aparte}`) es un error de compilación que nombra el archivo. El título sigue diciendo con palabras que no es la tienda.
 
 ### Paridad entre idiomas
 
 `es.md` y `en.md` deben tener las mismas secciones, los mismos conceptos y los mismos ejercicios (mismo número de grupos e ítems, y las mismas respuestas; en `classify`, el mismo número de categorías y, en cada caso, la categoría correcta en la misma posición). Si un idioma tiene `short`, el otro también.
 
-**Paridad de código.** En cada sección, los dos idiomas tienen el mismo número de bloques de código, en el mismo orden y con el mismo lenguaje resuelto, y el mismo número de títulos de paso; si no, la compilación falla y nombra el tema y la sección. No se comprueba que el código sea idéntico: por convención, entre idiomas solo cambian los comentarios y los textos que el código imprime o devuelve al usuario, que van traducidos; los nombres de variables, funciones, clases y rutas son los mismos.
+**Paridad de código.** En cada sección, los dos idiomas tienen el mismo número de bloques de código, en el mismo orden y con el mismo lenguaje resuelto, y el mismo número de títulos de paso, con la marca ` {fuera}` en los mismos pasos; si no, la compilación falla y nombra el tema y la sección. No se comprueba que el código sea idéntico: por convención, entre idiomas solo cambian los comentarios y los textos que el código imprime o devuelve al usuario, que van traducidos; los nombres de variables, funciones, clases y rutas son los mismos.
 
 ## Temas de SQL
 

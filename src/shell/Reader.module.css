@@ -180,6 +180,41 @@
 .steps > h4:first-child {
   margin-top: 2px;
 }
+/* Paso fuera de la tienda (pista-sql, decisión 17): el paso entero, del título al paso siguiente, con un borde
+   lateral violeta en lugar de la raya del título, y la etiqueta encima del título. El borde ocupa el margen
+   izquierdo del cuerpo (margen negativo igual a relleno más borde): el texto y el código no pierden ancho. */
+.steps > [data-fuera] {
+  margin: 22px 0 0 -12px;
+  padding-left: 10px;
+  border-left: 2px solid var(--violet);
+}
+.steps > [data-fuera]:first-child {
+  margin-top: 2px;
+}
+.steps > [data-fuera] > * + pre,
+.steps > [data-fuera] > pre + * {
+  margin-top: 10px;
+}
+.steps > [data-fuera] > [data-fuera-tag] {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--violet) 45%, transparent);
+  background: color-mix(in srgb, var(--violet) 14%, transparent);
+  color: var(--violet);
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+}
+.steps > [data-fuera] > h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
 /* Nota bajo el código del ejemplo riesgoso y del correcto (decisión 3). */
 .noted p {
   margin: 8px 0 0;

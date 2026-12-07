@@ -83,7 +83,7 @@ Content-Type: application/json
 
 Ana envía campos que un cliente nunca debe tocar: su `id`, el hash de su contraseña y un rol que la tienda ni siquiera tiene. La respuesta es 200 con sus datos sin cambiar, porque el modelo de entrada solo declara `nombre` y `email`, y lo demás se descarta. Si la API copiara al cliente todo lo que llega, sería una **asignación masiva** (*mass assignment*), que OWASP incluye en el tercer riesgo de su lista.
 
-### Momento 4. En otra API, que identifica con cookies: CSRF
+### Momento 4. En otra API, que identifica con cookies: CSRF {fuera}
 
 ```http
 POST /perfil/email HTTP/1.1

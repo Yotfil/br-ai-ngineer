@@ -165,7 +165,7 @@ ERROR:  duplicate key value violates unique constraint "cliente_email_key"
 DETAIL:  Key (email)=(ana@example.com) already exists.
 ```
 
-### Step 4. If the store did it: `CHECK`
+### Step 4. If the store did it: `CHECK` {fuera}
 
 The store doesn't declare any `CHECK`: a line's quantity is checked by its input model, `LineaCrear`, with `Field(gt=0)`, before it reaches the database ([[proyecto-crear-pedido]]). This is how it would look in the table. `BEGIN` opens a transaction, a group of changes that is saved or undone as a whole, and `ROLLBACK` undoes it: at the end, the tables are as they were. `UPDATE` changes a row that already exists.
 
@@ -188,7 +188,7 @@ ROLLBACK
 
 `ALTER TABLE … ADD CONSTRAINT` adds a constraint with the name you choose. Both are accepted because no row breaks them; the `UPDATE` that would leave the stock at -1 is not.
 
-### Step 5. If the store did it: deleting in cascade
+### Step 5. If the store did it: deleting in cascade {fuera}
 
 What happens when you delete a row that others point to is decided by `ON DELETE`, on the foreign key. If you don't say anything, it's `NO ACTION`: the error from step 2. `RESTRICT` also prevents it; the difference, according to the PostgreSQL documentation, is that `NO ACTION` allows the check to be deferred until the end of the transaction. `CASCADE` also deletes the rows pointing to it, and `SET NULL` leaves them with the column empty. The store declares none of them; this table, `pedido_en_cascada`, exists only to see `CASCADE`.
 

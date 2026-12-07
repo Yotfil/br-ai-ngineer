@@ -114,7 +114,7 @@ Esto es **paginar por desplazamiento** (en inglés, *offset*): la página 3 de t
 
 `tamano` no tiene máximo en la tienda. Conviene ponérselo, y la guía de diseño de APIs de Microsoft lo recomienda contra los ataques de denegación de servicio: sin él, un cliente que pida un millón de productos por página obliga al servidor a leer y enviar la tabla entera.
 
-### Momento 4. En otra API: paginar con cursor
+### Momento 4. En otra API: paginar con cursor {fuera}
 
 ```http
 GET /productos?limite=2&despues=42 HTTP/1.1

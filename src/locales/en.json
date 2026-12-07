@@ -46,7 +46,8 @@
     "notFound": "Topic not found.",
     "loadError": "Couldn't load the content. Check your connection.",
     "retry": "Retry",
-    "covers": "Topics this project brings together"
+    "covers": "Topics this project brings together",
+    "notStore": "Not the store"
   },
   "section": {
     "code:example": "Step by step",

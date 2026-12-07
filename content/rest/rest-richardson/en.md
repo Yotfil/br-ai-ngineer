@@ -31,7 +31,7 @@ With a level 0 API, everything goes through a single `POST` to a single address:
 
 ## code:wire
 
-### Moment 1. Level 0, in another API: everything through a single `POST`
+### Moment 1. Level 0, in another API: everything through a single `POST` {fuera}
 
 ```http
 POST /api HTTP/1.1
@@ -53,7 +53,7 @@ HTTP/1.1 204 No Content
 
 The resource is order 1093, with its address; the method says what is done with it, cancel it ([[metodos-seguros-idempotentes]]); and the code, how it went: 204, with no body. With another customer's order it would be 403, and if it were no longer pending, 409. This is how the **uniform interface** is used: all the resources of the store are handled with the same methods and respond with the same codes.
 
-### Moment 3. This is what level 3 would look like: the response says what you can do
+### Moment 3. This is what level 3 would look like: the response says what you can do {fuera}
 
 ```http
 GET /v1/pedidos/1093 HTTP/1.1

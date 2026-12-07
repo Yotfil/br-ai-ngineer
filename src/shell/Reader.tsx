@@ -45,6 +45,12 @@ interface Props {
 
 const html = (s: string | undefined) => ({ __html: s ?? '' })
 
+/** Hueco que deja la compilación delante del título de un paso fuera de la tienda (decisión 17 de pista-sql). */
+const FUERA_TAG = '<p data-fuera-tag=""></p>'
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+/** HTML de una sección con pasos: el hueco de cada paso fuera de la tienda recibe la etiqueta en el idioma de la app. */
+const stepsHtml = (s: string | undefined, label: string) => ({ __html: (s ?? '').replaceAll(FUERA_TAG, `<p data-fuera-tag="">${escapeHtml(label)}</p>`) })
+
 export default function Reader({ locale, topicId, kind, track, tab, onTab, layout, mode, onMode, onClose, prev, next, onGo, onLink, topicLink, footer }: Props) {
   const { t } = useTranslation()
   const [content, setContent] = useState<TopicContent | null>(null)
@@ -119,9 +125,9 @@ export default function Reader({ locale, topicId, kind, track, tab, onTab, layou
   ) : isProject ? (
     <>
       <h3>{t('section.context')}</h3>
-      <div className={styles.steps} data-section="context" dangerouslySetInnerHTML={html(s.context)} />
+      <div className={styles.steps} data-section="context" dangerouslySetInnerHTML={stepsHtml(s.context, t('reader.notStore'))} />
       <h3>{t('section.walkthrough')}</h3>
-      <div className={styles.steps} data-section="walkthrough" dangerouslySetInnerHTML={html(s.walkthrough)} />
+      <div className={styles.steps} data-section="walkthrough" dangerouslySetInnerHTML={stepsHtml(s.walkthrough, t('reader.notStore'))} />
       <h3>{t('reader.covers')}</h3>
       <ul data-section="covers">
         {(c.covers ?? []).map((id) => {
@@ -151,19 +157,19 @@ export default function Reader({ locale, topicId, kind, track, tab, onTab, layou
       {s['code:example'] && (
         <>
           <h3>{t('section.code:example')}</h3>
-          <div className={styles.steps} data-section="code:example" dangerouslySetInnerHTML={html(s['code:example'])} />
+          <div className={styles.steps} data-section="code:example" dangerouslySetInnerHTML={stepsHtml(s['code:example'], t('reader.notStore'))} />
         </>
       )}
       {s['code:wire'] && (
         <>
           <h3>{t('section.code:wire')}</h3>
-          <div className={styles.steps} data-section="code:wire" dangerouslySetInnerHTML={html(s['code:wire'])} />
+          <div className={styles.steps} data-section="code:wire" dangerouslySetInnerHTML={stepsHtml(s['code:wire'], t('reader.notStore'))} />
         </>
       )}
       {s['code:server'] && (
         <>
           <h3>{t('section.code:server')}</h3>
-          <div className={styles.steps} data-section="code:server" dangerouslySetInnerHTML={html(s['code:server'])} />
+          <div className={styles.steps} data-section="code:server" dangerouslySetInnerHTML={stepsHtml(s['code:server'], t('reader.notStore'))} />
         </>
       )}
       {s.bad && s.good && (
