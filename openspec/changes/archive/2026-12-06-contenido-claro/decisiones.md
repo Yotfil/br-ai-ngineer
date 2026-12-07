@@ -2131,7 +2131,7 @@ Fable revisó la bitácora entera (cuatro lectores de solo lectura, uno por tram
 
 6. Dónde guardar el token, en `seguridad-api`: se acepta lo publicado (memoria mejor que `localStorage`; el backend propio del frontend del RFC 10017). Debió escalarse: la ficha pedía otro patrón. La ficha queda corregida.
 7. El ejemplo de CSRF de `seguridad-api` va sin `Origin`. Opus lo confirma en la fuente (estándar Fetch o MDN) y, si el navegador la envía en un `POST` de formulario entre sitios, la añade.
-8. El malentendido de `autenticacion-autorizacion` sobre el flujo de contraseña gana una frase de matiz: en la tienda la aplicación y el servidor son del mismo dueño; lo que el RFC 9700 señala es entregar la contraseña a una aplicación de terceros. La frase se escribe con lo que diga el RFC.
+8. El malentendido de `autenticacion-autorizacion` sobre el flujo de contraseña gana una frase de matiz: en la tienda la aplicación y el servidor son del mismo dueño; lo que el RFC 9700 señala es entregar la contraseña a una aplicación de terceros. La frase se escribe con lo que diga el RFC. **Corregido el 2026-12-06:** la premisa de los terceros no está en el RFC; ver "Revisión de Fable 5.2 del grupo 15", al final.
 9. Las opciones incorrectas 419, 404 y 405 de `autenticacion-autorizacion` se dejan. La guía gana la excepción (regla 2 de "Ejercicios").
 10. La página vacía de `diseno-api-rest` se deja: la ficha fija ahora que el catálogo de ejemplo son café, taza y molinillo, ordenados por id.
 11. `identidad-copias-mutabilidad`, paso 6: una frase dice que `validar_filas` se muestra en su versión anterior al modelo de Pydantic.
@@ -2215,3 +2215,46 @@ Cada punto entra en una sección que ya existía y dentro de las extensiones de 
 
 - **Pregunta abierta:** el matiz del flujo de contraseña (15.4), en `openspec/handoff-prompt.md`.
 - **Decisiones no críticas:** la sección de cada frase cuando la tarea no la fijaba (cuatro malentendidos nuevos, dos frases en puentes y cláusulas en cuatro respuestas de entrevista); 404 frente a 410 fuera por falta de sitio; Redis como fuente de la ventana fija y la deslizante; `https://sitio-malo.example` como origen del atacante; la función `nodeRadius`; y las traducciones hechas por Opus.
+
+## Revisión de Fable 5.2 del grupo 15, con el usuario (2026-12-06)
+
+No son decisiones de Opus.
+
+**El matiz del flujo de contraseña: decidido.** Fable leyó la sección 2.4 del RFC 9700 (https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4, "Published: January 2025", con un subagente `web-fetch` y citas literales). Confirma lo que encontró Opus: "MUST NOT be used"; "Even if the client is benign, usage of this grant results in an increased attack surface"; "is not designed to work with two-factor authentication". La sección no nombra aplicaciones de terceros ni propias, y en el resto del RFC no apareció ninguna excepción para aplicaciones de confianza (los últimos 22.000 caracteres del documento solo se leyeron resumidos). La premisa del punto 8 de la revisión del 2026-12-05 era de Fable y estaba equivocada: no se había leído la fuente. El usuario eligió el **matiz fiel al RFC** frente a no añadir nada: en la tienda la aplicación y el servidor son del mismo dueño, así que la contraseña no llega a un tercero; el RFC lo prohíbe igual, aunque la aplicación sea de confianza, porque la contraseña pasa por más sitios donde puede filtrarse, el usuario se acostumbra a escribirla fuera del servidor que entrega los tokens, y el flujo no está pensado para la verificación en dos pasos. Queda escrito en la tarea 15.4 y en la ficha de `autenticacion-autorizacion` de `proyecto-tienda.md`. Lo escribe Opus, en español e inglés.
+
+**Las decisiones no críticas del grupo 15.** Fable las contrastó con el diff de `783fb81` en `content/`. Ninguna debió escalarse.
+
+- La sección de cada frase: dentro de lo que la tarea delegaba y de las extensiones de la guía (los puentes de `tipado-y-type-hints` y `async-y-event-loop` quedan en cuatro frases, el máximo; `excepciones`, `dataclasses-y-pydantic` y `modulos-y-paquetes`, en cuatro malentendidos, el máximo). Cada malentendido nuevo dice qué se cree, qué pasa y por qué. La frase de `Protocol` nombra mypy, que el tema presenta más abajo, en la definición; se acepta en un puente.
+- 404 frente a 410 fuera de `codigos-de-estado`: la tarea decía "si cabe" y la revisión del 2026-12-05 pedía "al menos el primero". Se le dijo al usuario. Queda como materia que la pista no cuenta; el dato del RFC 9110 está anotado en 15.3.
+- Redis como fuente de la ventana fija y la deslizante: aceptado. Es documentación de un proveedor y no un estándar; la frase no atribuye nada al borrador del IETF. Se le dijo al usuario.
+- `Origin: https://sitio-malo.example` con su comentario: sigue la forma de los demás bloques HTTP de la pista, que ya comentan cabeceras a la derecha.
+- `nodeRadius` y su prueba, y las traducciones hechas por Opus: dentro de las reglas (función interna; "no delegar tareas diminutas").
+- En `endpoints-async-vs-sync`, Opus añadió un enlace a `[[tareas-en-segundo-plano]]` que la tarea no pedía; es coherente con la frase y se deja.
+
+## Grupo 15, segunda sesión: el matiz del flujo de contraseña (Opus 5.5, 2026-12-06)
+
+Rama `feature/contenido-claro`, último commit `783fb81`; al empezar, `git status --short` coincidía con el handoff (los cuatro archivos de `openspec/` de Fable y `openspec/aprendizaje-mcp-playwright.md`, del usuario, sin tocar).
+
+### 15.4 La frase del matiz, escrita
+
+- **Dónde:** `content/rest/autenticacion-autorizacion/es.md` y `en.md`, segundo malentendido, a continuación de "porque expone la contraseña del usuario a la aplicación". Siguen siendo cuatro malentendidos.
+- **Texto:** "En la tienda, la aplicación y el servidor son del mismo dueño, así que la contraseña no llega a un tercero. El RFC prohíbe ese flujo igual, aunque la aplicación sea de confianza: la contraseña pasa por más sitios donde puede filtrarse, el usuario se acostumbra a escribirla fuera del servidor que entrega los tokens, y el flujo no está pensado para la verificación en dos pasos." Es el borrador que vio el usuario, con un solo cambio: "lo prohíbe" pasa a "prohíbe ese flujo", porque la frase anterior termina hablando de la contraseña y el "lo" quedaba ambiguo.
+- **Fuente, leída de nuevo el 2026-12-06** con un subagente `web-fetch` y citas literales: RFC 9700 (https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4, "Published: January 2025", "Best Current Practice"). "The resource owner password credentials grant [RFC6749] MUST NOT be used."; "This grant type insecurely exposes the credentials of the resource owner to the client."; "Even if the client is benign, usage of this grant results in an increased attack surface"; "in training users to enter their credentials in places other than the authorization server."; "is not designed to work with two-factor authentication and authentication processes that require multiple user interaction steps." En la sección 2.4 no aparecen "third party", "third-party", "first-party" ni "trusted": la frase no le atribuye al RFC nada sobre terceros; lo de la tienda lo dice el tema, no el RFC.
+- **Decisión no crítica: "Recomiendan" pasa a "En su lugar, recomienda"** (inglés: "They recommend" pasa a "Instead, it recommends"). Al meter dos frases en medio, el plural "Recomiendan" se quedaba sin sujeto claro; ahora el sujeto es el RFC, nombrado en la frase anterior. Es el mismo documento que antes ("las recomendaciones de seguridad vigentes de OAuth2 (RFC 9700, de 2025)"), así que no cambia lo que se afirma. Se deshace volviendo a "Recomiendan".
+- **Decisión no crítica: el nombre de la verificación en dos pasos.** Ningún otro tema de `content/` nombra la verificación en dos pasos ni la autenticación de dos factores (buscado en español e inglés), así que no había un nombre que seguir. En español queda "verificación en dos pasos", el del borrador que vio el usuario; cubre las dos cosas que nombra el RFC ("two-factor authentication" y los procesos "that require multiple user interaction steps"). En inglés, "two-factor authentication", el término literal del RFC. Se deshace cambiando las palabras en uno de los dos idiomas.
+- **La traducción la hice yo**, sin subagente: era una frase (regla de "no delegar tareas diminutas").
+
+### 15.4 Verificación, 2026-12-06
+
+- `src/test/` no menciona `autenticacion-autorizacion`: ninguna prueba lee su texto.
+- `npx tsx scripts/check/content.ts`: OK, 54 temas, 169 nodos, 398 enlaces. `content-es.ts autenticacion-autorizacion`: OK, mismos números.
+- `exercises.ts autenticacion-autorizacion`: los dos ejercicios iguales a `HEAD` en los dos idiomas (`why` igual) y los conceptos iguales; los "NO PRESENTADO" son los de siempre (419, 404 y 405 en opciones incorrectas: las dos excepciones de la guía). TODO OK.
+- `npm run typecheck`: en verde. `npm test`: 339 pruebas en 16 archivos. `npm run lint`: 0 errores y 14 avisos, los de antes. `npm run build`: en verde, 54 temas, 169 nodos, 398 enlaces. `openspec validate contenido-claro --strict`: válido.
+- En el navegador (puerto 5174), pestaña "En la entrevista" / "In the interview": el malentendido muestra la frase nueva en español y en inglés, la lista tiene cuatro malentendidos en los dos idiomas y la consola no tiene errores.
+
+### Para que Fable lo revise
+
+- Las dos decisiones no críticas de arriba: "En su lugar, recomienda" y "two-factor authentication" en inglés frente a "verificación en dos pasos" en español.
+- Con esto el cambio tiene 105 de 105 tareas y queda listo para archivar.
+
+**Aceptadas por el usuario (2026-12-06).** Al pedir el archivado en la misma sesión ("Sí, archiva aquí"), el usuario dio por buenas las dos decisiones no críticas de esta sección, sin una sesión de Fable: se le dijo antes que responder así era aceptarlas.
