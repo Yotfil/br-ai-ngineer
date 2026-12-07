@@ -1,12 +1,47 @@
 import { Marked, type Tokens } from 'marked'
 import sanitizeHtml from 'sanitize-html'
-import { createHighlighter, type Highlighter, type ThemeRegistration } from 'shiki'
+import { createHighlighter, type Highlighter, type LanguageRegistration, type ThemeRegistration } from 'shiki'
 import type { BodySectionKey } from '../../src/content/model.ts'
 
-/** Lenguajes que carga Shiki. */
+/** Lenguajes que carga Shiki con su gramática incluida. */
 export const CODE_LANGS = ['python', 'http', 'json', 'bash', 'typescript'] as const
-/** `text`: tipografía y fondo de código, sin resaltado (Shiki lo trata como texto plano). */
-export type CodeLang = (typeof CODE_LANGS)[number] | 'text'
+/** `sql` usa una gramática propia (`SQL_GRAMMAR`); `text`: tipografía y fondo de código, sin resaltado (Shiki lo trata como texto plano). */
+export type CodeLang = (typeof CODE_LANGS)[number] | 'sql' | 'text'
+
+/**
+ * Palabras clave de SQL que se resaltan (design.md de pista-sql, decisión 8): la constante `KW` de
+ * `legacy/SQL de Entrevista.html`, completada con las que usa el contenido de la pista. Se reconocen sin
+ * distinguir mayúsculas.
+ */
+export const SQL_KEYWORDS = [
+  // Constante KW del original, en su orden.
+  'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'NOT', 'NULL', 'IS', 'IN', 'AS', 'ON', 'JOIN', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER',
+  'CROSS', 'GROUP', 'BY', 'HAVING', 'ORDER', 'LIMIT', 'OFFSET', 'ASC', 'DESC', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE',
+  'TRUNCATE', 'DROP', 'TABLE', 'CREATE', 'ALTER', 'ADD', 'PRIMARY', 'KEY', 'FOREIGN', 'REFERENCES', 'UNIQUE', 'CHECK', 'DEFAULT',
+  'CONSTRAINT', 'INDEX', 'WITH', 'RECURSIVE', 'UNION', 'ALL', 'DISTINCT', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'COUNT', 'SUM', 'AVG',
+  'MIN', 'MAX', 'COALESCE', 'BEGIN', 'COMMIT', 'ROLLBACK', 'EXPLAIN', 'ANALYZE', 'OVER', 'PARTITION', 'ROW_NUMBER', 'RANK',
+  'DENSE_RANK', 'LAG', 'LEAD', 'EXISTS', 'LIKE', 'ILIKE', 'BETWEEN', 'SERIAL', 'INTEGER', 'INT', 'BIGINT', 'NUMERIC', 'VARCHAR', 'TEXT',
+  'BOOLEAN', 'DATE', 'TIMESTAMPTZ', 'TIMESTAMP', 'UUID', 'JSONB', 'CASCADE', 'TRANSACTION', 'ISOLATION', 'LEVEL', 'READ', 'COMMITTED',
+  'SERIALIZABLE', 'RESTART', 'IDENTITY', 'GENERATED', 'ALWAYS', 'USING', 'LOWER', 'NOW', 'INTERVAL',
+  // Añadidas por el contenido de la pista SQL.
+] as const
+
+/**
+ * Gramática de SQL (decisión 8 de pista-sql): comentarios `--`, cadenas entre comillas simples (con `''` dentro),
+ * números y palabras clave. Usa los ámbitos que ya colorea el tema `cerebro`; los números no tienen color propio,
+ * como en el resto de lenguajes.
+ */
+export const SQL_GRAMMAR: LanguageRegistration = {
+  name: 'sql',
+  scopeName: 'source.sql.cerebro',
+  patterns: [
+    { name: 'comment.line.double-dash.sql', match: '--.*$' },
+    { name: 'string.quoted.single.sql', match: "'(?:[^']|'')*'" },
+    { name: 'constant.numeric.sql', match: '\\b\\d+(?:\\.\\d+)?\\b' },
+    { name: 'keyword.other.sql', match: `(?i)\\b(?:${SQL_KEYWORDS.join('|')})\\b` },
+  ],
+  repository: {},
+}
 
 /** Paleta de bloques de código de mockups/ui-v2.html (`pre`, `.c`, `.k`, `.s`). */
 const cerebroTheme: ThemeRegistration = {
@@ -25,7 +60,7 @@ const cerebroTheme: ThemeRegistration = {
 
 let highlighter: Promise<Highlighter> | null = null
 export function getHighlighter(): Promise<Highlighter> {
-  highlighter ??= createHighlighter({ themes: [cerebroTheme], langs: [...CODE_LANGS] })
+  highlighter ??= createHighlighter({ themes: [cerebroTheme], langs: [...CODE_LANGS, SQL_GRAMMAR] })
   return highlighter
 }
 
@@ -39,8 +74,17 @@ export const FENCE_ALIASES: Record<string, CodeLang> = {
   sh: 'bash',
   ts: 'typescript',
   typescript: 'typescript',
+  sql: 'sql',
   text: 'text',
   txt: 'text',
+}
+
+/**
+ * Lenguaje del código de un ítem de opción múltiple (decisión 8 de pista-sql): el que declara `lang`, con los
+ * mismos nombres que una valla; sin `lang`, Python, como antes de este cambio.
+ */
+export function exerciseCodeLanguage(lang: string | undefined): CodeLang {
+  return lang === undefined ? 'python' : FENCE_ALIASES[lang.toLowerCase()]
 }
 
 /**
@@ -50,7 +94,9 @@ export const FENCE_ALIASES: Record<string, CodeLang> = {
  * el bloque es python si contiene `def `, `@app.` o `import `, y http en caso contrario; en el resto, http.
  */
 export function codeLanguage(section: BodySectionKey | null, code: string, fence: string | undefined): CodeLang {
-  const declared = FENCE_ALIASES[(fence ?? '').toLowerCase()]
+  // Solo cuenta la primera palabra de la valla: lo que sigue son marcas para los scripts de verificación
+  // (```sql sin-ejecutar, decisión 4 de pista-sql), que el lector no ve.
+  const declared = FENCE_ALIASES[(fence ?? '').trim().split(/\s+/)[0].toLowerCase()]
   if (declared) return declared
   if (section === 'code:server') return 'python'
   if (section === 'code:wire' || section === 'bad' || section === 'good') {

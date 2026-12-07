@@ -1,0 +1,12 @@
+id: select-y-orden-de-ejecucion
+track: sql
+order: 2
+freq: always
+group: consultas
+concepts:
+  - select
+  - orden-de-ejecucion-sql
+  - order-by-y-limit
+related:
+  - paginacion
+  - paginacion-por-cursor

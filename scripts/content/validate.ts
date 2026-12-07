@@ -1,6 +1,6 @@
 import { LOCALES, sectionKeysOf, type BodySectionKey, type Locale } from '../../src/content/model.ts'
 import { DEMO_IDS } from '../../src/demos/ids.ts'
-import { codeLanguage } from './markdown.ts'
+import { codeLanguage, exerciseCodeLanguage } from './markdown.ts'
 import type { RawContent, RawTopic } from './reader.ts'
 import { ContentError } from './schema.ts'
 import { scanSection } from './sections.ts'
@@ -139,6 +139,14 @@ export function validateContent(content: RawContent): IdIndex {
           }
           ga.items.forEach((ia, ii) => {
             const ib = gb.items[ii]
+            // Decisión 8 de pista-sql: el código de un ítem de opción múltiple tiene el mismo lenguaje en los dos idiomas.
+            if ('answer' in ia && 'answer' in ib && (ia.code !== undefined || ib.code !== undefined)) {
+              const langA = exerciseCodeLanguage(ia.lang)
+              const langB = exerciseCodeLanguage(ib.lang)
+              if (langA !== langB) {
+                problems.push(`tema "${id}": el código del ejercicio ${ii + 1} del grupo ${gi + 1} es ${langA} en "${first[0]}" y ${langB} en "${locale}"`)
+              }
+            }
             const same =
               'answer' in ia && 'answer' in ib
                 ? ia.answer === ib.answer && ia.options.length === ib.options.length

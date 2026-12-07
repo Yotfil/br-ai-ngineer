@@ -180,8 +180,8 @@ describe('1.4 lenguaje declarado por bloque', () => {
     const sections = { ...BASE_SECTIONS, 'bridge:typescript': 'Texto.\n\n```rust\nfn main() {}\n```', bad: '```pyhton\nx = 1\n```', good: '```python\nx = 2\n```' }
     const p = problemsOf(() => readContent(makeContent([topic('a', { sections })])))
     expect(p.filter((m) => m.startsWith('rest/a/es.md'))).toEqual([
-      'rest/a/es.md: el bloque de código declara el lenguaje "rust", que no está admitido (py, python, http, json, bash, sh, ts, typescript, text, txt)',
-      'rest/a/es.md: el bloque de código declara el lenguaje "pyhton", que no está admitido (py, python, http, json, bash, sh, ts, typescript, text, txt)',
+      'rest/a/es.md: el bloque de código declara el lenguaje "rust", que no está admitido (py, python, http, json, bash, sh, ts, typescript, sql, text, txt)',
+      'rest/a/es.md: el bloque de código declara el lenguaje "pyhton", que no está admitido (py, python, http, json, bash, sh, ts, typescript, sql, text, txt)',
     ])
   })
 
@@ -420,7 +420,7 @@ describe('Pista Python y FastAPI completa (specs/content-model; contenido-claro 
   it('La pista deja de estar pendiente', async () => {
     const { graph } = await build()
     expect(graph.tracks.find((t) => t.id === 'python')!.empty).toBe(false)
-    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id).sort()).toEqual(['git', 'oop', 'sql'])
+    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id).sort()).toEqual(['git', 'oop'])
   })
 
   it('La pista HTTP y REST no lleva entradas de proyecto: sus 20 temas', async () => {

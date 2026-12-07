@@ -196,6 +196,12 @@ export default function Reader({ locale, topicId, kind, track, tab, onTab, layou
       <div className={`${styles.box} ${styles.say}`} dangerouslySetInnerHTML={html(s.interview)} />
       <h3>{t('section.myths')}</h3>
       <div className={styles.myths} dangerouslySetInnerHTML={html(s.myths)} />
+      {s.engines && (
+        <>
+          <h3>{t('section.engines')}</h3>
+          <div className={styles.myths} data-section="engines" dangerouslySetInnerHTML={html(s.engines)} />
+        </>
+      )}
     </>
   )
 

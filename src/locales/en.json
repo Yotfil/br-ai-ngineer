@@ -60,7 +60,8 @@
     "good": "Correct",
     "bridge:typescript": "Frontend bridge (TypeScript)",
     "interview": "What to say in the interview",
-    "myths": "Common misconceptions"
+    "myths": "Common misconceptions",
+    "engines": "In other engines"
   },
   "exercise": {
     "right": "Correct.",

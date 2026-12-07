@@ -60,7 +60,8 @@
     "good": "Correcto",
     "bridge:typescript": "Puente con el frontend (TypeScript)",
     "interview": "Para decir en la entrevista",
-    "myths": "Malentendidos comunes"
+    "myths": "Malentendidos comunes",
+    "engines": "En otros motores"
   },
   "exercise": {
     "right": "Correcto.",
