@@ -115,6 +115,8 @@ print(precios.get("molinillo", 0))
 # 0
 ```
 
+A dictionary also remembers the order in which you added the keys: when you print it or loop over it, they come out in that order, and a new key goes at the end. This is called preserving **insertion order**, and Python guarantees it since version 3.7.
+
 ### Step 4. A set stores each element only once
 
 It is created with `set()` from a list, or written in curly braces without `key:`, like `{"café", "taza"}`. It stores neither repeats nor order: that is why it is not read by position, and `productos[0]` would be an error.
@@ -191,7 +193,7 @@ The list is similar to an `Array`, the set to a `Set` and the dictionary to an o
 
 ## interview
 
-I use a list for an ordered collection that is going to change, and a tuple for a fixed piece of data with several parts, which can also be a dictionary key. The dictionary is for looking up a value by its key, and the set is for storing elements without repeats or quickly asking whether one is there. The choice affects performance: with `in`, the list compares one by one, O(n), and the set or the dictionary goes straight there, O(1) on average.
+I use a list for an ordered collection that is going to change, and a tuple for a fixed piece of data with several parts, which can also be a dictionary key. The dictionary is for looking up a value by its key and preserves insertion order, and the set is for storing elements without repeats or quickly asking whether one is there. The choice affects performance: with `in`, the list compares one by one, O(n), and the set or the dictionary goes straight there, O(1) on average.
 
 ## myths
 

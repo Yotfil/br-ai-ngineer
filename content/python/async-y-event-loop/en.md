@@ -172,7 +172,7 @@ With `await asyncio.sleep(1)`, while one query waits, the event loop starts the 
 
 ## bridge:typescript
 
-The syntax is almost the same, and `asyncio.gather` plays the role of `Promise.all`, which waits for several promises and returns their results together. The difference that confuses people most: in JavaScript, calling an `async` function returns a `Promise` and its body starts running at that moment, up to the first `await`. In Python, calling it only creates the coroutine, which does nothing until you await it with `await` or run it with `asyncio.run()`.
+The syntax is almost the same, and `asyncio.gather` plays the role of `Promise.all`, which waits for several promises and returns their results together. The difference that confuses people most: in JavaScript, calling an `async` function returns a `Promise` and its body starts running at that moment, up to the first `await`. In Python, calling it only creates the coroutine, which does nothing until you await it with `await` or run it with `asyncio.run()`. What looks most like a `Promise` is a **Task**: `asyncio.create_task()` hands the coroutine to the event loop, which starts it as soon as your function reaches its next `await`, even if nobody is awaiting it, and `tarea.cancel()` stops it by raising a `CancelledError` inside it.
 
 ## interview
 

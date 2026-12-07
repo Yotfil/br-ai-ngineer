@@ -53,7 +53,7 @@ With a single model for everything, the sign-up response returns the password th
 
 ### Step 1. An input model: what someone signing up can send
 
-To sign up, a customer sends their name, their email and a password. `Field(min_length=2)` adds a rule to a field: the text must have at least 2 characters. `EmailStr` is a Pydantic type that only accepts text shaped like an email. To check it, it uses another library, `email-validator`, which does not come with Pydantic: without it, defining the model already fails with an `ImportError`. It is added with `uv add 'pydantic[email]'`, which installs Pydantic with its `email` extra, the group of optional libraries that Pydantic declares for validating emails ([[entornos-y-dependencias]]).
+To sign up, a customer sends their name, their email and a password. `Field(min_length=2)` adds a rule to a field: the text must have at least 2 characters. `EmailStr` is a Pydantic type that only accepts text shaped like an email. To check it, it uses another library, `email-validator`, which does not come with Pydantic: without it, defining the model already fails with an `ImportError`. It is added with `uv add "pydantic[email]"`, which installs Pydantic with its `email` extra, the group of optional libraries that Pydantic declares for validating emails ([[entornos-y-dependencias]]).
 
 ```python
 from pydantic import BaseModel, EmailStr, Field, ValidationError

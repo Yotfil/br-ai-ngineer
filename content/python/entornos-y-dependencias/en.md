@@ -61,7 +61,7 @@ pip install -r requirements.txt      # on another machine, with its environment:
 
 ### Step 3. uv creates the project
 
-uv does the same with fewer steps. `uv init` creates the project folder with a `pyproject.toml`, the file that declares its name, the Python version it needs and its dependencies, and a `.python-version`, with the Python version the project uses by default.
+uv does the same with fewer steps. `uv init` creates the project folder with a `pyproject.toml`, the file that declares its name, the Python version it needs and its dependencies, and a `.python-version`, with the Python version the project uses by default. It also creates other files that this topic does not use: a `README.md`, a `.gitignore`, a Git repository in `.git` and a `src/` folder with the project's package.
 
 ```bash
 uv init tienda-api       # creates the folder, with pyproject.toml and .python-version

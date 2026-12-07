@@ -191,3 +191,20 @@ describe('4.9 gestos táctiles', () => {
     expect(c.k).toBe(ZOOM_MAX)
   })
 })
+
+describe('15.6 tamaño del nodo de una entrada de proyecto', () => {
+  it('una entrada de proyecto se dibuja con el radio de un tema de frecuencia "siempre", el mayor', async () => {
+    const { graph } = await import('../data/content.ts')
+    const { nodeRadius } = await import('./canvas-renderer/scene.ts')
+    const projects = graph.nodes.filter((n) => n.kind === 'project')
+    expect(projects).toHaveLength(5)
+    const always = nodeRadius({ type: 'topic', freq: 'always' })
+    expect(always).toBeGreaterThan(nodeRadius({ type: 'topic', freq: 'often' }))
+    expect(always).toBeGreaterThan(nodeRadius({ type: 'topic', freq: 'sometimes' }))
+    for (const n of projects) {
+      expect(n.freq).toBeUndefined()
+      expect(nodeRadius(n)).toBe(always)
+    }
+    expect(nodeRadius({ type: 'topic' })).toBe(nodeRadius({ type: 'topic', freq: 'sometimes' }))
+  })
+})

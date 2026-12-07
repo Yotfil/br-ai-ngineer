@@ -155,7 +155,7 @@ print(pedido["productos"], copia["productos"])
 
 ### Paso 6. En el proyecto: `validar_filas` no cambia las filas que recibe
 
-Es la función de [[excepciones]], sin cambios. Pasar una lista a una función no la copia: `filas` es el mismo objeto que tiene quien la llama. Por eso `validar_filas` no toca ni esa lista ni sus diccionarios: crea una lista nueva, con un diccionario nuevo por fila.
+Es la función de [[excepciones]], sin cambios: se muestra en su versión anterior al modelo de Pydantic de [[dataclasses-y-pydantic]], con el que la versión final valida cada fila. Pasar una lista a una función no la copia: `filas` es el mismo objeto que tiene quien la llama. Por eso `validar_filas` no toca ni esa lista ni sus diccionarios: crea una lista nueva, con un diccionario nuevo por fila.
 
 ```python
 # scripts/importar_catalogo.py

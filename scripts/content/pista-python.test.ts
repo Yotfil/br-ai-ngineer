@@ -110,7 +110,8 @@ describe('1.2 título corto opcional', () => {
 })
 
 describe('1.3 ejemplo principal opcional', () => {
-  const example = '```text\napp/\n  main.py\n```\n\n```python\nfrom fastapi import FastAPI\n```'
+  // Desde contenido-claro (decisión 3), todo ejemplo principal lleva al menos dos títulos de paso.
+  const example = '### Paso 1. Las carpetas\n\n```text\napp/\n  main.py\n```\n\n### Paso 2. El código\n\n```python\nfrom fastapi import FastAPI\n```'
 
   it('un ejemplo con un bloque de texto seguido de uno de Python conserva ambos, en orden y con su lenguaje', async () => {
     const out = await buildContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': example } })]))
@@ -130,19 +131,19 @@ describe('1.3 ejemplo principal opcional', () => {
   })
 
   it('un bloque sin lenguaje en el ejemplo principal: nombra el tema', () => {
-    const p = problemsOf(() => readContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': '```python\nx = 1\n```\n\n```\ny = 2\n```' } })])))
+    const p = problemsOf(() => readContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': '### Paso 1. Uno\n\n```python\nx = 1\n```\n\n### Paso 2. Dos\n\n```\ny = 2\n```' } })])))
     expect(p).toEqual(['rest/a/es.md: el bloque 2 de "code:example" no declara lenguaje', 'rest/a/en.md: el bloque 2 de "code:example" no declara lenguaje'])
   })
 
   // contenido-claro, decisión 2: el ejemplo principal deja de exigir solo bloques de código.
   it('una frase entre dos bloques compila y se conserva entre ambos', async () => {
-    const out = await buildContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': '```python\nx = 1\n```\n\nY ahora se usa.\n\n```python\nprint(x)\n```' } })]))
+    const out = await buildContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': '### Paso 1. Uno\n\n```python\nx = 1\n```\n\nY ahora se usa.\n\n### Paso 2. Dos\n\n```python\nprint(x)\n```' } })]))
     const html = out.topics.es[0].sections['code:example']!
-    expect(html).toMatch(/^<pre class="shiki[\s\S]*?<\/pre>\s*<p>Y ahora se usa\.<\/p>\s*<pre class="shiki[\s\S]*<\/pre>$/)
+    expect(html).toMatch(/^<h4>Paso 1\. Uno<\/h4>\s*<pre class="shiki[\s\S]*?<\/pre>\s*<p>Y ahora se usa\.<\/p>\s*<h4>Paso 2\. Dos<\/h4>\s*<pre class="shiki[\s\S]*<\/pre>$/)
   })
 
   it('un ejemplo principal con solo texto: nombra el tema', () => {
-    const p = problemsOf(() => readContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': 'Solo texto, sin código.' } })])))
+    const p = problemsOf(() => readContent(makeContent([topic('a', { sections: { ...BASE_SECTIONS, 'code:example': '### Paso 1. Uno\n\nSolo texto, sin código.\n\n### Paso 2. Dos\n\nTampoco aquí.' } })])))
     expect(p).toEqual(['rest/a/es.md: la sección "code:example" no tiene bloques de código', 'rest/a/en.md: la sección "code:example" no tiene bloques de código'])
   })
 
@@ -256,7 +257,7 @@ describe('1.5 ejercicios', () => {
   })
 })
 
-describe('3.x pista Python y FastAPI en el contenido real', () => {
+describe('Pista Python y FastAPI completa (specs/content-model; contenido-claro 14.1)', () => {
   const appRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
   const contentDir = path.join(appRoot, 'content')
   const pyDir = path.join(contentDir, 'python')
@@ -299,41 +300,142 @@ describe('3.x pista Python y FastAPI en el contenido real', () => {
     ['despliegue-uvicorn-docker', 'fastapi', 'nuevo'],
     ['proyecto-api-completa', 'fastapi', 'proyecto'],
   ]
-  // content-map.md sección 1: los temas que se parten y sus dos sustitutos. Mientras un tema no se ha
-  // partido ocupa el orden provisional del primero de ellos (sección 2, "Orden provisional").
-  const SPLITS: Record<string, [string, string]> = {
-    'comprehensions-y-generadores': ['comprehensions', 'generadores'],
-    'funciones-y-closures': ['funciones-y-parametros', 'closures-y-lambdas'],
-    'errores-y-context-managers': ['excepciones', 'context-managers'],
-    'modulos-y-entornos': ['modulos-y-paquetes', 'entornos-y-dependencias'],
-    concurrencia: ['async-y-event-loop', 'hilos-procesos-y-gil'],
-    'base-de-datos': ['orm-y-sesiones', 'migraciones-con-alembic'],
-    'middleware-cors-background': ['middleware-y-cors', 'tareas-en-segundo-plano'],
-    'openapi-y-despliegue': ['openapi-automatico', 'despliegue-uvicorn-docker'],
+  // content-map.md sección 1: los ocho temas que se partieron. Sus carpetas ya no existen.
+  const OLD_FOLDERS = [
+    'comprehensions-y-generadores',
+    'funciones-y-closures',
+    'errores-y-context-managers',
+    'modulos-y-entornos',
+    'concurrencia',
+    'base-de-datos',
+    'middleware-cors-background',
+    'openapi-y-despliegue',
+  ]
+  // Los 57 conceptos de la pista y su tema hogar. Son los mismos identificadores que antes del cambio
+  // (con los mismos nombres y alias, comprobado contra git en decisiones.md, 14.1); los de los temas
+  // partidos tienen el hogar de content-map.md sección 1.
+  const PYTHON_CONCEPT_HOMES: Record<string, string> = {
+    alembic: 'migraciones-con-alembic',
+    'api-router': 'estructura-del-proyecto',
+    'args-kwargs': 'funciones-y-parametros',
+    'async-await': 'async-y-event-loop',
+    'background-tasks': 'tareas-en-segundo-plano',
+    capas: 'estructura-del-proyecto',
+    closure: 'closures-y-lambdas',
+    comprehension: 'comprehensions',
+    'context-manager': 'context-managers',
+    'copia-superficial-y-profunda': 'identidad-copias-mutabilidad',
+    'cors-middleware': 'middleware-y-cors',
+    dataclass: 'dataclasses-y-pydantic',
+    decorador: 'decoradores',
+    'default-mutable': 'funciones-y-parametros',
+    'dependency-overrides': 'inyeccion-con-depends',
+    depends: 'inyeccion-con-depends',
+    dict: 'estructuras-de-datos',
+    docker: 'despliegue-uvicorn-docker',
+    eafp: 'excepciones',
+    'entorno-virtual': 'entornos-y-dependencias',
+    'event-loop': 'async-y-event-loop',
+    'exception-handler': 'errores-y-httpexception',
+    fixture: 'pytest-y-testclient',
+    generador: 'generadores',
+    gil: 'hilos-procesos-y-gil',
+    'hashing-de-contrasenas': 'autenticacion-en-fastapi',
+    'hilos-vs-procesos': 'hilos-procesos-y-gil',
+    httpexception: 'errores-y-httpexception',
+    'is-vs-igual': 'identidad-copias-mutabilidad',
+    lambda: 'closures-y-lambdas',
+    list: 'estructuras-de-datos',
+    middleware: 'middleware-y-cors',
+    'modelos-de-entrada-y-salida': 'modelos-y-response-model',
+    modulo: 'modulos-y-paquetes',
+    mutabilidad: 'identidad-copias-mutabilidad',
+    'oauth2-password-flow': 'autenticacion-en-fastapi',
+    openapi: 'openapi-automatico',
+    orm: 'orm-y-sesiones',
+    paquete: 'modulos-y-paquetes',
+    'path-operation': 'rutas-y-parametros',
+    pydantic: 'dataclasses-y-pydantic',
+    pytest: 'pytest-y-testclient',
+    'response-model': 'modelos-y-response-model',
+    'session-orm': 'orm-y-sesiones',
+    set: 'estructuras-de-datos',
+    settings: 'estructura-del-proyecto',
+    sqlalchemy: 'orm-y-sesiones',
+    sqlmodel: 'orm-y-sesiones',
+    testclient: 'pytest-y-testclient',
+    threadpool: 'endpoints-async-vs-sync',
+    'tipado-dinamico': 'tipado-y-type-hints',
+    'try-except': 'excepciones',
+    tuple: 'estructuras-de-datos',
+    'type-hints': 'tipado-y-type-hints',
+    uv: 'entornos-y-dependencias',
+    uvicorn: 'despliegue-uvicorn-docker',
+    yield: 'generadores',
   }
-  const PLACE = new Map(FINAL_ORDER.map(([id, group], i) => [id, { order: i + 1, group }]))
-  for (const [old, [first]] of Object.entries(SPLITS)) PLACE.set(old, PLACE.get(first)!)
 
-  it('orden relativo: cada entrada lleva el orden y el grupo de content-map.md, final o provisional', async () => {
+  it('Cobertura de la guía: 34 entradas con orden consecutivo de 1 a 34, 17 en cada grupo, en el orden de content-map.md', async () => {
     const { graph } = await build()
     const entries = graph.nodes.filter((n) => n.track === 'python' && n.type === 'topic').sort((a, b) => a.order! - b.order!)
-    const present = new Set(entries.map((n) => n.id))
-    expect(entries.map((n) => ({ id: n.id, order: n.order, group: n.group }))).toEqual(entries.map((n) => ({ id: n.id, ...PLACE.get(n.id) })))
-    for (const [id, , kind] of FINAL_ORDER) if (kind === 'tema') expect(present.has(id), id).toBe(true)
-    for (const [old, halves] of Object.entries(SPLITS)) {
-      // Un tema está entero o partido en sus dos mitades, nunca a medias ni a la vez.
-      expect([[true, false, false], [false, true, true]], old).toContainEqual([present.has(old), ...halves.map((h) => present.has(h))])
-    }
+    expect(entries.map((n) => ({ id: n.id, order: n.order, group: n.group, project: n.kind === 'project' }))).toEqual(
+      FINAL_ORDER.map(([id, group, kind], i) => ({ id, order: i + 1, group, project: kind === 'proyecto' })),
+    )
+    expect(entries.filter((n) => n.group === 'lenguaje')).toHaveLength(17)
+    expect(entries.filter((n) => n.group === 'fastapi')).toHaveLength(17)
+    // Grupo "Python": 15 temas y 2 proyectos; grupo "FastAPI": 14 temas y 3 proyectos.
+    const projects = (g: string) => entries.filter((n) => n.group === g && n.kind === 'project').length
+    expect([projects('lenguaje'), projects('fastapi')]).toEqual([2, 3])
+  })
+
+  it('ninguna de las ocho carpetas antiguas existe', () => {
+    for (const old of OLD_FOLDERS) expect(fs.existsSync(path.join(pyDir, old)), old).toBe(false)
+    expect(fs.readdirSync(pyDir).sort()).toEqual(FINAL_ORDER.map(([id]) => id).sort())
+  })
+
+  it('Temas repartidos: "Funciones: *args, **kwargs, defaults, lambdas y closures" no existe; sí sus dos sustitutos', async () => {
+    const { topics } = await build()
+    const titles = topics.es.filter((t) => t.track === 'python').map((t) => t.title)
+    expect(titles).not.toContain('Funciones: *args, **kwargs, defaults, lambdas y closures')
+    expect(titles).toContain('Funciones: parámetros, *args, **kwargs y valores por defecto')
+    expect(titles).toContain('Closures y lambdas')
+  })
+
+  it('Los conceptos se conservan: los mismos 57 identificadores, cada uno con su hogar; "closure" vive en "Closures y lambdas"', async () => {
+    const { graph, topics } = await build()
+    const concepts = graph.nodes.filter((n) => n.track === 'python' && n.type === 'concept')
+    expect(Object.fromEntries(concepts.map((n) => [n.id, n.parent]).sort())).toEqual(PYTHON_CONCEPT_HOMES)
+    const closureHome = graph.nodes.find((n) => n.id === 'closure')!.parent!
+    expect(topics.es.find((t) => t.id === closureHome)!.title).toBe('Closures y lambdas')
+  })
+
+  it('Entradas de proyecto de la pista: el total del pedido sigue a "Decoradores" y la API completa es la última', async () => {
+    const { topics } = await build()
+    const python = topics.es.filter((t) => t.track === 'python').sort((a, b) => a.order - b.order)
+    const titles = python.map((t) => t.title)
+    expect(titles).toContain('Decoradores')
+    expect(titles[titles.indexOf('Decoradores') + 1]).toBe('Proyecto: calcular el total de un pedido')
+    expect(titles.at(-1)).toBe('Proyecto: la API completa, de las carpetas al contenedor')
+  })
+
+  it('La pista deja de estar pendiente', async () => {
+    const { graph } = await build()
     expect(graph.tracks.find((t) => t.id === 'python')!.empty).toBe(false)
     expect(graph.tracks.filter((t) => t.empty).map((t) => t.id).sort()).toEqual(['git', 'oop', 'sql'])
   })
 
-  it('el tema "HTTP por dentro y principios REST" no existe', async () => {
+  it('La pista HTTP y REST no lleva entradas de proyecto: sus 20 temas', async () => {
+    const { graph } = await build()
+    const rest = graph.nodes.filter((n) => n.track === 'rest' && n.type === 'topic')
+    expect(rest).toHaveLength(20)
+    expect(rest.filter((n) => n.kind !== undefined)).toEqual([])
+  })
+
+  it('Tema duplicado no migrado: el tema "HTTP por dentro y principios REST" no existe', async () => {
     const { topics } = await build()
     expect(topics.es.some((t) => /HTTP por dentro/.test(t.title))).toBe(false)
   })
 
-  it('autenticación: conceptos propios y relación con JWT de REST', async () => {
+  it('Concepto compartido con REST: autenticación tiene sus conceptos propios y se relaciona con JWT, que vive en REST', async () => {
     const { graph, topics } = await build()
     expect(topics.es.find((t) => t.id === 'autenticacion-en-fastapi')!.title).toBe('Autenticación en FastAPI: OAuth2, JWT y hashing de contraseñas')
     const own = graph.nodes.filter((n) => n.parent === 'autenticacion-en-fastapi').map((n) => n.id).sort()
@@ -352,7 +454,7 @@ describe('3.x pista Python y FastAPI en el contenido real', () => {
     for (const id of fs.readdirSync(pyDir)) expect(YAMLparse(path.join(pyDir, id, 'meta.yaml')).demo).toBeUndefined()
   })
 
-  it('ningún texto fuera de los bloques de código menciona Angular, NestJS ni RxJS', () => {
+  it('Sin menciones a frameworks de frontend: ningún texto fuera de los bloques de código menciona Angular, NestJS ni RxJS', () => {
     const offenders: string[] = []
     for (const id of fs.readdirSync(pyDir)) {
       for (const f of ['es.md', 'en.md']) {
@@ -366,7 +468,7 @@ describe('3.x pista Python y FastAPI en el contenido real', () => {
     expect(offenders).toEqual([])
   })
 
-  it('ejercicios trasladados: códigos de estado sin repetir y clasificación de métodos en REST', async () => {
+  it('Ejercicios trasladados: códigos de estado sin repetir y clasificación de métodos en REST', async () => {
     const { topics } = await build()
     // contenido-claro, design.md decisión 17: se quitan los dos ejercicios trasladados que repetían el 1 y el 3.
     for (const lang of ['es', 'en'] as const) {

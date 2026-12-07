@@ -115,6 +115,8 @@ print(precios.get("molinillo", 0))
 # 0
 ```
 
+Un diccionario recuerda además el orden en que añadiste las claves: al imprimirlo o recorrerlo, salen en ese orden, y una clave nueva va al final. Se dice que conserva el **orden de inserción**, y Python lo garantiza desde la versión 3.7.
+
 ### Paso 4. Un set guarda cada elemento una sola vez
 
 Se crea con `set()` a partir de una lista, o se escribe entre llaves sin `clave:`, como `{"café", "taza"}`. No guarda repetidos ni orden: por eso no se lee por posición, y `productos[0]` sería un error.
@@ -191,7 +193,7 @@ La lista se parece a un `Array`, el set a un `Set` y el diccionario a un objeto 
 
 ## interview
 
-Uso una lista para una colección ordenada que va a cambiar, y una tupla para un dato fijo de varias partes, que además puede ser clave de un diccionario. El diccionario sirve para buscar un valor por su clave, y el set, para guardar elementos sin repetir o preguntar rápido si uno está. La elección afecta al rendimiento: con `in`, la lista compara uno por uno, O(n), y el set o el diccionario van directo, O(1) en promedio.
+Uso una lista para una colección ordenada que va a cambiar, y una tupla para un dato fijo de varias partes, que además puede ser clave de un diccionario. El diccionario sirve para buscar un valor por su clave y conserva el orden de inserción, y el set, para guardar elementos sin repetir o preguntar rápido si uno está. La elección afecta al rendimiento: con `in`, la lista compara uno por uno, O(n), y el set o el diccionario van directo, O(1) en promedio.
 
 ## myths
 

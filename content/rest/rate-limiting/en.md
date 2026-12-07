@@ -98,7 +98,7 @@ print([permitir(cubo, s) for s in [0, 1, 2, 3, 4, 5, 24]])
 # [True, True, True, True, True, False, True]
 ```
 
-The first five requests, one per second, go through: that is the burst. The one at second 5 does not, because in those five seconds less than half a token was refilled. At second 24 two tokens have already built up, and it goes through. Each client would have its own bucket; in a login, for example, one per email. If the API runs in several processes, the bucket cannot live in the memory of each one, because each process would have its own quota: it has to be in a store that all of them share.
+The first five requests, one per second, go through: that is the burst. The one at second 5 does not, because in those five seconds less than half a token was refilled. At second 24 two tokens have already built up, and it goes through. Each client would have its own bucket; in a login, for example, one per email. If the API runs in several processes, the bucket cannot live in the memory of each one, because each process would have its own quota: it has to be in a store that all of them share. There are other algorithms: the **fixed window** (like the name `"fixedwindow"` of the policy in moment 3) counts the requests of each stretch of time, for example each minute, and goes back to zero when the next one starts, so around the change of stretch a client can get to spend two quotas in a row; the **sliding window** counts at each moment the ones of the last 60 seconds, and does not make that jump.
 
 ## bad
 
@@ -123,7 +123,7 @@ A search box with autocomplete that sends a request on every keystroke is the fa
 
 ## interview
 
-Rate limiting limits how many requests each client can make in a period, to protect against whoever tries passwords on the login and against clients that abuse the API or have bugs. A common algorithm is token bucket: a bucket of tokens with a capacity, which refills at a fixed rate and allows short bursts. When the limit is exceeded I respond 429 Too Many Requests with Retry-After, which says how long to wait, and if there are several processes, the counter lives in a shared store. To warn about the quota earlier, there is an IETF draft with the RateLimit and RateLimit-Policy headers. On the client side, Retry-After is respected.
+Rate limiting limits how many requests each client can make in a period, to protect against whoever tries passwords on the login and against clients that abuse the API or have bugs. A common algorithm is token bucket: a bucket of tokens with a capacity, which refills at a fixed rate and allows short bursts; others are the fixed window, which resets the counter in each stretch of time, and the sliding one, which counts the last seconds. When the limit is exceeded I respond 429 Too Many Requests with Retry-After, which says how long to wait, and if there are several processes, the counter lives in a shared store. To warn about the quota earlier, there is an IETF draft with the RateLimit and RateLimit-Policy headers. On the client side, Retry-After is respected.
 
 ## myths
 

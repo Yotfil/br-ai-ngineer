@@ -144,7 +144,7 @@ Además:
 Los ejercicios de la pestaña Practicar comprueban lo que el tema enseñó. No enseñan nada nuevo ni dan nada por sabido.
 
 1. **Un ejercicio solo pregunta lo que su tema explica en prosa.** Cuenta lo que está en Entender, en el texto de un paso o de un momento, en las notas de `bad` y `good` o en Malentendidos. No cuenta lo que solo aparece en la respuesta de entrevista ni lo que solo se ve dentro de un bloque de código.
-2. **Todo nombre que use el enunciado o las opciones se presenta antes en una frase del tema**: una función, un alias, una cabecera, un código de estado, un comando. Que aparezca dentro de un bloque de código no basta: una frase tiene que decir qué es.
+2. **Todo nombre que use el enunciado o las opciones se presenta antes en una frase del tema**: una función, un alias, una cabecera, un código de estado, un comando. Que aparezca dentro de un bloque de código no basta: una frase tiene que decir qué es. Hay dos excepciones, solo en las opciones incorrectas: un código de estado o un método que tiene su propio tema en la pista (el 404 en un ejercicio de `autenticacion-autorizacion`), y un valor que no existe en el estándar y está ahí para descartarlo (el 419).
 3. **El `why` sigue la regla 4**: explica por qué, no repite la respuesta.
 
 Cuando un ejercicio no cumple el punto 1 o el 2, se arregla así. La respuesta correcta nunca cambia.

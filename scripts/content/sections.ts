@@ -134,13 +134,21 @@ export function splitSections(body: string, file: string, problems: string[], ki
   return out
 }
 
+/** Mínimo de títulos de paso del ejemplo principal (decisión 3 de contenido-claro). */
+export const MIN_EXAMPLE_STEPS = 2
+
 /**
- * `code:example` (decisión 2 de pista-python, ampliada por la decisión 2 de contenido-claro): uno o más bloques
- * de código, cada uno con su lenguaje declarado en la valla, con texto y títulos de paso entre ellos.
+ * `code:example` (decisión 2 de pista-python, ampliada por las decisiones 2 y 3 de contenido-claro): uno o más
+ * bloques de código, cada uno con su lenguaje declarado en la valla, con texto entre ellos y al menos dos títulos
+ * de paso.
  */
 function checkExample(md: string, file: string, problems: string[]): void {
   const blocks = checkFences(md, 'code:example', file, problems)
   if (!blocks.length) problems.push(`${file}: la sección "code:example" no tiene bloques de código`)
+  const { steps } = scanSection(md)
+  if (steps.length < MIN_EXAMPLE_STEPS) {
+    problems.push(`${file}: la sección "code:example" tiene ${steps.length} ${steps.length === 1 ? 'título' : 'títulos'} de paso y necesita al menos ${MIN_EXAMPLE_STEPS}`)
+  }
 }
 
 /** Cada bloque de la sección declara su lenguaje en la valla (`code:example`; `walkthrough`, decisión 6 de contenido-claro). */

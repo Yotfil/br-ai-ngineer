@@ -55,7 +55,7 @@ def responder_stock_insuficiente(request: Request, exc: StockInsuficiente):
         f"Only {exc.disponible} units left of product {exc.producto_id}",
         tipo="https://api.tienda.co/errores/stock-insuficiente",
         titulo="Insufficient stock",
-        producto_id=exc.producto_id, disponible=exc.disponible,   # own fields
+        producto_id=exc.producto_id, disponible=exc.disponible,   # extension members
     )
 
 @app.exception_handler(EmailYaRegistrado)

@@ -98,7 +98,7 @@ print([permitir(cubo, s) for s in [0, 1, 2, 3, 4, 5, 24]])
 # [True, True, True, True, True, False, True]
 ```
 
-Las cinco primeras peticiones, una por segundo, pasan: es la ráfaga. La del segundo 5 no, porque en esos cinco segundos se recargó menos de media ficha. En el segundo 24 ya se juntaron dos fichas, y pasa. Cada cliente tendría su propio cubo; en un login, por ejemplo, uno por email. Si la API corre en varios procesos, el cubo no puede vivir en la memoria de cada uno, porque cada proceso tendría su propio cupo: tiene que estar en un almacén que todos compartan.
+Las cinco primeras peticiones, una por segundo, pasan: es la ráfaga. La del segundo 5 no, porque en esos cinco segundos se recargó menos de media ficha. En el segundo 24 ya se juntaron dos fichas, y pasa. Cada cliente tendría su propio cubo; en un login, por ejemplo, uno por email. Si la API corre en varios procesos, el cubo no puede vivir en la memoria de cada uno, porque cada proceso tendría su propio cupo: tiene que estar en un almacén que todos compartan. Hay otros algoritmos: la **ventana fija** (*fixed window*, como el nombre `"fixedwindow"` de la política del momento 3) cuenta las peticiones de cada tramo de tiempo, por ejemplo cada minuto, y vuelve a cero al empezar el siguiente, así que alrededor del cambio de tramo un cliente puede llegar a gastar dos cupos seguidos; la **ventana deslizante** (*sliding window*) cuenta en cada momento las de los últimos 60 segundos, y no da ese salto.
 
 ## bad
 
@@ -123,7 +123,7 @@ Un buscador con autocompletado que envía una petición por cada tecla es la for
 
 ## interview
 
-El rate limiting limita cuántas peticiones puede hacer cada cliente en un tiempo, para protegerse de quien prueba contraseñas en el login y de clientes que abusan o tienen errores. Un algoritmo habitual es token bucket: un cubo de fichas con una capacidad, que se recarga a ritmo fijo y admite ráfagas cortas. Al pasarse el límite respondo 429 Too Many Requests con Retry-After, que dice cuánto esperar, y si hay varios procesos, el contador vive en un almacén compartido. Para avisar del cupo antes, hay un borrador del IETF con las cabeceras RateLimit y RateLimit-Policy. Del lado del cliente, se respeta Retry-After.
+El rate limiting limita cuántas peticiones puede hacer cada cliente en un tiempo, para protegerse de quien prueba contraseñas en el login y de clientes que abusan o tienen errores. Un algoritmo habitual es token bucket: un cubo de fichas con una capacidad, que se recarga a ritmo fijo y admite ráfagas cortas; otros son la ventana fija, que pone el contador a cero en cada tramo de tiempo, y la deslizante, que cuenta los últimos segundos. Al pasarse el límite respondo 429 Too Many Requests con Retry-After, que dice cuánto esperar, y si hay varios procesos, el contador vive en un almacén compartido. Para avisar del cupo antes, hay un borrador del IETF con las cabeceras RateLimit y RateLimit-Policy. Del lado del cliente, se respeta Retry-After.
 
 ## myths
 

@@ -138,7 +138,7 @@ covers:                 # temas que reúne, de cualquier pista
 2. `walkthrough`, bajo su rótulo, con sus partes.
 3. La lista "Temas que reúne este proyecto" (inglés: "Topics this project brings together"), generada a partir de `covers` en su orden: el título de cada tema, como enlace que lo abre.
 
-Cerrar, anterior, siguiente, enlaces dentro del texto, dirección compartible y modos de fondo funcionan como en un tema. El panel de relacionados muestra los temas de `covers` como relacionados y ningún concepto.
+Cerrar, anterior, siguiente, enlaces dentro del texto, dirección compartible y modos de fondo funcionan como en un tema. El panel de relacionados muestra los temas de `covers` como relacionados y ningún concepto. La conexión vale en los dos sentidos: la entrada aparece también en los relacionados de cada tema que reúne o que enlaza (ratificado por el usuario el 2026-12-05). En el cerebro, su nodo tiene el tamaño de un tema de frecuencia "siempre" (decidido por el usuario el 2026-12-05).
 
 **Listas de temas.** Aparece en el sidebar y en la hoja de temas del teléfono en la posición de su `order`, dentro de su grupo, con su título corto, igual que un tema. No lleva marca de frecuencia. El prefijo "Proyecto:" del título es lo que la distingue; cualquier refuerzo visual adicional es opcional, no crítico, y se anota en `decisiones.md`.
 
