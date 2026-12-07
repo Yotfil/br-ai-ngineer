@@ -1,0 +1,11 @@
+id: middleware-y-cors
+track: python
+order: 27
+freq: often
+group: fastapi
+concepts:
+  - middleware
+  - cors-middleware
+related:
+  - cors-concepto
+  - preflight

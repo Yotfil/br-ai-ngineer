@@ -154,14 +154,14 @@ describe('1.4 paridad de código entre idiomas', () => {
   })
 
   it('Falta un bloque en un idioma: nombra el tema y la sección', () => {
-    const es = [block('a'), block('b'), block('c'), block('d')].join('\n\n')
-    const en = [block('a'), block('b'), block('c')].join('\n\n')
+    const es = ['### Paso 1. Uno', block('a'), block('b'), '### Paso 2. Dos', block('c'), block('d')].join('\n\n')
+    const en = ['### Step 1. One', block('a'), block('b'), '### Step 2. Two', block('c')].join('\n\n')
     expect(problemsOf(check(es, en))).toEqual(['tema "decoradores": la sección "code:example" tiene 4 bloques de código en "es" y 3 en "en"'])
   })
 
   it('Lenguaje distinto: el segundo bloque es Python en español y texto en inglés; nombra el tema y la sección', () => {
-    const es = [block('a'), block('b'), block('c')].join('\n\n')
-    const en = [block('a'), block('b', 'text'), block('c')].join('\n\n')
+    const es = ['### Paso 1. Uno', block('a'), block('b'), '### Paso 2. Dos', block('c')].join('\n\n')
+    const en = ['### Step 1. One', block('a'), block('b', 'text'), '### Step 2. Two', block('c')].join('\n\n')
     expect(problemsOf(check(es, en))).toEqual(['tema "decoradores": en la sección "code:example", el bloque 2 es python en "es" y text en "en"'])
   })
 
@@ -193,9 +193,9 @@ describe('1.4 paridad de código entre idiomas', () => {
 
 // ---------- Grupo 2: entradas de proyecto ----------
 
-/** Cinco temas de Python y FastAPI y tres de HTTP y REST, como los de "Proyecto: el endpoint de crear un pedido". */
+/** Cinco temas de Python y FastAPI y dos de HTTP y REST, como los de "Proyecto: el endpoint de crear un pedido". */
 const PY_TOPICS = ['rutas-y-parametros', 'modelos-y-response-model', 'inyeccion-con-depends', 'errores-y-httpexception', 'endpoints-async-vs-sync']
-const REST_TOPICS = ['metodos-http', 'codigos-de-estado', 'errores-problem-details']
+const REST_TOPICS = ['metodos-http', 'codigos-de-estado']
 /** En el orden de `content-map.md`, sección 3: mezcla las dos pistas. */
 const COVERS = [...PY_TOPICS, ...REST_TOPICS]
 
@@ -204,7 +204,8 @@ const BASE: Array<[string, TopicFixture]> = [
   pyTopic('decoradores', 1, 'lenguaje'),
   ...PY_TOPICS.map((id, i) => pyTopic(id, 10 + i)),
   pyTopic('orm-y-sesiones', 30),
-  ...REST_TOPICS.map((id, i) => topic(id, { track: 'rest', order: i + 1 })),
+  // `errores-problem-details` no lo reúne "crear un pedido" (content-map.md, sección 3), pero sí la entrada de la API completa.
+  ...[...REST_TOPICS, 'errores-problem-details'].map((id, i) => topic(id, { track: 'rest', order: i + 1 })),
 ]
 const crearPedido = (opts: Partial<Parameters<typeof project>[1]> = {}) =>
   project('proyecto-crear-pedido', { order: 23, group: 'fastapi', covers: COVERS, short: 'Proyecto: crear un pedido', ...opts })
@@ -213,7 +214,7 @@ const validate = (...extra: Array<[string, TopicFixture]>) => () => validateCont
 const read = (...extra: Array<[string, TopicFixture]>) => () => readContent(contentWith(...extra))
 
 describe('2.1 entradas de proyecto: modelo y validación', () => {
-  it('Entrada de proyecto válida: compila con su contexto, su recorrido y los ocho temas en el orden declarado', async () => {
+  it('Entrada de proyecto válida: compila con su contexto, su recorrido y los siete temas en el orden declarado', async () => {
     const out = await buildContent(contentWith(crearPedido()))
     for (const locale of ['es', 'en'] as const) {
       const entry = out.topics[locale].find((t) => t.id === 'proyecto-crear-pedido')!
@@ -221,7 +222,8 @@ describe('2.1 entradas de proyecto: modelo y validación', () => {
       expect(entry.covers).toEqual(COVERS)
       expect(Object.keys(entry.sections)).toEqual(['context', 'walkthrough'])
       expect(entry.sections.context).toMatch(/^<p>/)
-      expect(entry.sections.walkthrough!.match(/<h4>/g)).toHaveLength(8)
+      expect(entry.covers).toHaveLength(7)
+      expect(entry.sections.walkthrough!.match(/<h4>/g)).toHaveLength(COVERS.length)
       expect(entry).not.toHaveProperty('freq')
       expect(entry).not.toHaveProperty('demo')
       expect(entry.exercises).toEqual([])
@@ -318,9 +320,11 @@ describe('2.1 entradas de proyecto: modelo y validación', () => {
   it('las dos secciones admiten títulos de paso; el recorrido exige el lenguaje de cada bloque', () => {
     const context = '### Qué hace\n\nCrea un pedido.'
     expect(read(crearPedido({ sections: { context, walkthrough: walkthrough(COVERS) } }))).not.toThrow()
-    const sinLenguaje = `${walkthrough(COVERS)}\n\n### Parte 9. Sin lenguaje\n\n\`\`\`\nx = 1\n\`\`\``
+    // walkthrough() escribe una parte con un bloque por tema reunido; la parte añadida es la siguiente.
+    const n = COVERS.length + 1
+    const sinLenguaje = `${walkthrough(COVERS)}\n\n### Parte ${n}. Sin lenguaje\n\n\`\`\`\nx = 1\n\`\`\``
     expect(problemsOf(read(crearPedido({ sections: { context: 'C.', walkthrough: sinLenguaje } })))).toEqual([
-      'python/proyecto-crear-pedido/es.md: el bloque 9 de "walkthrough" no declara lenguaje',
+      `python/proyecto-crear-pedido/es.md: el bloque ${n} de "walkthrough" no declara lenguaje`,
     ])
   })
 
@@ -329,7 +333,7 @@ describe('2.1 entradas de proyecto: modelo y validación', () => {
     const p = problemsOf(validate(crearPedido({ enSections: { context: "### What\n\nWe're building it.", walkthrough: enWalk } })))
     expect(p).toEqual([
       'tema "proyecto-crear-pedido": la sección "context" tiene 0 títulos de paso en "es" y 1 en "en"',
-      'tema "proyecto-crear-pedido": la sección "walkthrough" tiene 8 bloques de código en "es" y 9 en "en"',
+      `tema "proyecto-crear-pedido": la sección "walkthrough" tiene ${COVERS.length} bloques de código en "es" y ${COVERS.length + 1} en "en"`,
     ])
   })
 
@@ -388,7 +392,7 @@ describe('2.2 entradas de proyecto: salida, buscador y grafo', () => {
     expect(hits[0]?.id).toBe('proyecto-crear-pedido')
   })
 
-  it('Vecinos de una entrada de proyecto: los ocho temas que reúne, con una relación cada uno; los tres de HTTP y REST son de esa pista', async () => {
+  it('Vecinos de una entrada de proyecto: los siete temas que reúne, con una relación cada uno; los dos de HTTP y REST son de esa pista', async () => {
     const out = await buildContent(contentWith(crearPedido()))
     const own = out.graph.links.filter((l) => l.source === 'proyecto-crear-pedido' || l.target === 'proyecto-crear-pedido')
     const other = (l: (typeof own)[number]) => (l.source === 'proyecto-crear-pedido' ? l.target : l.source)
@@ -459,5 +463,45 @@ describe('2.2 entradas de proyecto: salida, buscador y grafo', () => {
       expect({ id: t.id, kind: t.kind, conFreq: t.freq !== undefined }).toEqual({ id: t.id, ...esperado })
     }
     expect(out.graph.nodes.filter((n) => n.kind !== undefined).every((n) => n.kind === 'project' && PROJECTS.has(n.id))).toBe(true)
+  })
+})
+
+describe('14.2 mínimo de pasos en el ejemplo principal', () => {
+  const read = (example: string) => () => readContent(makeContent([topic('decoradores', { sections: { ...BASE_SECTIONS, 'code:example': example } })]))
+  const code = '```python\nx = 1\nprint(x)\n```'
+
+  it('Ejemplo principal sin pasos: un único bloque sin títulos de paso hace fallar la compilación y el mensaje nombra el tema', () => {
+    expect(problemsOf(read(code))).toEqual([
+      'rest/decoradores/es.md: la sección "code:example" tiene 0 títulos de paso y necesita al menos 2',
+      'rest/decoradores/en.md: la sección "code:example" tiene 0 títulos de paso y necesita al menos 2',
+    ])
+  })
+
+  it('un solo paso tampoco basta', () => {
+    expect(problemsOf(read(`### Paso 1. Uno\n\n${code}`))).toEqual([
+      'rest/decoradores/es.md: la sección "code:example" tiene 1 título de paso y necesita al menos 2',
+      'rest/decoradores/en.md: la sección "code:example" tiene 1 título de paso y necesita al menos 2',
+    ])
+  })
+
+  it('con dos pasos compila', () => {
+    expect(read(`### Paso 1. Uno\n\n${code}\n\n### Paso 2. Dos\n\n${code}`)).not.toThrow()
+  })
+
+  it('la conversación por la red y el lado del servidor no tienen mínimo', () => {
+    const sections = { ...BASE_SECTIONS, 'code:wire': '```http\nGET / HTTP/1.1\n```', 'code:server': '```python\nx = 1\n```' }
+    expect(() => readContent(makeContent([topic('a', { sections })]))).not.toThrow()
+  })
+
+  it('Todos los temas con ejemplo principal lo cumplen: el contenido completo compila y cada ejemplo principal tiene dos pasos o más', async () => {
+    const out = await buildContent(new URL('../../content', import.meta.url).pathname)
+    for (const lang of ['es', 'en'] as const) {
+      const examples = out.topics[lang].filter((t) => t.sections['code:example'] !== undefined)
+      expect(examples.length).toBeGreaterThan(0)
+      for (const t of examples) {
+        const steps = pieces(t.sections['code:example']!).filter((p) => p.startsWith('h4:')).length
+        expect(steps, `${lang}/${t.id}`).toBeGreaterThanOrEqual(2)
+      }
+    }
   })
 })

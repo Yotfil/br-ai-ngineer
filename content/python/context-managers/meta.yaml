@@ -1,0 +1,9 @@
+id: context-managers
+track: python
+order: 10
+freq: always
+group: lenguaje
+concepts:
+  - context-manager
+related:
+  - excepciones

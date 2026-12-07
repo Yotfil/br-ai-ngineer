@@ -21,11 +21,13 @@
 2. **Specs (Fable 5.2).** Los artefactos de `openspec/changes/<nombre>/` se escriben en esa rama. Commits con tipo `docs`.
 3. **Implementación (Opus 5.5).** En la misma rama. Si Opus se detiene por un vacío, Fable lo resuelve en esa misma rama.
 4. **Archivado.** `openspec archive` en la misma rama, con typecheck, test y build en verde.
-5. **PR a `develop`, con squash.** Un solo commit por cambio en `develop`, con el formato de los ya existentes: `feat: pista SQL (14 temas, ES/EN)`. La rama `feature/*` se borra después del merge.
+5. **PR a `develop`.** Hay dos formas, y un mismo cambio usa una sola (decidido con el usuario el 2026-11-17):
+   - **Cambio de una sola tanda: un PR con squash**, con el cambio ya archivado. Un solo commit por cambio en `develop`, con el formato de los ya existentes: `feat: pista SQL (14 temas, ES/EN)`. La rama `feature/*` se borra después del merge.
+   - **Cambio largo, por tandas: un PR con merge commit por cada tanda** terminada y verificada, sin esperar al archivado. Así `develop` solo añade commits de merge sobre la rama y no hay conflictos entre una tanda y la siguiente. La rama `feature/*` sigue viva entre tandas. El último PR, con el cambio archivado, va también con merge commit: un squash al final dejaría en `develop` una mezcla de merges y un commit aplastado del mismo cambio. `contenido-claro` se integra así (pull requests 11, 12 y 14 hasta el 2026-11-17).
 6. **PR de `develop` a `main`, con merge commit** (no squash). Se hace tras cada cambio archivado.
 7. **Tag en `main`.** Versión `v0.N.0`, donde N es el número del cambio en el plan.
 
-El paso 6 usa merge commit y no squash por una razón técnica: un squash de `develop` a `main` crea en `main` un commit que `develop` no tiene, y las dos ramas divergen en cada ciclo. El squash se aplica solo de `feature/*` a `develop`.
+El paso 6 usa merge commit y no squash por una razón técnica: un squash de `develop` a `main` crea en `main` un commit que `develop` no tiene, y las dos ramas divergen en cada ciclo. El squash se aplica solo de `feature/*` a `develop`, y solo en los cambios de una tanda. Los pasos 6 y 7 se hacen una vez por cambio, con el cambio archivado, también en los cambios por tandas.
 
 ## Versiones
 

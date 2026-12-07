@@ -1,0 +1,11 @@
+id: hilos-procesos-y-gil
+track: python
+order: 14
+freq: always
+group: lenguaje
+concepts:
+  - gil
+  - hilos-vs-procesos
+related:
+  - async-y-event-loop
+  - threadpool

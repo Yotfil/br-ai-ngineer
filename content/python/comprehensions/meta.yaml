@@ -1,0 +1,10 @@
+id: comprehensions
+track: python
+order: 3
+freq: often
+group: lenguaje
+concepts:
+  - comprehension
+related:
+  - estructuras-de-datos
+  - generadores

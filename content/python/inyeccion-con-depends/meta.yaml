@@ -8,4 +8,4 @@ concepts:
   - dependency-overrides
 related:
   - pytest-y-testclient
-  - base-de-datos
+  - orm-y-sesiones

@@ -1,6 +1,6 @@
 ---
 title: Autenticación vs. autorización, JWT y OAuth2
-summary: Autenticación responde «¿quién eres?» (401 si falla).
+summary: "La autenticación comprueba quién eres (401 si falla); la autorización decide si puedes hacer lo que pides (403 si falla)."
 concepts:
   jwt:
     name: JWT
@@ -23,7 +23,7 @@ exercises:
           - "403"
           - "419"
         answer: 1
-        why: "El token ya no prueba la identidad: 401. El cliente debe usar el refresh token."
+        why: "La firma está bien, pero exp dice que el token venció, y un token vencido ya no prueba quién es el cliente: falla la autenticación. En la tienda, el cliente vuelve a hacer login para tener otro."
       - q: Un usuario con rol «cliente» llama a DELETE /v1/productos/42, que exige rol admin.
         options:
           - "401"
@@ -31,88 +31,141 @@ exercises:
           - "404"
           - "405"
         answer: 1
-        why: "Está autenticado, pero no autorizado: 403."
+        why: "La API sabe quién es: lo que falta es permiso, porque su rol no está entre los que esa ruta admite. Es autorización; un 401 le pediría unas credenciales que ya envió."
 ---
 
 ## definition
 
-**Autenticación** responde «¿quién eres?» (401 si falla). **Autorización** responde «¿puedes hacer esto?» (403 si falla). Los mecanismos más comunes son Basic, API keys, sesiones con cookies, JWT con refresh tokens y OAuth2 para delegar acceso.
+La **autenticación** comprueba quién eres; si falla, la respuesta es 401. La **autorización** decide si puedes hacer lo que pides; si falla, es 403: la API sabe quién eres y no te deja.
+
+En la tienda, el cliente demuestra quién es con un **JWT** (*JSON Web Token*): un texto con datos en JSON y una firma que solo puede calcular quien tiene la clave. **OAuth2** es un estándar para que una aplicación obtenga acceso limitado a una API en nombre de un usuario; define también el **refresh token**, que sirve para pedir un token nuevo cuando el anterior vence.
 
 ## analogy
 
-En un hotel, la recepción verifica tu cédula y te da una tarjeta (**autenticación**). La tarjeta abre tu habitación y el gimnasio, pero no la suite presidencial (**autorización**). La tarjeta deja de funcionar el día del checkout (**expiración**). **OAuth2** es darle al servicio de lavandería una tarjeta limitada que solo abre tu clóset, sin entregarle la tuya.
+En un hotel, la recepción mira tu cédula y te da una tarjeta (la autenticación: el login que entrega el token). La tarjeta abre tu habitación, pero no la de otro huésped (la autorización: el 403). Deja de funcionar el día que te vas (`exp`, la fecha en que vence el token). Y si le das a la lavandería una tarjeta que solo abre tu clóset, sin entregarle la tuya, eso es OAuth2: un acceso limitado en tu nombre.
 
 ## problem
 
-Un JWT tiene tres partes: el **header** (algoritmo), el **payload** (claims como `sub`, `role`, `exp`) y la **firma**, que garantiza que nadie modificó las dos primeras. Como no se puede revocar fácilmente, el access token dura poco (5–15 min) y un **refresh token** de larga duración, guardado de forma segura y revocable en el servidor, sirve para pedir uno nuevo.
+Si se confunden, la respuesta engaña: un 401 le dice al cliente que no envió credenciales válidas, y cuando Luis pide los datos de Ana eso no es cierto, porque su token vale; lo que no tiene es permiso, y eso es 403. Y si el servidor no comprueba la firma del token, cualquiera puede cambiar el id que lleva dentro y hacerse pasar por otro cliente.
 
 ## code:wire
 
+### Momento 1. El token por dentro
+
 ```http
-# Basic: usuario:clave en Base64 (no es cifrado). Solo sobre HTTPS.
-Authorization: Basic YW5hOnNlY3JldG8=
+Authorization: Bearer <cabecera>.<payload>.<firma>
 
-# API key: identifica a una aplicación, no a una persona
-X-API-Key: sk_live_9f2c...
-
-# JWT = header.payload.firma (Base64URL)
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6ImNsaWVudGUiLCJleHAiOjE3OTk5OTk5OTl9.Xb3...
-
-# Renovación con refresh token
-POST /v1/auth/refresh
-Cookie: refresh=rt_8c1f...; HttpOnly; Secure
-→ 200 {"access_token":"eyJ... (nuevo, 15 min)"}
+# cabecera, en base64url:  {"alg":"HS256","typ":"JWT"}
+# payload, en base64url:   {"sub":"1","exp":1796493775}
+# firma: calculada con HS256 sobre las dos primeras partes y la clave del servidor
 ```
+
+Un JWT son tres partes separadas por puntos, cada una en *base64url*, una forma de escribir bytes como texto que se deshace sin ninguna clave. La cabecera dice el algoritmo de la firma (`alg`), aquí HS256, el que usa la tienda, y que es un JWT (`typ`). El payload lleva los datos: `sub` (*subject*), de quién es el token, como texto, y `exp`, cuándo vence, en segundos desde el 1 de enero de 1970: aquí, el 5 de diciembre de 2026 a las 18:02:55 UTC, 30 minutos después del login. Cómo se crea y se comprueba en Python está en [[autenticacion-en-fastapi]].
+
+`Bearer` es una de las formas de usar la cabecera `Authorization`. Con **Basic**, el cliente envía en cada petición el usuario y la contraseña unidos por dos puntos y en Base64. Una **API key** es una clave fija que el cliente envía en cada petición; sirve para limitar quién usa una API, pero no debe ser lo único que proteja datos sensibles.
+
+### Momento 2. Un token vencido o cambiado: 401
+
+```http
+GET /v1/clientes/me HTTP/1.1
+Authorization: Bearer <token de Ana, vencido>
+
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer
+Content-Type: application/json
+
+{"detail":"Credenciales inválidas"}
+```
+
+Lo mismo responde la tienda si alguien cambia el `sub` de `"1"` a `"2"` para hacerse pasar por Luis: la firma ya no coincide. Es autenticación: la tienda no puede saber quién eres. El 401 lleva `WWW-Authenticate`, la cabecera que el estándar exige en esa respuesta para decir qué credencial espera.
+
+### Momento 3. Luis pide los datos de Ana: 403
+
+```http
+GET /v1/clientes/1 HTTP/1.1
+Authorization: Bearer <token de Luis>
+
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"detail":"No puedes ver los datos de otro cliente"}
+```
+
+El token de Luis vale: la tienda sabe que es Luis. Pero el cliente 1 es Ana, y la única regla de autorización de la tienda es «solo lo tuyo»; repetir con el mismo token no cambia nada. Otra forma de autorizar es por **roles**: cada usuario tiene uno, como cliente o administrador (*admin*), y cada ruta dice qué roles la pueden usar; un cliente que llama a un `DELETE` reservado a los administradores recibe 403. La tienda no tiene roles. El 401 y el 403 de un pedido están en [[codigos-de-estado]].
+
+### Momento 4. En otra API: renovar con un refresh token
+
+```http
+POST /token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=refresh_token&refresh_token=<refresh token>
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: no-store                 # el estándar prohíbe guardar esta respuesta
+Pragma: no-cache
+
+{"access_token":"<token nuevo>","token_type":"Bearer","expires_in":3600,"refresh_token":"<otro refresh token>"}
+```
+
+La tienda no tiene refresh token: cuando el suyo vence, a los 30 minutos, el cliente vuelve a hacer login. En una API que lo tiene, el login entrega dos tokens: el de acceso, que dura poco, y el refresh token, que solo sirve para pedir otro de acceso. Esta es la petición que define OAuth2 (RFC 6749): `grant_type=refresh_token` y el refresh token, como formulario. La respuesta trae el token nuevo, `expires_in` (en cuántos segundos vence) y, si el servidor quiere, un refresh token nuevo. `/token` es la dirección del ejemplo.
 
 ## code:server
 
+### Paso 1. Qué firma la tienda: `crear_token`
+
 ```python
-import jwt   # PyJWT
-from datetime import datetime, timedelta, timezone
-
-def crear_access_token(usuario_id: int, rol: str) -> str:
-    payload = {"sub": str(usuario_id), "role": rol,
-               "exp": datetime.now(timezone.utc) + timedelta(minutes=15)}
-    return jwt.encode(payload, SECRET, algorithm="HS256")
-
-def usuario_actual(token: str = Depends(oauth2)):
-    try:
-        datos = jwt.decode(token, SECRET, algorithms=["HS256"])  # valida firma y exp
-    except jwt.PyJWTError:
-        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-    return datos
-
-def requiere_admin(u = Depends(usuario_actual)):
-    if u["role"] != "admin":
-        raise HTTPException(403)   # autorización
-    return u
+# app/core/security.py (sigue)
+def crear_token(cliente_id: int) -> str:
+    expira = datetime.now(UTC) + timedelta(minutes=settings.token_minutos)   # 1. 30 minutos
+    return jwt.encode({"sub": str(cliente_id), "exp": expira},   # 2. solo el id y la fecha
+                      settings.secret_key, algorithm="HS256")    # 3. la firma, con la clave
 ```
+
+La llama `login` cuando el email y la contraseña coinciden ([[autenticacion-en-fastapi]]). Solo el servidor tiene `settings.secret_key`, así que solo él puede firmar un token que la tienda acepte. El payload no lleva la contraseña ni nada que el cliente no deba ver, porque cualquiera lo lee. Cómo se comprueba el token en cada petición está en [[http-sin-estado]].
+
+### Paso 2. La autorización: `obtener_cliente`
+
+```python
+# app/clientes/router.py (sigue)
+@router.get("/v1/clientes/{id}", response_model=ClientePublico)
+def obtener_cliente(id: int, cliente: ClienteActual):   # 1. sin un token válido, ya respondió 401
+    if id != cliente.id:                                 # 2. ¿es suyo lo que pide?
+        raise HTTPException(status_code=403, detail="No puedes ver los datos de otro cliente")
+    return cliente                                       # 3. es el suyo: 200 con sus datos
+```
+
+Primero la autenticación: `ClienteActual` ejecuta `get_cliente_actual`, que responde 401 antes de llegar aquí. Después la autorización, que es una comparación: el id de la ruta con el del token. Si coinciden, la respuesta es 200 con los datos.
 
 ## bad
 
-```http
-# Guardar datos sensibles en el payload y confiar en el rol que manda el cliente
-{"sub":"7","role":"admin","password":"secreto"}   ← cualquiera lo lee
-jwt.decode(token, options={"verify_signature": False})   ← acepta tokens falsificados
+```python
+datos = jwt.decode(token, options={"verify_signature": False})   # no comprueba la firma
+cliente = session.get(Cliente, int(datos["sub"]))                # el cliente que diga el token
 ```
+
+Con un token al que alguien le cambió el `sub` a `"2"`, `jwt.decode` devuelve `{'sub': '2'}` sin quejarse, y la API atiende como Luis a quien no lo es.
 
 ## good
 
-```http
-# Payload mínimo, firma verificada, expiración corta, algoritmo fijado
-jwt.decode(token, SECRET, algorithms=["HS256"])
+```python
+datos = jwt.decode(token, settings.secret_key, algorithms=["HS256"])   # la firma y la fecha
 ```
+
+Con la clave y la lista de algoritmos aceptados, el token cambiado lanza `InvalidSignatureError` y uno vencido, `ExpiredSignatureError`: la tienda responde 401 a los dos.
 
 ## bridge:typescript
 
-Tu función propia que envuelve `fetch` y, ante un 401, llama a `/refresh` y reintenta la petición original es la mitad cliente del flujo de refresh token. Del lado del servidor, ese 401 aparece cuando `jwt.decode` detecta que `exp` ya pasó. Y cuando haces login con Google en una app, el backend está actuando como cliente de OAuth2.
+En el frontend, el 401 y el 403 piden cosas distintas. Ante un 401 de la tienda, el usuario tiene que volver a hacer login, porque no hay refresh token; ante un 403, repetir no sirve, y lo que toca es decirle que no tiene permiso. Si tu función que envuelve `fetch` trata los dos igual, un 403 manda al usuario al login sin motivo.
 
 ## interview
 
-Autenticación es verificar la identidad, y si falla corresponde un 401; autorización es decidir si esa identidad puede hacer una acción, y si falla es 403. Basic envía usuario y contraseña en Base64 y solo es aceptable sobre HTTPS; las API keys identifican aplicaciones; las sesiones guardan el estado en el servidor con una cookie; y un JWT es un token firmado con header, payload y firma, que el servidor valida sin consultar la base de datos, revisando firma y expiración. Como un JWT es difícil de revocar, se usan access tokens cortos y refresh tokens largos y revocables. OAuth2 es un framework para que una aplicación obtenga acceso limitado a recursos de un usuario sin conocer su contraseña; el flujo recomendado para apps web es Authorization Code con PKCE.
+La autenticación comprueba quién es el cliente y, si falla, responde 401 con `WWW-Authenticate`; la autorización decide si puede hacer lo que pide y, si no, responde 403. En mi API el cliente se autentica con un JWT firmado con HS256 que solo lleva su id en `sub` y la fecha en `exp`, y el servidor comprueba la firma y la fecha en cada petición. La autorización se comprueba en el servidor, en cada petición y sobre el objeto que se pide: un cliente solo ve sus propios datos. OAuth2 es un estándar de autorización delegada; para que una aplicación actúe en nombre de un usuario se usa el flujo Authorization Code con PKCE, y OpenID Connect añade la identidad con un ID Token. Un refresh token sirve para pedir un token de acceso nuevo sin volver a pedir la contraseña.
 
 ## myths
 
-- Creer que OAuth2 es un protocolo de autenticación. Es de **autorización delegada**; la autenticación encima la agrega OpenID Connect (el id_token).
-- Pensar que Base64 es cifrado. Basic y el payload del JWT se decodifican en un segundo.
-- Validar el rol solo en el frontend. Ocultar un botón no protege el endpoint.
+- **"OAuth2 es un protocolo para hacer login."** Es de autorización delegada: una aplicación obtiene acceso limitado a una API en nombre de un usuario, sin conocer su contraseña. La identidad la añade **OpenID Connect**, una capa encima de OAuth2 que entrega además un *ID Token*: un JWT con los datos de la autenticación del usuario.
+- **"El login de la tienda sigue OAuth2, así que es lo recomendado."** Usa el formulario del *flujo de contraseña* de OAuth2 (`username` y `password`, como enseña la documentación de FastAPI), y las recomendaciones de seguridad vigentes de OAuth2 (RFC 9700, de 2025) dicen que ese flujo no debe usarse, porque expone la contraseña del usuario a la aplicación. En la tienda, la aplicación y el servidor son del mismo dueño, así que la contraseña no llega a un tercero. El RFC prohíbe ese flujo igual, aunque la aplicación sea de confianza: la contraseña pasa por más sitios donde puede filtrarse, el usuario se acostumbra a escribirla fuera del servidor que entrega los tokens, y el flujo no está pensado para la verificación en dos pasos. En su lugar, recomienda el flujo *Authorization Code*: el usuario escribe su contraseña solo en el servidor que entrega los tokens, la aplicación recibe un código que cambia por el token, y *PKCE* (*Proof Key for Code Exchange*) protege ese código si alguien lo intercepta.
+- **"Base64 cifra los datos."** Base64 se deshace sin ninguna clave. Con Basic, el usuario y la contraseña viajan de hecho en claro, y su estándar dice que no es un método seguro si no va sobre HTTPS. El payload del JWT tampoco es secreto: la firma impide cambiarlo, no leerlo.
+- **"Si el frontend no muestra el botón, nadie puede hacerlo."** Cualquiera puede enviar la petición sin la página, con su propio token. La autorización se comprueba en el servidor, en cada petición y sobre el objeto concreto, como hace `obtener_cliente` con el id.

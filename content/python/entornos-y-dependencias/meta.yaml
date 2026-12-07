@@ -1,0 +1,10 @@
+id: entornos-y-dependencias
+track: python
+order: 12
+freq: often
+group: lenguaje
+concepts:
+  - entorno-virtual
+  - uv
+related:
+  - modulos-y-paquetes

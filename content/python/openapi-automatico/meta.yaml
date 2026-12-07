@@ -1,0 +1,9 @@
+id: openapi-automatico
+track: python
+order: 32
+freq: often
+group: fastapi
+concepts:
+  - openapi
+related:
+  - modelos-y-response-model

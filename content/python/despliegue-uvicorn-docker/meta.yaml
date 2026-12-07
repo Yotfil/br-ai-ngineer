@@ -1,0 +1,11 @@
+id: despliegue-uvicorn-docker
+track: python
+order: 33
+freq: often
+group: fastapi
+concepts:
+  - uvicorn
+  - docker
+related:
+  - estructura-del-proyecto
+  - entornos-y-dependencias

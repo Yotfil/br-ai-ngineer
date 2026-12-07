@@ -1,6 +1,6 @@
 ---
 title: Anatomy of a request and a response
-summary: An HTTP message has a start line, headers, a blank line and an optional body.
+summary: An HTTP message has a start line, headers, a blank line and, if needed, a body.
 concepts:
   linea-inicial:
     name: start line
@@ -14,66 +14,96 @@ concepts:
 
 ## definition
 
-An HTTP message has three parts: a start line (in the request: method, path and version; in the response: version, status code and status text), a block of `Name: value` headers, a blank line and an optional body.
+An HTTP request and response have the same shape: a **start line**, headers, a blank line and, if needed, a **body**.
+
+The start line of a request gives the method, the path and the HTTP version; that of a response gives the version, the status code and a reason phrase that describes it. Headers are `Name: value` lines with data about the message, such as the format of the body. The body is the content: the data being sent, such as a JSON.
 
 ## analogy
 
-A courier parcel: the **label** says who it goes to and what kind of shipment it is (start line), the **sticky notes** add instructions like "fragile" or "contains liquids" (headers), and the **box** carries the contents (body).
+A courier parcel. The label says who it goes to and what kind of shipment it is (the start line). The notes stuck on top add instructions, like "fragile" or "contains liquids" (the headers). And inside the box goes what you are sending (the body).
 
 ## problem
 
-If you do not respect the structure (for example, you send JSON without `Content-Type: application/json`), the server does not know how to interpret the body and responds 415 or 422. Headers are the standard way to send metadata; putting them in the body or the URL breaks intermediate tools such as caches and proxies.
+If a part is missing or does not tell the truth, the server cannot read the message. If you send the registration JSON without the `Content-Type: application/json` header, the store does not read it as JSON and responds 422, even though the JSON is well written.
 
 ## code:wire
 
+### Moment 1. The request: Ana signs up
+
 ```http
-POST /v1/pedidos HTTP/1.1
-Host: api.tienda.co
-Content-Type: application/json
-Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
-Content-Length: 46
+POST /v1/clientes HTTP/1.1               # start line: method, path and version
+Host: api.tienda.co                      # from here on, the headers: one per line
+Content-Type: application/json           # the body is JSON
+Accept: application/json                 # and it expects JSON back
+Content-Length: 72                       # the body is 72 bytes long
 
-{"cliente_id":7,"items":[{"producto_id":42,"cantidad":2}]}
-
-HTTP/1.1 201 Created
-Content-Type: application/json
-Location: /v1/pedidos/1093
-
-{"id":1093,"estado":"pendiente","total":76000}
+{"nombre":"Ana","email":"ana@example.com","password":"clave-de-ejemplo"}
 ```
+
+The blank line marks where the headers end: everything after it is the body, and `Content-Length` says how many bytes to read.
+
+### Moment 2. The response: the same shape
+
+```http
+HTTP/1.1 201 Created                     # start line: version, code and reason phrase
+Content-Type: application/json
+Content-Length: 49
+
+{"nombre":"Ana","email":"ana@example.com","id":1}
+```
+
+The body of the response carries Ana's data, with her `id` and without the password. Creating an order also responds 201, and it also says where it ended up; that is covered in [[codigos-de-estado]].
+
+### Moment 3. The same body, without `Content-Type`: 422
+
+```http
+POST /v1/clientes HTTP/1.1
+Host: api.tienda.co
+Content-Length: 72                       # Content-Type is missing
+
+{"nombre":"Ana","email":"ana@example.com","password":"clave-de-ejemplo"}
+
+HTTP/1.1 422 Unprocessable Content
+Content-Type: application/json
+
+{"detail":[{"type":"model_attributes_type","loc":["body"],"msg":"Input should be a valid dictionary or object to extract fields from"}]}
+```
+
+FastAPI only reads the body as JSON if `Content-Type` says so. Without that header, the body reaches it as text, and a text cannot be converted into `ClienteCrear`: it responds 422 (the error is trimmed). The standard also has another code for a body in a format the server does not support, 415 *Unsupported Media Type*, but FastAPI responds 422.
 
 ## code:server
 
+In the store, registration is this endpoint. `guardar_cliente` and `SessionDep` are covered in [[modelos-y-response-model]].
+
 ```python
-from fastapi import FastAPI, Header, Request
-from pydantic import BaseModel
+# app/clientes/router.py
+from fastapi import APIRouter
 
-class Item(BaseModel):
-    producto_id: int
-    cantidad: int
+from app.clientes.schemas import ClienteCrear, ClientePublico
+from app.clientes.service import guardar_cliente   # taken for granted: saves it with the hash
+from app.deps import SessionDep                    # taken for granted: one session per request
 
-class PedidoIn(BaseModel):        # el body ya validado
-    cliente_id: int
-    items: list[Item]
+router = APIRouter()
 
-@app.post("/v1/pedidos", status_code=201)
-def crear_pedido(pedido: PedidoIn, request: Request,
-                 user_agent: str | None = Header(default=None)):
-    # request.method, request.url.path, request.headers, user_agent...
-    return {"id": 1093, "estado": "pendiente", "total": 76000}
+# 1. The method and the path come from the start line; the 201 will go in the response's.
+@router.post("/v1/clientes", status_code=201, response_model=ClientePublico)
+def crear_cliente(datos: ClienteCrear, session: SessionDep):   # 2. datos: the body, read as JSON
+    cliente = guardar_cliente(session, datos)   # a Cliente: id, nombre, email and password_hash
+    return cliente                              # 3. the response body: id, nombre and email
 ```
+
+FastAPI calls `crear_cliente` when the start line is `POST /v1/clientes`. Before that, it reads the body and validates it with `ClienteCrear`; if it cannot, it responds 422 without calling the function.
 
 ## bridge:typescript
 
-When you write `fetch(url, { method: "POST", headers, body: JSON.stringify(data) })`, you build exactly this structure: the method and the URL go in the start line, the parameters you add to the URL with `URLSearchParams` go in the query string, `headers` go in the header block, and the body travels as the JSON text you serialized. Your own function that wraps `fetch` only adds one more line to the header block.
+`fetch(url, { method: "POST", headers, body })` builds this message: the method and the URL go to the start line, `headers` to the headers and `body` to the body. You do not set `Host` and `Content-Length` yourself: the browser calculates them and does not let you change them. The difference that confuses most: if you pass `body: JSON.stringify(datos)` without headers, `fetch` sends `Content-Type: text/plain;charset=UTF-8`, because the body is a text, and the store responds 422, as in moment 3.
 
 ## interview
 
-An HTTP request has a start line with the method, the path with its query string and the protocol version; then come the headers, which are key-value metadata such as Content-Type, Accept or Authorization; then a blank line and the optional body. The response has the same structure, except the start line carries the version, the status code and its text. That way the server knows what is being asked, in what format and with which credentials, and the client knows whether it went well and how to read what it receives.
+An HTTP message has a start line, headers, a blank line and an optional body. In a request, the start line carries the method, the path with its query string and the version; in a response, the version, the status code and its reason phrase. Headers are `Name: value` pairs with data about the message, such as `Content-Type`, which says the format of the body, or `Content-Length`, which says how many bytes long it is. The blank line separates the headers from the body. This way the server knows what is being asked and how to read what arrives, and the client knows whether it went well and how to read the response.
 
 ## myths
 
-- Believing GET cannot have headers or that only POST has a body. GET always has headers; what it should not carry is a body with meaning.
-- Thinking header names are case-sensitive. `content-type` and `Content-Type` are the same header (in HTTP/2 they travel in lowercase).
-- Forgetting the blank line: it is what separates the headers from the body.
+- **"A GET can also carry a body, like a POST."** The standard says the body of a GET has no defined meaning and that some servers may reject the request. What a GET needs goes in the URL and in the headers.
+- **"Header names are case-sensitive."** They are not: `Content-Type` and `content-type` are the same header. In HTTP/2, moreover, they always travel in lowercase.
+- **"The blank line is decoration."** It is what marks the end of the headers: whoever reads the message takes each line as a header until finding it, and what follows is the body.
