@@ -61,7 +61,7 @@ pip install -r requirements.txt      # en otra máquina, con su entorno: instala
 
 ### Paso 3. uv crea el proyecto
 
-uv hace lo mismo con menos pasos. `uv init` crea la carpeta del proyecto con un `pyproject.toml`, el archivo que declara su nombre, la versión de Python que necesita y sus dependencias, y un `.python-version`, con la versión de Python que el proyecto usa por defecto.
+uv hace lo mismo con menos pasos. `uv init` crea la carpeta del proyecto con un `pyproject.toml`, el archivo que declara su nombre, la versión de Python que necesita y sus dependencias, y un `.python-version`, con la versión de Python que el proyecto usa por defecto. Crea además otros archivos que este tema no usa: un `README.md`, un `.gitignore`, un repositorio de Git en `.git` y una carpeta `src/` con el paquete del proyecto.
 
 ```bash
 uv init tienda-api       # crea la carpeta, con pyproject.toml y .python-version

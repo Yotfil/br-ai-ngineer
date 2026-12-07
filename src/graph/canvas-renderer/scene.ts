@@ -34,6 +34,16 @@ export interface SceneLink {
 
 const FREQ_RADIUS = { always: 7, often: 5.8, sometimes: 4.6 } as const
 
+/**
+ * Radio de un nodo. Un tema lo toma de su frecuencia; una entrada de proyecto no tiene frecuencia y se dibuja
+ * como un tema de frecuencia "siempre" (specs/concept-graph, "Tamaño del nodo de una entrada de proyecto").
+ */
+export function nodeRadius(n: Pick<GraphData['nodes'][number], 'type' | 'freq' | 'kind'>): number {
+  if (n.type === 'track') return 13
+  if (n.type !== 'topic') return 3.2
+  return FREQ_RADIUS[n.kind === 'project' ? 'always' : (n.freq ?? 'sometimes')]
+}
+
 export interface DrawState {
   cam: Camera
   /** Zoom inicial: los nombres de temas y conceptos aparecen al acercarse respecto de él. */
@@ -145,7 +155,7 @@ export class Scene {
       x: n.x,
       y: n.y,
       z: n.z,
-      r: n.type === 'track' ? 13 : n.type === 'topic' ? FREQ_RADIUS[n.freq ?? 'sometimes'] : 3.2,
+      r: nodeRadius(n),
       ph: rnd() * 6.28,
       al: 1,
     }))

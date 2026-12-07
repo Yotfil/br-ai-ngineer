@@ -155,7 +155,7 @@ print(pedido["productos"], copia["productos"])
 
 ### Step 6. In the project: `validar_filas` does not change the rows it receives
 
-It is the function from [[excepciones]], unchanged. Passing a list to a function does not copy it: `filas` is the same object the caller has. That is why `validar_filas` touches neither that list nor its dictionaries: it creates a new list, with a new dictionary for each row.
+It is the function from [[excepciones]], unchanged: it is shown in its version before the Pydantic model from [[dataclasses-y-pydantic]], which the final version uses to validate each row. Passing a list to a function does not copy it: `filas` is the same object the caller has. That is why `validar_filas` touches neither that list nor its dictionaries: it creates a new list, with a new dictionary for each row.
 
 ```python
 # scripts/importar_catalogo.py

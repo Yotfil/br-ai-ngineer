@@ -172,7 +172,7 @@ Un solo cambio: `int()` convierte el texto en cuanto llega, y la anotación vuel
 
 ## bridge:typescript
 
-Las anotaciones se escriben casi igual que en TypeScript: `precio: int` frente a `precio: number`. La diferencia que más confunde: TypeScript revisa los tipos al compilar y después los borra del JavaScript que se ejecuta; Python no los revisa nunca por sí mismo, pero los conserva en la función mientras el programa corre. Por eso FastAPI puede convertir y validar a partir de `id: int`, algo que en TypeScript necesita código aparte que compruebe los datos al ejecutar.
+Las anotaciones se escriben casi igual que en TypeScript: `precio: int` frente a `precio: number`. También existe el **tipado estructural** de las interfaces de TypeScript, donde un objeto vale si tiene la forma pedida aunque no la declare: en Python esa forma se describe con una clase que hereda de `typing.Protocol`, y mypy acepta cualquier objeto que tenga sus métodos, aunque su clase no herede de ella. La diferencia que más confunde: TypeScript revisa los tipos al compilar y después los borra del JavaScript que se ejecuta; Python no los revisa nunca por sí mismo, pero los conserva en la función mientras el programa corre. Por eso FastAPI puede convertir y validar a partir de `id: int`, algo que en TypeScript necesita código aparte que compruebe los datos al ejecutar.
 
 ## interview
 

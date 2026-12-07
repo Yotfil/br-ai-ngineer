@@ -208,7 +208,7 @@ Decidido por el usuario el 2026-11-23: lo que `dataclasses-y-pydantic` debe expl
 
 No se añade ni se quita ningún ejercicio. Fuentes ya confirmadas por Opus en `decisiones.md`, sección 7.4; `field_validator` y `mode="before"` se confirman en la documentación oficial de Pydantic al escribir, como pide la regla.
 
-Los temas `entornos-y-dependencias` y `hilos-procesos-y-gil` no figuran en ninguna entrada de proyecto a propósito: no tienen un lugar natural en ese código.
+Los temas `entornos-y-dependencias` y `hilos-procesos-y-gil` no figuran en el `covers` de ninguna entrada de proyecto, a propósito. Eso no les impide tener un paso de proyecto: `hilos-procesos-y-gil` lo tiene (el endpoint `def` de `GET /v1/productos`, que FastAPI ejecuta en un hilo), y la entrada `proyecto-importar-catalogo` enlaza `entornos-y-dependencias` desde el comando que la ejecuta (ratificado por el usuario el 2026-12-05).
 
 Las entradas de proyecto no declaran conceptos, frecuencia, ejercicios ni demo.
 

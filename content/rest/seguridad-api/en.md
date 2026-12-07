@@ -88,6 +88,7 @@ Ana sends fields that a client must never touch: her `id`, her password hash and
 ```http
 POST /perfil/email HTTP/1.1
 Host: api.otra.example
+Origin: https://sitio-malo.example   # the browser adds it: the attacker's page
 Cookie: sid=a8f3c2
 Content-Type: application/x-www-form-urlencoded
 
@@ -160,5 +161,5 @@ I trust nothing that arrives: I validate every input with models on the server, 
 
 - **"If the frontend validates, the backend does not need to."** Anyone can call the API without going through the frontend, with a command-line tool or a script. That is why the store validates with its models on the server, and OWASP asks for it in its security guide for REST APIs: do not trust input parameters.
 - **"CSRF affects any API."** CSRF works because the browser adds a site's cookies on its own to requests toward it, even when another page starts them. If the credential travels in a header that the frontend's code sets, like `Authorization: Bearer`, the browser does not add it on its own, and the attacker's form does not carry it. As soon as an API identifies with cookies, it needs a defense against CSRF.
-- **"An API that returns JSON has nothing to do with XSS."** XSS happens when a browser treats as code something that was not. The API helps ensure its response is never interpreted as HTML: it sends it with its correct `Content-Type` and, as OWASP recommends for responses that a browser reads, with `X-Content-Type-Options: nosniff`, which forces the browser to use the declared type without guessing it from the content.
+- **"An API that returns JSON has nothing to do with XSS."** XSS happens when a browser treats as code something that was not. The API helps ensure its response is never interpreted as HTML: it sends it with its correct `Content-Type` and, as OWASP recommends for responses that a browser reads, with `X-Content-Type-Options: nosniff`, which forces the browser to use the declared type without guessing it from the content. The same guide also asks, in the responses a browser may read, for `Cache-Control: no-store`, so that no cache stores the response ([[cache-http]]); `Content-Security-Policy: frame-ancestors 'none'`, so that no page shows it inside a frame, and `X-Frame-Options: DENY`, which does the same in older browsers; and `Strict-Transport-Security`, so that the browser always uses HTTPS ([[https-tls]]).
 - **"In the browser, the safest thing is to keep the token in memory."** It is better than `localStorage`, but a malicious script running on the same page can reach it just the same. The IETF guide for browser-based applications (RFC 10017, August 2026) describes a pattern that goes further: a backend of the frontend's own keeps the tokens on the server, and the browser only has an `HttpOnly`, `Secure` and `SameSite=Strict` session cookie. There is no token in the browser to steal; in return, since it uses a cookie, that backend has to defend against CSRF.

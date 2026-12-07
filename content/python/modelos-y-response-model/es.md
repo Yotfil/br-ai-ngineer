@@ -53,7 +53,7 @@ Con un solo modelo para todo, la respuesta del registro devuelve la contraseña 
 
 ### Paso 1. Un modelo de entrada: lo que puede enviar quien se registra
 
-Para registrarse, un cliente envía su nombre, su email y una contraseña. `Field(min_length=2)` añade una regla a un campo: el texto debe tener al menos 2 caracteres. `EmailStr` es un tipo de Pydantic que solo acepta un texto con forma de email. Para comprobarlo usa otra librería, `email-validator`, que no viene con Pydantic: sin ella, definir el modelo ya falla con un `ImportError`. Se añade con `uv add 'pydantic[email]'`, que instala Pydantic con su extra `email`, el grupo de librerías opcionales que Pydantic declara para validar emails ([[entornos-y-dependencias]]).
+Para registrarse, un cliente envía su nombre, su email y una contraseña. `Field(min_length=2)` añade una regla a un campo: el texto debe tener al menos 2 caracteres. `EmailStr` es un tipo de Pydantic que solo acepta un texto con forma de email. Para comprobarlo usa otra librería, `email-validator`, que no viene con Pydantic: sin ella, definir el modelo ya falla con un `ImportError`. Se añade con `uv add "pydantic[email]"`, que instala Pydantic con su extra `email`, el grupo de librerías opcionales que Pydantic declara para validar emails ([[entornos-y-dependencias]]).
 
 ```python
 from pydantic import BaseModel, EmailStr, Field, ValidationError

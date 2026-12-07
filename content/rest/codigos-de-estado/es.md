@@ -74,7 +74,7 @@ exercises:
 
 Un código de estado es el número de tres dígitos con el que empieza cada respuesta HTTP. Resume qué pasó con la petición.
 
-El primer dígito dice la familia: **1xx** información, **2xx** éxito, **3xx** redirección (el recurso hay que buscarlo en otro sitio), **4xx** error del cliente (la petición está mal) y **5xx** error del servidor (la petición parecía bien, pero el servidor falló).
+El primer dígito dice la familia: **1xx** información, **2xx** éxito, **3xx** redirección (el recurso hay que buscarlo en otro sitio), **4xx** error del cliente (la petición está mal) y **5xx** error del servidor (la petición parecía bien, pero el servidor falló). En una redirección, la cabecera `Location` dice adónde ir: con **301** Moved Permanently, el recurso se mudó para siempre y conviene usar ya la dirección nueva; con **302** Found, se mudó solo por ahora y hay que seguir pidiendo la de siempre.
 
 ## analogy
 
@@ -198,7 +198,7 @@ El código cuenta el resultado. Es lo que responde `HTTPException(status_code=40
 
 ## interview
 
-Los códigos de estado se agrupan por el primer dígito: 2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor. Al crear respondo 201 con `Location`, y 204 cuando no hay nada que devolver. Para errores del cliente uso 400 si la petición está mal formada, 422 si está bien formada pero los datos no cumplen las reglas, 401 si falta identificarse, 403 si el usuario está identificado pero no tiene permiso, 404 si no existe y 409 si choca con lo que ya está guardado, como un email repetido. En los 5xx distingo el 500, cuando falla mi aplicación, de 502 y 504, que genera el proxy o el balanceador que hay delante, y de 503, que avisa que el servicio no puede atender por ahora. La regla es que el código refleje el resultado real, porque el frontend y el monitoreo dependen de él.
+Los códigos de estado se agrupan por el primer dígito: 2xx éxito, 3xx redirección (301 si es para siempre y 302 si es temporal), 4xx error del cliente y 5xx error del servidor. Al crear respondo 201 con `Location`, y 204 cuando no hay nada que devolver. Para errores del cliente uso 400 si la petición está mal formada, 422 si está bien formada pero los datos no cumplen las reglas, 401 si falta identificarse, 403 si el usuario está identificado pero no tiene permiso, 404 si no existe y 409 si choca con lo que ya está guardado, como un email repetido. En los 5xx distingo el 500, cuando falla mi aplicación, de 502 y 504, que genera el proxy o el balanceador que hay delante, y de 503, que avisa que el servicio no puede atender por ahora. La regla es que el código refleje el resultado real, porque el frontend y el monitoreo dependen de él.
 
 ## myths
 
