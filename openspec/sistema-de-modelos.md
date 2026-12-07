@@ -71,6 +71,8 @@ Una sesión por grupo de `tasks.md` (cada encabezado `## N.`), siempre. Así el 
 - decisiones nuevas en `decisiones.md`;
 - resultado de las pruebas.
 
+**En prueba en el cambio `pista-sql` (decidido por el usuario el 2026-12-07, para agilizar).** Los grupos son más grandes: la pista cabe en cuatro sesiones de Opus. Si un grupo no cabe en una sesión, lo sigue otra sesión de Opus sin pasar por Fable. Y cuando PostgreSQL o la documentación oficial contradicen un detalle de una ficha, Opus no se detiene: escribe la versión fiel, la anota en `decisiones.md` con la marca `[por ratificar]` y sigue. Solo se detiene si habría que cambiar la tienda publicada, quitar materia de entrevista o cambiar el formato de la app. El usuario ratifica esas entradas una vez por pull request, cuando Fable revisa la bitácora de esa tanda. El detalle está en `openspec/changes/pista-sql/design.md`, decisiones 1 y 2. Al cerrar la pista se decide si pasa a ser regla del proyecto.
+
 ## Dónde está mi control
 
 - Confirmo cada `/retomar` antes de que el modelo empiece.

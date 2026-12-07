@@ -1,37 +1,37 @@
-Este prompt es para **Fable 5.2**. Te toca **definir la pista SQL**, el punto 3 de `plan-de-cambios`, con el usuario. Respóndeme en español.
+Este prompt es para **Opus 5.5**. Te toca el **grupo 1 del cambio `pista-sql`**: formato, entorno de verificación y piloto. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` (sobre todo "How to apply — cómo arranca Fable la definición de una pista" y la tabla de compromisos pendientes), `contenido-nivel-junior.md` y `explicaciones-sin-numeros-de-tarea.md`; y `openspec/guia-de-contenido.md` y `openspec/git-workflow.md`. Trabajas solo sobre `openspec/**` y la memoria; no ejecutas comandos de Git que modifiquen el repositorio. Propones con recomendación; no decides sola.
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md` (incluido el párrafo "En prueba en el cambio `pista-sql`"), `plan-de-cambios.md`, `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md`, `aprender-tecleando-guiado-por-opus.md` y `verificar-en-el-navegador.md`; y `openspec/git-workflow.md` y `openspec/guia-de-contenido.md` (con su sección nueva "Temas de SQL").
 
 ## Dónde estamos (2026-12-07)
 
-- `contenido-claro` está **cerrado**: archivado el 2026-12-06 en `openspec/changes/archive/2026-12-06-contenido-claro/`, fusionado en `develop` (PR #20, merge `4481652`) y en `main` (PR #21, merge `b62b587`), con el tag **`v0.2.3`** sobre `b62b587`, ya en GitHub. `develop` está contenido en `main`.
-- No hay ningún cambio de OpenSpec activo (`openspec list --json`).
-- Specs principales: 6 de 6 válidas con `openspec validate --specs --strict`.
+- Fable definió el cambio `pista-sql` con el usuario. Está completo y válido (`openspec validate pista-sql --strict`): `proposal.md`, `design.md`, `content-map.md`, `tasks.md` (38 tareas en cuatro grupos) y tres specs.
+- La ficha de la tienda vive ahora en `openspec/proyecto-tienda.md`, fuera de todo cambio, con una sección nueva al final: "La base de datos de la tienda en la pista SQL".
+- **Nada de esto tiene commit.** `git status --short` debe mostrar, sin seguimiento o modificados, solo archivos de `openspec/`: `changes/pista-sql/`, `proyecto-tienda.md`, `guia-de-contenido.md`, `sistema-de-modelos.md`, `metodologia-relevo-retomar.md`, este relevo, y `aprendizaje-mcp-playwright.md`, que es del usuario y no se toca. Pregunta al usuario si quiere que hagas el commit `docs` de la definición antes de empezar.
+- La rama es `feature/pista-sql`, solo en local.
 
-**Antes de escribir nada**, comprueba la rama con `git branch --show-current`: debe ser `feature/pista-sql`. Opus la creó el 2026-12-07 desde `develop` (`4481652`), a petición del usuario, con un primer commit que anota `b62b587` en la tabla de versiones de `openspec/git-workflow.md` y trae este relevo; la rama está solo en local, sin push. Mira también `git status --short`: lo esperado es solo `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
+## Qué leer del cambio, en este orden
 
-## Restos de la integración
+1. `openspec/changes/pista-sql/design.md` entero. Lo que más cambia tu forma de trabajar son las decisiones 2 (cuándo sigues y cuándo te detienes), 4 (verificación contra PostgreSQL 17), 8 (formato) y 10 (cómo se escribe un tema de SQL).
+2. `openspec/changes/pista-sql/tasks.md`: el encabezado y el grupo 1.
+3. `openspec/changes/pista-sql/content-map.md`: secciones 1 y 2, y de la sección 4 las fichas de `select-y-orden-de-ejecucion` y `claves-y-constraints`; sus ejercicios, en la sección 6.
+4. `openspec/proyecto-tienda.md`: "Las tablas y la conexión" y la sección final de SQL.
+5. `legacy/SQL de Entrevista.html`, temas 2 y 6 del arreglo `TOPICS`: es la fuente de la materia, no del texto.
 
-- La rama `feature/contenido-claro` sigue en GitHub y en local; el usuario puede borrarla.
+## Lo que debes saber antes de empezar
 
-## Lo primero que hay que decidir con el usuario
+- **Fable no ejecutó nada.** No había PostgreSQL. Las fichas fijan qué enseña cada tema y qué materia de entrevista no puede perderse; las consultas exactas, sus resultados y los mensajes de error son tuyos, ejecutando. Lo que una ficha afirma sobre PostgreSQL o sobre otro motor viene de la guía original y está sin confirmar.
+- **Si la ejecución contradice la ficha, no te detengas:** escribe lo que salió, anótalo en `decisiones.md` con `[por ratificar]` y sigue. Te detienes en esa tarea solo si habría que cambiar la tienda publicada, quitar materia de entrevista de la ficha o cambiar el formato de la app más allá de lo decidido.
+- **Docker está instalado pero apagado, y no hay `psql` en la máquina.** La tarea del entorno empieza pidiéndole al usuario que abra Docker Desktop. Él teclea los comandos y tú explicas cada uno.
+- **El esquema real manda.** Los `CREATE TABLE` que el contenido muestre son los que PostgreSQL creó a partir de los modelos de la tienda, no los de la guía original ni unos escritos de memoria.
+- **Las pruebas actuales dan la pista SQL por vacía** (`src/test/app.test.tsx`, `scripts/content/content.test.ts`, `scripts/content/pista-python.test.ts`): se pasan a Git o POO.
+- **El grupo termina con una parada:** el usuario lee los dos temas del piloto y responde siete preguntas (`design.md`, decisión 3). Si todas son favorables, la sesión siguiente es de Opus con el grupo 2, sin pasar por Fable.
+- Si el contexto se llena antes de acabar el grupo, haz `/relevo` y otra sesión de Opus sigue con el mismo grupo.
 
-1. **Dónde vive la ficha de la tienda.** `proyecto-tienda.md` quedó dentro del archivo (`openspec/changes/archive/2026-12-06-contenido-claro/proyecto-tienda.md`), y el plan dice que la pista SQL la usa y la amplía con sus tablas y consultas. Ampliar un archivo archivado no tiene sentido. Propón con recomendación dónde vive desde ahora: por ejemplo, en `openspec/` fuera de un cambio, o una copia dentro de `pista-sql` que el archivado devuelva.
-2. **Tres enlaces rotos en `openspec/guia-de-contenido.md`**, que apuntan a `openspec/changes/contenido-claro/`: la línea 9 (el cambio que aplica la guía), la 87 (dónde están las entidades, rutas y datos de la tienda) y la 674 ("el trabajo está en `openspec/changes/contenido-claro/tasks.md`"). Se arreglan según lo que se decida en el punto 1.
+## Para Fable, cuando toque
 
-## Lo que la pista SQL debe llevar (de `plan-de-cambios`)
-
-- Se **redacta directamente** con la guía de contenido, usando la guía HTML original de SQL solo como fuente de temas y datos (14 temas). No se migra con un script.
-- Usa la tienda. Tú decides con el usuario qué entradas de proyecto lleva la pista.
-- **Compromisos de la tabla:**
-  - **N+1:** su hogar es el tema "El problema N+1 y SQL frente a un ORM", con el mismo ejemplo que `orm-y-sesiones` (`Pedido.lineas`, 3 consultas con dos pedidos y 2 con `selectinload`). Hay que enlazarlo desde `orm-y-sesiones`.
-  - **Inyección SQL y transacciones:** su hogar es SQL. Hay que enlazarlas desde `orm-y-sesiones` (pasos 3 y 4, que hoy las definen en prosa sin enlace) y desde `seguridad-api`, que nombra la inyección SQL sin enlace.
-- Lo aprendido en `contenido-claro` para fijar fichas está en la lista "How to apply" de `plan-de-cambios`. Destacan cuatro cosas:
-  - Leer la fuente antes de afirmar qué dice.
-  - Ejecutar en el scratchpad el código y los comandos que se fijan.
-  - Listar en cada ficha la materia de entrevista del original que tiene que seguir.
-  - Revisar `decisiones.md` por tandas, al cerrar cada PR.
-- La regla de no inventar información va al inicio del `tasks.md` de la pista, y cada tarea se etiqueta `[opus]` o `[sonnet: como N.M]`.
+- Revisar `decisiones.md` de la tanda al cerrar cada pull request, con las entradas `[por ratificar]`, y presentárselas al usuario en una sola ronda.
+- Tras la parada del piloto, añadir a la tabla de temas modelo de la guía los dos temas de SQL.
+- Cuatro ejercicios son nuevos, propuestos por Fable (`content-map.md`, sección 6): el usuario los vio en el resumen de la definición.
 
 ## Recordatorios
 
@@ -41,3 +41,4 @@ Este prompt es para **Fable 5.2**. Te toca **definir la pista SQL**, el punto 3 
   - `exercises.ts` da dos avisos permanentes, revisados a mano (`async-y-event-loop` y `context-managers`).
   - 404 frente a 410 no entró en `codigos-de-estado` por falta de sitio.
 - Hay un servidor de desarrollo del usuario escuchando en el puerto 5173.
+- La rama `feature/contenido-claro` sigue en GitHub y en local; el usuario puede borrarla.

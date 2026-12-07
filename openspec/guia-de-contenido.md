@@ -6,7 +6,7 @@ Cómo se escribe cada tema de la app para que se entienda. Incluye las reglas, c
 
 - **Acordado con el usuario el 2026-11-13:** el nivel de explicación (casi como para un junior), las seis reglas, el ejemplo de Decoradores como referencia de tono, el proyecto de ejemplo único y todas las decisiones de la sección [Decisiones tomadas](#decisiones-tomadas).
 - **Acordado con el usuario el 2026-11-14, tras leer el piloto:** la sección [Los ejercicios](#los-ejercicios) y la pregunta 14 de la lista de comprobación. El usuario lo dijo así: en Practicar "algunos no los entiendo porque pregunta cosas que no se explicaron".
-- **Se aplica mediante el cambio de OpenSpec `contenido-claro`** (`openspec/changes/contenido-claro/`), que cambia el formato, reescribe los temas de HTTP y REST y de Python y FastAPI, y añade las entradas de proyecto.
+- **Se aplicó mediante el cambio de OpenSpec `contenido-claro`** (archivado en `openspec/changes/archive/2026-12-06-contenido-claro/`), que cambia el formato, reescribe los temas de HTTP y REST y de Python y FastAPI, y añade las entradas de proyecto.
 - **Esta guía no autoriza por sí sola a reescribir `content/`.** Se reescribe siguiendo las tareas de ese cambio, o de los cambios de las pistas siguientes.
 - Solo Fable 5.2 modifica esta guía, con el usuario.
 
@@ -84,7 +84,7 @@ Tres o cuatro malentendidos por tema. Mejor tres bien explicados que seis en una
 
 El usuario lo pidió así: "ejemplos de la vida real en un proyecto cuando haga falta, no solo líneas de código suelto que no se entienden sin contexto".
 
-Todo el contenido usa un mismo proyecto de ejemplo: la API de una tienda en línea, con productos, clientes, pedidos y pagos. Sus entidades, rutas, carpetas y datos están en `openspec/changes/contenido-claro/proyecto-tienda.md` (tras el archivado, en la carpeta del cambio archivado).
+Todo el contenido usa un mismo proyecto de ejemplo: la API de una tienda en línea, con productos, clientes, pedidos y pagos. Sus entidades, rutas, carpetas y datos están en `openspec/proyecto-tienda.md`. Esa ficha no pertenece a ningún cambio: cada pista la amplía con lo que necesita (decidido por el usuario el 2026-12-07; la copia que quedó en el archivo de `contenido-claro` es la foto de ese cierre y no se edita).
 
 - Los primeros pasos pueden usar código mínimo y aislado, para mostrar una sola idea.
 - El último paso muestra esa idea dentro de la tienda. Su primer renglón es un comentario con la ruta del archivo (`# app/pedidos/service.py`) y la frase que lo acompaña dice quién llama a ese código o cuándo se ejecuta.
@@ -172,6 +172,19 @@ En los modelos de abajo los títulos aparecen en negrita por comodidad de lectur
 ### El inglés
 
 Cada tema se escribe primero en español y después se traduce. La versión inglesa tiene la misma estructura, los mismos pasos y los mismos bloques. En el código se traducen los comentarios y los textos que el código imprime o devuelve al usuario; los nombres de variables, funciones, clases y rutas no se tocan.
+
+## Temas de SQL
+
+Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son consultas. El detalle está en `openspec/changes/pista-sql/design.md`, decisiones 8 y 10.
+
+- **El resultado va debajo de la consulta**, en un bloque de texto, pegado tal como lo devolvió PostgreSQL: la tabla, su número de filas o el mensaje de error. Sustituye al comentario con la salida de la regla 3. Como es salida real, queda en inglés en los dos idiomas, y el texto del paso dice qué significa.
+- **Los comentarios `--` de la consulta** siguen la regla 4 y sí se traducen.
+- **El proyecto está en todos los pasos:** las consultas usan las tablas de la tienda, con sus nombres reales y las filas de ejemplo de `openspec/proyecto-tienda.md`. El paso "En el proyecto:" existe solo cuando la tienda tiene código de Python para esa idea.
+- **Lo que la tienda no tiene** se muestra en un paso aparte cuyo título lo dice ("Si la tienda lo hiciera: …", "En otra base de datos: …").
+- **Cuatro columnas como máximo** en el resultado de una consulta de ejemplo, salvo que el tema necesite más, para que se lea en el teléfono.
+- **Sección `engines`, "En otros motores"**, opcional, en la pestaña En la entrevista: de 2 a 4 diferencias con MySQL, SQL Server u Oracle, de una o dos frases, confirmadas en la documentación de ese motor.
+- **No se usan** `code:wire` ni `code:server`.
+- **Los temas modelo** de SQL son los dos del piloto de `pista-sql`, `select-y-orden-de-ejecucion` y `claves-y-constraints`, una vez leídos por el usuario.
 
 ## Entradas de proyecto
 
@@ -668,8 +681,9 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Salida de los comandos (2026-11-17) | Los comandos que instalan o necesitan la red no muestran su salida; llevan un comentario que dice qué hacen. |
 | Parte que se ejecuta a mano (2026-11-17) | Una entrada de proyecto puede cerrar con una parte que no es un archivo de la tienda, si empieza diciendo dónde se ejecuta. |
 | Ejercicios | Solo preguntan lo que el tema explica en prosa, con nombres ya presentados. Si no, se amplía el tema o se reescribe el enunciado; la respuesta no cambia. |
+| Pista SQL (2026-12-07) | 16 temas y 2 entradas de proyecto; usa las tablas de la tienda sin cambiarla; resultado real bajo cada consulta; sección "En otros motores". Ver [Temas de SQL](#temas-de-sql). |
 
 ## Para quien retome esto
 
-- **Opus:** el trabajo está en `openspec/changes/contenido-claro/tasks.md`. Cada tema se escribe imitando el modelo de su tipo y se pasa por la lista de comprobación. Si una regla de esta guía no encaja en un tema, no la adaptes: es una pregunta para Fable 5.2.
-- **Fable, al definir una pista nueva:** el `content-map.md` de la pista nace con esta guía. Decide con el usuario qué temas llevan entrada de proyecto y amplía `proyecto-tienda.md` con lo que la pista necesite (por ejemplo, las tablas y consultas de la tienda en SQL).
+- **Opus:** el trabajo está en el `tasks.md` del cambio en curso (`openspec list --json`). Cada tema se escribe imitando el modelo de su tipo y se pasa por la lista de comprobación. Si una regla de esta guía no encaja en un tema, no la adaptes: es una pregunta para Fable 5.2.
+- **Fable, al definir una pista nueva:** el `content-map.md` de la pista nace con esta guía. Decide con el usuario qué temas llevan entrada de proyecto y amplía `openspec/proyecto-tienda.md` con lo que la pista necesite (por ejemplo, las tablas y consultas de la tienda en SQL).
