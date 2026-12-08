@@ -1,47 +1,73 @@
-Este prompt es para **Opus 5.5**. El cambio en curso es **`pista-sql`**, en la rama `feature/pista-sql`. Fable 5.2 resolvió con el usuario la segunda lectura del piloto; te toca el grupo **1C** de `tasks.md` (correcciones de la segunda lectura), una sesión corta. Respóndeme en español.
+Este prompt es para **Opus 5.5**. El cambio en curso es **`pista-sql`**, en la rama `feature/pista-sql`. El piloto quedó cerrado: la tercera lectura del usuario fue favorable. Te toca el grupo **2 (Consultas)** de `tasks.md`: siete temas y una entrada de proyecto. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md` (incluido el párrafo "En prueba en el cambio `pista-sql`"), `plan-de-cambios.md`, `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md` y `verificar-en-el-navegador.md`. En resumen:
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md` (incluido el párrafo "En prueba en el cambio `pista-sql`"), `plan-de-cambios.md` (sobre todo los apartados "Lo aprendido…", que valen para fijar y escribir temas), `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md`, `verificar-en-el-navegador.md` y `aprender-tecleando-guiado-por-opus.md`. En resumen:
 
-- Una sesión, un grupo: el 1C. No sigues con el grupo 2 aunque el 1C sea corto.
-- Decisiones no críticas: las anotas en `openspec/changes/pista-sql/decisiones.md` y sigues. Decisiones críticas: te detienes en esa tarea y lo dejas aquí como pregunta para Fable.
+- Una sesión, un grupo: el 2. No sigues con el 3 aunque te sobre tiempo. Si el grupo 2 no cabe en esta sesión, lo termina otra sesión de Opus, sin pasar por Fable (prueba de `pista-sql`, `design.md`, decisión 1).
+- **Margen `[por ratificar]`** (`design.md`, decisión 2): si la ejecución o la fuente oficial contradicen un detalle de una ficha, escribes la versión fiel, la anotas `[por ratificar]` en `decisiones.md` y sigues. Te detienes en esa tarea, y sigues con las demás, solo si habría que (a) cambiar la tienda publicada o un tema de otra pista, (b) quitar materia de entrevista de la ficha o (c) cambiar el formato de la app más allá de las decisiones 8 a 10 y 17. Entonces lo dejas aquí como pregunta para Fable 5.2.
+- Decisiones no críticas: las anotas en `openspec/changes/pista-sql/decisiones.md` y sigues.
+- **No se inventa información** (`tasks.md`, al principio): cada consulta se ejecuta contra PostgreSQL 17 y se pega su resultado real; lo que no se ejecuta se confirma en la fuente oficial, que se anota con su dirección y fecha. Copia esta regla en cada encargo al subagente.
+- La traducción (2.9) es `[sonnet: como 1.8]`: un subagente `repetidor` por pieza, en paralelo. Le das el texto de la tarea, los archivos de referencia (`content/sql/select-y-orden-de-ejecucion/es.md` y `en.md`), la regla de no inventar y la verificación. Revisas tú cada diff y ejecutas la verificación antes de marcarla: el informe del subagente no es prueba.
 - Commits, push y pull requests, solo cuando el usuario los pida en esta sesión.
-- La regla "no se inventa información" de `tasks.md` vale también para las dos frases nuevas.
+- Al hablarle al usuario, di qué hiciste y qué sigue con palabras, sin números de tarea.
 
 ## Qué comprobar antes de escribir nada
 
 - `git branch --show-current` da `feature/pista-sql`.
-- `git status --short` muestra, sin commit, solo archivos de `openspec/`: `changes/pista-sql/` (`content-map.md`, `decisiones.md`, `design.md`, `specs/app-shell/spec.md`, `tasks.md`), `guia-de-contenido.md`, `proyecto-tienda.md` y `handoff-prompt.md`; y sin seguimiento `openspec/aprendizaje-mcp-playwright.md`, que es del usuario y no se toca. Si ves otra cosa, detente y díselo.
-- La rama en GitHub está en `738b5cd`. `openspec validate pista-sql --strict` y `openspec validate --specs --strict` dan válido. `npm test` daba 387 pruebas en verde (22 archivos).
+- `git status --short` muestra, sin commit, solo `openspec/changes/pista-sql/decisiones.md`, `openspec/changes/pista-sql/tasks.md` y `openspec/handoff-prompt.md`, más `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Si ves otra cosa, detente y díselo.
+- La rama en GitHub está en `4f01474`. `openspec validate pista-sql --strict` y `openspec validate --specs --strict` dan válido. `npm test` da 387 pruebas en verde (22 archivos).
+- El contenedor `pista-sql-postgres` (PostgreSQL 17, puerto **5433**) está levantado: `docker ps`. Si Docker está cerrado, el usuario lo abre tecleando él, guiado: `open -a Docker` y `docker compose -f scripts/check/sql/compose.yaml up -d`. Los contenedores `my-database` (puerto 5432) y `pgadmin4` son suyos: no se tocan.
 
-## Lo primero: el commit `docs`
+## Lo primero
 
-Pregúntale al usuario si hace el commit `docs` de lo que hay sin commit en `openspec/` (las respuestas de la segunda lectura, lo que decidió con Fable y este relevo), sin `openspec/aprendizaje-mcp-playwright.md`.
+1. Pregúntale si hace el commit `docs` de lo que hay sin commit en `openspec/` (respuestas de la tercera lectura y este relevo), sin `openspec/aprendizaje-mcp-playwright.md`.
+2. Recuérdale que **la tanda del grupo 1 (grupos 1, 1B y 1C) está completa y verificada, sin pull request**. Por `openspec/git-workflow.md` (cambio largo, por tandas), lleva un PR a `develop` con **merge commit**. Ábrelo solo si lo pide, y recuérdale justo antes que el botón es "Create a merge commit", no el de squash.
 
-## Qué decidió el usuario (`design.md`, decisión 19)
+## Estado
 
-1. **La etiqueta pasa a "No está en la tienda" / "Not in the store".** Solo cambia el texto: la marca ` {fuera}`, el borde, el color, los títulos y el contenido de los pasos siguen igual. La spec del cambio (`specs/app-shell/spec.md`), la guía y la convención 9 de `proyecto-tienda.md` ya dicen el texto nuevo.
-2. **Lo que un paso nombra de un tema posterior sin mostrarlo en un bloque dice que se explica más adelante** (guía, regla 2 y punto 15 de la lista de comprobación). En el paso 4 de `select-y-orden-de-ejecucion` son dos menciones: `GROUP BY` y `HAVING` (una frase para las dos) y la CTE. Lo fija su ficha de `content-map.md`, "Añadido tras la segunda lectura", puntos (e), (f) y (g). No se añade ningún ejemplo ni bloque. `claves-y-constraints` no cambia: `BEGIN`, `ROLLBACK` y `UPDATE` se ven en el bloque del propio paso.
-3. **Los dos bloques de servidor sin título de paso** (`rate-limiting` y `rest-vs-alternativas`) se quedan sin etiqueta ni borde. No hay nada que hacer.
+- Hechas 23 de 49 tareas: grupos 1 (formato, entorno y piloto), 1B y 1C (correcciones de la primera y la segunda lectura). Commits `9c6c69a`, `506ffa9`, `c84b661`, el merge `d83340d`, `738b5cd`, `d96b41d` y `4f01474`, todos subidos.
+- El formato ya admite `sql` (resaltado), `lang` en los ejercicios, la sección `engines` ("En otros motores") y la marca ` {fuera}` en un título de paso: el lector muestra la etiqueta "No está en la tienda" / "Not in the store" y un borde violeta. `content/README.md` lo documenta todo.
+- `scripts/check/sql/verificar.ts` ejecuta los bloques `sql` de un tema y compara cada resultado con el bloque `text` que lo sigue: `npx tsx scripts/check/sql/verificar.ts [<id>…] [--salida] [--ejercicios]`. La marca ` ```sql sin-ejecutar ` deja un bloque fuera.
+- Verificado en esta sesión: typecheck, test, lint (sin errores; 14 avisos de siempre), build, el script de SQL y el navegador a 1280 y 390 px en los dos idiomas.
 
-La regla nueva de la guía vale también para los temas del grupo 2 en adelante.
+## Qué hacer: grupo 2 de `tasks.md`
 
-## Qué hacer
+Antes de escribir, lee el principio de `tasks.md` ("Regla sin excepciones", "Cuándo sigue Opus y cuándo se detiene" y "Qué significa cada tarea de contenido"). Lee también:
 
-El grupo 1C de `openspec/changes/pista-sql/tasks.md`, cuatro tareas, todas tuyas (`[opus]`; no hay nada para el subagente `repetidor`):
+- de `design.md`, las decisiones 1 a 4, 7 a 10 y 16 a 19;
+- de `content-map.md`, las secciones 1 y 2, la ficha de cada tema (sección 4), la de la entrada de proyecto (sección 5), los ejercicios (sección 6) y la sección 7;
+- de `openspec/proyecto-tienda.md`, "La base de datos de la tienda en la pista SQL", "Dónde aparece el proyecto en un tema de SQL" y la convención 9;
+- `openspec/guia-de-contenido.md`, en especial la regla 2 y el punto 15 de la lista de comprobación.
 
-- el texto de la etiqueta en `src/locales/es.json` y `en.json` (`reader.notStore`), `src/test/marca-fuera.test.tsx`, `content/README.md` ("Paso fuera de la tienda") y el comentario de `scripts/content/markdown.ts` que cita el texto;
-- las dos frases del paso 4, en `es.md` y `en.md`, y la tabla de enlaces pendientes de `decisiones.md` (los enlaces `[[group-by-y-having]]` y `[[cte]]` irán en las frases nuevas);
-- la verificación del grupo, con el navegador a 1280 y 390 px en los dos idiomas;
-- la tercera lectura del usuario, con la rama publicada y sus dos preguntas. Antes de pedírsela hace falta commit y push: pídeselos.
+Los patrones a seguir son `content/sql/select-y-orden-de-ejecucion/` (tema de consultas y su traducción) y `content/sql/claves-y-constraints/` (ejemplo fuera de la tienda y paso de proyecto).
 
-Al terminar, resumen de cierre y `/relevo`:
+1. **2.1 a 2.7**, en orden: `tablas-tipos-y-null`, `insert-update-delete`, `joins`, `group-by-y-having`, `subconsultas`, `ctes-y-union` y `window-functions`, en español. Cada tema se termina entero antes del siguiente: escribir, ejecutar, `verificar.ts` en verde, la línea de `decisiones.md` y la lista de comprobación de la guía.
+2. **2.8**: la entrada `proyecto-informe-de-ventas`, en español.
+3. **2.9**: las ocho traducciones, con subagentes `repetidor` en paralelo.
+4. **2.10**: verificación del grupo, más la nota de por qué cinco temas no llevan paso de proyecto.
+5. **Enlaces pendientes** (`content-map.md`, sección 7: se añaden en la sesión en que el destino ya exista). La tabla del final de `decisiones.md` tiene filas "sesión 2". Sus destinos nacen en este grupo: `null-sql` en `tablas-tipos-y-null`, `group-by` y `group-by-y-having` en `group-by-y-having`, y `cte` en `ctes-y-union`.
+   - En cuanto exista cada destino, añade sus enlaces y `related` a los temas del piloto, en los dos idiomas.
+   - `[[group-by-y-having]]` y `[[cte]]` van en las frases "Las dos se explican, con su ejemplo, en un tema posterior de la pista." y "Las CTE también se explican, con su ejemplo, en un tema posterior de la pista."; en inglés, "Both are explained…" y "CTEs are also explained…".
+   - Quita de la tabla cada fila hecha. Las filas de las sesiones 3 y 4 se quedan.
+6. Lo aprendido en el piloto vale para cada tema nuevo:
+   - una cláusula de un tema posterior se nombra solo con una frase que dice qué hace; si el paso no la muestra en un bloque, otra frase dice que se explica en un tema posterior;
+   - un ejemplo que no está en la tienda lleva ` {fuera}` en su título;
+   - lo que una ficha dice del código publicado de la tienda se busca en `content/` antes de escribirlo;
+   - cada opción de un ejercicio se ejecuta.
 
-- **Si la tercera lectura es favorable:** el relevo es para Opus, con el grupo 2 (Consultas). Anota en él que los dos temas del piloto ya pueden entrar en la tabla de temas modelo de `openspec/guia-de-contenido.md`: lo hace Fable al revisar la bitácora de la tanda siguiente.
-- **Si no lo es:** el relevo es para Fable 5.2, con las palabras literales del usuario.
+Al terminar el grupo, muestra el resumen de cierre y haz `/relevo`. Anota en él dos cosas. Primero, la tanda del grupo 2 lleva su PR con merge commit cuando el usuario lo pida. Segundo, Fable tiene pendiente una sesión corta: revisar la bitácora de esa tanda con el usuario, que ratifica allí las entradas `[por ratificar]`, y añadir los dos temas del piloto a la tabla de temas modelo de `openspec/guia-de-contenido.md`. El grupo 3 es de Opus.
 
-No hay pull request de la tanda del grupo 1 (con el 1B y el 1C). Lo abres cuando el usuario lo pida; recuérdale entonces qué botón de merge toca según `openspec/git-workflow.md` (cambio largo, por tandas: merge commit).
+## Preguntas abiertas para Fable
+
+Ninguna.
+
+## Entradas de `decisiones.md` que el usuario aún no ha revisado
+
+Las del apartado "Grupo 1C, correcciones de la segunda lectura". Ninguna es `[por ratificar]`:
+
+- 1.20: el párrafo de `content/rest/rest-vs-alternativas/en.md` que empieza por "Not the store: it has no such route." no se tocó. Es texto del tema, no la etiqueta.
+- 1.21: la frase de la CTE va aparte, después de la que la define, para no alargar una frase que ya era larga.
 
 ## Pendiente, no de esta sesión
 
-- El violeta de la marca es el color de la pista POO: se decide al definir esa pista (tabla de compromisos de `plan-de-cambios.md`).
+- El violeta de la marca ` {fuera}` es el color de la pista POO: se decide al definir esa pista (tabla de compromisos de `plan-de-cambios.md`).
 - La rama `feature/version-visible` sigue en GitHub; el usuario puede borrarla.

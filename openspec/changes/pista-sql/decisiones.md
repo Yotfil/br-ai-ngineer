@@ -225,6 +225,13 @@ Con el usuario, en una sola ronda ("Todo como recomiendas"). El detalle está en
 - `npm run content` (56 temas), `npm run typecheck` en verde; `npm test`: **387 pruebas en 22 archivos**, las mismas que al cerrar el grupo 1B (solo cambió el texto que esperan tres de ellas); `npm run lint`: sin errores, los mismos 14 avisos; `npm run build` en verde; `openspec validate pista-sql --strict`: válido.
 - **Navegador** (servidor de desarrollo en el 5174, parado al terminar), pestaña En código, medido con `getBoundingClientRect` y visto en capturas. A **1280 px** y a **390 px**, en español y en inglés: el paso 4 (y el 5) de `claves-y-constraints` y los momentos 2, 3 y 4 de `rest-vs-alternativas` ("En otra API") llevan la etiqueta nueva; los demás pasos, no. "No está en la tienda" mide 161 px y "Not in the store", 133, los dos en una sola línea (23 px de alto) y sin recorte (`scrollWidth` igual a `clientWidth`); ningún título se recorta (a 390 px el del paso 5 ocupa dos líneas). Los bloques de código miden lo mismo dentro y fuera del borde (621 px a 1280, 328 a 390) y la página no se desplaza en horizontal. El paso 4 de `select-y-orden-de-ejecucion` muestra las dos frases nuevas. Sin errores en la consola; las animaciones no se tocaron.
 
+### 1.23 Tercera lectura del piloto (2026-12-07)
+
+- Rama publicada: `4f01474`, pedido por el usuario. Workers Builds en verde; la vista previa muestra `v0.2.4 · feature/pista-sql · 4f01474 · 8 dic 2026` y la etiqueta "No está en la tienda" en los pasos 4 y 5 de `claves-y-constraints`.
+- Se le pidió releer el paso 4 de `select-y-orden-de-ejecucion` y el paso 4 de `claves-y-constraints`, con las dos preguntas de la tarea: "¿Se entiende ahora que `GROUP BY` y `HAVING` se explican más adelante?" y "¿Se entiende la etiqueta «No está en la tienda» en el paso «Si la tienda lo hiciera»?".
+- **Respuesta del usuario, a las dos a la vez, con sus palabras: "todo está OK".** Las dos son favorables.
+- **Resultado:** el grupo 2 puede empezar sin pasar por Fable. Los dos temas del piloto ya pueden entrar en la tabla de temas modelo de `openspec/guia-de-contenido.md`: lo hace Fable al revisar la bitácora de la tanda siguiente.
+
 ## Enlaces pendientes
 
 Enlaces `[[id]]` y `related` hacia piezas o conceptos de sesiones posteriores (`content-map.md`, sección 7). La tarea 4.4 comprueba que esta lista queda vacía.
