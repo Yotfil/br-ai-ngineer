@@ -1,0 +1,12 @@
+id: tablas-tipos-y-null
+track: sql
+order: 1
+freq: often
+group: consultas
+concepts:
+  - tipos-de-datos-sql
+  - null-sql
+related:
+  - claves-y-constraints
+  - select
+  - sqlmodel

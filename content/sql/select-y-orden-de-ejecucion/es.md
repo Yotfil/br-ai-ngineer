@@ -126,7 +126,7 @@ LIMIT 2;              -- y solo dos filas
 
 ### Paso 4. Se escribe en un orden y se ejecuta en otro
 
-PostgreSQL toma primero las filas de `FROM` y las filtra con `WHERE`. Después junta en grupos las filas que comparten un valor, con `GROUP BY`, y descarta los grupos que no cumplen una condición, con `HAVING`. Las dos se explican, con su ejemplo, en un tema posterior de la pista. Solo entonces calcula las columnas del `SELECT`, ordena con `ORDER BY` y recorta con `LIMIT`. Por eso un alias, el nombre que le das a una columna con `AS`, todavía no existe cuando se ejecuta el `WHERE`. Aquí, en `lineapedido`, cada fila es una línea de un pedido: qué producto (`producto_id`), cuántas unidades (`cantidad`) y a qué precio (`precio_unitario`).
+PostgreSQL toma primero las filas de `FROM` y las filtra con `WHERE`. Después junta en grupos las filas que comparten un valor, con `GROUP BY`, y descarta los grupos que no cumplen una condición, con `HAVING`. Las dos se explican, con su ejemplo, en un tema posterior de la pista ([[group-by-y-having]]). Solo entonces calcula las columnas del `SELECT`, ordena con `ORDER BY` y recorta con `LIMIT`. Por eso un alias, el nombre que le das a una columna con `AS`, todavía no existe cuando se ejecuta el `WHERE`. Aquí, en `lineapedido`, cada fila es una línea de un pedido: qué producto (`producto_id`), cuántas unidades (`cantidad`) y a qué precio (`precio_unitario`).
 
 ```sql
 SELECT pedido_id, producto_id, cantidad * precio_unitario AS subtotal
@@ -140,7 +140,7 @@ LINE 3: WHERE subtotal > 50000;
               ^
 ```
 
-PostgreSQL responde que la columna `subtotal` no existe, y la flecha `^` señala dónde la usaste. En `WHERE` se repite la expresión. En `ORDER BY`, en cambio, el alias funciona, porque se ejecuta después del `SELECT`. Si la expresión es larga, hay otra salida: una CTE, una consulta con nombre que se escribe antes de la principal y que esta usa como una tabla que solo existe para esa consulta. Las CTE también se explican, con su ejemplo, en un tema posterior de la pista.
+PostgreSQL responde que la columna `subtotal` no existe, y la flecha `^` señala dónde la usaste. En `WHERE` se repite la expresión. En `ORDER BY`, en cambio, el alias funciona, porque se ejecuta después del `SELECT`. Si la expresión es larga, hay otra salida: una CTE, una consulta con nombre que se escribe antes de la principal y que esta usa como una tabla que solo existe para esa consulta. Las [[cte]] también se explican, con su ejemplo, en un tema posterior de la pista.
 
 ```sql
 SELECT pedido_id, producto_id, cantidad * precio_unitario AS subtotal
@@ -258,5 +258,5 @@ Aunque escribo `SELECT` primero, PostgreSQL toma las filas de `FROM`, filtra con
 ## engines
 
 - **Recortar filas.** PostgreSQL y MySQL usan `LIMIT`. SQL Server usa `TOP` u `OFFSET … ROWS FETCH NEXT … ROWS ONLY`, y Oracle, `OFFSET` y `FETCH FIRST … ROWS ONLY`. PostgreSQL acepta también `FETCH FIRST`.
-- **Dónde va un valor vacío al ordenar.** Una columna sin valor, `NULL`, va al final en un orden ascendente en PostgreSQL y en Oracle, y al principio en MySQL y en SQL Server. PostgreSQL deja elegir con `NULLS FIRST` y `NULLS LAST`.
+- **Dónde va un valor vacío al ordenar.** Una columna sin valor, [[null-sql]], va al final en un orden ascendente en PostgreSQL y en Oracle, y al principio en MySQL y en SQL Server. PostgreSQL deja elegir con `NULLS FIRST` y `NULLS LAST`.
 - **`ILIKE`.** Compara un texto con un patrón sin distinguir mayúsculas de minúsculas. Es propio de PostgreSQL: su documentación aclara que no es del estándar SQL.

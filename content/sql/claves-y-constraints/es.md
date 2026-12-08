@@ -69,7 +69,7 @@ exercises:
 
 Una **restricción** (en inglés, *constraint*) es una regla que la base de datos hace cumplir en cada escritura: si una fila la incumple, PostgreSQL rechaza el cambio con un error. Las cinco más usadas son la **clave primaria** (`PRIMARY KEY`), la columna que identifica cada fila; la **clave foránea** (`FOREIGN KEY`), una columna que apunta a una fila de otra tabla, que tiene que existir; `UNIQUE`, que no admite valores repetidos; `NOT NULL`, que no deja la columna vacía; y `CHECK`, una condición que escribes tú.
 
-Una columna vacía, sin valor, es en SQL un `NULL`.
+Una columna vacía, sin valor, es en SQL un [[null-sql]].
 
 ## analogy
 

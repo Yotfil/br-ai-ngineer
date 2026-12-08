@@ -1,0 +1,14 @@
+id: joins
+track: sql
+order: 4
+freq: always
+group: consultas
+concepts:
+  - inner-join
+  - left-join
+  - full-outer-join
+  - cross-join
+  - self-join
+related:
+  - clave-foranea
+  - null-sql

@@ -69,7 +69,7 @@ exercises:
 
 A **constraint** is a rule the database enforces on every write: if a row breaks it, PostgreSQL rejects the change with an error. The five most used are the **primary key** (`PRIMARY KEY`), the column that identifies each row; the **foreign key** (`FOREIGN KEY`), a column that points to a row in another table, which has to exist; `UNIQUE`, which doesn't allow repeated values; `NOT NULL`, which doesn't leave the column empty; and `CHECK`, a condition you write yourself.
 
-An empty column, with no value, is a `NULL` in SQL.
+An empty column, with no value, is a [[null-sql]] in SQL.
 
 ## analogy
 

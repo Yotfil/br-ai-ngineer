@@ -1,0 +1,14 @@
+id: window-functions
+track: sql
+order: 8
+freq: often
+group: consultas
+concepts:
+  - window-function
+  - partition-by
+  - row-number-rank-dense-rank
+  - lag-y-lead
+related:
+  - group-by
+  - cte
+  - orden-de-ejecucion-sql
