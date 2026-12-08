@@ -199,6 +199,32 @@ Con el usuario, en una sola ronda ("Todo como recomiendas"). El detalle está en
 - **Ninguna de las entradas del grupo 1B ni de `version-visible` debió escalarse.** Anotadas: el violeta de la marca frente al color de la pista POO, y el pull request #22 con merge commit en lugar de squash.
 - **Lo que sigue:** grupo 1C de `tasks.md`, que termina con una tercera lectura corta.
 
+## Grupo 1C, correcciones de la segunda lectura (2026-12-07)
+
+### 1C.0 Punto de partida
+
+- `d96b41d`: commit `docs` de lo que dejó Fable (respuestas de la segunda lectura, decisión 19 y relevo), pedido por el usuario. Sin `openspec/aprendizaje-mcp-playwright.md`, que es del usuario.
+
+### 1.20 Texto de la etiqueta
+
+- `reader.notStore`: "No está en la tienda" y "Not in the store". Cambian además los textos esperados en `src/test/marca-fuera.test.tsx` (las tres pruebas de "Paso fuera de la tienda", "Momento publicado de HTTP y REST" y "Etiqueta en inglés"), el punto "Paso fuera de la tienda" de `content/README.md` y el comentario de `FUERA_OPEN` en `scripts/content/markdown.ts`. Ningún otro archivo de `src/` ni de `scripts/` citaba el texto. La marca ` {fuera}`, el borde, el color y el contenido no cambian.
+- `content/rest/rest-vs-alternativas/en.md` empieza un párrafo con "Not the store: it has no such route." Es texto del tema, no la etiqueta, y la tarea pide que en `content/` solo cambie `README.md`: no se toca.
+- Verificado: las 5 pruebas de `marca-fuera.test.tsx` en verde; `git diff --stat -- content/` solo muestra `content/README.md`.
+
+### 1.21 Paso 4 de `select-y-orden-de-ejecucion`
+
+- (e) Después de la frase que dice qué hacen `GROUP BY` y `HAVING`: "Las dos se explican, con su ejemplo, en un tema posterior de la pista." / "Both are explained, with an example, in a later topic of the track."
+- (f) **La CTE, en una frase aparte, justo después de la que la define:** "Las CTE también se explican, con su ejemplo, en un tema posterior de la pista." / "CTEs are also explained, with an example, in a later topic of the track." La ficha dice que "la frase de la CTE dice además" que se explica más adelante; meterlo en la misma frase la dejaba en unas cuarenta palabras, contra las frases cortas de la guía. Es una cuestión de forma: lo que dice es lo que fija la ficha. Deshacer: unir las dos frases con un punto y coma.
+- (g) Sin bloques ni ejemplos nuevos; no cambia nada más (`git diff` de los dos archivos: dos líneas cada uno, las dos de prosa del paso 4). Los dos temas son posteriores: `group-by-y-having` y `ctes-y-union` van después de `select-y-orden-de-ejecucion` en el grupo de consultas (`content-map.md`, sección 1).
+- `verificar.ts select-y-orden-de-ejecucion claves-y-constraints --ejercicios`: 8 de 8 en cada tema y cada idioma, y el código del segundo ejercicio da el error que anuncia: "Todo coincide".
+- La tabla de enlaces pendientes dice ahora en qué frase va cada enlace: las dos frases nuevas.
+
+### 1.22 Verificación del grupo
+
+- `verificar.ts` sobre los dos temas del piloto, en los dos idiomas, con `--ejercicios`: "Todo coincide" (8 de 8 en cada versión; uno `sin-ejecutar` en `claves-y-constraints`).
+- `npm run content` (56 temas), `npm run typecheck` en verde; `npm test`: **387 pruebas en 22 archivos**, las mismas que al cerrar el grupo 1B (solo cambió el texto que esperan tres de ellas); `npm run lint`: sin errores, los mismos 14 avisos; `npm run build` en verde; `openspec validate pista-sql --strict`: válido.
+- **Navegador** (servidor de desarrollo en el 5174, parado al terminar), pestaña En código, medido con `getBoundingClientRect` y visto en capturas. A **1280 px** y a **390 px**, en español y en inglés: el paso 4 (y el 5) de `claves-y-constraints` y los momentos 2, 3 y 4 de `rest-vs-alternativas` ("En otra API") llevan la etiqueta nueva; los demás pasos, no. "No está en la tienda" mide 161 px y "Not in the store", 133, los dos en una sola línea (23 px de alto) y sin recorte (`scrollWidth` igual a `clientWidth`); ningún título se recorta (a 390 px el del paso 5 ocupa dos líneas). Los bloques de código miden lo mismo dentro y fuera del borde (621 px a 1280, 328 a 390) y la página no se desplaza en horizontal. El paso 4 de `select-y-orden-de-ejecucion` muestra las dos frases nuevas. Sin errores en la consola; las animaciones no se tocaron.
+
 ## Enlaces pendientes
 
 Enlaces `[[id]]` y `related` hacia piezas o conceptos de sesiones posteriores (`content-map.md`, sección 7). La tarea 4.4 comprueba que esta lista queda vacía.
@@ -207,8 +233,8 @@ Enlaces `[[id]]` y `related` hacia piezas o conceptos de sesiones posteriores (`
 |---|---|---|---|
 | `select-y-orden-de-ejecucion` | `related` | `null-sql` | sesión 2 |
 | `select-y-orden-de-ejecucion` | `related` | `group-by` | sesión 2 |
-| `select-y-orden-de-ejecucion` | `[[group-by-y-having]]` en el paso 4, en la frase del orden de ejecución que dice qué hacen `GROUP BY` y `HAVING` | `group-by-y-having` | sesión 2 |
-| `select-y-orden-de-ejecucion` | `[[cte]]` en el paso 4, en la frase "hay otra salida: una CTE, …" | `cte` | sesión 2 |
+| `select-y-orden-de-ejecucion` | `[[group-by-y-having]]` en el paso 4, en la frase "Las dos se explican, con su ejemplo, en un tema posterior de la pista." (en inglés, "Both are explained, with an example, in a later topic of the track.") | `group-by-y-having` | sesión 2 |
+| `select-y-orden-de-ejecucion` | `[[cte]]` en el paso 4, en la frase "Las CTE también se explican, con su ejemplo, en un tema posterior de la pista." (en inglés, "CTEs are also explained, with an example, in a later topic of the track.") | `cte` | sesión 2 |
 | `select-y-orden-de-ejecucion` | `[[null-sql]]` en "En otros motores" (`NULL`) | `null-sql` | sesión 2 |
 | `select-y-orden-de-ejecucion` | `[[inyeccion-sql]]` en el paso 6 ("la defensa contra la inyección SQL") | `inyeccion-sql` | sesión 4 |
 | `claves-y-constraints` | `related` | `uno-a-muchos` | sesión 3 |

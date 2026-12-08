@@ -35,7 +35,7 @@ describe('Etiqueta del ejemplo fuera de la tienda', () => {
   it('Paso fuera de la tienda: los pasos 4 y 5 de claves-y-constraints llevan la etiqueta y el borde abarca su texto y su código', async () => {
     const panel = await openCode('/es/sql/claves-y-constraints')
     const section = panel.querySelector('[data-section="code:example"]')!
-    expect(stepsIn(section).map((s) => s.tag)).toEqual([null, null, null, 'Fuera de la tienda', 'Fuera de la tienda', null])
+    expect(stepsIn(section).map((s) => s.tag)).toEqual([null, null, null, 'No está en la tienda', 'No está en la tienda', null])
     const boxes = [...section.querySelectorAll(':scope > [data-fuera]')]
     expect(boxes).toHaveLength(2)
     expect(boxes[0].querySelector('h4')).toHaveTextContent('Paso 4. Si la tienda lo hiciera: CHECK')
@@ -49,14 +49,14 @@ describe('Etiqueta del ejemplo fuera de la tienda', () => {
   it('Momento publicado de HTTP y REST: en rest-vs-alternativas el momento 1 no lleva etiqueta y el 2, el 3 y el 4 sí', async () => {
     const panel = await openCode('/es/rest/rest-vs-alternativas')
     const wire = panel.querySelector('[data-section="code:wire"]')!
-    expect(stepsIn(wire).map((s) => s.tag)).toEqual([null, 'Fuera de la tienda', 'Fuera de la tienda', 'Fuera de la tienda'])
+    expect(stepsIn(wire).map((s) => s.tag)).toEqual([null, 'No está en la tienda', 'No está en la tienda', 'No está en la tienda'])
   })
 
-  it('Etiqueta en inglés: "Not the store"', async () => {
+  it('Etiqueta en inglés: "Not in the store"', async () => {
     void i18n.changeLanguage('en')
     const panel = await openCode('/en/sql/claves-y-constraints')
     const tags = stepsIn(panel.querySelector('[data-section="code:example"]')!).map((s) => s.tag)
-    expect(tags).toEqual([null, null, null, 'Not the store', 'Not the store', null])
+    expect(tags).toEqual([null, null, null, 'Not in the store', 'Not in the store', null])
   })
 
   it('Tema sin pasos marcados: en Decoradores ningún paso muestra la etiqueta ni el borde', async () => {

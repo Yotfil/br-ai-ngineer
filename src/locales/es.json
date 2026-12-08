@@ -47,7 +47,7 @@
     "loadError": "No se pudo cargar el contenido. Comprueba tu conexión.",
     "retry": "Reintentar",
     "covers": "Temas que reúne este proyecto",
-    "notStore": "Fuera de la tienda"
+    "notStore": "No está en la tienda"
   },
   "section": {
     "code:example": "Paso a paso",

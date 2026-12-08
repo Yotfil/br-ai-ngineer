@@ -126,7 +126,7 @@ LIMIT 2;              -- and only two rows
 
 ### Step 4. It's written in one order and run in another
 
-PostgreSQL first takes the rows from `FROM` and filters them with `WHERE`. Then it puts the rows that share a value into groups, with `GROUP BY`, and drops the groups that don't meet a condition, with `HAVING`. Only then does it compute the `SELECT` columns, sort with `ORDER BY` and cut with `LIMIT`. That's why an alias, the name you give a column with `AS`, doesn't exist yet when the `WHERE` runs. Here, in `lineapedido`, each row is one line of an order: which product (`producto_id`), how many units (`cantidad`) and at what price (`precio_unitario`).
+PostgreSQL first takes the rows from `FROM` and filters them with `WHERE`. Then it puts the rows that share a value into groups, with `GROUP BY`, and drops the groups that don't meet a condition, with `HAVING`. Both are explained, with an example, in a later topic of the track. Only then does it compute the `SELECT` columns, sort with `ORDER BY` and cut with `LIMIT`. That's why an alias, the name you give a column with `AS`, doesn't exist yet when the `WHERE` runs. Here, in `lineapedido`, each row is one line of an order: which product (`producto_id`), how many units (`cantidad`) and at what price (`precio_unitario`).
 
 ```sql
 SELECT pedido_id, producto_id, cantidad * precio_unitario AS subtotal
@@ -140,7 +140,7 @@ LINE 3: WHERE subtotal > 50000;
               ^
 ```
 
-PostgreSQL answers that the column `subtotal` doesn't exist, and the `^` arrow points to where you used it. In `WHERE` you repeat the expression. In `ORDER BY`, on the other hand, the alias works, because it runs after the `SELECT`. If the expression is long, there's another way out: a CTE, a named query written before the main one, which the main one uses like a table that exists only for that query.
+PostgreSQL answers that the column `subtotal` doesn't exist, and the `^` arrow points to where you used it. In `WHERE` you repeat the expression. In `ORDER BY`, on the other hand, the alias works, because it runs after the `SELECT`. If the expression is long, there's another way out: a CTE, a named query written before the main one, which the main one uses like a table that exists only for that query. CTEs are also explained, with an example, in a later topic of the track.
 
 ```sql
 SELECT pedido_id, producto_id, cantidad * precio_unitario AS subtotal

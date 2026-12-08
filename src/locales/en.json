@@ -47,7 +47,7 @@
     "loadError": "Couldn't load the content. Check your connection.",
     "retry": "Retry",
     "covers": "Topics this project brings together",
-    "notStore": "Not the store"
+    "notStore": "Not in the store"
   },
   "section": {
     "code:example": "Step by step",

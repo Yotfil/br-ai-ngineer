@@ -135,7 +135,7 @@ export const FUERA_MARK = /[ \t]+\{fuera\}$/
 /**
  * Paso fuera de la tienda (design.md de pista-sql, decisión 17): el paso entero, de su título al título siguiente,
  * va dentro de `<div data-fuera>`, con un `<p data-fuera-tag>` vacío delante del título. El lector pone en él la
- * etiqueta en el idioma de la app ("Fuera de la tienda").
+ * etiqueta en el idioma de la app ("No está en la tienda").
  */
 export const FUERA_OPEN = '<div data-fuera=""><p data-fuera-tag=""></p>'
 

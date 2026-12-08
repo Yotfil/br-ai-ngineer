@@ -126,7 +126,7 @@ LIMIT 2;              -- y solo dos filas
 
 ### Paso 4. Se escribe en un orden y se ejecuta en otro
 
-PostgreSQL toma primero las filas de `FROM` y las filtra con `WHERE`. Después junta en grupos las filas que comparten un valor, con `GROUP BY`, y descarta los grupos que no cumplen una condición, con `HAVING`. Solo entonces calcula las columnas del `SELECT`, ordena con `ORDER BY` y recorta con `LIMIT`. Por eso un alias, el nombre que le das a una columna con `AS`, todavía no existe cuando se ejecuta el `WHERE`. Aquí, en `lineapedido`, cada fila es una línea de un pedido: qué producto (`producto_id`), cuántas unidades (`cantidad`) y a qué precio (`precio_unitario`).
+PostgreSQL toma primero las filas de `FROM` y las filtra con `WHERE`. Después junta en grupos las filas que comparten un valor, con `GROUP BY`, y descarta los grupos que no cumplen una condición, con `HAVING`. Las dos se explican, con su ejemplo, en un tema posterior de la pista. Solo entonces calcula las columnas del `SELECT`, ordena con `ORDER BY` y recorta con `LIMIT`. Por eso un alias, el nombre que le das a una columna con `AS`, todavía no existe cuando se ejecuta el `WHERE`. Aquí, en `lineapedido`, cada fila es una línea de un pedido: qué producto (`producto_id`), cuántas unidades (`cantidad`) y a qué precio (`precio_unitario`).
 
 ```sql
 SELECT pedido_id, producto_id, cantidad * precio_unitario AS subtotal
@@ -140,7 +140,7 @@ LINE 3: WHERE subtotal > 50000;
               ^
 ```
 
-PostgreSQL responde que la columna `subtotal` no existe, y la flecha `^` señala dónde la usaste. En `WHERE` se repite la expresión. En `ORDER BY`, en cambio, el alias funciona, porque se ejecuta después del `SELECT`. Si la expresión es larga, hay otra salida: una CTE, una consulta con nombre que se escribe antes de la principal y que esta usa como una tabla que solo existe para esa consulta.
+PostgreSQL responde que la columna `subtotal` no existe, y la flecha `^` señala dónde la usaste. En `WHERE` se repite la expresión. En `ORDER BY`, en cambio, el alias funciona, porque se ejecuta después del `SELECT`. Si la expresión es larga, hay otra salida: una CTE, una consulta con nombre que se escribe antes de la principal y que esta usa como una tabla que solo existe para esa consulta. Las CTE también se explican, con su ejemplo, en un tema posterior de la pista.
 
 ```sql
 SELECT pedido_id, producto_id, cantidad * precio_unitario AS subtotal
