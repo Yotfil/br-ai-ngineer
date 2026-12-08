@@ -167,7 +167,7 @@ DETAIL:  Key (email)=(ana@example.com) already exists.
 
 ### Step 4. If the store did it: `CHECK` {fuera}
 
-The store doesn't declare any `CHECK`: a line's quantity is checked by its input model, `LineaCrear`, with `Field(gt=0)`, before it reaches the database ([[proyecto-crear-pedido]]). This is how it would look in the table. `BEGIN` opens a transaction, a group of changes that is saved or undone as a whole, and `ROLLBACK` undoes it: at the end, the tables are as they were. `UPDATE` changes a row that already exists.
+The store doesn't declare any `CHECK`: a line's quantity is checked by its input model, `LineaCrear`, with `Field(gt=0)`, before it reaches the database ([[proyecto-crear-pedido]]). This is how it would look in the table. `BEGIN` opens a [[transaccion]], a group of changes that is saved or undone as a whole, and `ROLLBACK` undoes it: at the end, the tables are as they were. `UPDATE` changes a row that already exists.
 
 ```sql
 BEGIN;
@@ -289,6 +289,6 @@ Constraints are integrity rules the database enforces, whoever writes. The prima
 
 ## engines
 
-- **Indexes on foreign keys.** An index is the structure that speeds up searches by a column. PostgreSQL doesn't create one for a foreign key: `pedido` only has the one for its primary key, not one for `cliente_id`. MySQL does create it if it doesn't exist.
+- **Indexes on foreign keys.** An [[indice]] is the structure that speeds up searches by a column. PostgreSQL doesn't create one for a foreign key: `pedido` only has the one for its primary key, not one for `cliente_id`. MySQL does create it if it doesn't exist.
 - **`CHECK` in MySQL.** Before version 8.0.16, MySQL accepted the `CHECK` syntax and ignored it: the constraint wasn't checked.
 - **Checking at the end of the transaction.** In PostgreSQL and Oracle, a constraint can be declared `DEFERRABLE`, so it's checked at the end of the transaction and not on every statement. In MySQL, with InnoDB, `NO ACTION` is equivalent to `RESTRICT`: the delete is rejected right away.

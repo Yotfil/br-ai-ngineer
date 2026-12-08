@@ -172,7 +172,7 @@ La pista (`HINT`) da las dos salidas: vaciar `lineapedido` en la misma sentencia
 
 ### Paso 5. Dentro de una transacción, los tres se pueden deshacer
 
-`BEGIN` abre una transacción: un grupo de cambios que se guarda entero, con `COMMIT`, o se deshace entero, con `ROLLBACK`. En PostgreSQL, `DELETE`, `TRUNCATE` y hasta `DROP TABLE` se deshacen así. `count(*)` cuenta las filas de una tabla ([[group-by-y-having]]).
+`BEGIN` abre una [[transaccion]]: un grupo de cambios que se guarda entero, con `COMMIT`, o se deshace entero, con `ROLLBACK`. En PostgreSQL, `DELETE`, `TRUNCATE` y hasta `DROP TABLE` se deshacen así. `count(*)` cuenta las filas de una tabla ([[group-by-y-having]]).
 
 ```sql
 BEGIN;                    -- desde aquí, nada es definitivo

@@ -9,5 +9,7 @@ concepts:
   - constraint
   - on-delete
 related:
+  - uno-a-muchos
+  - indice
   - alembic
   - sqlmodel

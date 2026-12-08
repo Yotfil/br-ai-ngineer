@@ -11,4 +11,5 @@ concepts:
   - self-join
 related:
   - clave-foranea
+  - uno-a-muchos
   - null-sql

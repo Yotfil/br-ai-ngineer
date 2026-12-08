@@ -1,0 +1,12 @@
+id: normalizacion
+track: sql
+order: 12
+freq: often
+group: diseno
+concepts:
+  - formas-normales
+  - desnormalizacion
+  - vista-materializada
+related:
+  - tabla-intermedia
+  - clave-primaria

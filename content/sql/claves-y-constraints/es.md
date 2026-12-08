@@ -167,7 +167,7 @@ DETAIL:  Key (email)=(ana@example.com) already exists.
 
 ### Paso 4. Si la tienda lo hiciera: `CHECK` {fuera}
 
-La tienda no declara ningún `CHECK`: la cantidad de una línea la comprueba su modelo de entrada, `LineaCrear`, con `Field(gt=0)`, antes de llegar a la base de datos ([[proyecto-crear-pedido]]). Así sería en la tabla. `BEGIN` abre una transacción, un grupo de cambios que se guarda o se deshace entero, y `ROLLBACK` la deshace: al final, las tablas quedan como estaban. `UPDATE` cambia una fila que ya existe.
+La tienda no declara ningún `CHECK`: la cantidad de una línea la comprueba su modelo de entrada, `LineaCrear`, con `Field(gt=0)`, antes de llegar a la base de datos ([[proyecto-crear-pedido]]). Así sería en la tabla. `BEGIN` abre una [[transaccion]], un grupo de cambios que se guarda o se deshace entero, y `ROLLBACK` la deshace: al final, las tablas quedan como estaban. `UPDATE` cambia una fila que ya existe.
 
 ```sql
 BEGIN;
@@ -289,6 +289,6 @@ Las restricciones son reglas de integridad que la base de datos hace cumplir, es
 
 ## engines
 
-- **Índices de las claves foráneas.** Un índice es la estructura que acelera las búsquedas por una columna. PostgreSQL no crea uno para una clave foránea: `pedido` solo tiene el de su clave primaria, no uno para `cliente_id`. MySQL sí lo crea si no existe.
+- **Índices de las claves foráneas.** Un [[indice]] es la estructura que acelera las búsquedas por una columna. PostgreSQL no crea uno para una clave foránea: `pedido` solo tiene el de su clave primaria, no uno para `cliente_id`. MySQL sí lo crea si no existe.
 - **`CHECK` en MySQL.** Antes de la versión 8.0.16, MySQL aceptaba la sintaxis de `CHECK` y la ignoraba: la restricción no se comprobaba.
 - **Comprobar al final de la transacción.** En PostgreSQL y en Oracle, una restricción puede declararse `DEFERRABLE`, para comprobarla al final de la transacción y no en cada sentencia. En MySQL, con InnoDB, `NO ACTION` equivale a `RESTRICT`: el borrado se rechaza al momento.

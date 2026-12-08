@@ -8,5 +8,6 @@ concepts:
   - returning
   - delete-vs-truncate-vs-drop
 related:
+  - transaccion
   - clave-foranea
   - session-orm

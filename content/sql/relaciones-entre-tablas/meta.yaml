@@ -1,0 +1,14 @@
+id: relaciones-entre-tablas
+track: sql
+order: 11
+freq: always
+group: diseno
+concepts:
+  - uno-a-muchos
+  - muchos-a-muchos
+  - uno-a-uno
+  - tabla-intermedia
+related:
+  - clave-foranea
+  - inner-join
+  - formas-normales

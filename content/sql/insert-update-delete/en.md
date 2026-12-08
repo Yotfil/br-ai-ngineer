@@ -172,7 +172,7 @@ The hint (`HINT`) gives the two ways out: empty `lineapedido` in the same statem
 
 ### Step 5. Inside a transaction, all three can be undone
 
-`BEGIN` opens a transaction: a group of changes that is saved as a whole, with `COMMIT`, or undone as a whole, with `ROLLBACK`. In PostgreSQL, `DELETE`, `TRUNCATE` and even `DROP TABLE` are undone this way. `count(*)` counts the rows of a table ([[group-by-y-having]]).
+`BEGIN` opens a [[transaccion]]: a group of changes that is saved as a whole, with `COMMIT`, or undone as a whole, with `ROLLBACK`. In PostgreSQL, `DELETE`, `TRUNCATE` and even `DROP TABLE` are undone this way. `count(*)` counts the rows of a table ([[group-by-y-having]]).
 
 ```sql
 BEGIN;                    -- from here on, nothing is final
