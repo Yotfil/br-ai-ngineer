@@ -63,27 +63,27 @@ Sesión corta de Opus, antes del grupo 2 (`design.md`, decisión 19). No lleva p
 
 ## 2. Consultas
 
-- [ ] 2.1 [opus] Escribir `tablas-tipos-y-null`
-- [ ] 2.2 [opus] Escribir `insert-update-delete`
-- [ ] 2.3 [opus] Escribir `joins`
-- [ ] 2.4 [opus] Escribir `group-by-y-having`
-- [ ] 2.5 [opus] Escribir `subconsultas`
-- [ ] 2.6 [opus] Escribir `ctes-y-union`
-- [ ] 2.7 [opus] Escribir `window-functions`
-- [ ] 2.8 [opus] Escribir la entrada `proyecto-informe-de-ventas` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5; ejecutar la consulta de cada parte y la consulta completa; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
-- [ ] 2.9 [sonnet: como 1.8] Traducir las ocho piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 2.10 [opus] Verificación del grupo; además, anotar una vez en `decisiones.md` el motivo por el que cinco temas del grupo no llevan paso de proyecto (`proyecto-tienda.md`, "Dónde aparece el proyecto en un tema de SQL")
+- [x] 2.1 [opus] Escribir `tablas-tipos-y-null`
+- [x] 2.2 [opus] Escribir `insert-update-delete`
+- [x] 2.3 [opus] Escribir `joins`
+- [x] 2.4 [opus] Escribir `group-by-y-having`
+- [x] 2.5 [opus] Escribir `subconsultas`
+- [x] 2.6 [opus] Escribir `ctes-y-union`
+- [x] 2.7 [opus] Escribir `window-functions`
+- [x] 2.8 [opus] Escribir la entrada `proyecto-informe-de-ventas` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5; ejecutar la consulta de cada parte y la consulta completa; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
+- [x] 2.9 [sonnet: como 1.8] Traducir las ocho piezas del grupo; un subagente por pieza, en paralelo
+- [x] 2.10 [opus] Verificación del grupo; además, anotar una vez en `decisiones.md` el motivo por el que cinco temas del grupo no llevan paso de proyecto (`proyecto-tienda.md`, "Dónde aparece el proyecto en un tema de SQL")
 
 ## 3. Diseño de tablas, índices y transacciones
 
-- [ ] 3.1 [opus] Escribir `relaciones-entre-tablas`
-- [ ] 3.2 [opus] Escribir `normalizacion`
-- [ ] 3.3 [opus] Escribir la entrada `proyecto-esquema-de-la-tienda` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, y el SQL de `scripts/check/sql/esquema.sql`; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
-- [ ] 3.4 [opus] Escribir `indices-y-explain`, con la copia grande de `pedido` como ejemplo aparte y planes cuya salida no cambie entre ejecuciones (ficha del tema, "Notas para quien redacta")
-- [ ] 3.5 [opus] Escribir `transacciones-y-acid`
-- [ ] 3.6 [opus] Escribir `aislamiento-y-concurrencia`, ejecutando a mano con dos conexiones los pasos que el script no cubre y anotando en `decisiones.md` lo que se vio en cada una
-- [ ] 3.7 [sonnet: como 1.9] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
-- [ ] 3.8 [opus] Verificación del grupo; además, comprobar los escenarios "Temas partidos" y "Tablas del proyecto de ejemplo" de specs/content-model sobre lo escrito hasta aquí
+- [x] 3.1 [opus] Escribir `relaciones-entre-tablas`
+- [x] 3.2 [opus] Escribir `normalizacion`
+- [x] 3.3 [opus] Escribir la entrada `proyecto-esquema-de-la-tienda` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, y el SQL de `scripts/check/sql/esquema.sql`; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
+- [x] 3.4 [opus] Escribir `indices-y-explain`, con la copia grande de `pedido` como ejemplo aparte y planes cuya salida no cambie entre ejecuciones (ficha del tema, "Notas para quien redacta")
+- [x] 3.5 [opus] Escribir `transacciones-y-acid`
+- [x] 3.6 [opus] Escribir `aislamiento-y-concurrencia`, ejecutando a mano con dos conexiones los pasos que el script no cubre y anotando en `decisiones.md` lo que se vio en cada una
+- [x] 3.7 [sonnet: como 1.9] Traducir las seis piezas del grupo; un subagente por pieza, en paralelo
+- [x] 3.8 [opus] Verificación del grupo; además, comprobar los escenarios "Temas partidos" y "Tablas del proyecto de ejemplo" de specs/content-model sobre lo escrito hasta aquí
 
 ## 4. SQL en la aplicación, enlaces y cierre
 
@@ -94,4 +94,5 @@ Sesión corta de Opus, antes del grupo 2 (`design.md`, decisión 19). No lleva p
 - [ ] 4.5 [opus] Comprobar la pista entera contra specs/content-model: los escenarios "Cobertura de la pista", "Comparaciones repartidas", "Temas partidos", "Entradas de proyecto de la pista", "Tablas del proyecto de ejemplo", "La pista deja de estar pendiente" y "Sin menciones a frameworks de frontend"; añadir una prueba de la pista, como la de la pista Python, que fije el número de piezas, los grupos y el hogar de los conceptos
 - [ ] 4.6 [opus] Recorrer en el navegador, en español e inglés: desplegar la pista SQL con sus cuatro subtítulos, abrir un tema de cada grupo y las dos entradas de proyecto, responder un ejercicio con código SQL, saltar a `orm-y-sesiones` desde el panel de relacionados de `n-mas-1-y-orm` y volver; repetir a 390 px; comprobar en el cerebro los escenarios "La pista SQL ya tiene contenido" y "Enlace entre Python y SQL" de specs/concept-graph; reanudar las animaciones al terminar
 - [ ] 4.7 [opus] Actualizar `README.md` y `content/README.md` con la pista SQL; verificar que lo que dicen coincide con lo que hay; y subir `version` en `package.json` a `0.3.0` (`design.md`, decisión 15)
+- [ ] 4.9 [opus] Devolver dos datos del original (`design.md`, decisión 20, punto 5), en los dos idiomas, cada uno con una frase y solo si se confirma en la documentación de PostgreSQL 17 (dirección y cita literal en `decisiones.md`): en "En otros motores" de `tablas-tipos-y-null`, que PostgreSQL tiene también `GENERATED … AS IDENTITY`, la forma del estándar de SQL, junto a `SERIAL`; en "En otros motores" de `indices-y-explain`, que GIN es el índice que se usa para buscar dentro de una columna `JSONB`. Sin cambiar ninguna otra palabra; lo que no se confirme no se escribe y se anota `[por ratificar]`. Verificar con `verificar.ts` sobre los dos temas y con `git diff` que solo cambian esas frases. Va antes de la 4.8
 - [ ] 4.8 [opus] Verificación del grupo, sobre la pista entera en los dos idiomas; dejar en el relevo, para Fable 5.2, la lista completa de entradas `[por ratificar]` que el usuario aún no haya ratificado

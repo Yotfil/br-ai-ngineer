@@ -191,7 +191,9 @@ Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo
 - **Cuatro columnas como máximo** en el resultado de una consulta de ejemplo, salvo que el tema necesite más, para que se lea en el teléfono.
 - **Sección `engines`, "En otros motores"**, opcional, en la pestaña En la entrevista: de 2 a 4 diferencias con MySQL, SQL Server u Oracle, de una o dos frases, confirmadas en la documentación de ese motor.
 - **No se usan** `code:wire` ni `code:server`.
-- **Los temas modelo** de SQL son los dos del piloto de `pista-sql`, `select-y-orden-de-ejecucion` y `claves-y-constraints`, una vez leídos por el usuario.
+- **Si el ejemplo aparte ocupa varios pasos seguidos,** todos llevan la marca ` {fuera}`, no solo el primero (decidido por el usuario el 2026-12-08).
+- **`bad` y `good` no llevan tablas inventadas:** no tienen título y no pueden llevar la marca. Cuando lo riesgoso no existe en la tienda, van en Python, como una variante del código publicado de la tienda frente al publicado, o en SQL sobre las cinco tablas. Y no repiten el ejemplo de un paso (decidido por el usuario el 2026-12-08).
+- **Los temas modelo** de SQL son los dos del piloto de `pista-sql`, `select-y-orden-de-ejecucion` y `claves-y-constraints`, publicados en `content/sql/` y leídos por el usuario (tercera lectura favorable, 2026-12-07).
 
 ## Entradas de proyecto
 
@@ -228,7 +230,7 @@ FastAPI compara lo que envía el cliente con `PedidoCrear` antes de ejecutar el 
 
 ## Temas modelo
 
-Cuatro temas completos, de cuatro tipos distintos. Un tema nuevo se escribe imitando el que más se le parezca.
+Cuatro temas completos, de cuatro tipos distintos, y los dos temas modelo de SQL, que no se copian aquí: valen tal como están publicados (añadidos el 2026-12-08). Un tema nuevo se escribe imitando el que más se le parezca.
 
 | Modelo | Tipo | Sirve de referencia para |
 |---|---|---|
@@ -236,6 +238,8 @@ Cuatro temas completos, de cuatro tipos distintos. Un tema nuevo se escribe imit
 | 2. Closures | Concepto que hoy comparte tema con otros tres | Temas con varios conceptos |
 | 3. Caché HTTP | Protocolo: lo importante es la conversación por la red | REST, y Git (secuencias de comandos) |
 | 4. Inyección con `Depends` | Mecanismo de un framework: lo importante es quién llama a quién y cuándo | FastAPI, SQL con ORM |
+| `select-y-orden-de-ejecucion` (publicado en `content/sql/`) | Consulta de SQL: la consulta, su resultado real debajo y qué significa | SQL: temas de consultas |
+| `claves-y-constraints` (publicado en `content/sql/`) | Diseño de tablas: la restricción, el error real, el ejemplo fuera de la tienda y el paso de proyecto | SQL: temas de diseño, índices y transacciones |
 
 Los modelos muestran las secciones Entender, En código y Malentendidos. Las secciones `bridge:typescript`, `interview`, `bad` y `good` siguen la tabla anterior. Los modelos se escribieron antes de acordar la regla 6: a cada uno le falta su paso de proyecto, que se añade al reescribir el tema.
 

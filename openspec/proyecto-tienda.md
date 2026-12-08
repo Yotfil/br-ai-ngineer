@@ -1269,7 +1269,7 @@ Decidido por el usuario el 2026-12-07.
 1. **Las tablas son las cinco de "Las tablas y la conexión"**, con sus nombres reales: `cliente`, `producto`, `pedido`, `lineapedido` y `pago`. No se usan los nombres ni las columnas de la guía original de SQL (`clientes` con `ciudad`, `pedidos` con `total` y `fecha`, `pedido_productos`).
 2. **No se añade ninguna columna, tabla, ruta ni regla de negocio.** Un pedido sigue sin guardar su total: se calcula con sus líneas (`cantidad * precio_unitario`), y lo cobrado es `pago.monto`.
 3. **El esquema real manda.** La forma de cada tabla en SQL (tipos de columna, nombres de las restricciones, si una columna admite NULL) es la que PostgreSQL 17 muestra después de crear las tablas a partir de los modelos de la tienda. Opus la obtiene al montar el entorno (tarea 1.5 de `pista-sql`) y la guarda en `scripts/check/sql/esquema.sql`. Ningún tema escribe un `CREATE TABLE` de la tienda distinto de ese.
-4. **Lo que la tienda no tiene va como ejemplo aparte**, con la convención 9 de esta ficha, que desde hoy vale también para la pista SQL: el título del paso dice que no es la tienda ("Si la tienda lo hiciera: …", "En otra base de datos: …") y termina con la marca ` {fuera}`, la frase que lo acompaña dice qué hace la tienda en su lugar, y ningún otro tema lo trata después como si existiera. Los casos previstos están en la tabla "Ejemplos fuera de la tienda"; cualquier otro lo decide Opus como "por ratificar" si es del mismo tipo (una sentencia que no cambia lo publicado), y es pregunta para Fable 5.2 si cambia una regla de negocio o una ruta.
+4. **Lo que la tienda no tiene va como ejemplo aparte**, con la convención 9 de esta ficha, que desde hoy vale también para la pista SQL: el título del paso dice que no es la tienda ("Si la tienda lo hiciera: …", "En otra base de datos: …") y termina con la marca ` {fuera}`, la frase que lo acompaña dice qué hace la tienda en su lugar, y ningún otro tema lo trata después como si existiera. Si el ejemplo aparte ocupa varios pasos seguidos (los que siguen trabajando sobre lo que la tienda no tiene), todos llevan la marca, no solo el primero (decidido por el usuario el 2026-12-08; `pista-sql`, `design.md`, decisión 20). Los casos previstos están en la tabla "Ejemplos fuera de la tienda"; cualquier otro lo decide Opus como "por ratificar" si es del mismo tipo (una sentencia que no cambia lo publicado), y es pregunta para Fable 5.2 si cambia una regla de negocio o una ruta.
 5. **Un archivo nuevo en el árbol:** `scripts/informe_ventas.sql`, la consulta de la entrada `proyecto-informe-de-ventas`. No lo llama ninguna ruta: se ejecuta a mano contra la base de datos.
 
 ### Filas de ejemplo
@@ -1340,7 +1340,7 @@ El stock no estaba publicado en ningún tema: estos valores son nuevos.
 
 | Tema | Qué se muestra aparte | Qué hace la tienda en su lugar |
 |---|---|---|
-| `tablas-tipos-y-null` | Tipos que la tienda no usa y se preguntan en entrevista (un número con decimales exactos para dinero, una fecha con zona horaria, UUID, JSONB) | Los precios son enteros en pesos; el resto, lo que diga el esquema real |
+| `tablas-tipos-y-null` | Tipos que la tienda no usa y se preguntan en entrevista (un número con decimales exactos para dinero, `BIGINT`, texto con límite, booleano, UUID, JSONB) | Los precios son enteros en pesos; el resto, lo que diga el esquema real. La fecha con zona horaria **no** es un ejemplo aparte: `pedido.creado_en` es `TIMESTAMP WITH TIME ZONE` en `scripts/check/sql/esquema.sql` (corregido el 2026-12-08: la versión anterior de esta fila la ponía entre los tipos que la tienda no usa) |
 | `joins` | El self join (una tabla unida consigo misma), con una tabla de empleados y jefes | Ninguna tabla de la tienda se refiere a sí misma |
 | `joins` | `FULL OUTER JOIN` solo muestra filas sin pareja de los dos lados si las hay: se usa `cliente` con `pedido` (Pedro) y `producto` con `lineapedido` (el filtro); si hace falta un ejemplo con huérfanos de los dos lados, va aparte | Las claves foráneas impiden un pedido sin cliente |
 | `ctes-y-union` | La CTE recursiva, con una tabla de categorías y subcategorías | La tienda no tiene jerarquías |
@@ -1349,7 +1349,7 @@ El stock no estaba publicado en ningún tema: estos valores son nuevos.
 | `normalizacion` | La tabla plana sin normalizar de la que se parte, y la vista materializada | La tienda ya está normalizada |
 | `indices-y-explain` | Una copia grande de `pedido`, creada con filas generadas, para que el plan cambie al crear el índice | Con siete pedidos PostgreSQL recorre la tabla entera, con índice o sin él |
 | `aislamiento-y-concurrencia` | Descontar el stock al crear un pedido, con dos peticiones a la vez (la actualización perdida) | No está fijado si la tienda descuenta el stock (regla 2), y esta pista no lo fija |
-| `inyeccion-sql` | El `ORDER BY` con una columna que elige el cliente, y la consulta armada pegando texto | La tienda consulta con SQLModel, que envía los valores como parámetros |
+| `inyeccion-sql` | La consulta armada pegando texto, el ataque, la misma consulta con un parámetro escrita a mano y el `ORDER BY` con una columna que elige el cliente (pasos 1 a 4, todos con la marca) | La tienda consulta con SQLModel, que envía los valores como parámetros |
 
 ### Dónde aparece el proyecto en un tema de SQL
 

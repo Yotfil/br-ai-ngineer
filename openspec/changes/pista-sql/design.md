@@ -237,6 +237,26 @@ Decidido por el usuario el 2026-12-07, tras la segunda lectura ("Todo como recom
 
 **Orden.** Grupo "1C" de `tasks.md`, en una sesión corta de Opus, que termina con una tercera lectura del usuario: el rótulo nuevo y el paso 4. Si es favorable, el grupo 2 empieza sin pasar por Fable y los dos temas del piloto pasan a ser temas modelo (decisión 18); si no, vuelve a Fable.
 
+### 20. Revisión de las tandas 1C, 2 y 3: entradas ratificadas y tres reglas para lo que falta
+
+Decidido por el usuario el 2026-12-08, en una sola ronda ("Todo como recomiendas"), tras la revisión de Fable de la bitácora de los grupos 1C, 2 y 3. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 de las tandas 1C, 2 y 3".
+
+**1. Ratificadas las seis entradas `[por ratificar]`:** `TIMESTAMPTZ` es un tipo de la tienda (2.1; la fila de "Ejemplos fuera de la tienda" de `proyecto-tienda.md` queda corregida); `ONLY_FULL_GROUP_BY` sin número de versión (2.4); la frase de Kent solo para la 2FN y la 3FN (3.2); los pasos 3 a 5 de `indices-y-explain` con ` {fuera}` (3.4); su paso 4 con los dos casos de "cuándo no se usa" y su `bad` y `good` en Python (3.4); y los pasos 3 y 4 de `aislamiento-y-concurrencia` con ` {fuera}` (3.6).
+
+**2. Un ejemplo aparte que ocupa varios pasos seguidos lleva ` {fuera}` en todos.** Es lo que Opus hizo en `indices-y-explain` y en `aislamiento-y-concurrencia`: un paso que sigue trabajando sobre lo que la tienda no tiene (la copia grande, el descuento del stock) parecería de la tienda sin la etiqueta, y el usuario lee las etiquetas al pie de la letra (1.19). Queda escrito en la convención 9 de `proyecto-tienda.md` y en la guía. Vale para `inyeccion-sql`.
+
+**3. `bad` y `good` no llevan tablas inventadas, ni repiten el ejemplo de un paso.** `bad` y `good` no tienen título y no pueden llevar la marca. Cuando lo riesgoso no existe en la tienda, van en Python, como una variante del código publicado de la tienda (`bad`) frente al publicado (`good`), o en SQL sobre las cinco tablas. Y una ficha no pide el mismo ejemplo en un paso y en `bad` y `good`. Queda escrito en la guía.
+
+**4. La ficha de `inyeccion-sql` cambia en dos puntos** (`content-map.md`, sección 4): los pasos 1 a 4 llevan todos ` {fuera}`, y `bad` y `good` pasan del `ORDER BY` (que se queda en el paso 4) a `buscar_por_email` armada con texto frente a la publicada.
+
+**5. Dos datos del original vuelven a la pista**, con una frase cada uno, si Opus los confirma en la documentación de PostgreSQL 17 (tarea 4.9): `GENERATED … AS IDENTITY` junto a `SERIAL` en "En otros motores" de `tablas-tipos-y-null`, y el uso de GIN para buscar dentro de `JSONB` en "En otros motores" de `indices-y-explain`. Opus los dejó fuera porque no leyó su fuente (2.1 y 3.4); no eran materia obligatoria de la ficha.
+
+**Revisión de la bitácora.** Ninguna entrada sin marca obligaba a detenerse. Tres contradicen la forma de una ficha y debieron llevar `[por ratificar]`; el usuario las acepta: el título "Si la tienda lo hiciera" en el paso 5 de `relaciones-entre-tablas` (3.1; la ficha decía "En otra base de datos", y el ejemplo usa `cliente`); `bad` y `good` de `transacciones-y-acid` en Python y no en SQL (3.5); y un punto añadido a "En otros motores" en `transacciones-y-acid` (Oracle, 3.5) y en `aislamiento-y-concurrencia` (SQL Server, 3.6), porque la ficha daba uno solo y la sección pide de 2 a 4. Este último es un fallo de la ficha, no de Opus. Aceptadas también las salidas parciales del registro de SQLAlchemy (2.2 y 3.5).
+
+**Temas modelo.** Con la tercera lectura favorable (1.23), `select-y-orden-de-ejecucion` y `claves-y-constraints` son los temas modelo de SQL, y la guía lo dice ya sin condición.
+
+**Orden.** Sigue el grupo 4, de Opus. Las tandas 1, 2 y 3 quedan ratificadas y pueden ir a `develop` en un solo pull request con merge commit, cuando el usuario lo pida.
+
 ## Risks / Trade-offs
 
 - **Grupos grandes llenan el contexto de Opus.** Mitigación: la decisión 1 permite partir un grupo en dos sesiones de Opus sin pasar por Fable; las traducciones van a subagentes.
