@@ -181,7 +181,7 @@ Decidido por el usuario el 2026-12-07 ("Todo como recomiendas"). Su respuesta a 
 
 - **Se marca la excepción, no la tienda.** En SQL casi todos los pasos consultan la tienda; marcarlos todos no distinguiría nada. Lo que lleva marca es el paso o el momento de la convención 9 de `proyecto-tienda.md`.
 - **Marca explícita en el archivo.** El título del paso termina en ` {fuera}`, igual en los dos idiomas: `### Paso 4. Si la tienda lo hiciera: \`CHECK\` {fuera}`. La compilación quita la marca del título y deja el paso señalado. No se deduce del texto del título, que varía ("En otra API: …", "Si la tienda limitara el login: …", "Así sería el nivel 3: …", "Nivel 0, en otra API: …").
-- **Qué ve quien estudia.** Junto al título del paso, la etiqueta "Fuera de la tienda" ("Not the store" en inglés), y el paso entero (título, texto y bloques, hasta el paso siguiente) con un borde lateral de un color distinto del resto. El color sale de los que el tema visual ya tiene; no se añade uno al tema `cerebro` ni cambia ningún otro paso. Se lee igual a 1280 y a 390 px.
+- **Qué ve quien estudia.** Junto al título del paso, la etiqueta "No está en la tienda" ("Not in the store" en inglés; hasta la decisión 19 decía "Fuera de la tienda" y "Not the store"), y el paso entero (título, texto y bloques, hasta el paso siguiente) con un borde lateral de un color distinto del resto. El color sale de los que el tema visual ya tiene; no se añade uno al tema `cerebro` ni cambia ningún otro paso. Se lee igual a 1280 y a 390 px.
 - **El título y la frase no cambian.** La convención 9 sigue pidiendo que el título diga que no es la tienda y que la frase diga qué hace la tienda en su lugar. La marca se suma.
 - **Paridad.** Los dos idiomas marcan los mismos pasos; si no, la compilación falla.
 - **Dónde se aplica.** En los dos pasos de `claves-y-constraints` (4 y 5), en todo ejemplo aparte de los temas de SQL que faltan, y en los once momentos ya publicados de HTTP y REST que son un ejemplo aparte, en los dos idiomas:
@@ -214,6 +214,28 @@ Es el caso (c) de la decisión 2: un cambio de formato que no estaba en las deci
 De las decisiones sin marca del grupo 1, Fable no encontró ninguna que debiera haberse escalado.
 
 **Orden.** Una sola sesión de Opus con dos partes: primero el cambio `version-visible` (su propia rama, hasta verlo en producción) y después las correcciones del piloto en `feature/pista-sql` (grupo "1B" de `tasks.md`). Al terminar, el usuario relee en la vista previa solo el paso 4 de `select-y-orden-de-ejecucion` y la marca nueva. Si responde que sí a las dos cosas, el grupo 2 empieza sin pasar por Fable; si no, vuelve a Fable. Con ese sí, Fable añade los dos temas a la tabla de temas modelo de la guía al revisar la bitácora de la tanda siguiente (decisión 11); mientras tanto ya son la referencia de la pista (decisión 10).
+
+### 19. Segunda lectura del piloto: texto de la etiqueta y aviso de "se explica más adelante"
+
+Decidido por el usuario el 2026-12-07, tras la segunda lectura ("Todo como recomiendas"). Sus respuestas literales están en `decisiones.md`, 1.19.
+
+**1. La etiqueta dice "No está en la tienda" / "Not in the store".** Sus palabras: "no entiendo por qué dice fuera de la tienda pero igual nombra el ejemplo en la tienda … Fuera de la tieda se entiende que no tiene que ver con la tienda". De los trece pasos marcados, nueve son de otra API, tres empiezan por "Si la tienda…" y uno es "Así sería el nivel 3"; el texto anterior solo era exacto en los nueve primeros. El nuevo vale en todos: lo que el paso muestra no está en la tienda, use o no sus tablas.
+
+- Solo cambia el texto de la etiqueta. La marca ` {fuera}`, el borde, su color, los títulos y el contenido de los pasos no cambian.
+- Descartado: dos etiquetas distintas (lo hipotético sobre la tienda y lo ajeno). Exigiría una segunda marca en el formato para una diferencia que el título del paso ya dice.
+- El nombre de la convención 9 de `proyecto-tienda.md`, "Ejemplo fuera de la tienda", y las expresiones "ejemplo aparte" y "paso fuera de la tienda" de los documentos internos y de `content/README.md` siguen: son nombres de trabajo, no lo que lee quien estudia.
+
+**2. Lo que un paso nombra sin mostrarlo dice que se explica más adelante.** Sus palabras, cuando supo que `GROUP BY` y `HAVING` tienen su tema: "si va a aparecer más adelante entonces está bien y confunde un poco que se nombre acá". Se añade a la regla de la decisión 16 (guía, regla 2 y punto 15 de la lista): cuando un paso nombra una cláusula, una sentencia o una idea de un tema posterior **y no la muestra en ninguno de sus bloques**, la frase dice, además de qué hace, que se explica con su ejemplo en un tema posterior de la pista. Mientras ese tema no exista, la frase va sin enlace; cuando exista, esa misma frase lleva el enlace.
+
+- En el paso 4 de `select-y-orden-de-ejecucion` lo llevan dos menciones: `GROUP BY` y `HAVING` (una sola frase para las dos) y la CTE. Detalle en su ficha de `content-map.md`.
+- No se añade un ejemplo de `GROUP BY` ni de `HAVING` a ese paso: adelantaría materia de `group-by-y-having` (decisión 16).
+- `claves-y-constraints` no cambia: `BEGIN`, `ROLLBACK` y `UPDATE` se ven en el bloque del propio paso.
+
+**3. Los dos ejemplos aparte sin título de paso se quedan como están.** El bloque de servidor de `rate-limiting` (el cubo de fichas en Python puro) y el de `rest-vs-alternativas` (un endpoint de SSE de otra API) no llevan etiqueta ni borde. Su texto ya dice que no son la tienda, y marcarlos exigiría ampliar el formato para dos bloques.
+
+**Revisión de la bitácora.** De las entradas del grupo 1B y de las del cambio `version-visible` (contrastadas con su `design.md` archivado), Fable no encontró ninguna que debiera haberse escalado. Dos quedan anotadas: el violeta de la marca coincide con el color de la pista POO (tabla de compromisos de la memoria del plan), y el pull request #22 entró con merge commit y no con squash, lo que no se deshace sin reescribir `develop`.
+
+**Orden.** Grupo "1C" de `tasks.md`, en una sesión corta de Opus, que termina con una tercera lectura del usuario: el rótulo nuevo y el paso 4. Si es favorable, el grupo 2 empieza sin pasar por Fable y los dos temas del piloto pasan a ser temas modelo (decisión 18); si no, vuelve a Fable.
 
 ## Risks / Trade-offs
 

@@ -3,19 +3,19 @@
 ## ADDED Requirements
 
 ### Requirement: Etiqueta del ejemplo fuera de la tienda
-Cuando un paso de una sección de código está marcado como ejemplo fuera de la tienda, la pestaña En código SHALL mostrar junto a su título la etiqueta "Fuera de la tienda" y SHALL distinguir el paso entero, desde su título hasta el paso siguiente, con un borde lateral de un color distinto del de los demás pasos. Los pasos sin marca SHALL verse como antes. La etiqueta SHALL leerse completa en teléfono.
+Cuando un paso de una sección de código está marcado como ejemplo fuera de la tienda, la pestaña En código SHALL mostrar junto a su título la etiqueta "No está en la tienda" y SHALL distinguir el paso entero, desde su título hasta el paso siguiente, con un borde lateral de un color distinto del de los demás pasos. Los pasos sin marca SHALL verse como antes. La etiqueta SHALL leerse completa en teléfono.
 
 #### Scenario: Paso fuera de la tienda
 - **WHEN** el usuario abre la pestaña En código del tema "Claves primarias, foráneas y constraints"
-- **THEN** los pasos 4 y 5 muestran la etiqueta "Fuera de la tienda" junto a su título y un borde lateral que abarca su texto y sus bloques de código, y los pasos 1, 2, 3 y 6 no la muestran
+- **THEN** los pasos 4 y 5 muestran la etiqueta "No está en la tienda" junto a su título y un borde lateral que abarca su texto y sus bloques de código, y los pasos 1, 2, 3 y 6 no la muestran
 
 #### Scenario: Momento publicado de HTTP y REST
 - **WHEN** el usuario abre la pestaña En código del tema "rest-vs-alternativas"
-- **THEN** el momento 1 no lleva etiqueta y los momentos 2, 3 y 4 muestran "Fuera de la tienda"
+- **THEN** el momento 1 no lleva etiqueta y los momentos 2, 3 y 4 muestran "No está en la tienda"
 
 #### Scenario: Etiqueta en inglés
 - **WHEN** el usuario tiene la aplicación en inglés y abre un tema con un paso marcado
-- **THEN** la etiqueta es "Not the store"
+- **THEN** la etiqueta es "Not in the store"
 
 #### Scenario: Teléfono
 - **WHEN** el usuario lee en un teléfono un paso marcado
