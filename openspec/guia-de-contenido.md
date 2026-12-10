@@ -195,6 +195,24 @@ Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo
 - **`bad` y `good` no llevan tablas inventadas:** no tienen título y no pueden llevar la marca. Cuando lo riesgoso no existe en la tienda, van en Python, como una variante del código publicado de la tienda frente al publicado, o en SQL sobre las cinco tablas. Y no repiten el ejemplo de un paso (decidido por el usuario el 2026-12-08).
 - **Los temas modelo** de SQL son los dos del piloto de `pista-sql`, `select-y-orden-de-ejecucion` y `claves-y-constraints`, publicados en `content/sql/` y leídos por el usuario (tercera lectura favorable, 2026-12-07).
 
+## Temas de POO
+
+Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo anterior vale igual; esto es lo propio de un tema de programación orientada a objetos. El detalle está en `openspec/changes/pista-poo/design.md`, decisiones 2 y 10 (tras archivar, en `openspec/changes/archive/`).
+
+- **La tienda no tiene clases de negocio:** está hecha con funciones y módulos, y la pista no la cambia. Un tema de POO tiene por eso tres clases de paso:
+  - **Pasos con código mínimo y aislado**, con clases pequeñas del mundo de una tienda que la tienda no tiene (un carrito, un inventario, un notificador). Sin marca.
+  - **El paso "En el proyecto:"**, que muestra dónde la tienda publicada ya usa la idea, aunque sea con una función. Qué código es está en `openspec/proyecto-tienda.md`, "La tienda en la pista POO".
+  - **El paso "Si la tienda lo hiciera: …"**, con la marca ` {fuera}`, para una idea que la tienda no usa. Uno por tema como máximo, justo antes del paso de proyecto.
+- **Regla de los nombres.** Fuera de un paso marcado y del paso de proyecto, ningún bloque define una clase con el nombre de una de la tienda (`Pedido`, `Producto`, `Cliente`, `Pago`…). Vale también para `bad` y `good`.
+- **Las mismas clases aisladas de tema en tema**, cuando la idea lo permite, para que la pista se lea seguida.
+- **"Mal" y "bien" dentro de un paso.** Un paso que necesita enseñar el código sin la idea y con ella lleva dos bloques seguidos, cada uno precedido de una frase que dice cuál es. `bad` y `good` son otra pareja, y no repiten la de un paso.
+- **Cada bloque se ejecuta** y muestra su salida real; un error, la última línea real del traceback (regla 3).
+- **Sin tablas:** las comparaciones del original (encapsulamiento frente a abstracción, clase abstracta frente a interfaz) van en la prosa de los pasos o como lista.
+- **Otros lenguajes.** Lo que se pregunta en entrevista sobre Java, C# o TypeScript se cuenta en una frase, confirmada en la documentación de ese lenguaje.
+- **Puente con TypeScript:** compara con el lenguaje (`class`, `private`, `interface`, `extends`), sin frameworks de frontend.
+- **No se usan** `code:wire`, `code:server` ni `engines`.
+- **El tema modelo** de POO será `clases-y-objetos`, cuando el usuario haya leído el piloto; hasta entonces, el Modelo 1.
+
 ## Entradas de proyecto
 
 Una entrada de proyecto no explica un concepto: muestra varios temas trabajando juntos en la tienda. No tiene definición, analogía, entrevista ni malentendidos. Tiene dos secciones:
@@ -696,6 +714,7 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Menciones a temas posteriores (2026-12-07) | Solo con una frase que diga qué hace y su enlace; sus detalles y excepciones van en su tema, con ejemplo. Si el paso no la muestra en un bloque, la frase dice que se explica en un tema posterior. |
 | Marca del ejemplo fuera de la tienda (2026-12-07) | El título del paso termina en ` {fuera}`; la app muestra la etiqueta "No está en la tienda" (hasta la segunda lectura del piloto, "Fuera de la tienda") y un borde de otro color. Vale para todas las pistas. |
 | Pista SQL (2026-12-07) | 16 temas y 2 entradas de proyecto; usa las tablas de la tienda sin cambiarla; resultado real bajo cada consulta; sección "En otros motores". Ver [Temas de SQL](#temas-de-sql). |
+| Pista POO (2026-12-10) | 14 temas y 2 entradas de proyecto; la tienda no cambia y sigue hecha con funciones; pasos con clases aisladas, paso de proyecto y paso "Si la tienda lo hiciera"; la marca del ejemplo fuera de la tienda pasa a un borde discontinuo de color neutro en todas las pistas. Ver [Temas de POO](#temas-de-poo). |
 
 ## Para quien retome esto
 

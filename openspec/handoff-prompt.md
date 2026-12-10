@@ -1,49 +1,43 @@
-Este prompt es para **Fable 5.2**. Te toca **definir la pista POO**, el punto 4 de `plan-de-cambios`, con el usuario. Respóndeme en español.
+Este prompt es para **Opus 5.5**. Te toca **el grupo 1 de `pista-poo`: marca, entorno y piloto**. Respóndeme en español.
 
 **Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto:
 
-- `reglas-fable-specs-opus-implementa.md`. La regla de grupos grandes y margen `[por ratificar]` ya vale para todos los cambios.
-- `plan-de-cambios.md`, sobre todo "How to apply — cómo arranca Fable la definición de una pista" y la tabla de compromisos pendientes.
-- `contenido-nivel-junior.md` y `explicaciones-sin-numeros-de-tarea.md`.
+- `reglas-fable-specs-opus-implementa.md`. Una sesión por grupo; grupos grandes y margen `[por ratificar]`; todo cambio que el usuario verá y que la ficha no cubre lleva la marca.
+- `plan-de-cambios.md`, punto 4 y la lista "How to apply".
+- `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md` y `verificar-en-el-navegador.md`.
 
-Lee también `openspec/guia-de-contenido.md`, `openspec/proyecto-tienda.md` y `openspec/git-workflow.md`.
-
-Trabajas solo sobre `openspec/**` y la memoria, y no ejecutas comandos de Git que modifiquen el repositorio. Propones con recomendación; no decides sola.
+Lee también `openspec/git-workflow.md` y, del cambio, `openspec/changes/pista-poo/`: `tasks.md` (empieza por sus tres secciones de reglas), `design.md` y `content-map.md`. Y `openspec/guia-de-contenido.md` (sección "Temas de POO") y `openspec/proyecto-tienda.md` (sección "La tienda en la pista POO", al final).
 
 ## Dónde estamos (2026-12-10)
 
-- `pista-sql` está **cerrado**:
-  - archivado el 2026-12-09 en `openspec/changes/archive/2026-12-09-pista-sql/`;
-  - fusionado en `develop` (PR #24, merge `ca9a0f2`) y en `main` (PR #25, merge `e0a34c7`);
-  - con el tag **`v0.3.0`** sobre `e0a34c7`, ya en GitHub.
-- `main` solo tiene de más los merge commits de los PR a `main`; no trae cambios propios.
-- No hay ningún cambio de OpenSpec activo (`openspec list --json`). Specs principales: 6 de 6 válidas con `openspec validate --specs --strict`.
-- Sin comprobar: la compilación de producción de `e0a34c7`, que estaba en curso al subir el tag. Si ya terminó, el pie de la app en producción dice `v0.3.0 · e0a34c7`.
+- Rama `feature/pista-poo`, solo en local. Compruébala con `git branch --show-current`.
+- Fable definió el cambio hoy, con el usuario. **Nada de eso tiene commit.** `git status --short` debe mostrar: `openspec/changes/pista-poo/` sin seguimiento; modificados `openspec/guia-de-contenido.md`, `openspec/proyecto-tienda.md` y este relevo; y `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
+- Pregúntale al usuario si quiere el commit `docs` de lo que dejó Fable antes de empezar; no lo hagas sin que lo pida.
+- `openspec validate pista-poo --strict` pasa. 34 tareas, 0 hechas.
 
-**Antes de escribir nada**, comprueba la rama con `git branch --show-current`: debe ser `feature/pista-poo`. Opus la creó el 2026-12-10 desde `develop` (`ca9a0f2`), a petición del usuario. Su primer commit anota `e0a34c7` en la tabla de versiones de `openspec/git-workflow.md` y trae este relevo; la rama está solo en local, sin push.
+## Lo que el usuario decidió (2026-12-10, "Todo como recomiendas")
 
-Mira también `git status --short`: lo esperado es solo `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
+1. **La tienda no cambia**: sigue hecha con funciones. Un tema de POO tiene pasos con clases aisladas que la tienda no tiene, un paso "En el proyecto" con código ya publicado y, como mucho, un paso "Si la tienda lo hiciera" con ` {fuera}`. Ningún bloque sin marca define una clase con el nombre de una de la tienda.
+2. **14 temas en tres grupos** y **2 entradas de proyecto**.
+3. **Piloto**: `clases-y-objetos` y `solid`. El usuario los lee antes del resto; si `solid` le parece largo, se parte, y eso vuelve a Fable.
+4. **La marca "No está en la tienda"** pasa, en todas las pistas, a un borde discontinuo de color neutro. El tono y el grosor los eliges tú mirándolo en el navegador; el usuario lo ve en el piloto.
+5. **Puentes sin Angular ni RxJS.**
+6. **Demos y simulacro no entran**; los tres cuestionarios del original sí, como ejercicios.
+7. **Cinco temas de Python** ganan un enlace a POO (último grupo).
 
-El nombre del cambio, `pista-poo`, lo aprobó el usuario al pedir la rama. Su versión será `v0.4.0`: el último commit del cambio sube `version` en `package.json` a `0.4.0`.
+## Tu grupo
 
-## Lo que la pista POO debe llevar (de `plan-de-cambios`)
+Las nueve tareas del grupo 1 de `tasks.md`, todas `[opus]`. No hay ninguna bloqueada por una pregunta para Fable. Termina con la parada del piloto: el guion de siete preguntas está en `design.md`, decisión 5.
 
-- **Fuente:** `legacy/POO en Python para entrevistas.html`, con 12 temas. Es la única guía en HTML estático, no en datos JS: cruza sus campos con el modelo de contenido antes de cerrar las specs.
-- **Redacción:** se redacta directamente con la guía de contenido, usando la guía original solo como fuente de temas y datos. Usa la tienda (`openspec/proyecto-tienda.md`), y tú decides con el usuario qué entradas de proyecto lleva.
-- **Compromisos de la tabla que le tocan a POO:**
-  - **Inyección de dependencias.** El hogar del principio es el tema de POO "Inyección de dependencias". Hay que enlazarlo desde los temas de Python `inyeccion-con-depends` y `pytest-y-testclient`, y relacionarlo con la inversión de dependencias (SOLID).
-  - **Inmutabilidad como decisión de diseño.** POO conserva solo esto; la mutabilidad, las copias e `is` frente a `==` ya viven en Python (`identidad-copias-mutabilidad`). Hay que enlazar los dos.
-  - **Dataclasses.** El hogar está en Python (`dataclasses-y-pydantic`). POO enlaza, por ejemplo desde `frozen dataclass`, y no lo redeclara.
-  - **Color de la marca ` {fuera}`.** Hoy el borde y la etiqueta son violeta (`--violet`), que es el color de la pista POO (`--track-oop`). En POO, el borde de un paso fuera de la tienda y la raya de los títulos normales coincidirían. Hay que decidir con el usuario otro color para POO o para todas las pistas. El detalle está en `openspec/changes/archive/2026-12-09-pista-sql/decisiones.md`, entrada 1.14.
-- **Lo aprendido en `pista-sql` para fijar fichas** está en la lista "How to apply" de `plan-de-cambios`. Destacan cuatro cosas:
-  - Contar los elementos de cada ficha contra los mínimos del formato.
-  - Buscar en lo publicado el código que la ficha pide mostrar.
-  - Decir en la ficha si una mención a un tema posterior lleva ejemplo, enlace o nada.
-  - Decir cuántos pasos seguidos ocupa un ejemplo aparte y dónde van `bad` y `good`.
+Tres avisos:
 
-  La metodología (`openspec/metodologia-relevo-retomar.md`, práctica 18) lo recoge también.
-- La regla de no inventar información va al inicio del `tasks.md` de la pista, y cada tarea se etiqueta `[opus]` o `[sonnet: como N.M]`.
+- **`solid` se escribe antes que los temas que nombra** (herencia, protocolos, inyección de dependencias): van como frases sin enlace, y la lista de enlaces pendientes queda en `decisiones.md`.
+- **La tabla "Lo que Fable ejecutó"** de `content-map.md` se vuelve a ejecutar; el resto de lo que dicen las fichas viene del original y está sin confirmar.
+- **Fable añadió dos cosas que el original no tenía** y se las dijo al usuario: un paso avanzado de herencia múltiple en `herencia` (grupo 2) y los ejercicios nuevos de los temas sin cuestionario. Si al escribir alguna no se sostiene, es `[por ratificar]`.
 
-## Restos de la integración
+Comprueba que el tipo de agente `repetidor` te aparece disponible, aunque este grupo no delega nada.
 
-- Las ramas `feature/pista-sql` y `feature/version-visible` siguen en GitHub y en local, junto con otras ramas ya fusionadas; el usuario puede borrarlas.
+## Después de tu grupo
+
+- Si el piloto es favorable: sesión de Opus para el grupo 2, sin pasar por Fable.
+- Fable, en una sesión corta cuando el usuario quiera: revisar la bitácora del grupo 1, ratificar con el usuario las entradas `[por ratificar]` y añadir `clases-y-objetos` a los temas modelo de la guía.
