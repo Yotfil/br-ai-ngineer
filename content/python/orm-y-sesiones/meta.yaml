@@ -12,3 +12,6 @@ related:
   - depends
   - context-manager
   - migraciones-con-alembic
+  - transaccion
+  - inyeccion-sql
+  - n-mas-1

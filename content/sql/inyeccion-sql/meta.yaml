@@ -1,0 +1,11 @@
+id: inyeccion-sql
+track: sql
+order: 17
+freq: always
+group: aplicacion
+concepts:
+  - consulta-parametrizada
+related:
+  - select
+  - orm
+  - seguridad-api

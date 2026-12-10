@@ -334,5 +334,5 @@ Una tabla guarda una clase de cosas: cada fila es una de ellas y cada columna, u
 ## engines
 
 - **Booleanos.** MySQL no tiene un booleano propio: `BOOL` y `BOOLEAN` son sinónimos de `TINYINT(1)`, un entero pequeño. SQL Server usa `BIT`, que vale 1, 0 o `NULL`.
-- **Identificadores que se numeran solos.** PostgreSQL usa `SERIAL`, que crea una secuencia de números para la columna. MySQL usa el atributo `AUTO_INCREMENT`, y SQL Server, `IDENTITY(1,1)`: empieza en 1 y suma 1 en cada fila.
+- **Identificadores que se numeran solos.** PostgreSQL usa `SERIAL`, que crea una secuencia de números para la columna. También admite `GENERATED ALWAYS AS IDENTITY`, la forma del estándar de SQL. MySQL usa el atributo `AUTO_INCREMENT`, y SQL Server, `IDENTITY(1,1)`: empieza en 1 y suma 1 en cada fila.
 - **El texto vacío en Oracle.** Oracle trata un texto de longitud cero como `NULL`; en PostgreSQL son cosas distintas. La propia Oracle avisa que eso podría cambiar y recomienda no tratar igual los dos.

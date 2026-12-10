@@ -202,7 +202,7 @@ WHERE cliente.email = %(email_1)s::VARCHAR
 [generated in 0.00005s] {'email_1': 'ana@example.com'}
 ```
 
-Es el mismo `SELECT … FROM … WHERE` de los pasos anteriores, con cada columna precedida por el nombre de su tabla. El email no va dentro del texto de la consulta: `%(email_1)s` es un hueco, y el valor viaja aparte, en la última línea, como un parámetro (`::VARCHAR` le dice a PostgreSQL que es texto). Así, un email con comillas no puede cambiar la consulta: es la defensa contra la inyección SQL.
+Es el mismo `SELECT … FROM … WHERE` de los pasos anteriores, con cada columna precedida por el nombre de su tabla. El email no va dentro del texto de la consulta: `%(email_1)s` es un hueco, y el valor viaja aparte, en la última línea, como un parámetro (`::VARCHAR` le dice a PostgreSQL que es texto). Así, un email con comillas no puede cambiar la consulta: es la defensa contra la inyección SQL ([[inyeccion-sql]]).
 
 ## bad
 

@@ -239,6 +239,7 @@ Lo propio de la pista SQL; el resto de este documento vale igual. La redacción 
   ```
 
   Termina con código 1 si un resultado no coincide, si un bloque sin resultado escrito da un error o si los dos idiomas no tienen los mismos bloques y resultados.
+- **El código de Python de un tema de SQL** (los pasos de proyecto, y los de `inyeccion-sql` y `n-mas-1-y-orm`) no lo ejecuta `verificar.ts`: se ejecuta a mano contra el mismo contenedor, con el entorno de `scripts/check/entorno/` (`uv run --project scripts/check/entorno python <archivo>`). Lo que se pega de un registro (el de SQLAlchemy con `echo=True`, o el de PostgreSQL con `log_statement`) va en un bloque ` ```text ` después del de Python, que el script no compara, y el texto dice qué líneas se dejaron fuera.
 
 ## Entradas de proyecto
 

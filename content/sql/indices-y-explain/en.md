@@ -312,6 +312,6 @@ An index is a separate structure, normally a B-tree, that lets you reach rows wi
 
 ## engines
 
-- **Other index types in PostgreSQL.** Besides B-tree: Hash, only for comparing by equality; GIN, for values with several parts, like arrays; GiST, a base on which indexes for other kinds of search are built, like nearest-neighbor search; and BRIN, for columns whose values go hand in hand with the order in which the rows are stored.
+- **Other index types in PostgreSQL.** Besides B-tree: Hash, only for comparing by equality; GIN, for values with several parts, like arrays; GiST, a base on which indexes for other kinds of search are built, like nearest-neighbor search; and BRIN, for columns whose values go hand in hand with the order in which the rows are stored. GIN is also used to search inside a `JSONB` column: which rows have a key, or a key with a value.
 - **Partial indexes and `CONCURRENTLY`.** PostgreSQL supports partial indexes, on only the rows that meet a condition (for example, `WHERE estado = 'pendiente'`). And `CREATE INDEX CONCURRENTLY` creates an index without blocking writes to the table, which a normal `CREATE INDEX` blocks until it finishes.
 - **The table sorted by the primary key.** In MySQL (InnoDB) and in SQL Server, the primary key is usually a *clustered* index: the rows are stored sorted by it. In PostgreSQL, the table is stored apart from its indexes and without that order; `CLUSTER` sorts it once, but later changes no longer follow the order.

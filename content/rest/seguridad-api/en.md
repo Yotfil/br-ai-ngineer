@@ -46,7 +46,7 @@ WWW-Authenticate: Bearer
  "detail":"Incorrect email or password","instance":"/v1/login"}
 ```
 
-The attacker sends `' OR '1'='1` as the email and as the password; in the form, `%27` is the quote, `%3D` the equals sign and `+` the space. If the API built the SQL by pasting that text, the quote would close the SQL's own, and `'1'='1'` would make the condition always true. That is **SQL injection**. The store looks up the email with a parameterized query: the text travels separately, as data, there is no customer with that email, and the response is the usual 401.
+The attacker sends `' OR '1'='1` as the email and as the password; in the form, `%27` is the quote, `%3D` the equals sign and `+` the space. If the API built the SQL by pasting that text, the quote would close the SQL's own, and `'1'='1'` would make the condition always true. That is **SQL injection** ([[inyeccion-sql]]). The store looks up the email with a parameterized query: the text travels separately, as data, there is no customer with that email, and the response is the usual 401.
 
 ### Moment 2. Changing the id: Luis tries to modify Ana, 403
 

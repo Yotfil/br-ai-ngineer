@@ -202,7 +202,7 @@ WHERE cliente.email = %(email_1)s::VARCHAR
 [generated in 0.00005s] {'email_1': 'ana@example.com'}
 ```
 
-It's the same `SELECT … FROM … WHERE` from the previous steps, with each column preceded by its table's name. The email doesn't go inside the query text: `%(email_1)s` is a placeholder, and the value travels separately, on the last line, as a parameter (`::VARCHAR` tells PostgreSQL it's text). That way, an email with quotes can't change the query: it's the defense against SQL injection.
+It's the same `SELECT … FROM … WHERE` from the previous steps, with each column preceded by its table's name. The email doesn't go inside the query text: `%(email_1)s` is a placeholder, and the value travels separately, on the last line, as a parameter (`::VARCHAR` tells PostgreSQL it's text). That way, an email with quotes can't change the query: it's the defense against SQL injection ([[inyeccion-sql]]).
 
 ## bad
 

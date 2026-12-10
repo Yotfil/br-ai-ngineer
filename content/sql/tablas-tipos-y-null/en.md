@@ -334,5 +334,5 @@ A table stores one kind of thing: each row is one of them and each column, a pie
 ## engines
 
 - **Booleans.** MySQL has no boolean of its own: `BOOL` and `BOOLEAN` are synonyms of `TINYINT(1)`, a small integer. SQL Server uses `BIT`, which is 1, 0 or `NULL`.
-- **Identifiers that number themselves.** PostgreSQL uses `SERIAL`, which creates a sequence of numbers for the column. MySQL uses the `AUTO_INCREMENT` attribute, and SQL Server, `IDENTITY(1,1)`: it starts at 1 and adds 1 on each row.
+- **Identifiers that number themselves.** PostgreSQL uses `SERIAL`, which creates a sequence of numbers for the column. It also supports `GENERATED ALWAYS AS IDENTITY`, the SQL-standard form. MySQL uses the `AUTO_INCREMENT` attribute, and SQL Server, `IDENTITY(1,1)`: it starts at 1 and adds 1 on each row.
 - **Empty text in Oracle.** Oracle treats a zero-length text as `NULL`; in PostgreSQL they are different things. Oracle itself warns that this could change and recommends not treating the two the same.
