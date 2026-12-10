@@ -35,7 +35,7 @@
 
 ### 1. Cuatro sesiones de Opus
 
-`tasks.md` tiene cuatro grupos, y cada uno es una sesión: (1) marca, entorno y piloto; (2) Clases y pilares; (3) Diseño de clases; (4) Patrones, enlaces y cierre. Si el contexto de una sesión se llena antes de acabar el grupo, Opus hace `/relevo` y otra sesión de Opus sigue con el mismo grupo, sin pasar por Fable.
+`tasks.md` tiene cuatro grupos, y cada uno es una sesión: (1) marca, entorno y piloto; (2) Clases y pilares; (3) Diseño de clases; (4) Patrones, enlaces y cierre. Desde el 2026-12-10 hay además un grupo corto de corrección tras el piloto, el 1B, con su propia sesión (decisión 15). Si el contexto de una sesión se llena antes de acabar el grupo, Opus hace `/relevo` y otra sesión de Opus sigue con el mismo grupo, sin pasar por Fable.
 
 ### 2. La tienda no cambia; cómo aparece en un tema de POO
 
@@ -160,6 +160,39 @@ Opus no modifica `openspec/guia-de-contenido.md` ni `openspec/proyecto-tienda.md
 - Tag `v0.4.0` al final, sobre el merge de `develop` en `main`. El último commit del cambio sube `version` en `package.json` a `0.4.0`.
 - Los commits de lo que Fable escribe en `openspec/` los hace Opus al empezar su sesión, con tipo `docs`, si el usuario lo pide.
 - En la lista de pistas, Git sigue antes que POO y aparece como "Próximamente": el orden de `tracks.yaml` no cambia.
+
+### 15. Tras el piloto: cada idea de un tema que reúne varias se explica ya en Entender
+
+Decidido por el usuario el 2026-12-10, en una sola ronda ("Sí, todo como recomiendas"), tras leer el piloto (`decisiones.md`, 1.9). Seis de siete respuestas fueron favorables. No lo fue la primera, que la quinta concreta, con sus palabras: "en SOLID son muy escuetas las explicaciones de cada letra, sin extenderte mucho deberían ser más elaboradas para saber qué significa cada una", y "en 'Entender' ahondaría más en las explicaciones de cada letra, no un párrafo, pero sí una frase que explique mejor el concepto". El tema no se parte.
+
+**1. `solid`: una lista de cinco puntos en `definition`.** La frase que hoy nombra las cinco letras seguidas se sustituye por una lista, un punto por letra. Cada punto lleva la letra, el nombre del principio y una sola frase que dice qué pide y qué evita, con el ejemplo de su paso. La primera frase de la definición y su segundo párrafo no cambian, y el resto del tema tampoco. Lo que dice cada punto está en la ficha de `solid` (`content-map.md`, "Entender, corregido tras el piloto").
+
+**2. En español, el nombre en inglés entre paréntesis.** Pedido por el usuario al aprobar la decisión: "a parte de lo que significa en español deja entre paréntesis lo que significa en inglés, para darle sentido de donde viene letra". Cada punto de la versión española lleva, tras el nombre en español, el nombre en inglés entre paréntesis y en cursiva: *Single Responsibility*, *Open/Closed*, *Liskov Substitution*, *Interface Segregation*, *Dependency Inversion*. La versión inglesa no lleva paréntesis: el nombre ya empieza por la letra. Es la única diferencia admitida entre los dos idiomas de este tema.
+
+**3. Excepción a la extensión de `definition`.** La guía pide de 2 a 4 frases. Un tema que reúne tres ideas o más puede superarlas con esa lista: una frase por punto, sin subpuntos y sin segundo nivel. Lo demás de la definición sigue dentro de la extensión.
+
+**4. La regla vale para toda la pista.** Un tema que reúne varias ideas con nombre propio dice ya en Entender, de cada una, qué es o qué pide y qué evita, con una frase y en palabras llanas, antes del código. Con tres ideas o más, en lista (`solid`, `cuatro-pilares`); con dos, en dos frases seguidas dentro de la extensión normal (`strategy-y-factory`, `observer-y-singleton`, y los temas que comparan dos ideas, que ya lo pedían). Queda escrita en la guía ("Temas de POO") y en las fichas de esos temas. El nombre en inglés entre paréntesis es propio de `solid`: los pilares no tienen letra y los patrones ya se llaman en inglés.
+
+**5. Las frases de Entender no dan nada por sabido.** Van antes que los pasos, así que una palabra que el tema define en un paso (heredar, clase hija, contrato) no puede aparecer en la lista sin decir en la misma frase qué es (regla 2 de la guía). Cada frase usa el ejemplo de su paso, no uno nuevo.
+
+**6. La lista se mira en el navegador.** El saneado del texto deja pasar listas (`scripts/content/markdown.ts`), pero ningún tema publicado lleva una en `definition`. Opus la mira a 1280 y a 390 px. Si la pestaña Entender no le da a la lista viñetas, sangría y separación como las de una lista en el texto de un paso, Opus le da ese mismo estilo, sin cambiar nada más de la app, y lo anota `[por ratificar]`; el usuario lo ve en la lectura corta.
+
+**7. Grupo de corrección y lectura corta.** Las correcciones son el grupo 1B de `tasks.md`, una sesión corta de Opus antes del grupo 2. Termina con una lectura del usuario, de dos preguntas:
+
+1. Con la frase de cada letra en Entender, ¿sabes ya qué significa cada principio antes de ver el código?
+2. ¿La lista se lee bien, también en el teléfono, y te sirve el nombre en inglés entre paréntesis?
+
+Si las dos son favorables, el grupo 2 empieza sin pasar por Fable. Si alguna no lo es, Opus anota el detalle y lo deja en el relevo como pregunta para Fable 5.2.
+
+### 16. Revisión de la bitácora del grupo 1
+
+Decidido por el usuario el 2026-12-10, en la misma ronda. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 del grupo 1".
+
+- **Ratificadas las cinco entradas `[por ratificar]`:** en `clases-y-objetos` (1.5), la comparación de los dos carritos con `is`, el segundo bloque del paso 2 con el error real de crear un carrito sin cliente, y el malentendido sobre quién llama a `__init__`; en `solid` (1.6), `RepoFacturas` como contrato y `RepoEnArchivo` como herramienta concreta, y la nota de `NotImplementedError` del paso 4. La tabla de `content-map.md`, sección 3, dice ya cuál es el contrato.
+- **Ninguna entrada obligaba a detenerse.** Una debió llevar la marca y queda aceptada: la analogía de `solid` cubre cuatro de las cinco letras (1.6, "de forma, sin marca"); es un hueco que el usuario ve y que la ficha no prevé.
+- **Lo que no necesitaba marca,** porque la ficha lo cubre: el enunciado del ejercicio de la D con "contratos" y "herramientas concretas" (son las palabras de la materia de la ficha, y `content-map.md`, sección 6, pide ajustar el enunciado a los nombres del tema); `bad` y `good` con `Caja` (la ficha lo deja a elección de Opus); los pasos partidos en dos bloques por el máximo de 15 líneas; y la tercera prueba adaptada, la del carrusel (la decisión 13 no la nombraba, pero es el mismo cambio de las pruebas, no del comportamiento).
+- **`clases-y-objetos` es el tema modelo de POO** desde hoy (decisiones 10 y 12): el usuario no le puso ninguna pega. Ya figura en la tabla de temas modelo de la guía.
+- **La marca gris discontinua** (`2px dashed var(--muted)`, decisión 6) queda aprobada por el usuario en el piloto.
 
 ## Risks / Trade-offs
 

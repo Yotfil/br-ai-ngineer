@@ -37,7 +37,15 @@ Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambia
 - [x] 1.6 [opus] Escribir y traducir `solid`, con los enlaces a temas que aún no existen como frases sin enlace (`design.md`, decisión 5) y la lista de pendientes en `decisiones.md`
 - [x] 1.7 [opus] Actualizar `content/README.md` con lo propio de un tema de POO (las tres clases de paso, la regla de los nombres y el comando de `python-blocks.py`); verificar que lo que dice coincide con lo que hay
 - [x] 1.8 [opus] Verificación del grupo; además, comprobar el escenario "La pista deja de estar pendiente" de specs/content-model y "La pista POO ya tiene contenido" de specs/concept-graph
-- [ ] 1.9 [opus] Parada del piloto (`design.md`, decisión 5): pedir al usuario que publique la rama y lea los dos temas en la vista previa; leerle el guion de siete preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si todas son favorables, la sesión 2 puede empezar; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
+- [x] 1.9 [opus] Parada del piloto (`design.md`, decisión 5): pedir al usuario que publique la rama y lea los dos temas en la vista previa; leerle el guion de siete preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si todas son favorables, la sesión 2 puede empezar; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
+
+## 1B. Corrección del piloto
+
+Sesión propia y corta de Opus, antes del grupo 2 (`design.md`, decisión 15). No lleva pull request propio: va con la tanda del grupo 1.
+
+- [ ] 1.10 [opus] Reescribir `definition` de `solid` en `es.md` y `en.md` según su ficha (`content-map.md`, "Entender, corregido tras el piloto"): la lista de cinco puntos, con el nombre en inglés entre paréntesis solo en español, sin cambiar ninguna otra sección del tema; antes, buscar `solid` en `src/test/` y en `scripts/content/` por si una prueba lee texto de la definición, y adaptarla; verificar con `npm run content` en verde, con `git diff` que en `content/` solo cambia esa sección de los dos archivos, y pasando las preguntas 1, 2 y 11 de la lista de comprobación de la guía sobre la definición nueva
+- [ ] 1.11 [opus] Mirar la lista en el navegador, en la pestaña Entender de `solid`, en español y en inglés, a 1280 y a 390 px: que se vea como lista, que ningún punto se recorte y que la página no se desplace de lado; si le falta estilo, aplicar `design.md`, decisión 15, punto 6, y anotarlo `[por ratificar]`; ejecutar `python-blocks.py` sobre las dos piezas, `npm run typecheck`, `npm test`, `npm run lint` y `npm run build`, y anotar los resultados en `decisiones.md`
+- [ ] 1.12 [opus] Lectura corta del usuario (`design.md`, decisión 15, punto 7): con su sí, subir la rama para que la vea en la vista previa; leerle las dos preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si las dos son favorables, el grupo 2 puede empezar en otra sesión de Opus, sin pasar por Fable; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
 
 ## 2. Clases y pilares
 
