@@ -1,0 +1,12 @@
+id: clases-y-objetos
+track: oop
+order: 1
+freq: often
+group: clases
+concepts:
+  - clase
+  - objeto
+  - constructor
+related:
+  - dataclass
+  - is-vs-igual

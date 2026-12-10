@@ -1357,3 +1357,57 @@ El stock no estaba publicado en ningún tema: estos valores son nuevos.
 - **El paso "En el proyecto:"** muestra dónde vive esa idea en el código de Python de la tienda, cuando lo tiene; qué código es, lo dice la ficha de cada tema en `content-map.md` de `pista-sql`. Empieza con el comentario de la ruta del archivo, como en las demás pistas, y puede llevar debajo el SQL que ese código envía.
 - **Los temas `joins`, `group-by-y-having`, `subconsultas`, `ctes-y-union`, `window-functions` e `indices-y-explain` no llevan paso de proyecto**: la tienda no tiene código que haga esas consultas, y `repository.listar` y `repository.buscar` siguen sin mostrarse. Cuatro de ellos se ven juntos en la entrada `proyecto-informe-de-ventas`. El motivo se anota una vez en `decisiones.md`.
 - **En las dos entradas de proyecto**, cada parte empieza con un comentario que nombra un archivo de la tienda: en `proyecto-informe-de-ventas`, `-- scripts/informe_ventas.sql`; en `proyecto-esquema-de-la-tienda`, el archivo de modelos que declara esa tabla (por ejemplo `-- app/clientes/models.py: la tabla cliente`), porque el SQL que se muestra es el que sale de ese modelo.
+
+## La tienda en la pista POO
+
+Añadido por Fable 5.2 el 2026-12-10 para el cambio `pista-poo`, con las decisiones del usuario de ese día ("Todo como recomiendas"). Vale para los 14 temas y las 2 entradas de proyecto de la pista POO.
+
+- **Fable ejecutó, con Python 3.14.7, los comportamientos del lenguaje que las fichas fijan** (la tabla "Lo que Fable ejecutó" de `content-map.md` de `pista-poo`). No ejecutó ningún bloque de la tienda: todo el código de la tienda que la pista muestra es el ya publicado, y Opus lo copia del tema que cada fila nombra.
+
+### La pista no cambia la tienda publicada
+
+Decidido por el usuario el 2026-12-10.
+
+1. **La tienda sigue hecha con funciones y módulos.** No se añade ninguna clase, ningún método a una tabla, ninguna ruta ni ninguna regla de negocio. `service.py` sigue teniendo funciones, y `repository`, siendo un módulo cuyo interior no se muestra.
+2. **Las clases de la tienda son las que ya hay:** las cinco tablas, los modelos de entrada y salida, `StockInsuficiente`, `EmailYaRegistrado`, `Settings` y `ProductoImportado` (del script de importación). Ninguna tiene propiedades, métodos de negocio, clases abstractas ni protocolos.
+3. **Regla de los nombres.** En un tema de POO, un bloque que no está en un paso marcado ` {fuera}` ni es el paso de proyecto no define una clase con el nombre de una clase de la tienda. Los pasos aislados usan clases pequeñas que la tienda no tiene (`Carrito`, `Inventario`, `Envio`, `Notificador`, `Factura`…): la lista está en `content-map.md` de `pista-poo`, sección 3. Ningún tema las presenta como parte de la tienda, y ningún otro tema las trata después como si existieran en ella.
+4. **Lo que la tienda no tiene va como ejemplo aparte**, con la convención 9 de esta ficha, que desde hoy vale también para la pista POO: el título del paso empieza por "Si la tienda lo hiciera: …" y termina con la marca ` {fuera}`, y la frase que lo acompaña dice qué hace la tienda en su lugar. Los casos previstos están en la tabla "Ejemplos fuera de la tienda en la pista POO"; otro del mismo tipo (una clase que envuelve código publicado sin cambiar lo que hace) lo decide Opus como `[por ratificar]`, y es pregunta para Fable 5.2 si cambia una regla de negocio, una ruta o un nombre publicado.
+5. **Ningún archivo nuevo en el árbol.**
+
+### Dónde aparece cada idea en la tienda
+
+El paso "En el proyecto:" de cada tema muestra este código, copiado del tema publicado de la última columna, sin cambiar nada (puede acortarse a las líneas que hacen falta). Empieza con el comentario de la ruta del archivo.
+
+| Tema de POO | Archivo y código | Qué se ve | Publicado en |
+|---|---|---|---|
+| `clases-y-objetos` | `app/pedidos/service.py`: `StockInsuficiente` y el `raise` de `comprobar_stock` | Una clase propia con su `__init__`, y el momento en que se crea el objeto | `errores-y-httpexception` |
+| `atributos-y-metodos-de-clase` | `scripts/importar_catalogo.py`: el validador `precio_sin_decimales` de `ProductoImportado` | Un método que recibe la clase, no un objeto | `dataclasses-y-pydantic`, `proyecto-importar-catalogo` |
+| `encapsulamiento-y-abstraccion` | `app/pagos/router.py`: `aprobado = cobrar(pedido.id, monto)` | El endpoint usa la pasarela sin ver su interior (abstracción con una función) | `proyecto-pedidos-con-login` |
+| `herencia` | `app/clientes/schemas.py`: `ClienteBase`, `ClienteCrear` y `ClientePublico` | Dos hijas que heredan los campos comunes | `modelos-y-response-model` |
+| `polimorfismo` | `tests/conftest.py`: la sesión de las pruebas | El mismo `session.exec(...)` contra PostgreSQL o contra SQLite | `pytest-y-testclient` |
+| `cuatro-pilares` | — | Sin paso de proyecto: cada pilar tiene el suyo en su tema | — |
+| `clases-abstractas-y-protocolos` | — | Sin paso de proyecto: la tienda no define clases abstractas ni protocolos | — |
+| `composicion-vs-herencia` | `app/pedidos/models.py`: `Pedido.lineas` | Un pedido tiene líneas | `orm-y-sesiones` |
+| `solid` | `app/pedidos/service.py`: `comprobar_stock` | Quien decide no sabe de HTTP; quien responde está en `app/main.py` | `errores-y-httpexception`, `estructura-del-proyecto` |
+| `inyeccion-de-dependencias` | `app/clientes/service.py`: `guardar_cliente(session, datos)` | La función recibe la sesión; no la crea | `orm-y-sesiones`; el cambio de sesión, en `pytest-y-testclient` |
+| `acoplamiento-y-cohesion` | `app/pedidos/service.py`: los `import` y `comprobar_stock` | El servicio no importa nada de FastAPI | `errores-y-httpexception`, `estructura-del-proyecto` |
+| `inmutabilidad-por-diseno` | `app/pedidos/models.py`: `LineaPedido.precio_unitario` | El precio se copia al crear el pedido y no se vuelve a tocar | `orm-y-sesiones` |
+| `strategy-y-factory` | `app/pedidos/service.py`: `crear_descuento` y `calcular_total` | Una fábrica que devuelve una función, y quien la usa sin saber cómo calcula | `closures-y-lambdas`, `proyecto-total-del-pedido` |
+| `observer-y-singleton` | `app/core/config.py`: `settings = Settings()` | Un objeto creado una vez en el módulo, que todos importan | `estructura-del-proyecto` |
+
+- **Lo que estos pasos no pueden afirmar.** Que la tabla impide cambiar `precio_unitario` (no lo impide: es la tienda la que no lo modifica). Qué pasarela hay detrás de `cobrar` (la tienda no nombra ninguna). Que `Settings` sea un Singleton hecho con `__new__` (es un objeto de módulo).
+- **`polimorfismo` e `inmutabilidad-por-diseno` son los dos casos dudosos:** su ficha dice cuándo se omite el paso.
+
+### Ejemplos fuera de la tienda en la pista POO
+
+Cada uno ocupa un solo paso, con la marca ` {fuera}`.
+
+| Tema | Qué se muestra aparte | Qué hace la tienda en su lugar |
+|---|---|---|
+| `encapsulamiento-y-abstraccion` | Una clase con el estado de un pedido y sus transiciones permitidas (`pendiente` a `pagado` o `cancelado`; `pagado` a `enviado`), con el estado de solo lectura | `Pedido` es una tabla sin métodos; los endpoints comprueban que el pedido está `pendiente` antes de pagarlo o cancelarlo (reglas 4 y 5) |
+| `herencia` | Un padre común para los errores de la tienda, con un código HTTP por clase | `StockInsuficiente` y `EmailYaRegistrado` heredan cada uno de `Exception` y tienen cada uno su manejador |
+| `clases-abstractas-y-protocolos` | La pasarela de pagos detrás de un `Protocol`, con una implementación falsa para pruebas | `cobrar` es una función de `app/pagos/service.py`; su interior no se muestra |
+| `observer-y-singleton` | Un evento "pedido pagado" con varias funciones suscritas | `crear_pago` encola `enviar_confirmacion` directamente con `tareas.add_task(...)` |
+
+- Estos ejemplos no fijan nada de la tienda: los estados y sus transiciones son los que ya implican las reglas 4 y 5 (el paso de `enviado` no lo hace ninguna ruta, y el ejemplo no afirma lo contrario); el código HTTP de cada error es el publicado (409 en los dos).
+- El nombre de la clase de cada ejemplo no puede ser el de una clase de la tienda ni parecer que la reemplaza: `PedidoConEstados`, `ErrorDeTienda`, `Pasarela`, `Evento`.

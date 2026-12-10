@@ -39,7 +39,7 @@ El paso 6 usa merge commit y no squash por una razón técnica: un squash de `de
 | `v0.2.2` | `despliegue-automatico` | `bd3e7a2` |
 | `v0.2.3` | `contenido-claro` | `b62b587` |
 | `v0.2.4` | `version-visible` | `9e435e5` |
-| `v0.3.0` | pista SQL | — |
+| `v0.3.0` | `pista-sql` | `e0a34c7` |
 
 Los dos primeros tags son retroactivos. La versión `v1.0.0` se reserva para el despliegue.
 
