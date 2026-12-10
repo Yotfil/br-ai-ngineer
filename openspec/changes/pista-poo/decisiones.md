@@ -140,3 +140,12 @@ Hecha con el usuario en una sola ronda ("Sí, todo como recomiendas"). El detall
 - **A 390 × 844**, en español y en inglés: los puntos miden 308 px (de 51 a 359); ninguno se recorta (`scrollWidth` igual a `clientWidth`); el panel no se desplaza de lado y la página tampoco (`scrollWidth` 390). En español, cinco o seis líneas por punto; en inglés, de cuatro a cinco.
 - **Verificación:** `python-blocks.py` sobre `content/oop/solid/es.md` y `en.md`: **TODO OK**. `npm run typecheck` en verde; `npm test`: **405 pruebas en 24 archivos**, como al cerrar el grupo 1; `npm run lint` sin errores, con los 14 avisos de siempre; `npm run build` en verde, con el aviso de tamaño de siempre.
 - Las animaciones del cerebro no se detuvieron.
+
+### 1.12 Lectura corta del usuario (`design.md`, decisión 15, punto 7)
+
+- Con el sí del usuario ("Sí, súbelo"): commit `44f7085` ("fix: una frase por letra en la pestaña Entender de solid (ES/EN)") y la rama subida. La compilación de Cloudflare ("Workers Builds: br-ai-ngineer") terminó en `success`, y la vista previa mostraba en su línea de versión `v0.3.0 · feature/pista-poo · 44f7085 · 10 dic 2026` y la lista de cinco puntos en `solid`.
+- Respuestas del usuario, una a una:
+  1. **Con la frase de cada letra en Entender, ¿sabes ya qué significa cada principio antes de ver el código?** **Favorable:** "Sí, queda claro".
+  2. **¿La lista se lee bien, también en el teléfono, y te sirve el nombre en inglés entre paréntesis?** **Favorable:** "Sí, las dos cosas".
+- **Resultado: las dos favorables.** El grupo 2 (Clases y pilares) puede empezar en otra sesión de Opus, sin pasar por Fable. La regla de la decisión 15 (una frase por idea en Entender; en lista con tres o más) queda probada en `solid` y se aplica en `cuatro-pilares` y en los dos temas de patrones.
+- **Sin `[por ratificar]` en esta sesión.** Las decisiones de redacción de 1.10 van sin marca (la ficha deja la redacción a Opus) y la lista no necesitó estilo nuevo (1.11). Para la revisión de Fable de la tanda siguiente: 1.10 y 1.11.

@@ -1,38 +1,70 @@
-Este prompt es para **Opus 5.5**. El cambio en curso es **`pista-poo`** (pista POO, punto 4 del plan, tag previsto `v0.4.0`). Te toca una sesión corta: el **grupo 1B** de `tasks.md`, la corrección de `solid` que salió del piloto, con una lectura corta del usuario al final. Respóndeme en español.
+Este prompt es para **Opus 5.5**. El cambio en curso es **`pista-poo`** (pista POO, punto 4 del plan, tag previsto `v0.4.0`). Te toca el **grupo 2 de `tasks.md`, "Clases y pilares"**: cinco temas y una entrada de proyecto, en español y en inglés. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md` y `plan-de-cambios.md` (punto 4), y además `contenido-nivel-junior.md` (sección "Piloto de POO"), `explicaciones-sin-numeros-de-tarea.md` y `verificar-en-el-navegador.md`. En resumen: una sesión, un grupo; decides lo no crítico y lo anotas en `decisiones.md`; todo cambio que el usuario verá y que la ficha no cubre lleva la marca `[por ratificar]`; commits, push y pull requests, solo cuando el usuario los pida; y al hablarle al usuario no citas números de tarea.
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md` y `plan-de-cambios.md` (punto 4), y además `contenido-nivel-junior.md` (sección "Piloto de POO"), `explicaciones-sin-numeros-de-tarea.md` y `verificar-en-el-navegador.md`. En resumen:
+
+- Una sesión, un grupo: este, y no sigues con el 3 aunque te sobre tiempo.
+- Haces tú las tareas `[opus]` y delegas la traducción (`[sonnet: como 1.5]`) al subagente `repetidor`, uno por pieza, lanzado al terminar el español de esa pieza. Revisas su diff y solo tú ejecutas `python-blocks.py` sobre lo que devuelve.
+- Decides lo no crítico y lo anotas en `decisiones.md`. Todo cambio que el usuario verá y que la ficha no cubre lleva la marca `[por ratificar]`, aunque sea pequeño. Un hueco visible en una sección también la lleva, aunque el motivo sea de forma (por ejemplo, una analogía que no cubre una de las ideas del tema).
+- Te detienes en una tarea solo en los casos de `tasks.md`, "Cuándo sigue Opus y cuándo se detiene", y sigues con las demás.
+- No se inventa información: cada bloque se ejecuta y lleva su salida real, y lo que no se ejecuta se confirma en su fuente (`tasks.md`, "Regla sin excepciones").
+- Commits, push y pull requests, solo cuando el usuario los pida.
+- Al hablarle al usuario no citas números de tarea.
 
 ## Antes de escribir nada
 
-- `git branch --show-current` debe ser `feature/pista-poo`, al día con `origin/feature/pista-poo`.
-- `git status --short` debe mostrar solo, sin commit: modificados `openspec/changes/pista-poo/content-map.md`, `decisiones.md`, `design.md` y `tasks.md`, `openspec/guia-de-contenido.md` y este relevo; y `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
-- `openspec validate pista-poo --strict` pasa (9 de 37 tareas).
-- **Pregunta al usuario si quiere el commit `docs`** de lo que dejó Fable (y de las respuestas del piloto, que ya estaban en `decisiones.md`) antes de empezar. Sin `openspec/aprendizaje-mcp-playwright.md`.
+- `git branch --show-current` debe ser `feature/pista-poo`, al día con `origin/feature/pista-poo`. El último commit es el `docs` que trae este relevo, encima de `44f7085`.
+- `git status --short` debe mostrar solo `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
+- `openspec validate pista-poo --strict` pasa (12 de 37 tareas).
+- `npm run typecheck`, `npm test` (405 pruebas en 24 archivos), `npm run lint` (sin errores, 14 avisos de siempre) y `npm run build` en verde.
+- Mira en qué está el pull request de la tanda del piloto (`gh pr list --head feature/pista-poo --state all`). Si el usuario ya lo fusionó en `develop`, no hace falta traer `develop` a la rama: la rama sigue viva entre tandas y el pull request siguiente solo añade commits encima.
 
-## Qué decidió el usuario con Fable (2026-12-10)
+## Estado
 
-Todo en una ronda ("Sí, todo como recomiendas"). Está en `design.md`, decisiones 15 y 16, y resumido al final de `decisiones.md`.
+- **Grupo 1 (marca, entorno y piloto):** hecho y revisado por Fable con el usuario (`design.md`, decisiones 15 y 16). `clases-y-objetos` es el tema modelo de POO, y la marca gris discontinua está aprobada.
+- **Grupo 1B (corrección del piloto), hecho el 2026-12-10.** La pestaña Entender de `solid` lleva una lista de cinco puntos, una frase por letra; en español, con el nombre en inglés entre paréntesis. La lista toma el estilo de las listas del lector, así que no hubo que añadir CSS.
+  - Commits `14971b6` (`docs`, la revisión de Fable) y `44f7085` (`fix`, la lista), subidos. La vista previa (`feature-pista-poo-br-ai-ngineer.jefryeguevarav.workers.dev`) sirve `44f7085`.
+  - **Lectura corta: las dos respuestas favorables**, así que el grupo 2 empieza sin pasar por Fable.
+  - Verificado: `python-blocks.py` sobre `solid` (ES/EN), typecheck, 405 pruebas, lint, build, y el navegador a 1280 y 390 px en los dos idiomas.
+- **Pull request de la tanda del piloto abierto a `develop`** a petición del usuario (2026-12-10). Lleva la definición de Fable, el grupo 1, su revisión, el grupo 1B, la lectura corta y este relevo. Se fusiona con **merge commit, no squash** (`openspec/git-workflow.md`, cambio por tandas); la rama sigue viva. El pull request del grupo 2 se abre cuando el usuario lo pida (`design.md`, decisión 14).
 
-- **`solid`: una lista de cinco puntos en `definition`**, uno por letra, con una frase que dice qué pide el principio y qué evita. En español, cada punto lleva además el nombre en inglés entre paréntesis y en cursiva ("**S**, responsabilidad única (*Single Responsibility*)"): lo pidió el usuario para que se vea de dónde sale la letra. En inglés, sin paréntesis. Qué dice cada frase está en la ficha de `solid` (`content-map.md`, "Entender, corregido tras el piloto"); la redacción final es tuya. Nada más del tema cambia.
-- **Cuidado con las palabras:** la lista va antes que los pasos. "Heredar", "clase hija" y "contrato" se definen en los pasos 3 y 4, así que la frase de la L y la de la I no pueden usarlas sin decir ahí mismo qué son (decisión 15, punto 5).
-- **La regla vale para la pista** (guía, "Temas de POO"; fichas de `cuatro-pilares`, `strategy-y-factory` y `observer-y-singleton`). Eso es de los grupos 2 y 4, no de esta sesión.
-- **Las cinco entradas `[por ratificar]` del grupo 1, ratificadas.** Una entrada debió llevar la marca y no la llevaba: la analogía de `solid`, que cubre cuatro de las cinco letras. Para lo que falta: un hueco visible en una sección lleva la marca aunque el motivo sea de forma.
-- **`clases-y-objetos` ya es el tema modelo de POO** en la guía.
+## Qué hacer, en orden: grupo 2 de `tasks.md`
 
-## Qué hacer, en orden
+Documentos vinculantes:
 
-El grupo 1B de `tasks.md`, tres tareas, todas tuyas:
+- `openspec/changes/pista-poo/design.md`, decisiones 2, 9, 10 y 15.
+- `openspec/changes/pista-poo/content-map.md`: sección 1 (orden y grupos), 2 (conceptos y `related`), 3 (la familia de clases aisladas), las fichas de la sección 4 (`atributos-y-metodos-de-clase`, `encapsulamiento-y-abstraccion`, `herencia`, `polimorfismo`, `cuatro-pilares`), la sección 5 (`proyecto-las-clases-de-la-tienda`) y la 6 (ejercicios).
+- `openspec/proyecto-tienda.md`, "La tienda en la pista POO".
+- `openspec/guia-de-contenido.md`, "Temas de POO".
+- El tema modelo `content/oop/clases-y-objetos/`.
 
-1. Reescribir `definition` de `solid` en los dos idiomas. Antes, busca `solid` en `src/test/` y `scripts/content/` por si una prueba lee texto de la definición.
-2. Mirar la lista en el navegador, en español e inglés, a 1280 y a 390 px (el preset `mobile` del panel es de 375: dale ancho y alto). Es la primera lista dentro de una `definition` en toda la app. Si la pestaña Entender no le da estilo de lista, la decisión 15, punto 6, te deja darle el mismo que tiene una lista en el texto de un paso, sin tocar nada más, anotado `[por ratificar]`. Después, la verificación completa.
-3. La lectura corta del usuario, con las dos preguntas de la decisión 15, punto 7. Necesita la vista previa: pídele el sí para el commit y para subir la rama. Si las dos respuestas son favorables, el grupo 2 puede empezar en otra sesión tuya, sin pasar por Fable. Si alguna no lo es, anota el detalle, déjalo aquí como pregunta para Fable 5.2 y no empieces el grupo 2.
+Las tareas:
 
-## Enlaces pendientes
+1. **2.1** `[opus]` Escribir `atributos-y-metodos-de-clase`.
+2. **2.2** `[opus]` Escribir `encapsulamiento-y-abstraccion`. Fija el patrón del paso "Si la tienda lo hiciera" (con ` {fuera}`) en la pista.
+3. **2.3** `[opus]` Escribir `herencia`. Fable añadió por su cuenta un paso avanzado de herencia múltiple y `__mro__`: está en la ficha.
+4. **2.4** `[opus]` Escribir `polimorfismo`.
+5. **2.5** `[opus]` Escribir `cuatro-pilares`, después de los tres anteriores y enlazándolos. **Aplica la regla nueva de la decisión 15:** en `definition`, una lista de cuatro puntos, uno por pilar, con una frase que dice qué es o qué pide y qué evita. Sin subpuntos, sin el nombre en inglés entre paréntesis (eso es solo de `solid`) y sin usar una palabra que el tema define más abajo sin decir ahí qué es. Mira el resultado en el navegador como se hizo con `solid`.
+6. **2.6** `[opus]` Escribir la entrada `proyecto-las-clases-de-la-tienda` en español, copiando el código publicado que nombra la ficha; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model.
+7. **2.7** `[sonnet: como 1.5]` Traducir las seis piezas, un `repetidor` por pieza, con el encargo de `tasks.md` ("Traducir un tema") y la regla de no inventar.
+8. **2.8** `[opus]` Verificación del grupo (`tasks.md`, "Verificación del grupo"), más los escenarios "Tema de herencia" y "Clases del proyecto de ejemplo" de specs/content-model, y "Paso marcado en un tema de POO" de specs/app-shell sobre `encapsulamiento-y-abstraccion`.
 
-Siguen como estaban (`decisiones.md`, 1.6): esperan a los temas de los grupos 2 y 3. Esta sesión no añade ni quita ninguno.
+**Enlaces pendientes** (`decisiones.md`, 1.6):
+
+- En la verificación, pon los que este grupo ya permite en `clases-y-objetos`: `atributo-de-clase` y `encapsulamiento` en `related`, y `[[herencia]]` en la última frase del paso de proyecto ("se explica con su ejemplo en un tema posterior de la pista"). Los dos idiomas, sin cambiar ninguna otra palabra.
+- Los de `solid` los reúne la tarea 3.8, en el grupo 3.
+
+Al terminar: el resumen de cierre (tareas, quién las hizo, lo que devolvió Sonnet, decisiones nuevas y pruebas, con la lista de entradas `[por ratificar]` de la sesión) y `/relevo`.
+
+## Preguntas abiertas para Fable
+
+Ninguna.
+
+## Entradas de `decisiones.md` que el usuario aún no ha revisado
+
+- Sección "Grupo 1B (2026-12-10)": 1B.0 (el commit `docs`), 1.10 (la redacción de las cinco frases de `solid`, con sus recortes), 1.11 (la lista sin estilo nuevo y la verificación) y 1.12 (las respuestas de la lectura).
+- Ninguna lleva `[por ratificar]`. Fable las revisa con las del grupo 2, por tandas.
 
 ## Después de ti
 
-- Si la lectura es favorable: una sesión de Opus para el grupo 2 (Clases y pilares). `cuatro-pilares` lleva ya en su ficha la lista de cuatro puntos en Entender.
-- Fable vuelve para revisar la bitácora por tandas (la del 1B y el grupo 2 juntas), o antes si la lectura no es favorable.
-- Pull request a `develop`: ninguna tanda lo tiene aún. `design.md`, decisión 14, permite uno por sesión o uno al final, con merge commit, cuando el usuario lo pida.
+- Fable revisa la bitácora del 1B y del grupo 2 con el usuario, en una sesión corta.
+- Después, Opus con el grupo 3 (Diseño de clases).
