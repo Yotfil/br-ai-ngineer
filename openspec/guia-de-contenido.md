@@ -181,7 +181,7 @@ Cada tema se escribe primero en español y después se traduce. La versión ingl
 
 ## Temas de SQL
 
-Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son consultas. El detalle está en `openspec/changes/pista-sql/design.md`, decisiones 8 y 10.
+Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son consultas. El detalle está en `openspec/changes/archive/2026-12-09-pista-sql/design.md`, decisiones 8 y 10.
 
 - **El resultado va debajo de la consulta**, en un bloque de texto, pegado tal como lo devolvió PostgreSQL: la tabla, su número de filas o el mensaje de error. Sustituye al comentario con la salida de la regla 3. Como es salida real, queda en inglés en los dos idiomas, y el texto del paso dice qué significa.
 - **Los comentarios `--` de la consulta** siguen la regla 4 y sí se traducen.
