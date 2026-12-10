@@ -143,7 +143,7 @@ Opus no modifica `openspec/guia-de-contenido.md`. Fable añade a la guía, en es
 
 Son los únicos cambios fuera de `content/sql/`, en los dos idiomas, sin cambiar ninguna otra palabra del tema:
 
-- `content/python/orm-y-sesiones`: enlazar la transacción a `[[transaccion]]` donde la define (paso 3), la inyección SQL a `[[inyeccion-sql]]` (en `problem` y en el paso 4) y el problema N+1 a `[[n-mas-1]]` (donde lo nombra, en `good`); añadir `transaccion`, `inyeccion-sql` y `n-mas-1` a `related`.
+- `content/python/orm-y-sesiones`: enlazar la transacción a `[[transaccion]]` donde la define (paso 3), la inyección SQL a `[[inyeccion-sql]]` (en `problem` y en el paso 4) y el problema N+1 a `[[n-mas-1]]` (donde lo nombra, en `bad`; aquí decía `good`, que no lo nombra: corregido en la decisión 21); añadir `transaccion`, `inyeccion-sql` y `n-mas-1` a `related`.
 - `content/rest/seguridad-api`: enlazar la inyección SQL a `[[inyeccion-sql]]` la primera vez que el texto la nombra fuera de un título, y añadir `inyeccion-sql` a `related`.
 - `content/python/migraciones-con-alembic` no se toca: la entrada `proyecto-esquema-de-la-tienda` ya lo une por `covers`.
 
@@ -257,6 +257,33 @@ Decidido por el usuario el 2026-12-08, en una sola ronda ("Todo como recomiendas
 
 **Orden.** Sigue el grupo 4, de Opus. Las tandas 1, 2 y 3 quedan ratificadas y pueden ir a `develop` en un solo pull request con merge commit, cuando el usuario lo pida.
 
+### 21. Revisión de los grupos 4 y 5: entradas ratificadas, dos correcciones y la prueba pasa a regla
+
+Decidido por el usuario el 2026-12-09, en una sola ronda ("Todo como recomiendas"), tras la revisión de Fable de la bitácora de los grupos 4 y 5. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 de los grupos 4 y 5".
+
+**1. Ratificadas las siete entradas `[por ratificar]` del grupo 4:**
+
+- `inyeccion-sql`: los pasos 1 a 5 con psycopg y `cur.execute`, y `text()` de SQLAlchemy en `bad` y `good` (4.1).
+- `inyeccion-sql`: cinco pasos y el de proyecto; "duplicar las comillas no basta" con su paso propio (4.1).
+- `inyeccion-sql`: el `ORDER BY` pegado con `; DROP TABLE pago`, ejecutado, en el paso 5 (4.1).
+- `inyeccion-sql`: el segundo punto de "En otros motores" (4.1). La ficha daba uno y la sección pide de 2 a 4: es un fallo de la ficha, el mismo de la decisión 20.
+- `n-mas-1-y-orm`: el paso de proyecto es `crear_pago` leyendo las líneas de un solo pedido (4.2). La ficha pedía un listado con totales que la tienda no tiene: fallo de la ficha.
+- `n-mas-1-y-orm`: los pasos 2 y 3 y `bad` y `good` muestran la misma relación (4.2). Es una excepción a la regla 3 de la decisión 20, solo para este tema: debe coincidir con el ejemplo, los nombres y las cifras de `orm-y-sesiones`.
+- `orm-y-sesiones`: el enlace al N+1 va en `bad`, donde el texto lo nombra (4.4). La decisión 13 queda corregida.
+
+**2. Aceptado lo que Opus dejó sin marca:** las salidas parciales de los registros de PostgreSQL y de SQLAlchemy y la última línea del error de Python (4.1 y 4.2), porque el texto dice qué se omitió; `raiseload` en un malentendido y no en un paso (4.2); el punto de `GENERATED ALWAYS AS IDENTITY` con tres frases, una más que el máximo de la decisión 8, como excepción (4.9); y la consulta del paso 4 de `n-mas-1-y-orm` sin `cantidad` (4.6).
+
+**3. Revisión de la bitácora.** Ninguna entrada obligaba a detenerse. Dos cambian lo que se lee sin que la ficha lo cubra y debieron llevar `[por ratificar]`; el usuario las acepta: la consulta sin `cantidad` (4.6) y los ejercicios adaptados de los dos temas (4.1 y 4.2: "200 clientes con su número de pedidos" pasa a "200 pedidos con su número de líneas", y la opción correcta del segundo ejercicio de `inyeccion-sql` pasa a lo que el tema explica).
+
+**4. Dos correcciones en `subconsultas`**, de las observaciones de Opus en el grupo 5 (son el grupo 6 de `tasks.md`):
+
+- El título del paso 4, "La subconsulta correlacionada se evalúa por cada fila", sigue afirmando en general lo que la corrección 5.2 limitó a la subconsulta escrita en el `SELECT`. Pasa a "Una subconsulta correlacionada en el `SELECT` se evalúa por cada fila".
+- En español, "una unión" puede leerse como `UNION`, que tiene su propio tema. En las dos frases de la corrección 5.2 pasa a "un JOIN". El inglés ya dice "join" y no cambia.
+
+**5. La prueba de este cambio pasa a ser regla del proyecto** (decisiones 1 y 2). En las cuatro sesiones de la pista hubo diecisiete entradas `[por ratificar]`: el usuario las ratificó todas y ninguna obligó a deshacer nada; los grupos grandes cupieron en sus sesiones. Con un ajuste, que sale de los puntos 3 de esta decisión y de la 20: **todo cambio que el usuario verá y que la ficha no cubre lleva la marca `[por ratificar]`, aunque sea pequeño** (un ejercicio replanteado, una consulta estrechada, un punto añadido a una sección). Los tres casos de parada se generalizan así: Opus se detiene solo si habría que cambiar lo ya publicado fuera de lo que el cambio prevé, quitar materia que la ficha lista, o cambiar el formato de la app. Queda escrito en la memoria de reglas, en `openspec/sistema-de-modelos.md` y en `openspec/metodologia-relevo-retomar.md` (versión 0.5).
+
+**Orden.** Una sesión de Opus hace el grupo 6 y, cuando el usuario lo pida: los commits de los grupos 4, 5 y 6, `openspec archive pista-sql`, y un solo pull request a `develop` con merge commit (ninguna tanda tiene pull request). Después, `develop` a `main` y el tag `v0.3.0`.
+
 ## Risks / Trade-offs
 
 - **Grupos grandes llenan el contexto de Opus.** Mitigación: la decisión 1 permite partir un grupo en dos sesiones de Opus sin pasar por Fable; las traducciones van a subagentes.
@@ -271,7 +298,7 @@ Decidido por el usuario el 2026-12-08, en una sola ronda ("Todo como recomiendas
 |---|---|
 | Las 14 demos del original de SQL y el constructor "Arma la query" | Demos (punto 6) |
 | El simulacro final del original de SQL | Modos Repasar y Simulacro (punto 7) |
-| Llevar la decisión 2 a las reglas del proyecto, si funcionó | Al cerrar esta pista, con el usuario |
+| Llevar la decisión 2 a las reglas del proyecto, si funcionó | Hecho el 2026-12-09 (decisión 21, punto 5) |
 
 ## Migration Plan
 

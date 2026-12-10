@@ -1,6 +1,6 @@
 # Sistema de modelos: quién decide, quién implementa y cómo se releva
 
-Guía de consulta. Las reglas que obedecen los modelos están en la memoria del proyecto (`reglas-fable-specs-opus-implementa`); este documento las explica. Acordado el 2026-11-13. Es un experimento solo para este proyecto, a evaluar después de la pista SQL.
+Guía de consulta. Las reglas que obedecen los modelos están en la memoria del proyecto (`reglas-fable-specs-opus-implementa`); este documento las explica. Acordado el 2026-11-13 y evaluado el 2026-12-09, al cerrar la pista SQL.
 
 ## En una frase
 
@@ -71,7 +71,7 @@ Una sesión por grupo de `tasks.md` (cada encabezado `## N.`), siempre. Así el 
 - decisiones nuevas en `decisiones.md`;
 - resultado de las pruebas.
 
-**En prueba en el cambio `pista-sql` (decidido por el usuario el 2026-12-07, para agilizar).** Los grupos son más grandes: la pista cabe en cuatro sesiones de Opus. Si un grupo no cabe en una sesión, lo sigue otra sesión de Opus sin pasar por Fable. Y cuando PostgreSQL o la documentación oficial contradicen un detalle de una ficha, Opus no se detiene: escribe la versión fiel, la anota en `decisiones.md` con la marca `[por ratificar]` y sigue. Solo se detiene si habría que cambiar la tienda publicada, quitar materia de entrevista o cambiar el formato de la app. El usuario ratifica esas entradas una vez por pull request, cuando Fable revisa la bitácora de esa tanda. El detalle está en `openspec/changes/pista-sql/design.md`, decisiones 1 y 2. Al cerrar la pista se decide si pasa a ser regla del proyecto.
+**Grupos grandes y margen `[por ratificar]` (regla del proyecto desde el 2026-12-09; se probó en `pista-sql`).** Los grupos son grandes, para que un cambio quepa en pocas sesiones de Opus. Si un grupo no cabe en una sesión, lo sigue otra sesión de Opus sin pasar por Fable. Y cuando la ejecución o la documentación oficial contradicen un detalle de una ficha, o la ficha tiene un hueco de forma, Opus no se detiene: escribe la versión fiel, la anota en `decisiones.md` con la marca `[por ratificar]` y sigue. Solo se detiene si habría que cambiar lo ya publicado, quitar materia que la ficha lista o cambiar el formato de la app. Todo cambio que yo veré y que la ficha no cubre lleva la marca, aunque sea pequeño. Ratifico esas entradas una vez por pull request, cuando Fable revisa la bitácora de esa tanda.
 
 ## Dónde está mi control
 
@@ -162,9 +162,11 @@ Respondo, Fable corrige la spec, `/relevo`, y vuelvo a Opus, que al retomar ve l
 - **Sesiones cortas** porque en una sesión larga cada turno relee toda la conversación.
 - **Las reglas de Sonnet van en su propio archivo** porque los subagentes no ven la memoria del proyecto.
 
-## Qué evaluar después de la pista SQL
+## Qué salió de la pista SQL
 
-- ¿Cortar siempre por grupo fue demasiado rígido?
-- ¿Cuántas tareas `[sonnet]` devolvió Sonnet? Si son muchas, Fable está etiquetando mal.
-- ¿Fable encontró decisiones mal clasificadas en `decisiones.md`?
-- ¿Se nota el ahorro frente a hacerlo todo con Opus?
+Evaluado el 2026-12-09, al cerrar `pista-sql`:
+
+- **Cortar por grupo** dejó de ser rígido al hacer los grupos grandes: la pista cupo en cuatro sesiones de Opus, más tres tandas cortas de correcciones.
+- **Sonnet no devolvió ninguna traducción.** Las etiquetas estaban bien puestas.
+- **Decisiones mal clasificadas:** ninguna obligaba a detenerse. Cinco cambios visibles pequeños debieron llevar la marca `[por ratificar]` y no la llevaban; de ahí la regla de marcar todo cambio visible que la ficha no cubre.
+- **El ahorro** frente a hacerlo todo con Opus sigue sin medirse: no hay registro del costo por sesión.
