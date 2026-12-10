@@ -1,0 +1,14 @@
+id: aislamiento-y-concurrencia
+track: sql
+order: 16
+freq: always
+group: motor
+concepts:
+  - niveles-de-aislamiento
+  - actualizacion-perdida
+  - select-for-update
+  - mvcc
+related:
+  - transaccion
+  - returning
+  - idempotencia

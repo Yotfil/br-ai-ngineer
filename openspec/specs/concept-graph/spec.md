@@ -162,9 +162,17 @@ Cuando un tema de una pista se relaciona con un tema o concepto de otra, el cere
 - **WHEN** el usuario pasa el cursor sobre el nodo del tema "Autenticación en FastAPI: OAuth2, JWT y hashing de contraseñas"
 - **THEN** entre sus vecinos resaltados está el concepto JWT, con el color de la pista HTTP y REST
 
+#### Scenario: Enlace entre Python y SQL
+- **WHEN** el usuario pasa el cursor sobre el nodo del tema "Base de datos: ORM, SQLModel y sesiones"
+- **THEN** entre sus vecinos resaltados está el concepto del problema N+1, con el color de la pista SQL
+
 #### Scenario: La pista Python ya tiene contenido
 - **WHEN** el usuario abre la aplicación
-- **THEN** el nodo de la pista Python y FastAPI aparece con su color pleno y rodeado de sus temas, y las pistas SQL, Git y POO siguen atenuadas y sin hijos
+- **THEN** el nodo de la pista Python y FastAPI aparece con su color pleno y rodeado de sus temas
+
+#### Scenario: La pista SQL ya tiene contenido
+- **WHEN** el usuario abre la aplicación
+- **THEN** el nodo de la pista SQL aparece con su color pleno y rodeado de sus temas, y las pistas Git y POO siguen atenuadas y sin hijos
 
 ### Requirement: Coste de dibujo acotado
 El grafo SHALL dibujarse con una densidad de píxeles de 2x como máximo, sea cual sea la del dispositivo. El resplandor de los nodos y de los pulsos y la legibilidad de los nombres sobre el fondo SHALL conservarse con un aspecto equivalente al anterior: mismos colores por pista, pistas con más resplandor que los temas, nodo señalado o seleccionado destacado y nombres legibles sobre nodos y conexiones.

@@ -46,7 +46,7 @@ WWW-Authenticate: Bearer
  "detail":"Email o contraseña incorrectos","instance":"/v1/login"}
 ```
 
-El atacante envía `' OR '1'='1` como email y como contraseña; en el formulario, `%27` es la comilla, `%3D` el igual y `+` el espacio. Si la API armara el SQL pegando ese texto, la comilla cerraría la del SQL y `'1'='1'` haría la condición siempre cierta. Eso es la **inyección SQL**. La tienda busca el email con una consulta con parámetros: el texto viaja aparte, como un dato, no hay ningún cliente con ese email, y la respuesta es el 401 de siempre.
+El atacante envía `' OR '1'='1` como email y como contraseña; en el formulario, `%27` es la comilla, `%3D` el igual y `+` el espacio. Si la API armara el SQL pegando ese texto, la comilla cerraría la del SQL y `'1'='1'` haría la condición siempre cierta. Eso es la **inyección SQL** ([[inyeccion-sql]]). La tienda busca el email con una consulta con parámetros: el texto viaja aparte, como un dato, no hay ningún cliente con ese email, y la respuesta es el 401 de siempre.
 
 ### Momento 2. Cambiar el id: Luis intenta modificar a Ana, 403
 
@@ -83,7 +83,7 @@ Content-Type: application/json
 
 Ana envía campos que un cliente nunca debe tocar: su `id`, el hash de su contraseña y un rol que la tienda ni siquiera tiene. La respuesta es 200 con sus datos sin cambiar, porque el modelo de entrada solo declara `nombre` y `email`, y lo demás se descarta. Si la API copiara al cliente todo lo que llega, sería una **asignación masiva** (*mass assignment*), que OWASP incluye en el tercer riesgo de su lista.
 
-### Momento 4. En otra API, que identifica con cookies: CSRF
+### Momento 4. En otra API, que identifica con cookies: CSRF {fuera}
 
 ```http
 POST /perfil/email HTTP/1.1

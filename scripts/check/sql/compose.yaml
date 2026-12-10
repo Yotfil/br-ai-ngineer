@@ -1,0 +1,21 @@
+# PostgreSQL 17 para verificar la pista SQL (design.md de pista-sql, decisión 4).
+# Es la imagen del compose.yaml de la tienda. Se levanta desde la raíz del repositorio con:
+#   docker compose -f scripts/check/sql/compose.yaml up -d
+# y se apaga con:
+#   docker compose -f scripts/check/sql/compose.yaml down
+# La contraseña es solo para esta base de prueba, que no guarda nada que haya que conservar.
+
+# Nombre propio del proyecto: sin él, Compose usa el de la carpeta ("sql") y lo mezcla con
+# cualquier otro proyecto de la máquina que viva en una carpeta con ese nombre.
+name: pista-sql
+
+services:
+  db:
+    image: postgres:17
+    container_name: pista-sql-postgres
+    environment:
+      POSTGRES_USER: tienda
+      POSTGRES_PASSWORD: solo-para-verificar
+      POSTGRES_DB: tienda
+    # 5433 en la máquina: el 5432 puede estar ocupado por otro PostgreSQL.
+    ports: ["5433:5432"]

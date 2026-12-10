@@ -1,0 +1,12 @@
+id: ctes-y-union
+track: sql
+order: 7
+freq: often
+group: consultas
+concepts:
+  - cte
+  - cte-recursiva
+  - union-vs-union-all
+related:
+  - subconsulta
+  - window-function

@@ -10,7 +10,7 @@ import {
   type TopicContent,
 } from '../../src/content/model.ts'
 import { buildGraph } from './graph.ts'
-import { highlightCode, renderInline, renderMarkdown, type MentionResolver } from './markdown.ts'
+import { exerciseCodeLanguage, highlightCode, renderInline, renderMarkdown, type MentionResolver } from './markdown.ts'
 import { readContent } from './reader.ts'
 import { validateContent, type IdIndex } from './validate.ts'
 
@@ -91,7 +91,7 @@ export async function buildContent(contentDir: string): Promise<BuildOutput> {
           for (const it of g.items) {
             items.push({
               q: await renderInline(it.q, resolve),
-              ...(it.code !== undefined ? { code: await highlightCode(it.code, 'python') } : {}),
+              ...(it.code !== undefined ? { code: await highlightCode(it.code, exerciseCodeLanguage(it.lang)) } : {}),
               options: await Promise.all(it.options.map((o) => renderInline(o, resolve))),
               answer: it.answer,
               why: await renderInline(it.why, resolve),

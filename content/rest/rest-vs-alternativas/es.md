@@ -48,7 +48,7 @@ Content-Type: application/json
 
 El pedido tiene su propia dirección y el método dice qué se hace con él ([[rest-richardson]]); el cuerpo no se muestra aquí. La respuesta trae siempre los mismos campos del pedido. Si el cliente quiere además el nombre de Ana, hace otra petición, `GET /v1/clientes/me`: dos viajes para una pantalla.
 
-### Momento 2. En otra API: GraphQL, una consulta con los campos que quieres
+### Momento 2. En otra API: GraphQL, una consulta con los campos que quieres {fuera}
 
 ```http
 POST /graphql HTTP/1.1
@@ -65,7 +65,7 @@ Content-Type: application/graphql-response+json
 
 No es la tienda. Todo va a una sola dirección, que por costumbre termina en `/graphql`, con un `POST` cuyo cuerpo lleva la consulta en el campo `query`. La consulta elige los campos (el `estado` del pedido y el `nombre` de su cliente) y la respuesta trae exactamente esos, dentro de `data`; si algo falla, llega además una lista `errors`. Un viaje en lugar de dos. Que un pedido tenga `cliente` es de este ejemplo: lo define el esquema de cada API GraphQL. El tipo `application/graphql-response+json` es el de la especificación de GraphQL sobre HTTP, que todavía es un borrador.
 
-### Momento 3. En otra API: SSE, el servidor avisa de cada cambio
+### Momento 3. En otra API: SSE, el servidor avisa de cada cambio {fuera}
 
 ```http
 GET /pedidos/1093/eventos HTTP/1.1
@@ -82,7 +82,7 @@ data: {"estado": "enviado"}
 
 No es la tienda: no tiene esta ruta. La respuesta es un flujo de eventos, de tipo `text/event-stream`, que sigue abierto mientras haya algo que contar. Cada evento son unas líneas: `event` dice qué clase de evento es y `data`, su contenido; una línea en blanco lo cierra. En el navegador lo recibe `EventSource`, que se vuelve a conectar solo si la conexión se corta. Todo va del servidor al cliente.
 
-### Momento 4. En otra API: un webhook, la pasarela avisa del pago
+### Momento 4. En otra API: un webhook, la pasarela avisa del pago {fuera}
 
 ```http
 POST /webhooks/pagos HTTP/1.1

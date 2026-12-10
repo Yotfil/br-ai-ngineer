@@ -28,6 +28,8 @@ export const SECTION_KEYS = [
   'bridge:typescript',
   'interview',
   'myths',
+  /** Diferencias con otros motores (decisión 8 de pista-sql): opcional, en la pestaña En la entrevista. */
+  'engines',
 ] as const
 export type SectionKey = (typeof SECTION_KEYS)[number]
 
@@ -64,6 +66,7 @@ export const SECTION_TAB: Record<SectionKey, Exclude<Tab, 'practice'>> = {
   'bridge:typescript': 'code',
   interview: 'interview',
   myths: 'interview',
+  engines: 'interview',
 }
 
 // ---------- Salida generada (src/generated) ----------

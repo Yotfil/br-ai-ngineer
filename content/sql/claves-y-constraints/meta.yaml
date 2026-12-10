@@ -1,0 +1,15 @@
+id: claves-y-constraints
+track: sql
+order: 10
+freq: often
+group: diseno
+concepts:
+  - clave-primaria
+  - clave-foranea
+  - constraint
+  - on-delete
+related:
+  - uno-a-muchos
+  - indice
+  - alembic
+  - sqlmodel

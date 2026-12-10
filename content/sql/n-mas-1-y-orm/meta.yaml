@@ -1,0 +1,15 @@
+id: n-mas-1-y-orm
+track: sql
+order: 18
+freq: often
+group: aplicacion
+concepts:
+  - n-mas-1
+  - carga-anticipada
+  - carga-perezosa
+related:
+  - left-join
+  - in-vs-exists
+  - orm
+  - sqlalchemy
+  - orm-y-sesiones

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { FREQS, KINDS } from '../../src/content/model.ts'
+import { FENCE_ALIASES } from './markdown.ts'
 
 /** Identificador estable: minúsculas, dígitos y guiones. */
 export const idSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'identificador inválido (minúsculas, dígitos y guiones)')
@@ -70,8 +71,17 @@ export const metaSchema = z
 const choiceItem = z
   .object({
     q: z.string().min(1),
-    /** Código sin valla; se muestra resaltado en python entre el enunciado y las opciones. */
+    /** Código sin valla; se muestra resaltado entre el enunciado y las opciones, en python salvo que `lang` diga otro. */
     code: z.string().min(1).optional(),
+    /** Lenguaje del código, con los nombres de una valla (decisión 8 de pista-sql). */
+    lang: z
+      .string()
+      .superRefine((l, ctx) => {
+        if (!Object.hasOwn(FENCE_ALIASES, l.toLowerCase())) {
+          ctx.addIssue({ code: 'custom', message: `el lenguaje "${l}" no está admitido (${Object.keys(FENCE_ALIASES).join(', ')})` })
+        }
+      })
+      .optional(),
     options: z.array(z.string().min(1)).min(2),
     answer: z.number().int().min(0),
     why: z.string().min(1),

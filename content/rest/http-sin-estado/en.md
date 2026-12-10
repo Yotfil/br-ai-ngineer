@@ -75,7 +75,7 @@ Content-Type: application/json
 
 The server did not remember the login: the proof comes in this request. If the next one does not carry `Authorization`, the 401 from moment 1 comes back.
 
-### Moment 4. In another API: a session with a cookie
+### Moment 4. In another API: a session with a cookie {fuera}
 
 ```http
 POST /login HTTP/1.1                    # with the user and the password, which are not shown here

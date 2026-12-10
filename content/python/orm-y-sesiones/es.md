@@ -43,7 +43,7 @@ Un carrito de compras. Echas productos al carrito (`session.add`), pero nada se 
 
 ## problem
 
-Sin un ORM, cada consulta es un texto de SQL, y es fácil meter dentro de ese texto lo que escribió el usuario: así nace la inyección SQL. Con el ORM mal usado aparece otro problema: una página que lista 100 pedidos y lee las líneas de cada uno hace 101 consultas a la base de datos.
+Sin un ORM, cada consulta es un texto de SQL, y es fácil meter dentro de ese texto lo que escribió el usuario: así nace la inyección SQL ([[inyeccion-sql]]). Con el ORM mal usado aparece otro problema: una página que lista 100 pedidos y lee las líneas de cada uno hace 101 consultas a la base de datos.
 
 ## code:example
 
@@ -103,7 +103,7 @@ print(ana.id)
 # 1
 ```
 
-Los cambios viajan dentro de una *transacción*, un grupo de cambios que la base de datos confirma o descarta entero. `session.flush()` envía los cambios apuntados sin confirmarlos. Si la sesión se cierra sin `commit`, la transacción se deshace y nada queda guardado, aunque hayas hecho `flush`.
+Los cambios viajan dentro de una [[transaccion]], un grupo de cambios que la base de datos confirma o descarta entero. `session.flush()` envía los cambios apuntados sin confirmarlos. Si la sesión se cierra sin `commit`, la transacción se deshace y nada queda guardado, aunque hayas hecho `flush`.
 
 ### Paso 4. Leer: `get` busca por la clave y `select` arma cualquier otra consulta
 
@@ -124,7 +124,7 @@ print(consulta)                                        # el SQL de la consulta
 # WHERE cliente.email = :email_1
 ```
 
-Fíjate en la última línea: el email no está dentro del SQL. En su lugar va `:email_1`, un *parámetro*, y el valor viaja aparte. Así, un valor con comillas o con código SQL no puede cambiar la consulta. Pegar el valor dentro del texto del SQL, en cambio, es lo que permite la *inyección SQL*: alguien escribe SQL en un campo de un formulario y la base de datos lo ejecuta.
+Fíjate en la última línea: el email no está dentro del SQL. En su lugar va `:email_1`, un *parámetro*, y el valor viaja aparte. Así, un valor con comillas o con código SQL no puede cambiar la consulta. Pegar el valor dentro del texto del SQL, en cambio, es lo que permite la *inyección SQL* ([[inyeccion-sql]]): alguien escribe SQL en un campo de un formulario y la base de datos lo ejecuta.
 
 ### Paso 5. Una relación: un pedido y sus líneas
 
@@ -207,7 +207,7 @@ with Session(engine) as session:
         totales[pedido.id] = calcular_total(pedido.lineas)   # 1 consulta más por pedido
 ```
 
-`calcular_total`, de `app/pedidos/service.py`, suma las líneas de un pedido ([[proyecto-total-del-pedido]]). Con dos pedidos son tres consultas; con 100, son 101. Es el problema N+1: una consulta para la lista y otra por cada uno de sus N elementos. Con pocos datos de prueba no se nota; se nota cuando la lista crece y la página se vuelve lenta.
+`calcular_total`, de `app/pedidos/service.py`, suma las líneas de un pedido ([[proyecto-total-del-pedido]]). Con dos pedidos son tres consultas; con 100, son 101. Es el [[n-mas-1]]: una consulta para la lista y otra por cada uno de sus N elementos. Con pocos datos de prueba no se nota; se nota cuando la lista crece y la página se vuelve lenta.
 
 ## good
 

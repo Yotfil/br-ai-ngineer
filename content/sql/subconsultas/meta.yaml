@@ -1,0 +1,13 @@
+id: subconsultas
+track: sql
+order: 6
+freq: often
+group: consultas
+concepts:
+  - subconsulta
+  - subconsulta-correlacionada
+  - in-vs-exists
+related:
+  - left-join
+  - null-sql
+  - cte

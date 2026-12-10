@@ -75,7 +75,7 @@ Content-Type: application/json
 
 El servidor no recordó el login: la prueba viene en esta petición. Si la siguiente no lleva `Authorization`, vuelve el 401 del momento 1.
 
-### Momento 4. En otra API: una sesión con cookie
+### Momento 4. En otra API: una sesión con cookie {fuera}
 
 ```http
 POST /login HTTP/1.1                    # con el usuario y la contraseña, que aquí no se muestran

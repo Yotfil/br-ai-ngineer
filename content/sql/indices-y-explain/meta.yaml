@@ -1,0 +1,13 @@
+id: indices-y-explain
+track: sql
+order: 14
+freq: always
+group: motor
+concepts:
+  - indice
+  - b-tree
+  - explain
+  - indice-compuesto
+related:
+  - clave-foranea
+  - order-by-y-limit

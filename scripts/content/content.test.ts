@@ -48,7 +48,7 @@ describe('2.1 esquemas', () => {
     const p: string[] = []
     const root = makeContent([])
     const c = readContent(root)
-    expect(c.tracks.map((t) => t.abbr)).toEqual(['RE', 'SQ'])
+    expect(c.tracks.map((t) => t.abbr)).toEqual(['RE', 'GI'])
     expect(c.topics).toEqual([])
     expect(parseWith(tracksFileSchema, YAML.parse(TRACKS_YAML), 'tracks.yaml', p)).not.toBeNull()
   })
@@ -204,8 +204,8 @@ describe('2.3 validaciones cruzadas', () => {
   })
 
   it('pista no declarada: nombra tema y pista', () => {
-    const p = problemsOf(validate([topic('a', { track: 'git' })]))
-    expect(p).toEqual(['tema "a": la pista "git" no está declarada en tracks.yaml'])
+    const p = problemsOf(validate([topic('a', { track: 'oop' })]))
+    expect(p).toEqual(['tema "a": la pista "oop" no está declarada en tracks.yaml'])
   })
 })
 
@@ -266,10 +266,10 @@ describe('2.5 grafo', () => {
 
   it('una pista sin temas produce un nodo marcado como vacío y sin hijos', async () => {
     const { graph } = await buildContent(contentDir())
-    const sql = graph.nodes.find((n) => n.id === 'sql')!
-    expect(sql).toMatchObject({ type: 'track', empty: true })
-    expect(graph.links.some((l) => l.source === 'sql' || l.target === 'sql')).toBe(false)
-    expect(graph.tracks.find((t) => t.id === 'sql')!.empty).toBe(true)
+    const git = graph.nodes.find((n) => n.id === 'git')!
+    expect(git).toMatchObject({ type: 'track', empty: true })
+    expect(graph.links.some((l) => l.source === 'git' || l.target === 'git')).toBe(false)
+    expect(graph.tracks.find((t) => t.id === 'git')!.empty).toBe(true)
     expect(graph.tracks.find((t) => t.id === 'rest')!.empty).toBe(false)
   })
 
