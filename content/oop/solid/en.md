@@ -73,7 +73,13 @@ exercises:
 
 ## definition
 
-SOLID is five principles for designing classes that withstand change: so that adding or changing one thing does not force you to touch half the program. Each letter is the initial of a principle: **S**, single responsibility; **O**, open/closed; **L**, Liskov substitution; **I**, interface segregation; **D**, dependency inversion.
+SOLID is five principles for designing classes that withstand change: so that adding or changing one thing does not force you to touch half the program. Each letter is the initial of a principle:
+
+- **S**, single responsibility: a class has a single reason to change; if it calculates, saves and notifies, changing how it notifies forces you to touch the class that also calculates.
+- **O**, open/closed: open for extension and closed for modification; another case, such as one more discount, is added with new code, without editing the code that already works.
+- **L**, Liskov substitution: a class built from another one must be usable in its place; if it fails where the original works, it breaks the code that relied on it.
+- **I**, interface segregation: an interface is the list of methods a class promises to have; several small ones are better than one big one, so a basic printer is not forced to promise it can scan.
+- **D**, dependency inversion: the application's rules depend on a contract (the methods they need), not on the file where the invoice is saved; so changing the file does not force you to touch them.
 
 In an interview they usually ask you to name them and explain two or three; the most asked are the S and the D. To follow the topic you only need to know what a class and a method are ([[clases-y-objetos]]).
 

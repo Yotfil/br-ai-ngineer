@@ -115,3 +115,28 @@ Hecha con el usuario en una sola ronda ("Sí, todo como recomiendas"). El detall
 - **Sin marca y bien clasificadas:** el enunciado del ejercicio de la D (usa las palabras de la materia de la ficha), `bad` y `good` con `Caja` (la ficha lo dejaba a elección), los pasos partidos por el máximo de 15 líneas y la prueba del carrusel (1.3).
 - **`clases-y-objetos` es el tema modelo de POO** en `openspec/guia-de-contenido.md`. La marca gris discontinua (1.2) queda aprobada por el usuario.
 - Los enlaces pendientes de 1.6 siguen pendientes: esperan a los temas de los grupos 2 y 3.
+
+## Grupo 1B (2026-12-10)
+
+### 1B.0 Commit de la revisión de Fable
+
+- El usuario pidió el commit `docs` de lo que dejó Fable al abrir la sesión ("Sí, y empieza"): `14971b6` ("docs: revisión de Fable del piloto de pista-poo (una frase por letra en solid) y relevo para Opus"). Sin `openspec/aprendizaje-mcp-playwright.md`, que es del usuario. Sin push.
+
+### 1.10 La definición de `solid`, con una frase por letra
+
+- **Qué cambió:** en `definition`, la frase que nombraba las cinco letras seguidas pasa a ser "Cada letra es la inicial de un principio en inglés:" ("Each letter is the initial of a principle:", como ya decía `en.md`) y, debajo, una lista de cinco puntos. La primera frase y el segundo párrafo no cambian. `git diff` muestra un solo tramo por archivo, dentro de `definition`; nada más del tema cambia.
+- **Pruebas que leen la definición:** ninguna. En `src/test/` y `scripts/content/`, "solid" solo aparece como modo del lector (`readerMode: 'solid'`) y en reglas de CSS (`1px solid`).
+- **Cada frase, con el ejemplo de su paso** (qué pide y qué evita, como la ficha): la S, `Factura`, que calcula, guarda y avisa (paso 1); la O, un descuento más (paso 2); la L, "una clase hecha a partir de otra", sin "heredar" ni "clase hija", que se definen en el paso 3; la I, la impresora básica que tendría que prometer escanear (paso 4), y la frase dice qué es una interfaz ("la lista de métodos que una clase promete tener"); la D, el archivo donde se guarda la factura (paso 5, `RepoEnArchivo`), y la frase dice qué es el contrato entre paréntesis ("los métodos que necesitan").
+- **Palabras por frase en español:** S 24, O 24, L 26, I 28, D 27. La ficha pide unas 20 a 25. La I y la D pasan un poco porque cada una define en la misma frase la palabra que usa (decisión 15, punto 5). Recortes hechos para acercarse: en la S, "si la misma clase calcula" pasó a "si calcula"; en la O, "sin editar ni poner en riesgo" a "sin editar"; en la D, se quitó "como facturar" y quedó "la factura" como ejemplo.
+- **Redacción, sin marca** (la ficha deja la redacción a Opus y fija el contenido): (1) en la S, "la clase que también calcula", porque es la misma clase; (2) en la O, la frase empieza con "abierto para extender y cerrado para modificar", que es la primera frase del paso 2 y la materia de la ficha, y explica el nombre; (3) en la D, el sujeto es "las reglas de la aplicación", que es como el paso 5 llama a la lógica de negocio.
+- **En inglés,** sin paréntesis (decisión 15, punto 2), con las mismas frases traducidas y los mismos ejemplos.
+- **Lista de comprobación de la guía, preguntas 1, 2 y 11, sobre la definición nueva:** (1) se entiende sin otra palabra del tema: "interfaz" y "contrato" se dicen en su propia frase, y "clase" y "método" son lo que el segundo párrafo da por sabido, con su enlace; (2) ningún término técnico sin explicar; (11) cada frase dice qué pide y qué evita, sin subpuntos, y se recortó lo que no hacía falta.
+- **Verificado:** `npm run content` en verde (74 temas, 249 nodos, 598 enlaces).
+
+### 1.11 La lista en el navegador y la verificación
+
+- **Sin estilo nuevo: no se aplicó la decisión 15, punto 6, y no hay `[por ratificar]`.** La lista de `definition` toma las reglas `.rbody ul` y `.rbody li` de `src/shell/Reader.module.css`, las mismas que una lista en el texto de un paso (y que los malentendidos): viñetas (`disc`, por fuera), 20 px de sangría y 8 px entre puntos.
+- **A 1280 × 800**, en español y en inglés: los cinco puntos miden 601 px de ancho y tres líneas; la lista, el segundo párrafo y la analogía se leen seguidos, sin saltos raros.
+- **A 390 × 844**, en español y en inglés: los puntos miden 308 px (de 51 a 359); ninguno se recorta (`scrollWidth` igual a `clientWidth`); el panel no se desplaza de lado y la página tampoco (`scrollWidth` 390). En español, cinco o seis líneas por punto; en inglés, de cuatro a cinco.
+- **Verificación:** `python-blocks.py` sobre `content/oop/solid/es.md` y `en.md`: **TODO OK**. `npm run typecheck` en verde; `npm test`: **405 pruebas en 24 archivos**, como al cerrar el grupo 1; `npm run lint` sin errores, con los 14 avisos de siempre; `npm run build` en verde, con el aviso de tamaño de siempre.
+- Las animaciones del cerebro no se detuvieron.

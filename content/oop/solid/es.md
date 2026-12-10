@@ -73,7 +73,13 @@ exercises:
 
 ## definition
 
-SOLID son cinco principios para diseñar clases que aguanten los cambios: que añadir o cambiar una cosa no obligue a tocar medio programa. Cada letra es la inicial de un principio en inglés: **S**, responsabilidad única; **O**, abierto/cerrado; **L**, sustitución de Liskov; **I**, segregación de interfaces; **D**, inversión de dependencias.
+SOLID son cinco principios para diseñar clases que aguanten los cambios: que añadir o cambiar una cosa no obligue a tocar medio programa. Cada letra es la inicial de un principio en inglés:
+
+- **S**, responsabilidad única (*Single Responsibility*): una clase tiene un solo motivo para cambiar; si calcula, guarda y avisa, cambiar cómo avisa obliga a tocar la clase que también calcula.
+- **O**, abierto/cerrado (*Open/Closed*): abierto para extender y cerrado para modificar; otro caso, como un descuento más, se añade con código nuevo, sin editar el que ya funciona.
+- **L**, sustitución de Liskov (*Liskov Substitution*): una clase hecha a partir de otra debe poder usarse en su lugar; si falla donde la original funciona, rompe el código que contaba con ella.
+- **I**, segregación de interfaces (*Interface Segregation*): una interfaz es la lista de métodos que una clase promete tener; mejor varias pequeñas que una grande, para no obligar a una impresora básica a prometer escanear.
+- **D**, inversión de dependencias (*Dependency Inversion*): las reglas de la aplicación dependen de un contrato (los métodos que necesitan), no del archivo donde se guarda la factura; así cambiarlo no obliga a tocarlas.
 
 En una entrevista suelen pedir que las nombres y expliques dos o tres; las más pedidas son la S y la D. Para seguir el tema basta con saber qué es una clase y un método ([[clases-y-objetos]]).
 
