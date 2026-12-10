@@ -32,3 +32,7 @@
   color: "#a78bfa"
   order: 5
   name: { es: POO, en: OOP }
+  groups:
+    - { id: clases, name: { es: Clases y pilares, en: Classes & pillars } }
+    - { id: diseno-de-clases, name: { es: Diseño de clases, en: Class design } }
+    - { id: patrones, name: { es: Patrones de diseño, en: Design patterns } }

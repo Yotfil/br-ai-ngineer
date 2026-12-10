@@ -232,10 +232,10 @@ describe('Pista SQL completa (specs/content-model; pista-sql 4.5)', () => {
     expect(pair('orm-y-sesiones', 'n-mas-1')).toBe(true)
   })
 
-  it('La pista deja de estar pendiente: solo Git y POO siguen sin temas', async () => {
+  it('La pista deja de estar pendiente: SQL ya no figura entre las pistas sin temas', async () => {
     const { graph } = await build()
     expect(graph.tracks.find((t) => t.id === 'sql')!.empty).toBe(false)
-    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id).sort()).toEqual(['git', 'oop'])
+    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id)).toEqual(['git'])
   })
 
   it('Sin menciones a frameworks de frontend: ningún texto fuera de los bloques de código menciona Angular, NgRx ni RxJS', () => {
