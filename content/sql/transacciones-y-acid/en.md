@@ -208,7 +208,7 @@ What you saw are the four guarantees of **ACID**:
 
 - **Atomicity:** all or nothing. The payment for 1204 and its order were saved together (step 2); nothing was left of the attempts with 1206 (steps 3 and 4).
 - **Consistency:** the database goes from one valid state to another, without breaking its constraints. The `NOT NULL` on `pedido.estado` rejected the change in step 4, and the transaction left nothing half done.
-- **Isolation:** the changes of one transaction aren't seen by the others until its `COMMIT`. While step 3 was open, another connection would have seen 1206 as pending. How isolated they are from one another is decided by the [[niveles-de-aislamiento]], which are explained, with their example, in the next topic.
+- **Isolation:** in PostgreSQL, the changes of one transaction aren't seen by the others until its `COMMIT`. While step 3 was open, another connection would have seen 1206 as pending. How isolated they are from one another is decided by the [[niveles-de-aislamiento]], which are explained, with their example, in the next topic.
 - **Durability:** what's confirmed survives a crash. PostgreSQL writes each change first to a separate log, the **WAL** (*write-ahead log*), and only afterwards to the tables; if the server goes down, it recovers what was confirmed from there. And if it goes down before the `COMMIT`, nothing is left of that transaction.
 
 ### Step 6. In the project: `crear_pago` saves the two changes in a single `commit`

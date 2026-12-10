@@ -208,7 +208,7 @@ Lo que viste son las cuatro garantías de **ACID**:
 
 - **Atomicidad:** todo o nada. El pago del 1204 y su pedido se guardaron juntos (paso 2); de los intentos con el 1206 no quedó nada (pasos 3 y 4).
 - **Consistencia:** la base pasa de un estado válido a otro, sin romper sus restricciones. El `NOT NULL` de `pedido.estado` rechazó el cambio del paso 4, y la transacción no dejó nada a medias.
-- **Aislamiento:** los cambios de una transacción no los ven las demás hasta su `COMMIT`. Mientras el paso 3 estaba abierto, otra conexión habría visto el 1206 pendiente. Cuánto se aíslan unas de otras lo deciden los [[niveles-de-aislamiento]], que se explican, con su ejemplo, en el tema siguiente.
+- **Aislamiento:** en PostgreSQL, los cambios de una transacción no los ven las demás hasta su `COMMIT`. Mientras el paso 3 estaba abierto, otra conexión habría visto el 1206 pendiente. Cuánto se aíslan unas de otras lo deciden los [[niveles-de-aislamiento]], que se explican, con su ejemplo, en el tema siguiente.
 - **Durabilidad:** lo confirmado sobrevive a una caída. PostgreSQL escribe cada cambio primero en un registro aparte, el **WAL** (*write-ahead log*, registro de escritura anticipada), y solo después en las tablas; si el servidor se cae, recupera desde ahí lo confirmado. Y si se cae antes del `COMMIT`, de esa transacción no queda nada.
 
 ### Paso 6. En el proyecto: `crear_pago` guarda los dos cambios en un solo `commit`

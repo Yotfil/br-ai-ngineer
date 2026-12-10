@@ -65,7 +65,7 @@ Es hacer una cuenta en el margen de la hoja antes de terminar el ejercicio. Para
 
 ## problem
 
-Sin subconsultas, las preguntas en dos pasos ("los que están por encima del promedio") te obligan a hacer dos consultas desde tu aplicación y a pasar el resultado de una a la otra. Mal usadas, cuestan: una subconsulta correlacionada se vuelve a evaluar por cada fila. Y `NOT IN` con un `NULL` en la lista no devuelve nada, sin ningún error que te avise.
+Sin subconsultas, las preguntas en dos pasos ("los que están por encima del promedio") te obligan a hacer dos consultas desde tu aplicación y a pasar el resultado de una a la otra. Mal usadas, cuestan: una subconsulta correlacionada escrita en el `SELECT` se vuelve a evaluar por cada fila. Y `NOT IN` con un `NULL` en la lista no devuelve nada, sin ningún error que te avise.
 
 ## code:example
 
@@ -130,9 +130,9 @@ WHERE NOT EXISTS (
 (1 row)
 ```
 
-### Paso 4. La subconsulta correlacionada se evalúa por cada fila
+### Paso 4. Una subconsulta correlacionada en el `SELECT` se evalúa por cada fila
 
-La subconsulta del paso 3 usa `c.id`, una columna de la consulta de fuera: es una subconsulta correlacionada. Su resultado cambia con cada cliente, así que no se puede calcular una sola vez: se evalúa por cada fila de fuera. Esta cuenta los pedidos de cada cliente desde el `SELECT`.
+La subconsulta del paso 3 usa `c.id`, una columna de la consulta de fuera: es una subconsulta correlacionada. Su resultado cambia con cada cliente, así que no se puede calcular una sola vez. Esta otra, escrita en el `SELECT`, cuenta los pedidos de cada cliente, y PostgreSQL la evalúa una vez por cada fila de fuera.
 
 ```sql
 SELECT c.nombre,
@@ -152,7 +152,7 @@ ORDER BY c.id;
 (4 rows)
 ```
 
-Con cuatro clientes, PostgreSQL la ejecutó cuatro veces. Con miles, serían miles: por eso una subconsulta correlacionada puede ser lenta, y muchas veces un JOIN da lo mismo en una sola pasada. La del paso 1, en cambio, no usa nada de fuera: el promedio se calcula una vez.
+Con cuatro clientes, PostgreSQL la ejecutó cuatro veces. Con miles, serían miles: por eso una subconsulta correlacionada puede ser lenta, y muchas veces un JOIN da lo mismo en una sola pasada. La del paso 1, en cambio, no usa nada de fuera: el promedio se calcula una vez. Con `EXISTS` y `NOT EXISTS` no pasa: PostgreSQL resuelve la del paso 3 como un JOIN entre las dos tablas, en una sola pasada, así que no hay que evitarlas por ser correlacionadas.
 
 ### Paso 5. La trampa de `NOT IN` con un `NULL` en la lista
 
@@ -246,7 +246,7 @@ El mismo resultado con un `LEFT JOIN` y un `GROUP BY`: PostgreSQL junta las tabl
 
 ## interview
 
-Una subconsulta es una consulta dentro de otra, entre paréntesis. Puede devolver un valor, una lista para `IN` o servir solo para saber si hay filas con `EXISTS`. Si usa columnas de la consulta de fuera es correlacionada y se evalúa por cada fila, así que puede ser lenta; muchas veces la reescribo con un JOIN y `GROUP BY`. Para "lo que falta" uso `NOT EXISTS` y no `NOT IN`, porque `NOT IN` con un solo `NULL` en la lista no devuelve nada. Uso una subconsulta para algo puntual, como comparar con un promedio, y una CTE cuando hay varios pasos.
+Una subconsulta es una consulta dentro de otra, entre paréntesis. Puede devolver un valor, una lista para `IN` o servir solo para saber si hay filas con `EXISTS`. Si usa columnas de la consulta de fuera es correlacionada: escrita en el `SELECT` se evalúa por cada fila y puede ser lenta, así que muchas veces la reescribo con un JOIN y `GROUP BY`; con `EXISTS`, PostgreSQL la resuelve como un JOIN. Para "lo que falta" uso `NOT EXISTS` y no `NOT IN`, porque `NOT IN` con un solo `NULL` en la lista no devuelve nada. Uso una subconsulta para algo puntual, como comparar con un promedio, y una CTE cuando hay varios pasos.
 
 ## myths
 

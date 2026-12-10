@@ -286,6 +286,6 @@ ORDER BY pedido_id;
 
 ## engines
 
-- **Columnas que no están agrupadas.** PostgreSQL rechaza una columna del `SELECT` que no está agrupada ni agregada. MySQL lo rechaza también con el modo `ONLY_FULL_GROUP_BY`, que hoy viene activado; sin él, deja pasar la consulta y elige un valor cualquiera del grupo.
+- **Columnas que no están agrupadas.** PostgreSQL rechaza una columna del `SELECT` que no está agrupada ni agregada. MySQL lo rechaza también con el modo `ONLY_FULL_GROUP_BY`, que hoy viene activado; sin él, deja pasar la consulta y elige un valor cualquiera del grupo. PostgreSQL tiene una excepción: si agrupas por la clave primaria de una tabla, acepta sus demás columnas sin agruparlas, porque en cada grupo tienen un solo valor. En el paso 5 bastaría `GROUP BY c.id`.
 - **Unir los textos de un grupo.** Cada motor la llama distinto: `string_agg` en PostgreSQL, `GROUP_CONCAT` en MySQL, `STRING_AGG` en SQL Server (desde la versión 2017) y `LISTAGG` en Oracle.
 - **`FILTER`.** PostgreSQL deja que una agregación cuente solo algunas filas: `COUNT(*) FILTER (WHERE estado = 'aprobado')` da 4 y, en la misma consulta, `COUNT(*) FILTER (WHERE estado = 'rechazado')` da 1.

@@ -65,7 +65,7 @@ It's doing a calculation in the margin of the page before finishing the exercise
 
 ## problem
 
-Without subqueries, two-step questions ("the ones above the average") force you to make two queries from your application and pass the result of one to the other. Used badly, they cost: a correlated subquery is evaluated again for each row. And `NOT IN` with a `NULL` in the list returns nothing, with no error to warn you.
+Without subqueries, two-step questions ("the ones above the average") force you to make two queries from your application and pass the result of one to the other. Used badly, they cost: a correlated subquery written in the `SELECT` is evaluated again for each row. And `NOT IN` with a `NULL` in the list returns nothing, with no error to warn you.
 
 ## code:example
 
@@ -130,9 +130,9 @@ WHERE NOT EXISTS (
 (1 row)
 ```
 
-### Step 4. The correlated subquery is evaluated for each row
+### Step 4. A correlated subquery in the `SELECT` is evaluated for each row
 
-The subquery in step 3 uses `c.id`, a column of the outer query: it's a correlated subquery. Its result changes with each customer, so it can't be computed just once: it's evaluated for each outer row. This one counts each customer's orders from the `SELECT`.
+The subquery in step 3 uses `c.id`, a column of the outer query: it's a correlated subquery. Its result changes with each customer, so it can't be computed just once. This other one, written in the `SELECT`, counts each customer's orders, and PostgreSQL evaluates it once for each outer row.
 
 ```sql
 SELECT c.nombre,
@@ -152,7 +152,7 @@ ORDER BY c.id;
 (4 rows)
 ```
 
-With four customers, PostgreSQL ran it four times. With thousands, it would be thousands: that's why a correlated subquery can be slow, and often a JOIN gives the same result in a single pass. The one in step 1, on the other hand, uses nothing from outside: the average is computed once.
+With four customers, PostgreSQL ran it four times. With thousands, it would be thousands: that's why a correlated subquery can be slow, and often a JOIN gives the same result in a single pass. The one in step 1, on the other hand, uses nothing from outside: the average is computed once. With `EXISTS` and `NOT EXISTS` this doesn't happen: PostgreSQL resolves the one in step 3 as a join between the two tables, in a single pass, so there's no need to avoid them for being correlated.
 
 ### Step 5. The `NOT IN` trap with a `NULL` in the list
 
@@ -246,7 +246,7 @@ The same result with a `LEFT JOIN` and a `GROUP BY`: PostgreSQL joins the tables
 
 ## interview
 
-A subquery is a query inside another, in parentheses. It can return a value, a list for `IN`, or serve only to know whether there are rows with `EXISTS`. If it uses columns of the outer query it is correlated and is evaluated for each row, so it can be slow; many times I rewrite it with a JOIN and `GROUP BY`. For "what is missing" I use `NOT EXISTS` and not `NOT IN`, because `NOT IN` with a single `NULL` in the list returns nothing. I use a subquery for something one-off, like comparing with an average, and a CTE when there are several steps.
+A subquery is a query inside another, in parentheses. It can return a value, a list for `IN`, or serve only to know whether there are rows with `EXISTS`. If it uses columns of the outer query it is correlated: written in the `SELECT` it is evaluated for each row and can be slow, so many times I rewrite it with a JOIN and `GROUP BY`; with `EXISTS`, PostgreSQL resolves it as a join. For "what is missing" I use `NOT EXISTS` and not `NOT IN`, because `NOT IN` with a single `NULL` in the list returns nothing. I use a subquery for something one-off, like comparing with an average, and a CTE when there are several steps.
 
 ## myths
 

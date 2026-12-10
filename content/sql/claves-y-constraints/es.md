@@ -49,7 +49,7 @@ exercises:
       - text: El stock nunca es negativo
         category: CHECK
         why: "Es una condición sobre el valor de la columna, `stock >= 0`. La tienda no la declara, pero sería un `CHECK`."
-      - text: Cada pedido tiene un número propio que nunca se repite
+      - text: "La columna que identifica cada pedido: no se repite y nunca queda vacía"
         category: PRIMARY KEY
         why: "Es la columna que identifica cada fila: única, nunca vacía y una sola por tabla."
   - type: choice

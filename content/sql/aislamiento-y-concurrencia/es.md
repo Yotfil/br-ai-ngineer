@@ -305,8 +305,8 @@ Los cuatro niveles, de menos a más aislados:
 
 - **Read Uncommitted:** el estándar SQL permite las tres. En PostgreSQL se comporta como Read Committed: nunca hay lecturas sucias.
 - **Read Committed:** sin lecturas sucias; permite las otras dos. Cada consulta ve lo confirmado antes de que empezara.
-- **Repeatable Read:** sin lecturas sucias ni no repetibles. El estándar permite la fantasma; PostgreSQL, no. Toda la transacción ve lo confirmado antes de que empezara.
-- **Serializable:** ninguna de las tres. El resultado es el mismo que si las transacciones se hubieran ejecutado de una en una.
+- **Repeatable Read:** sin lecturas sucias ni no repetibles. El estándar permite la fantasma; PostgreSQL, no. Toda la transacción ve lo confirmado antes de su primera consulta.
+- **Serializable:** ninguna de las tres, y tampoco la **anomalía de serialización**, que Repeatable Read sí permite: dos transacciones confirman sin error, pero lo que dejan no coincide con ningún orden en que se habrían ejecutado de una en una. En Serializable, el resultado es el mismo que si se hubieran ejecutado de una en una.
 
 `BEGIN ISOLATION LEVEL REPEATABLE READ` abre una transacción con otro nivel. Más aislamiento no sale gratis: si las dos peticiones del paso 2 van en transacciones Repeatable Read, la segunda escritura falla con `could not serialize access due to concurrent update`, y la aplicación tiene que repetir la transacción entera. Por eso se sube a Serializable solo si el caso lo exige, y entonces se reintenta lo que falle.
 
@@ -341,7 +341,7 @@ Abre la misma página en dos pestañas que leen un contador de `localStorage`, l
 
 ## interview
 
-Las anomalías son la lectura sucia, ver datos sin confirmar; la no repetible, leer la misma fila dos veces y obtener valores distintos; y la fantasma, que aparezcan filas nuevas al repetir una consulta. Los niveles son Read Uncommitted, Read Committed, Repeatable Read y Serializable, de menos a más aislados. PostgreSQL usa Read Committed por defecto; su Read Uncommitted se comporta como Read Committed, y su Repeatable Read tampoco deja ver fantasmas. Con MVCC, quien lee no bloquea a quien escribe: cada consulta lee una foto de los datos confirmados. Para no perder actualizaciones, como dos peticiones que descuentan el mismo stock, resto en SQL con `stock = stock - 1` o bloqueo la fila con `SELECT … FOR UPDATE`; subo a Serializable solo si el caso lo exige, y reintento las transacciones que fallan.
+Las anomalías son la lectura sucia, ver datos sin confirmar; la no repetible, leer la misma fila dos veces y obtener valores distintos; y la fantasma, que aparezcan filas nuevas al repetir una consulta. Los niveles son Read Uncommitted, Read Committed, Repeatable Read y Serializable, de menos a más aislados. PostgreSQL usa Read Committed por defecto; su Read Uncommitted se comporta como Read Committed, y su Repeatable Read tampoco deja ver fantasmas, aunque solo Serializable evita las anomalías de serialización. Con MVCC, quien lee no bloquea a quien escribe: cada consulta lee una foto de los datos confirmados. Para no perder actualizaciones, como dos peticiones que descuentan el mismo stock, resto en SQL con `stock = stock - 1` o bloqueo la fila con `SELECT … FOR UPDATE`; subo a Serializable solo si el caso lo exige, y reintento las transacciones que fallan.
 
 ## myths
 

@@ -274,7 +274,7 @@ A CTE is like pulling out a named variable instead of nesting calls: `const gast
 
 ## interview
 
-A CTE is a named query, declared with `WITH` before the main one, that is used like a temporary table inside that query. I prefer it to nested subqueries when there are several steps or when I need the same result twice, because it reads from top to bottom. For hierarchies of variable depth I use `WITH RECURSIVE`: a base part and a recursive part joined by `UNION ALL`. `UNION` joins two results and removes the duplicates, which has a cost; `UNION ALL` keeps them and is cheaper, so I use `UNION ALL` unless I need to remove duplicates. Both parts have to have the same number of columns and compatible types.
+A CTE is a named query, declared with `WITH` before the main one, that is used like a table that only exists inside that query. I prefer it to nested subqueries when there are several steps or when I need the same result twice, because it reads from top to bottom. For hierarchies of variable depth I use `WITH RECURSIVE`: a base part and a recursive part joined by `UNION ALL`. `UNION` joins two results and removes the duplicates, which has a cost; `UNION ALL` keeps them and is cheaper, so I use `UNION ALL` unless I need to remove duplicates. Both parts have to have the same number of columns and compatible types.
 
 ## myths
 

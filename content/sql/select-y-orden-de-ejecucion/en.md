@@ -31,7 +31,7 @@ exercises:
           - "`SELECT id, monto FROM pago WHERE estado = 'aprobado' ORDER BY monto ASC LIMIT 3;`"
           - "`SELECT id, monto FROM pago HAVING monto > 0 ORDER BY monto DESC LIMIT 3;`"
         answer: 1
-        why: "`WHERE` keeps only the approved ones, `ORDER BY monto DESC` puts the largest on top and `LIMIT 3` keeps three: payments 502, 503 and 501. Without the `WHERE`, payment 505 sneaks in, and it was rejected. With `ASC` you get the three smallest amounts. And `HAVING` filters groups, not rows: without `GROUP BY`, PostgreSQL answers with an error."
+        why: "`WHERE` keeps only the approved ones, `ORDER BY monto DESC` puts the largest on top and `LIMIT 3` keeps three: payments 502, 503 and 501. Without the `WHERE`, payment 505 sneaks in, and it was rejected. With `ASC` you get the three smallest amounts. And the fourth gives an error: `HAVING` filters groups, not rows, and `id` and `monto` are neither grouped nor inside an aggregation."
       - q: This query fails. In which clause could you use the alias `subtotal`?
         code: |
           SELECT pedido_id, cantidad * precio_unitario AS subtotal

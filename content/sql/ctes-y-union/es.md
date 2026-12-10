@@ -274,7 +274,7 @@ Una CTE es como sacar una variable con nombre en lugar de anidar llamadas: `cons
 
 ## interview
 
-Una CTE es una consulta con nombre, declarada con `WITH` antes de la principal, que se usa como una tabla temporal dentro de esa consulta. La prefiero a las subconsultas anidadas cuando hay varios pasos o cuando necesito el mismo resultado dos veces, porque se lee de arriba abajo. Para jerarquías de profundidad variable uso `WITH RECURSIVE`: una parte base y una parte recursiva unidas por `UNION ALL`. `UNION` junta dos resultados y quita los repetidos, lo que tiene un costo; `UNION ALL` los deja y es más barato, así que uso `UNION ALL` salvo que necesite quitar repetidos. Las dos partes tienen que tener el mismo número de columnas y tipos compatibles.
+Una CTE es una consulta con nombre, declarada con `WITH` antes de la principal, que se usa como una tabla que solo existe dentro de esa consulta. La prefiero a las subconsultas anidadas cuando hay varios pasos o cuando necesito el mismo resultado dos veces, porque se lee de arriba abajo. Para jerarquías de profundidad variable uso `WITH RECURSIVE`: una parte base y una parte recursiva unidas por `UNION ALL`. `UNION` junta dos resultados y quita los repetidos, lo que tiene un costo; `UNION ALL` los deja y es más barato, así que uso `UNION ALL` salvo que necesite quitar repetidos. Las dos partes tienen que tener el mismo número de columnas y tipos compatibles.
 
 ## myths
 

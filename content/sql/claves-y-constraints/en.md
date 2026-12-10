@@ -49,7 +49,7 @@ exercises:
       - text: The stock is never negative
         category: CHECK
         why: "It's a condition on the column's value, `stock >= 0`. The store doesn't declare it, but it would be a `CHECK`."
-      - text: Each order has its own number that never repeats
+      - text: "The column that identifies each order: it doesn't repeat and is never empty"
         category: PRIMARY KEY
         why: "It's the column that identifies each row: unique, never empty and only one per table."
   - type: choice

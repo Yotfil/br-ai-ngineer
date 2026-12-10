@@ -305,8 +305,8 @@ The four levels, from least to most isolated:
 
 - **Read Uncommitted:** the SQL standard allows all three. In PostgreSQL it behaves like Read Committed: there are never dirty reads.
 - **Read Committed:** no dirty reads; it allows the other two. Each query sees what was committed before it started.
-- **Repeatable Read:** no dirty or non-repeatable reads. The standard allows the phantom one; PostgreSQL doesn't. The whole transaction sees what was committed before it started.
-- **Serializable:** none of the three. The result is the same as if the transactions had run one at a time.
+- **Repeatable Read:** no dirty or non-repeatable reads. The standard allows the phantom one; PostgreSQL doesn't. The whole transaction sees what was committed before its first query.
+- **Serializable:** none of the three, and not the **serialization anomaly** either, which Repeatable Read does allow: two transactions commit without error, but what they leave doesn't match any order in which they could have run one at a time. In Serializable, the result is the same as if they had run one at a time.
 
 `BEGIN ISOLATION LEVEL REPEATABLE READ` opens a transaction with another level. More isolation doesn't come free: if the two requests from step 2 go in Repeatable Read transactions, the second write fails with `could not serialize access due to concurrent update`, and the application has to repeat the whole transaction. That's why you move up to Serializable only if the case requires it, and then you retry whatever fails.
 
@@ -341,7 +341,7 @@ Open the same page in two tabs that read a counter from `localStorage`, add one 
 
 ## interview
 
-The anomalies are the dirty read, seeing uncommitted data; the non-repeatable one, reading the same row twice and getting different values; and the phantom one, new rows appearing when you repeat a query. The levels are Read Uncommitted, Read Committed, Repeatable Read and Serializable, from least to most isolated. PostgreSQL uses Read Committed by default; its Read Uncommitted behaves like Read Committed, and its Repeatable Read doesn't let you see phantoms either. With MVCC, a reader doesn't block a writer: each query reads a snapshot of the committed data. To avoid losing updates, like two requests that deduct the same stock, I subtract in SQL with `stock = stock - 1` or I lock the row with `SELECT … FOR UPDATE`; I move up to Serializable only if the case requires it, and I retry the transactions that fail.
+The anomalies are the dirty read, seeing uncommitted data; the non-repeatable one, reading the same row twice and getting different values; and the phantom one, new rows appearing when you repeat a query. The levels are Read Uncommitted, Read Committed, Repeatable Read and Serializable, from least to most isolated. PostgreSQL uses Read Committed by default; its Read Uncommitted behaves like Read Committed, and its Repeatable Read doesn't let you see phantoms either, although only Serializable prevents serialization anomalies. With MVCC, a reader doesn't block a writer: each query reads a snapshot of the committed data. To avoid losing updates, like two requests that deduct the same stock, I subtract in SQL with `stock = stock - 1` or I lock the row with `SELECT … FOR UPDATE`; I move up to Serializable only if the case requires it, and I retry the transactions that fail.
 
 ## myths
 

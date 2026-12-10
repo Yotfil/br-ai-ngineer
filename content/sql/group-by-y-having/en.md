@@ -286,6 +286,6 @@ ORDER BY pedido_id;
 
 ## engines
 
-- **Columns that aren't grouped.** PostgreSQL rejects a `SELECT` column that is neither grouped nor aggregated. MySQL rejects it too with the `ONLY_FULL_GROUP_BY` mode, which is on today by default; without it, it lets the query through and picks any value from the group.
+- **Columns that aren't grouped.** PostgreSQL rejects a `SELECT` column that is neither grouped nor aggregated. MySQL rejects it too with the `ONLY_FULL_GROUP_BY` mode, which is on today by default; without it, it lets the query through and picks any value from the group. PostgreSQL has an exception: if you group by a table's primary key, it accepts its other columns without grouping them, because in each group they have a single value. In step 5, `GROUP BY c.id` would be enough.
 - **Joining the texts of a group.** Each engine calls it something different: `string_agg` in PostgreSQL, `GROUP_CONCAT` in MySQL, `STRING_AGG` in SQL Server (since version 2017) and `LISTAGG` in Oracle.
 - **`FILTER`.** PostgreSQL lets an aggregation count only some rows: `COUNT(*) FILTER (WHERE estado = 'aprobado')` gives 4 and, in the same query, `COUNT(*) FILTER (WHERE estado = 'rechazado')` gives 1.

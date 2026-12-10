@@ -31,7 +31,7 @@ exercises:
           - "`SELECT id, monto FROM pago WHERE estado = 'aprobado' ORDER BY monto ASC LIMIT 3;`"
           - "`SELECT id, monto FROM pago HAVING monto > 0 ORDER BY monto DESC LIMIT 3;`"
         answer: 1
-        why: "`WHERE` deja solo los aprobados, `ORDER BY monto DESC` pone arriba el mayor y `LIMIT 3` se queda con tres: los pagos 502, 503 y 501. Sin el `WHERE` se cuela el 505, que fue rechazado. Con `ASC` salen los tres de menor monto. Y `HAVING` filtra grupos, no filas: sin `GROUP BY`, PostgreSQL responde con un error."
+        why: "`WHERE` deja solo los aprobados, `ORDER BY monto DESC` pone arriba el mayor y `LIMIT 3` se queda con tres: los pagos 502, 503 y 501. Sin el `WHERE` se cuela el 505, que fue rechazado. Con `ASC` salen los tres de menor monto. Y la cuarta da un error: `HAVING` filtra grupos, no filas, y `id` y `monto` no están agrupados ni dentro de una agregación."
       - q: Esta consulta falla. ¿En qué cláusula sí podrías usar el alias `subtotal`?
         code: |
           SELECT pedido_id, cantidad * precio_unitario AS subtotal
