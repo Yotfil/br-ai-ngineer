@@ -146,7 +146,7 @@ describe('5.11 barra inferior de pistas en teléfono', () => {
       vi.advanceTimersByTime(300)
     })
     expect(carousel().scrollLeft).toBe(scrollFor(N + 2, PAD, WIDTH))
-    expect(centered()).toHaveAccessibleName('SQL · Próximamente')
+    expect(centered()).toHaveAccessibleName('SQL')
     expect(brain.props?.focus.selected).toBe('sql')
   })
 
@@ -213,7 +213,7 @@ describe('5.11 barra inferior de pistas en teléfono', () => {
   it('con un tema abierto el carrusel centra su pista y el cerebro mantiene el tema', () => {
     renderPhone('/es')
     slideTo(scrollFor(N + 2, PAD, WIDTH))
-    expect(centered()).toHaveAccessibleName('SQL · Próximamente')
+    expect(centered()).toHaveAccessibleName('SQL')
     fireEvent.click(screen.getByTestId('node-cors'))
     act(() => {
       vi.advanceTimersByTime(300)

@@ -31,7 +31,7 @@ Con una API de nivel 0, todo va por un solo `POST` a una sola dirección: el mé
 
 ## code:wire
 
-### Momento 1. Nivel 0, en otra API: todo por un solo `POST`
+### Momento 1. Nivel 0, en otra API: todo por un solo `POST` {fuera}
 
 ```http
 POST /api HTTP/1.1
@@ -53,7 +53,7 @@ HTTP/1.1 204 No Content
 
 El recurso es el pedido 1093, con su dirección; el método dice qué se hace con él, cancelarlo ([[metodos-seguros-idempotentes]]); y el código, cómo salió: 204, sin cuerpo. Con el pedido de otro cliente sería 403, y si ya no estuviera pendiente, 409. Así se usa la **interfaz uniforme**: todos los recursos de la tienda se manejan con los mismos métodos y responden con los mismos códigos.
 
-### Momento 3. Así sería el nivel 3: la respuesta dice qué puedes hacer
+### Momento 3. Así sería el nivel 3: la respuesta dice qué puedes hacer {fuera}
 
 ```http
 GET /v1/pedidos/1093 HTTP/1.1

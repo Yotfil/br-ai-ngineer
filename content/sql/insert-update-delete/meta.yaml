@@ -1,0 +1,13 @@
+id: insert-update-delete
+track: sql
+order: 3
+freq: always
+group: consultas
+concepts:
+  - dml
+  - returning
+  - delete-vs-truncate-vs-drop
+related:
+  - transaccion
+  - clave-foranea
+  - session-orm

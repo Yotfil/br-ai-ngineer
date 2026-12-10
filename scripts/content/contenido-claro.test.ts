@@ -456,7 +456,8 @@ describe('2.2 entradas de proyecto: salida, buscador y grafo', () => {
 
   it('el contenido real: solo las entradas de content-map.md (sección 3) son entradas de proyecto; los demás temas no cambian', async () => {
     // Las cinco entradas de proyecto de este cambio; se escriben a partir del grupo 4 (piloto).
-    const PROJECTS = new Set(['proyecto-total-del-pedido', 'proyecto-importar-catalogo', 'proyecto-crear-pedido', 'proyecto-pedidos-con-login', 'proyecto-api-completa'])
+    // Desde pista-sql, también las dos de la pista SQL: proyecto-informe-de-ventas (grupo 2) y proyecto-esquema-de-la-tienda (grupo 3).
+    const PROJECTS = new Set(['proyecto-total-del-pedido', 'proyecto-importar-catalogo', 'proyecto-crear-pedido', 'proyecto-pedidos-con-login', 'proyecto-api-completa', 'proyecto-informe-de-ventas', 'proyecto-esquema-de-la-tienda'])
     const out = await buildContent(new URL('../../content', import.meta.url).pathname)
     for (const t of out.topics.es) {
       const esperado = PROJECTS.has(t.id) ? { kind: 'project', conFreq: false } : { kind: undefined, conFreq: true }

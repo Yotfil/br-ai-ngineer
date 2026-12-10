@@ -18,6 +18,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { LOCALES, type Locale } from '../../src/content/model.ts'
 import { readContent, type RawContent, type RawTopic } from '../content/reader.ts'
+import { exerciseCodeLanguage } from '../content/markdown.ts'
 import type { Frontmatter } from '../content/schema.ts'
 import { CONTENT, ROOT, reportError } from './shared.ts'
 
@@ -30,6 +31,8 @@ interface Item {
   categories?: string[]
   text: string
   code?: string
+  /** Lenguaje del código (decisión 8 de pista-sql); sin él, Python. */
+  lang?: string
   options?: string[]
   answer: unknown
   why: string
@@ -41,7 +44,7 @@ const COMPARED = ['text', 'options', ...FIXED] as const
 function items(topic: RawTopic | undefined, lang: Locale): Item[] {
   return (topic?.locales[lang]?.front.exercises ?? []).flatMap((g): Item[] => {
     const base = { type: g.type, prompt: g.prompt }
-    if (g.type === 'choice') return g.items.map((it) => ({ ...base, text: it.q, code: it.code, options: it.options, answer: it.answer, why: it.why }))
+    if (g.type === 'choice') return g.items.map((it) => ({ ...base, text: it.q, code: it.code, lang: it.lang, options: it.options, answer: it.answer, why: it.why }))
     if (g.type === 'verdict') return g.items.map((it) => ({ ...base, text: it.statement, answer: it.ok, why: it.why }))
     return g.items.map((it) => ({ ...base, categories: g.categories, text: it.text, answer: it.category, why: it.why }))
   })
@@ -61,6 +64,11 @@ const problem = (message: string) => {
 /** 1. Ejecuta el código de un "¿Qué imprime?" y lo compara con la opción marcada. */
 function checkPrints(it: Item, label: string) {
   if (!it.code || !it.options || typeof it.answer !== 'number') return
+  // El código SQL (lang: sql) lo ejecuta scripts/check/sql/verificar.ts --ejercicios, contra PostgreSQL.
+  if (exerciseCodeLanguage(it.lang) !== 'python') {
+    console.log(`   ${label} código en ${exerciseCodeLanguage(it.lang)}: no se ejecuta aquí`)
+    return
+  }
   const lines = execFileSync('python3', ['-I', '-c', it.code], { encoding: 'utf8' }).trim().split('\n')
   const real = lines.join(' ')
   const marked = stripTicks(it.options[it.answer] ?? '')

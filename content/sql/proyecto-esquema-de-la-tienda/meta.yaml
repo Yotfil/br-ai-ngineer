@@ -1,0 +1,12 @@
+id: proyecto-esquema-de-la-tienda
+track: sql
+order: 13
+group: diseno
+kind: project
+covers:
+  - claves-y-constraints
+  - relaciones-entre-tablas
+  - normalizacion
+  - tablas-tipos-y-null
+  - migraciones-con-alembic
+  - orm-y-sesiones

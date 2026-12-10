@@ -57,3 +57,15 @@ Bitácora de Opus 5.5 (`openspec/changes/pista-sql/decisiones.md` usa el mismo f
 - `openspec validate --specs --strict`: 6 de 6 válidas, antes y después. `openspec archive version-visible --yes`: un requisito añadido en `openspec/specs/app-shell/spec.md` ("Versión visible") y otro en `openspec/specs/deployment/spec.md` ("Versión identificable en lo publicado"); cambio movido a `openspec/changes/archive/2026-12-07-version-visible/`.
 - Se archivó con tres tareas sin marcar (esta, el tag y traer `develop` a `feature/pista-sql`), porque por diseño van después del archivado. El archivado avisa y sigue con `--yes`. Se marcan en la copia archivada cuando estén hechas; las dos últimas, ya en `feature/pista-sql`, después de traer `develop`.
 - Tras archivar: `npm run typecheck` y `npm run build` en verde; `npm test`, 353 pruebas.
+- Commit `318dc29` ("docs: archivar version-visible") y push, pedidos por el usuario; pull request #22 a `develop`. **El usuario lo fusionó con merge commit (`26b2a9f`), no con squash** como pide `openspec/git-workflow.md` para un cambio de una tanda: `develop` tiene los dos commits de la rama y el del merge. El contenido es el mismo y deshacerlo exigiría reescribir `develop`, que está protegida; se deja así. La rama `feature/version-visible` siguió en GitHub tras el merge.
+- Pull request #23 de `develop` a `main`, fusionado por el usuario con merge commit: `9e435e5`.
+
+### 1.9 Tag y producción
+
+- Tag anotado `v0.2.4` ("v0.2.4: version-visible") sobre `9e435e5`, subido.
+- Workers Builds del merge: `completed`, `success`. Producción (`https://br-ai-ngineer.jefryeguevarav.workers.dev/es`) muestra `v0.2.4 · 9e435e5 · 7 dic 2026`: sin rama y con el commit del merge sobre el que va el tag. Escenario "Producción tras integrar en main" de specs/deployment cumplido; se le enseñó al usuario.
+
+### 1.10 `develop` en `feature/pista-sql`
+
+- El usuario aceptó traerlo con un merge. Antes se simuló con `git merge-tree`: un solo conflicto, en la tabla de versiones de `openspec/git-workflow.md`. Se resolvió conservando las dos filas, con `v0.2.4` y su commit `9e435e5`. Merge `d83340d`, solo en local.
+- Tras el merge: `npm run typecheck`, `npm run lint` (0 errores) y `npm run build` en verde; `npm test`, **371 pruebas en 20 archivos** (las 357 de la rama más las 14 de este cambio). La compilación local da `v0.2.4 · feature/pista-sql · …`.

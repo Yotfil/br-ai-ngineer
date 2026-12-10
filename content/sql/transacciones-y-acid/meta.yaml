@@ -1,0 +1,13 @@
+id: transacciones-y-acid
+track: sql
+order: 15
+freq: always
+group: motor
+concepts:
+  - transaccion
+  - acid
+  - commit-y-rollback
+related:
+  - niveles-de-aislamiento
+  - constraint
+  - session-orm

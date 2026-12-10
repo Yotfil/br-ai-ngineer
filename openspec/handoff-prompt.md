@@ -1,31 +1,48 @@
-Este prompt es para **Opus 5.5**. El cambio `contenido-claro` está **archivado** (2026-12-06, en `openspec/changes/archive/2026-12-06-contenido-claro/`), en la rama `feature/contenido-claro`, **sin commit**. Te toca integrarlo: commit, PR a `develop`, PR a `main` y tag `v0.2.3`, los pasos 5 a 7 del ciclo de `openspec/git-workflow.md`. Respóndeme en español.
+Este prompt es para **Opus 5.5**, en una sesión corta de Git; después sigue **Fable 5.2**, que define la pista POO. El cambio `pista-sql` está **terminado y archivado** (`openspec/changes/archive/2026-12-09-pista-sql/`) y no hay ningún cambio en curso. Respóndeme en español.
 
-**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` y `explicaciones-sin-numeros-de-tarea.md`, y `openspec/git-workflow.md`. Commits, push, PR, ramas y tags, solo si el usuario los pide en esta sesión, uno por uno. Los merges los hace el usuario en GitHub. Nunca push a `main` ni a `develop`.
+## Reglas que te aplican
 
-**Antes de nada.** `git branch --show-current` debe dar `feature/contenido-claro`, con último commit `783fb81` (uno por delante de `origin`, sin push). `git status --short` debe mostrar, sin commit: modificados `content/rest/autenticacion-autorizacion/es.md` y `en.md`, `openspec/handoff-prompt.md` y las tres specs principales (`openspec/specs/app-shell/spec.md`, `concept-graph/spec.md` y `content-model/spec.md`); borrados los diez archivos de `openspec/changes/contenido-claro/`; y sin seguimiento `openspec/changes/archive/2026-12-06-contenido-claro/` y `openspec/aprendizaje-mcp-playwright.md`. Este último es del usuario: no se toca ni entra en ningún commit. Cualquier otra diferencia: detente y díselo al usuario.
+Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` (puntos 3 y 4 y la tabla de compromisos) y `explicaciones-sin-numeros-de-tarea.md`, y en el repositorio `openspec/git-workflow.md` (pasos 6 y 7 del ciclo y la tabla de versiones). En resumen:
 
-## Estado al archivar (2026-12-06)
+- Pull requests, tags, ramas y commits, solo cuando el usuario los pida en esta sesión. Nunca push a `main` ni a `develop`. Los merges los hace el usuario en GitHub.
+- No defines ningún cambio: eso es de Fable.
+- Al hablarle, sin números de tarea: qué se hizo, qué revisar y qué sigue, con palabras.
 
-- Antes de archivar: `npm run typecheck` en verde; `npm test`, 339 pruebas en 16 archivos; `npm run build`, 54 temas, 169 nodos y 398 enlaces. Lint, la sesión anterior: 0 errores y 14 avisos.
-- `openspec archive contenido-claro --yes`: `app-shell` +3, `concept-graph` +1, `content-model` +4 y ~2 (los dos modificados conservan todos los escenarios de la delta). `openspec validate --specs --strict`: 6 de 6 válidas, sin texto de relleno. `openspec list --json`: ningún cambio activo.
-- Las dos decisiones no críticas de la última sesión del grupo 15 las aceptó el usuario al pedir el archivado (anotado al final de `decisiones.md`, ya en el archivo).
+## Qué comprobar antes de escribir nada
 
-## Qué hacer, en orden (cada paso de Git, solo si el usuario lo pide)
+- `git branch --show-current` da `feature/pista-sql`. Sus cuatro últimos commits son los del cierre, ya subidos: `d8faff0` (`feat`, grupo de SQL en la aplicación), `1fcfbaf` (`fix`, correcciones de las dos revisiones), `c203ed3` (`docs`, bitácora y regla) y el del archivado (`docs: archivar pista-sql…`).
+- `git status --short` muestra solo `openspec/aprendizaje-mcp-playwright.md`, sin seguimiento: es del usuario y no se toca ni entra en ningún commit. Si ves otra cosa, detente y díselo al usuario.
+- `openspec list --json` no da ningún cambio en curso, y `openspec validate --specs --strict` da 6 de 6.
+- El pull request de `feature/pista-sql` a `develop`: `gh pr list --head feature/pista-sql --state all`. **Si sigue abierto, el usuario aún no lo ha fusionado:** no hagas nada de lo de abajo y recuérdale el botón "Create a merge commit", no "Squash and merge".
 
-1. **Commit** de todo lo que hay sin commit, salvo `openspec/aprendizaje-mcp-playwright.md`: añadir con `git add -A` y quitar ese archivo, o nombrar las rutas. Conventional Commits en español. El usuario puede preferir dos commits (primero la frase del tema y el relevo; después el archivado y las specs): pregúntaselo.
-2. **Push** de `feature/contenido-claro` y **el último PR por tandas a `develop`, con merge commit** (no squash). Incluye `7ff957d`, `783fb81` y lo nuevo, que aún no tienen PR. Tras el merge, la rama `feature/contenido-claro` se puede borrar.
-3. **PR de `develop` a `main`, con merge commit.**
-4. **Tag `v0.2.3`** sobre ese merge commit en `main`, y push del tag.
-5. **El hash de `v0.2.3` en la tabla de versiones** de `openspec/git-workflow.md`. No se puede commitear en `develop` ni en `main`: con `v0.2.2` se anotó en un commit posterior de otra rama. Pregúntale al usuario dónde: en la rama de la pista SQL, cuando exista, o en una `chore/*`.
-6. **Relevo para Fable.** Lo siguiente del plan es que **Fable** defina la pista SQL (punto 3 de `plan-de-cambios`). La rama `feature/pista-sql` nace de `develop` actualizado; Fable no crea ramas, así que, si el usuario quiere, la creas tú antes de cerrar. El relevo para Fable debe llevar los dos puntos de "Para Fable" de abajo.
+## Estado
 
-## Para Fable, al definir la pista SQL
+- **`pista-sql`, 62 de 62 tareas, archivado el 2026-12-09** por Opus con `openspec archive`. Las specs principales recibieron sus deltas: `app-shell` (1 requisito nuevo y 1 modificado), `concept-graph` (1 modificado) y `content-model` (3 nuevos y 2 modificados).
+- **Verificación final** (2026-12-09, antes y después de archivar): `npm run typecheck` y `npm run build` en verde; `npm run lint` sin errores y 14 avisos; `npm test`, 401 pruebas en 23 archivos. `verificar.ts`: "Todo coincide" en las 18 piezas el 2026-12-08 y en `subconsultas` el 2026-12-09. El commit `feat` se probó también solo, en un `git worktree`: 401 pruebas.
+- **Un solo pull request a `develop`**, con merge commit, con las tres tandas del cambio (grupos 1 a 6), abierto el 2026-12-09. `version` ya está en `0.3.0`.
+- **Tabla de compromisos:** las filas del N+1 y de la inyección SQL quedan marcadas como hechas en la memoria `plan-de-cambios.md`.
+- En el commit del archivado, `openspec/guia-de-contenido.md` cambió solo la ruta del diseño de `pista-sql` a la del archivo, como ya hacía con `contenido-claro`.
 
-- **La ficha de la tienda quedó en el archivo.** `proyecto-tienda.md` vive ahora en `openspec/changes/archive/2026-12-06-contenido-claro/`, y el plan dice que la pista SQL la usa y la amplía. Decidir con el usuario dónde vive desde ahora (por ejemplo, en `openspec/` fuera de un cambio) antes de ampliarla.
-- **`openspec/guia-de-contenido.md` apunta a la carpeta antigua** del cambio en tres sitios: la línea 9 (el cambio que la aplica), la 87 (dónde están las entidades, rutas y datos de la tienda) y la 674 ("el trabajo está en `openspec/changes/contenido-claro/tasks.md`"). Opus no las tocó: dependen de dónde quede la ficha.
-- Compromisos de la pista SQL: la tabla de `plan-de-cambios` (N+1 con `Pedido.lineas`; inyección SQL y transacciones, con los enlaces desde `orm-y-sesiones` y `seguridad-api`).
+## Qué hacer, en orden, cuando el usuario lo pida
 
-## Recordatorios
+1. **Tras el merge a `develop`:** pull request de `develop` a `main` con merge commit, con título como los anteriores ("pista-sql a main (v0.3.0)"). Recuérdale el botón justo antes: "Create a merge commit".
+2. **Tras el merge a `main`:** tag anotado `v0.3.0` ("pista-sql") sobre ese merge commit, y push del tag.
+3. **Rama del cambio siguiente**, como se hizo con `d8addf1` en `pista-sql`: pregunta al usuario el nombre del cambio de POO (por analogía, `pista-poo`), crea `feature/<nombre>` desde `develop` actualizado y haz un primer commit `docs` con el merge de `main` en la fila `v0.3.0` de la tabla de versiones de `openspec/git-workflow.md` y el relevo para Fable. Sube la rama solo si el usuario lo pide.
 
-- Anotado para después, sin tarea: `app/core/correo.py` no aparece en el árbol abreviado de `estructura-del-proyecto`; algunos bloques de las entradas de proyecto obligan a desplazar en horizontal; `exercises.ts` da dos avisos permanentes revisados a mano (`async-y-event-loop` y `context-managers`); 404 frente a 410 no entró en `codigos-de-estado` por falta de sitio.
-- Hay un servidor de desarrollo del usuario escuchando en el puerto 5173: si hace falta mirar la app, se navega a él.
+## Preguntas abiertas para Fable
+
+Ninguna.
+
+## Entradas de `decisiones.md` que el usuario aún no ha revisado
+
+Ninguna: el grupo 6 no dejó decisiones ni entradas `[por ratificar]`.
+
+## Lo que sigue después
+
+Fable define la pista POO (punto 4 del plan). Recordatorios para ese relevo:
+
+- El violeta de la marca ` {fuera}` es el color de la pista POO: se decide con el usuario al definirla.
+- Compromisos de la tabla que le tocan a POO: inyección de dependencias, inmutabilidad como decisión de diseño y dataclasses.
+- La regla de grupos grandes y margen `[por ratificar]` ya vale para todos los cambios (memoria de reglas).
+- Al fijar cada ficha: contar sus elementos contra los mínimos del formato y buscar en lo publicado el código que pide mostrar (metodología, práctica 18).
+- La rama `feature/version-visible` sigue en GitHub; el usuario puede borrarla.

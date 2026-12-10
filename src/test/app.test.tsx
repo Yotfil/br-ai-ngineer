@@ -115,7 +115,7 @@ describe('4.8 cerebro conectado con la navegación (renderizador falso)', () => 
     expect(rest).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(screen.getByTestId('node-rest'))
     expect(rest).toHaveAttribute('aria-expanded', 'true')
-    fireEvent.click(screen.getByTestId('node-sql'))
+    fireEvent.click(screen.getByTestId('node-git'))
     expect(loc()).toBe('/es')
     expect(brain.props?.focus.selected).toBe('rest')
   })

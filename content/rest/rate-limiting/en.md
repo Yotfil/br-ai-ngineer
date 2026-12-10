@@ -48,7 +48,7 @@ WWW-Authenticate: Bearer
 
 This is the store's real response, in Problem Details ([[errores-problem-details]]). It can be repeated as many times as you like: the store does not count attempts, so someone could try passwords nonstop.
 
-### Moment 2. If the store limited the login: 429 with `Retry-After`
+### Moment 2. If the store limited the login: 429 with `Retry-After` {fuera}
 
 ```http
 POST /v1/login HTTP/1.1
@@ -66,7 +66,7 @@ Retry-After: 60
 
 This is what it would look like, not the store: with an example limit of five attempts per minute, the sixth gets a 429. `Retry-After: 60` says to wait 60 seconds; it can also carry a date. In FastAPI it would be enough to raise `HTTPException(status_code=429, …, headers={"Retry-After": "60"})`: the store's Problem Details handler converts it and keeps the header. RFC 6585, which defines the 429, does not say who is counted or how: by credentials, by cookie, by resource or across the whole server.
 
-### Moment 3. In another API: the headers that warn about the quota
+### Moment 3. In another API: the headers that warn about the quota {fuera}
 
 ```http
 HTTP/1.1 200 OK

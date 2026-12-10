@@ -17,6 +17,11 @@
   color: "#fbbf24"
   order: 3
   name: { es: SQL, en: SQL }
+  groups:
+    - { id: consultas, name: { es: Consultas, en: Queries } }
+    - { id: diseno, name: { es: Diseño de tablas, en: Table design } }
+    - { id: motor, name: { es: Índices y transacciones, en: Indexes & transactions } }
+    - { id: aplicacion, name: { es: SQL en la aplicación, en: SQL in the application } }
 - id: git
   abbr: GI
   color: "#fb7a4a"

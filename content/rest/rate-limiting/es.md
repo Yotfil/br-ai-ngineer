@@ -48,7 +48,7 @@ WWW-Authenticate: Bearer
 
 Es la respuesta real de la tienda, en Problem Details ([[errores-problem-details]]). Se puede repetir tantas veces como se quiera: la tienda no cuenta los intentos, así que alguien podría probar contraseñas sin parar.
 
-### Momento 2. Si la tienda limitara el login: 429 con `Retry-After`
+### Momento 2. Si la tienda limitara el login: 429 con `Retry-After` {fuera}
 
 ```http
 POST /v1/login HTTP/1.1
@@ -66,7 +66,7 @@ Retry-After: 60
 
 Así sería, no es la tienda: con un límite de ejemplo de cinco intentos por minuto, el sexto recibe 429. `Retry-After: 60` dice que espere 60 segundos; también puede llevar una fecha. En FastAPI bastaría con lanzar `HTTPException(status_code=429, …, headers={"Retry-After": "60"})`: el manejador de Problem Details de la tienda lo convierte y conserva la cabecera. El RFC 6585, que define el 429, no dice a quién se cuenta ni cómo: por credenciales, por cookie, por recurso o en todo el servidor.
 
-### Momento 3. En otra API: las cabeceras que avisan del cupo
+### Momento 3. En otra API: las cabeceras que avisan del cupo {fuera}
 
 ```http
 HTTP/1.1 200 OK

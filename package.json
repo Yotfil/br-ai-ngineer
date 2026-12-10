@@ -1,7 +1,7 @@
 {
   "name": "ai-engineer-path",
   "private": true,
-  "version": "0.2.4",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "content": "tsx scripts/build-content.ts",

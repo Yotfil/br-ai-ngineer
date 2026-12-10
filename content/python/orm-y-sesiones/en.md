@@ -43,7 +43,7 @@ A shopping cart. You put products in the cart (`session.add`), but nothing is ch
 
 ## problem
 
-Without an ORM, every query is a piece of SQL text, and it is easy to put into that text what the user typed: that is how SQL injection is born. With the ORM used badly, another problem appears: a page that lists 100 orders and reads the lines of each one makes 101 queries to the database.
+Without an ORM, every query is a piece of SQL text, and it is easy to put into that text what the user typed: that is how SQL injection is born ([[inyeccion-sql]]). With the ORM used badly, another problem appears: a page that lists 100 orders and reads the lines of each one makes 101 queries to the database.
 
 ## code:example
 
@@ -103,7 +103,7 @@ print(ana.id)
 # 1
 ```
 
-The changes travel inside a *transaction*, a group of changes that the database either confirms or discards as a whole. `session.flush()` sends the noted-down changes without confirming them. If the session closes without `commit`, the transaction is undone and nothing is saved, even if you did a `flush`.
+The changes travel inside a [[transaccion]], a group of changes that the database either confirms or discards as a whole. `session.flush()` sends the noted-down changes without confirming them. If the session closes without `commit`, the transaction is undone and nothing is saved, even if you did a `flush`.
 
 ### Step 4. Reading: `get` looks up by the key and `select` builds any other query
 
@@ -124,7 +124,7 @@ print(consulta)                                        # the SQL of the query
 # WHERE cliente.email = :email_1
 ```
 
-Look at the last line: the email is not inside the SQL. In its place goes `:email_1`, a *parameter*, and the value travels separately. This way, a value with quotes or with SQL code cannot change the query. Pasting the value inside the SQL text, on the other hand, is what allows *SQL injection*: someone writes SQL in a form field and the database runs it.
+Look at the last line: the email is not inside the SQL. In its place goes `:email_1`, a *parameter*, and the value travels separately. This way, a value with quotes or with SQL code cannot change the query. Pasting the value inside the SQL text, on the other hand, is what allows *SQL injection* ([[inyeccion-sql]]): someone writes SQL in a form field and the database runs it.
 
 ### Step 5. A relationship: an order and its lines
 
@@ -207,7 +207,7 @@ with Session(engine) as session:
         totales[pedido.id] = calcular_total(pedido.lineas)   # 1 more query per order
 ```
 
-`calcular_total`, from `app/pedidos/service.py`, adds up the lines of an order ([[proyecto-total-del-pedido]]). With two orders that is three queries; with 100, it is 101. It is the N+1 problem: one query for the list and another for each of its N elements. With a little test data you do not notice it; you notice it when the list grows and the page gets slow.
+`calcular_total`, from `app/pedidos/service.py`, adds up the lines of an order ([[proyecto-total-del-pedido]]). With two orders that is three queries; with 100, it is 101. It is the [[n-mas-1]]: one query for the list and another for each of its N elements. With a little test data you do not notice it; you notice it when the list grows and the page gets slow.
 
 ## good
 

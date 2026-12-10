@@ -114,7 +114,7 @@ This is **paginating by offset**: page 3 of size 2 is "skip 4 and give me 2". Ot
 
 `tamano` has no maximum in the store. It should have one, and Microsoft's API design guide recommends it against denial-of-service attacks: without it, a client that asks for a million products per page forces the server to read and send the whole table.
 
-### Moment 4. In another API: paginating with a cursor
+### Moment 4. In another API: paginating with a cursor {fuera}
 
 ```http
 GET /productos?limite=2&despues=42 HTTP/1.1

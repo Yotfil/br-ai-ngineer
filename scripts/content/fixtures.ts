@@ -7,7 +7,7 @@ import YAML from 'yaml'
 
 export const TRACKS_YAML = YAML.stringify([
   { id: 'rest', abbr: 'RE', color: '#22d3ee', order: 1, name: { es: 'HTTP y REST', en: 'HTTP & REST' } },
-  { id: 'sql', abbr: 'SQ', color: '#fbbf24', order: 2, name: { es: 'SQL', en: 'SQL' } },
+  { id: 'git', abbr: 'GI', color: '#fb7a4a', order: 2, name: { es: 'Git', en: 'Git' } },
 ])
 
 /** Pista con grupos para las pruebas de pista-python. */

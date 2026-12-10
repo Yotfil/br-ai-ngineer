@@ -1,6 +1,6 @@
 # Metodología de relevo y retomar
 
-> Versión 0.3 (2026-11-27); la primera se escribió el 2026-11-17 a partir de lo usado en este proyecto desde el 2026-11-13 (cambios `rendimiento-movil`, `despliegue-automatico` y los seis primeros grupos de `contenido-claro`). Es un documento para llevar a otro proyecto e iterar. La chuleta de uso diario de este proyecto es `openspec/sistema-de-modelos.md`; las reglas que obedecen los modelos están en la memoria (`reglas-fable-specs-opus-implementa`).
+> Versión 0.5 (2026-12-09); la primera se escribió el 2026-11-17 a partir de lo usado en este proyecto desde el 2026-11-13 (cambios `rendimiento-movil`, `despliegue-automatico` y los seis primeros grupos de `contenido-claro`). Es un documento para llevar a otro proyecto e iterar. La chuleta de uso diario de este proyecto es `openspec/sistema-de-modelos.md`; las reglas que obedecen los modelos están en la memoria (`reglas-fable-specs-opus-implementa`).
 
 ## Qué problema resuelve
 
@@ -142,6 +142,9 @@ Prácticas que no estaban en el diseño inicial y salieron del uso. Las tres pri
 13. **Un grupo a medias por un bloqueo lo termina una segunda sesión del implementador.** "Una sesión, un grupo" significa que una sesión no pasa al grupo siguiente, no que un grupo quepa siempre en una sesión. La segunda sesión cubre solo lo que quedó bloqueado y la verificación del grupo.
 14. **El implementador lee todo el grupo antes de escribir y junta sus preguntas.** Antes de la primera tarea, repasa las fuentes de todas las tareas del grupo contra los documentos vinculantes. Así los bloqueos salen juntos, en un solo relevo, y el definidor los resuelve en una sesión cuidando que las respuestas encajen entre sí. Encontrarlos uno a uno habría costado una sesión del definidor por cada uno.
 15. **Antes del detalle de una pregunta, el definidor sitúa al usuario.** Las preguntas llegan al definidor escritas para un modelo: con nombres de archivos, opciones A, B y C y datos de la bitácora. Presentadas así, el usuario no supo de qué se le hablaba. Primero van dos cosas en lenguaje llano: en qué parte del plan está el trabajo y a qué se refiere la pregunta (qué verá distinto según lo que elija). Después, la recomendación y la alternativa. El detalle queda en los archivos.
+16. **Menos paradas, con el mismo control** (en prueba desde el 2026-12-07 en el cambio `pista-sql`; regla desde el 2026-12-09). El usuario pidió menos idas y vueltas entre el implementador y el definidor. Cuatro ajustes: (a) grupos de tareas más grandes, para que el cambio quepa en cuatro sesiones del implementador en lugar de ocho o más; un grupo que no cabe en una sesión lo sigue otra sesión del implementador, sin pasar por el definidor; (b) cuando la ejecución o la fuente oficial contradicen un detalle fijado por el definidor, el implementador escribe la versión fiel, la anota como `[por ratificar]` y sigue; solo se detiene si habría que cambiar lo ya publicado, quitar materia o cambiar el formato de la aplicación; (c) el usuario ratifica esas entradas una vez por pull request, en la misma sesión corta en que el definidor revisa la bitácora; (d) el definidor fija qué enseña cada pieza y qué no puede perderse, y deja la forma exacta a quien la ejecuta, en lugar de fijar detalles que no pudo ejecutar. Lo que lo hace seguro es una comprobación automática: un script ejecuta cada consulta del contenido y compara el resultado con el publicado.
+17. **Resultado de la prueba, y la marca también para lo pequeño.** En las cuatro sesiones del cambio hubo diecisiete entradas `[por ratificar]`: el usuario las ratificó todas, en tres rondas, y ninguna obligó a deshacer nada. Lo que falló fue otra cosa: cinco cambios visibles pequeños que el definidor no había previsto (un ejercicio replanteado, una consulta con una columna menos para que quepa en el teléfono, un punto añadido a una sección) quedaron en la bitácora sin la marca, y solo salieron porque el definidor la leyó entera. La regla queda así: todo cambio que el usuario verá y que la ficha no cubre lleva la marca, aunque sea pequeño. Con la bitácora revisada por tandas (unas 150 líneas por grupo), el definidor la lee entera en una sesión corta.
+18. **Varios fallos eran de la ficha, no del implementador.** Tres veces la ficha daba menos elementos de los que pide el formato, y una vez pedía mostrar código que lo publicado no tiene. Antes de dar una ficha por lista, el definidor cuenta sus elementos contra los mínimos del formato y busca en lo publicado el código que pide mostrar.
 
 ## Qué es de este proyecto y qué se lleva
 
@@ -169,7 +172,7 @@ Las cuatro primeras son las que el proyecto se propuso evaluar tras la pista SQL
 
 - ¿Cortar siempre por grupo es demasiado rígido? ¿Qué pasa con un grupo de una sola tarea corta?
 - ¿Cuántas tareas devolvió el repetidor? Si son muchas, el definidor etiqueta mal.
-- ¿Cuántas decisiones mal clasificadas encuentra el definidor en la bitácora?
+- ¿Cuántas decisiones mal clasificadas encuentra el definidor en la bitácora? En `pista-sql`: ninguna que obligara a detenerse, y cinco cambios visibles sin la marca (práctica 17).
 - ¿Se nota el ahorro frente a hacerlo todo con el implementador? Hoy no se mide: no hay registro del costo por sesión.
 - La bitácora de `contenido-claro` pasa de 800 líneas y `/retomar` pide leerla entera. ¿Se parte por grupo, o `/retomar` lee solo las secciones que nombra el relevo?
 - ¿La sesión corta del definidor entre grupos debería ser un paso fijo del ciclo y no una decisión de cada vez?
@@ -184,3 +187,5 @@ Las cuatro primeras son las que el proyecto se propuso evaluar tras la pista SQL
 | 0.1 | 2026-11-17 | Primera redacción, a partir de este proyecto. |
 | 0.2 | 2026-11-23 | Dos prácticas nuevas en "Lo aprendido hasta hoy" (12 y 13): el relevo al definidor en cuanto aparece el bloqueo y la segunda sesión del implementador sobre un grupo a medias. |
 | 0.3 | 2026-11-27 | Dos prácticas nuevas (14 y 15): leer todo el grupo antes de escribir para juntar las preguntas, y situar al usuario antes del detalle de una pregunta. |
+| 0.4 | 2026-12-07 | Práctica 16, en prueba en `pista-sql`: grupos más grandes, margen `[por ratificar]`, ratificación por pull request y fichas que fijan el qué y no la forma. |
+| 0.5 | 2026-12-09 | La práctica 16 pasa de prueba a regla. Prácticas 17 y 18: resultado de la prueba, la marca también para los cambios visibles pequeños, y qué comprobar en una ficha antes de darla por lista. |

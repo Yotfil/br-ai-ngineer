@@ -6,7 +6,7 @@ Cómo se escribe cada tema de la app para que se entienda. Incluye las reglas, c
 
 - **Acordado con el usuario el 2026-11-13:** el nivel de explicación (casi como para un junior), las seis reglas, el ejemplo de Decoradores como referencia de tono, el proyecto de ejemplo único y todas las decisiones de la sección [Decisiones tomadas](#decisiones-tomadas).
 - **Acordado con el usuario el 2026-11-14, tras leer el piloto:** la sección [Los ejercicios](#los-ejercicios) y la pregunta 14 de la lista de comprobación. El usuario lo dijo así: en Practicar "algunos no los entiendo porque pregunta cosas que no se explicaron".
-- **Se aplica mediante el cambio de OpenSpec `contenido-claro`** (`openspec/changes/contenido-claro/`), que cambia el formato, reescribe los temas de HTTP y REST y de Python y FastAPI, y añade las entradas de proyecto.
+- **Se aplicó mediante el cambio de OpenSpec `contenido-claro`** (archivado en `openspec/changes/archive/2026-12-06-contenido-claro/`), que cambia el formato, reescribe los temas de HTTP y REST y de Python y FastAPI, y añade las entradas de proyecto.
 - **Esta guía no autoriza por sí sola a reescribir `content/`.** Se reescribe siguiendo las tareas de ese cambio, o de los cambios de las pistas siguientes.
 - Solo Fable 5.2 modifica esta guía, con el usuario.
 
@@ -51,6 +51,11 @@ Los términos que el lector necesita reconocer en una entrevista (wrapper, closu
 
 Si el tema depende de un concepto que vive en otro tema, se enlaza con `[[id]]` y se resume en una frase, para que el lector pueda seguir sin salir.
 
+**Lo que se enseña en un tema posterior** (decidido por el usuario el 2026-12-07, tras el piloto de la pista SQL). Una cláusula, una sentencia o una idea que tiene su propio tema más adelante solo se nombra si el paso la necesita, con esa frase que dice qué hace y con su enlace. Si el paso no la muestra en ninguno de sus bloques, la frase dice además que se explica, con su ejemplo, en un tema posterior de la pista (decidido tras la segunda lectura del piloto: nombrarla sin ejemplo y sin ese aviso confunde). Mientras ese tema no exista, la frase va sin enlace; cuando exista, esa misma frase lleva el enlace. No se cuenta un detalle, una excepción ni un caso límite suyo: eso va en su tema, con su ejemplo.
+
+- Mal: "PostgreSQL acepta el alias también en `GROUP BY`, como excepción, pero no en `HAVING`", en un tema que no ha mostrado ni `GROUP BY` ni `HAVING`.
+- Bien: "Después junta en grupos las filas que comparten un valor (`GROUP BY`) y descarta los grupos que no cumplen una condición (`HAVING`): se ven en [[group-by-y-having]]".
+
 ### 3. Código corto, ejecutable y con su salida
 
 - Cada bloque se puede copiar y ejecutar tal cual, salvo que dependa de un servidor o una base de datos. En ese caso un comentario dice qué se da por hecho.
@@ -84,7 +89,7 @@ Tres o cuatro malentendidos por tema. Mejor tres bien explicados que seis en una
 
 El usuario lo pidió así: "ejemplos de la vida real en un proyecto cuando haga falta, no solo líneas de código suelto que no se entienden sin contexto".
 
-Todo el contenido usa un mismo proyecto de ejemplo: la API de una tienda en línea, con productos, clientes, pedidos y pagos. Sus entidades, rutas, carpetas y datos están en `openspec/changes/contenido-claro/proyecto-tienda.md` (tras el archivado, en la carpeta del cambio archivado).
+Todo el contenido usa un mismo proyecto de ejemplo: la API de una tienda en línea, con productos, clientes, pedidos y pagos. Sus entidades, rutas, carpetas y datos están en `openspec/proyecto-tienda.md`. Esa ficha no pertenece a ningún cambio: cada pista la amplía con lo que necesita (decidido por el usuario el 2026-12-07; la copia que quedó en el archivo de `contenido-claro` es la foto de ese cierre y no se edita).
 
 - Los primeros pasos pueden usar código mínimo y aislado, para mostrar una sola idea.
 - El último paso muestra esa idea dentro de la tienda. Su primer renglón es un comentario con la ruta del archivo (`# app/pedidos/service.py`) y la frase que lo acompaña dice quién llama a ese código o cuándo se ejecuta.
@@ -166,12 +171,29 @@ Un paso es un encabezado de nivel 3 dentro de `code:example`, `code:wire` o `cod
 - En la conversación por la red de un tema de HTTP y REST: `### Momento 1. …` y `### Moment 1. …`.
 - El paso avanzado va al final y su título empieza por `### Avanzado. …` (`### Advanced. …`). Es un paso más, siempre visible.
 - El paso de proyecto es el último paso numerado; su título empieza por "En el proyecto:" después del número (`### Paso 5. En el proyecto: registrar cada cálculo`; en inglés, "In the project:").
+- Un paso o un momento que es un ejemplo fuera de la tienda (convención 9 de `openspec/proyecto-tienda.md`) termina su título con la marca ` {fuera}`, la misma en los dos idiomas: `### Paso 4. Si la tienda lo hiciera: \`CHECK\` {fuera}`. La marca no se ve: la app muestra en su lugar la etiqueta "No está en la tienda" ("Not in the store") y un borde de otro color en todo el paso. El título sigue diciendo con palabras que no es la tienda, y la frase que lo acompaña, qué hace la tienda en su lugar.
 
 En los modelos de abajo los títulos aparecen en negrita por comodidad de lectura; en el archivo del tema son encabezados `###`.
 
 ### El inglés
 
 Cada tema se escribe primero en español y después se traduce. La versión inglesa tiene la misma estructura, los mismos pasos y los mismos bloques. En el código se traducen los comentarios y los textos que el código imprime o devuelve al usuario; los nombres de variables, funciones, clases y rutas no se tocan.
+
+## Temas de SQL
+
+Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son consultas. El detalle está en `openspec/changes/archive/2026-12-09-pista-sql/design.md`, decisiones 8 y 10.
+
+- **El resultado va debajo de la consulta**, en un bloque de texto, pegado tal como lo devolvió PostgreSQL: la tabla, su número de filas o el mensaje de error. Sustituye al comentario con la salida de la regla 3. Como es salida real, queda en inglés en los dos idiomas, y el texto del paso dice qué significa.
+- **Los comentarios `--` de la consulta** siguen la regla 4 y sí se traducen.
+- **El proyecto está en todos los pasos:** las consultas usan las tablas de la tienda, con sus nombres reales y las filas de ejemplo de `openspec/proyecto-tienda.md`. El paso "En el proyecto:" existe solo cuando la tienda tiene código de Python para esa idea.
+- **Lo que la tienda no tiene** se muestra en un paso aparte cuyo título lo dice ("Si la tienda lo hiciera: …", "En otra base de datos: …") y termina con la marca ` {fuera}` ([cómo se escriben los pasos](#cómo-se-escriben-los-pasos-en-el-archivo)).
+- **Una cláusula de un tema posterior** se nombra solo con una frase que diga qué hace y su enlace; si el paso no la muestra en un bloque, la frase dice también que se explica más adelante (regla 2).
+- **Cuatro columnas como máximo** en el resultado de una consulta de ejemplo, salvo que el tema necesite más, para que se lea en el teléfono.
+- **Sección `engines`, "En otros motores"**, opcional, en la pestaña En la entrevista: de 2 a 4 diferencias con MySQL, SQL Server u Oracle, de una o dos frases, confirmadas en la documentación de ese motor.
+- **No se usan** `code:wire` ni `code:server`.
+- **Si el ejemplo aparte ocupa varios pasos seguidos,** todos llevan la marca ` {fuera}`, no solo el primero (decidido por el usuario el 2026-12-08).
+- **`bad` y `good` no llevan tablas inventadas:** no tienen título y no pueden llevar la marca. Cuando lo riesgoso no existe en la tienda, van en Python, como una variante del código publicado de la tienda frente al publicado, o en SQL sobre las cinco tablas. Y no repiten el ejemplo de un paso (decidido por el usuario el 2026-12-08).
+- **Los temas modelo** de SQL son los dos del piloto de `pista-sql`, `select-y-orden-de-ejecucion` y `claves-y-constraints`, publicados en `content/sql/` y leídos por el usuario (tercera lectura favorable, 2026-12-07).
 
 ## Entradas de proyecto
 
@@ -208,7 +230,7 @@ FastAPI compara lo que envía el cliente con `PedidoCrear` antes de ejecutar el 
 
 ## Temas modelo
 
-Cuatro temas completos, de cuatro tipos distintos. Un tema nuevo se escribe imitando el que más se le parezca.
+Cuatro temas completos, de cuatro tipos distintos, y los dos temas modelo de SQL, que no se copian aquí: valen tal como están publicados (añadidos el 2026-12-08). Un tema nuevo se escribe imitando el que más se le parezca.
 
 | Modelo | Tipo | Sirve de referencia para |
 |---|---|---|
@@ -216,6 +238,8 @@ Cuatro temas completos, de cuatro tipos distintos. Un tema nuevo se escribe imit
 | 2. Closures | Concepto que hoy comparte tema con otros tres | Temas con varios conceptos |
 | 3. Caché HTTP | Protocolo: lo importante es la conversación por la red | REST, y Git (secuencias de comandos) |
 | 4. Inyección con `Depends` | Mecanismo de un framework: lo importante es quién llama a quién y cuándo | FastAPI, SQL con ORM |
+| `select-y-orden-de-ejecucion` (publicado en `content/sql/`) | Consulta de SQL: la consulta, su resultado real debajo y qué significa | SQL: temas de consultas |
+| `claves-y-constraints` (publicado en `content/sql/`) | Diseño de tablas: la restricción, el error real, el ejemplo fuera de la tienda y el paso de proyecto | SQL: temas de diseño, índices y transacciones |
 
 Los modelos muestran las secciones Entender, En código y Malentendidos. Las secciones `bridge:typescript`, `interview`, `bad` y `good` siguen la tabla anterior. Los modelos se escribieron antes de acordar la regla 6: a cada uno le falta su paso de proyecto, que se añade al reescribir el tema.
 
@@ -647,6 +671,7 @@ Antes de dar un tema por terminado, quien lo redacta comprueba cada punto. Si al
 12. ¿Todo lo que afirma el tema está confirmado, ejecutándolo o en su fuente oficial, y nada se escribió de memoria o por suposición?
 13. ¿El último paso muestra el concepto dentro de la tienda, con la ruta del archivo y quién lo llama? (O, si no tiene lugar natural en la tienda, ¿está anotado el motivo?)
 14. ¿Cada ejercicio pregunta solo lo que el tema explica en prosa, y cada nombre que usan su enunciado y sus opciones está presentado antes en una frase del tema, no solo dentro de un bloque de código?
+15. ¿Cada cláusula o idea de un tema posterior que el tema nombra lleva una frase que dice qué hace y su enlace, y ningún detalle ni excepción suya? Si el paso no la muestra en un bloque, ¿dice la frase que se explica en un tema posterior? ¿Y cada ejemplo fuera de la tienda lleva la marca ` {fuera}` en su título?
 
 Quien redacta ejecuta cada bloque de Python ejecutable y pega la salida real, no la que supone, y anota las fuentes de lo que no pudo ejecutar.
 
@@ -668,8 +693,11 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Salida de los comandos (2026-11-17) | Los comandos que instalan o necesitan la red no muestran su salida; llevan un comentario que dice qué hacen. |
 | Parte que se ejecuta a mano (2026-11-17) | Una entrada de proyecto puede cerrar con una parte que no es un archivo de la tienda, si empieza diciendo dónde se ejecuta. |
 | Ejercicios | Solo preguntan lo que el tema explica en prosa, con nombres ya presentados. Si no, se amplía el tema o se reescribe el enunciado; la respuesta no cambia. |
+| Menciones a temas posteriores (2026-12-07) | Solo con una frase que diga qué hace y su enlace; sus detalles y excepciones van en su tema, con ejemplo. Si el paso no la muestra en un bloque, la frase dice que se explica en un tema posterior. |
+| Marca del ejemplo fuera de la tienda (2026-12-07) | El título del paso termina en ` {fuera}`; la app muestra la etiqueta "No está en la tienda" (hasta la segunda lectura del piloto, "Fuera de la tienda") y un borde de otro color. Vale para todas las pistas. |
+| Pista SQL (2026-12-07) | 16 temas y 2 entradas de proyecto; usa las tablas de la tienda sin cambiarla; resultado real bajo cada consulta; sección "En otros motores". Ver [Temas de SQL](#temas-de-sql). |
 
 ## Para quien retome esto
 
-- **Opus:** el trabajo está en `openspec/changes/contenido-claro/tasks.md`. Cada tema se escribe imitando el modelo de su tipo y se pasa por la lista de comprobación. Si una regla de esta guía no encaja en un tema, no la adaptes: es una pregunta para Fable 5.2.
-- **Fable, al definir una pista nueva:** el `content-map.md` de la pista nace con esta guía. Decide con el usuario qué temas llevan entrada de proyecto y amplía `proyecto-tienda.md` con lo que la pista necesite (por ejemplo, las tablas y consultas de la tienda en SQL).
+- **Opus:** el trabajo está en el `tasks.md` del cambio en curso (`openspec list --json`). Cada tema se escribe imitando el modelo de su tipo y se pasa por la lista de comprobación. Si una regla de esta guía no encaja en un tema, no la adaptes: es una pregunta para Fable 5.2.
+- **Fable, al definir una pista nueva:** el `content-map.md` de la pista nace con esta guía. Decide con el usuario qué temas llevan entrada de proyecto y amplía `openspec/proyecto-tienda.md` con lo que la pista necesite (por ejemplo, las tablas y consultas de la tienda en SQL).

@@ -108,6 +108,16 @@ exercises:                  # opcional; puede faltar o ir vacío
         options: [int, float, str, error]
         answer: 1
         why: El int se promueve a float.
+  - type: choice
+    prompt: ¿Qué devuelve esta consulta?
+    items:
+      - q: ¿Cuántas filas devuelve?
+        code: |
+          SELECT id FROM cliente WHERE id > 2;
+        lang: sql           # opcional: lenguaje del código, con los nombres de una valla; sin él, Python
+        options: ['1', '2', '3', '4']
+        answer: 1
+        why: Los clientes 3 y 4.
   - type: classify
     prompt: ¿Qué método HTTP corresponde?
     categories: [GET, POST, PUT, PATCH, DELETE]   # 2 o más, distintas
@@ -139,7 +149,7 @@ El título corto (`short`) es opcional. Si un idioma lo tiene, el otro también.
 
 Tres tipos de grupo, cada uno con su `prompt` (enunciado del grupo). En los tres, la app marca si la respuesta es correcta y muestra `why`, sin guardar nada.
 
-- `choice`: opción múltiple. Cada ítem tiene `q`, `options`, `answer` (índice desde 0) y `why`, y puede llevar `code`, un bloque que se muestra resaltado en Python entre el enunciado y las opciones.
+- `choice`: opción múltiple. Cada ítem tiene `q`, `options`, `answer` (índice desde 0) y `why`, y puede llevar `code`, un bloque que se muestra resaltado entre el enunciado y las opciones. El código se resalta en Python, salvo que `lang` declare otro lenguaje con los mismos nombres que una valla (`sql`, `text`…). Los dos idiomas deben resolver al mismo lenguaje: `sql` en uno y nada en el otro es un error de compilación que nombra el tema.
 - `verdict`: el usuario juzga si `statement` está bien (`ok: true`) o tiene un error (`ok: false`).
 - `classify`: el usuario asigna cada caso a una categoría. El grupo tiene `categories` (2 o más, distintas) e `items`, cada uno con `text`, `category` (una de `categories`) y `why`. Cada caso se muestra con un botón por categoría y se responde por separado.
 
@@ -157,10 +167,12 @@ Tres tipos de grupo, cada uno con su `prompt` (enunciado del grupo). En los tres
 | `bridge:typescript` | no | En código | puente con el frontend (TypeScript) |
 | `interview` | sí | En la entrevista | respuesta modelo para decir en voz alta |
 | `myths` | sí | En la entrevista | malentendidos comunes, como lista |
+| `engines` | no | En la entrevista | "En otros motores": diferencias con otros motores de base de datos, como lista (pista SQL) |
 
 - El orden de las secciones dentro de cada pestaña es el de la tabla.
 - Los bloques de código van entre vallas de tres comillas invertidas. Lenguaje de resaltado:
-  - Si la valla declara un lenguaje (` ```python `), ese lenguaje manda, en cualquier sección. Admitidos: `python` (`py`), `http`, `json`, `bash` (`sh`), `typescript` (`ts`) y `text` (`txt`), que se muestra con la tipografía y el fondo de código pero sin colores. Cualquier otro lenguaje en la valla es un error de compilación que nombra el archivo y el lenguaje.
+  - Si la valla declara un lenguaje (` ```python `), ese lenguaje manda, en cualquier sección. Admitidos: `python` (`py`), `http`, `json`, `bash` (`sh`), `typescript` (`ts`), `sql` y `text` (`txt`), que se muestra con la tipografía y el fondo de código pero sin colores. Cualquier otro lenguaje en la valla es un error de compilación que nombra el archivo y el lenguaje.
+  - Solo cuenta la primera palabra de la valla. Lo que va después es una marca para los scripts de verificación, que el lector no ve: ` ```sql sin-ejecutar ` (ver [Temas de SQL](#temas-de-sql)).
   - Si no lo declara: en `code:server`, Python; en `code:wire`, `bad` y `good`, Python si el bloque contiene `def `, `@app.` o `import `, y HTTP en otro caso; en el resto, HTTP.
   - En `code:example` (y en `walkthrough` de una entrada de proyecto) cada valla debe declarar su lenguaje; si no, la compilación falla.
 - La nota de `bad` o `good` es Markdown normal tras el bloque de código:
@@ -202,12 +214,32 @@ Texto opcional después del bloque.
 - El paso de proyecto lleva "En el proyecto:" tras el número (`### Paso 5. En el proyecto: …`; en inglés, "In the project:"). Un paso avanzado va al final y empieza por `Avanzado.` (`Advanced.`) en lugar del número.
 - `code:example` necesita **al menos dos pasos**; si tiene menos, la compilación falla y nombra el archivo. `code:wire` y `code:server` no tienen mínimo.
 - Un `###` dentro de un bloque de código no es un título de paso. En cualquier otra sección, un `###` es un error de compilación que nombra el archivo y la sección.
+- **Paso fuera de la tienda.** Un paso o un momento que es un ejemplo fuera del proyecto de ejemplo (convención 9 de [`openspec/proyecto-tienda.md`](../openspec/proyecto-tienda.md)) termina su título con la marca ` {fuera}`, separada por un espacio: `### Paso 4. Si la tienda lo hiciera: \`CHECK\` {fuera}`. La compilación quita la marca del título y deja el paso entero, del título al paso siguiente, dentro de un bloque señalado; el lector le pone la etiqueta "No está en la tienda" ("Not in the store") y un borde lateral de otro color. Vale en cualquier sección que admite pasos. Un título que termine con otra palabra entre llaves (` {aparte}`) es un error de compilación que nombra el archivo. El título sigue diciendo con palabras que no es la tienda.
 
 ### Paridad entre idiomas
 
 `es.md` y `en.md` deben tener las mismas secciones, los mismos conceptos y los mismos ejercicios (mismo número de grupos e ítems, y las mismas respuestas; en `classify`, el mismo número de categorías y, en cada caso, la categoría correcta en la misma posición). Si un idioma tiene `short`, el otro también.
 
-**Paridad de código.** En cada sección, los dos idiomas tienen el mismo número de bloques de código, en el mismo orden y con el mismo lenguaje resuelto, y el mismo número de títulos de paso; si no, la compilación falla y nombra el tema y la sección. No se comprueba que el código sea idéntico: por convención, entre idiomas solo cambian los comentarios y los textos que el código imprime o devuelve al usuario, que van traducidos; los nombres de variables, funciones, clases y rutas son los mismos.
+**Paridad de código.** En cada sección, los dos idiomas tienen el mismo número de bloques de código, en el mismo orden y con el mismo lenguaje resuelto, y el mismo número de títulos de paso, con la marca ` {fuera}` en los mismos pasos; si no, la compilación falla y nombra el tema y la sección. No se comprueba que el código sea idéntico: por convención, entre idiomas solo cambian los comentarios y los textos que el código imprime o devuelve al usuario, que van traducidos; los nombres de variables, funciones, clases y rutas son los mismos.
+
+## Temas de SQL
+
+Lo propio de la pista SQL; el resto de este documento vale igual. La redacción sigue `openspec/guia-de-contenido.md`, sección "Temas de SQL".
+
+- **El resultado va debajo de la consulta.** Tras cada bloque ` ```sql ` va un bloque ` ```text ` con lo que devolvió PostgreSQL 17, en el formato de `psql`: la tabla con su última línea, `(N rows)`, el mensaje de error (`ERROR:` y `DETAIL:`) o la etiqueta de una sentencia que no devuelve filas (`INSERT 0 1`, `BEGIN`). Es salida real: queda en inglés en los dos idiomas, y los dos idiomas llevan el mismo resultado. Los comentarios `--` de la consulta sí se traducen; una consulta que da un error de sintaxis o de columna no lleva comentarios, porque PostgreSQL muestra la línea del error tal como se escribió.
+- **Las tablas son las de la tienda** (`cliente`, `producto`, `pedido`, `lineapedido` y `pago`) con las filas de `scripts/check/sql/datos.sql`. Su forma está en `scripts/check/sql/esquema.sql`, que sale de la migración de la tienda.
+- **Un bloque que no se ejecuta** (un fragmento, un `CREATE TABLE` que ya existe, una consulta que necesita dos conexiones) lleva `sin-ejecutar` en la valla: ` ```sql sin-ejecutar `. El bloque ` ```text ` que lo sigue, si lo hay, no se compara.
+- **Comprobación.** `scripts/check/sql/verificar.ts` ejecuta los bloques ` ```sql ` de cada tema, en orden y en una sola sesión, sobre una base recién creada con `esquema.sql` y `datos.sql`, y compara cada resultado con el bloque ` ```text ` que lo sigue. Cada tema y cada idioma empiezan con la base limpia: lo que un tema cambia no hay que deshacerlo. No entra en `npm test`, porque necesita Docker. Desde la raíz del repositorio:
+
+  ```bash
+  docker compose -f scripts/check/sql/compose.yaml up -d   # PostgreSQL 17, en el puerto 5433
+  npx tsx scripts/check/sql/verificar.ts                    # todas las piezas de content/sql/
+  npx tsx scripts/check/sql/verificar.ts <id> --salida      # una pieza, y lo que devolvió cada bloque
+  npx tsx scripts/check/sql/verificar.ts <id> --ejercicios  # además, lo que devuelve el código SQL de cada ejercicio
+  ```
+
+  Termina con código 1 si un resultado no coincide, si un bloque sin resultado escrito da un error o si los dos idiomas no tienen los mismos bloques y resultados.
+- **El código de Python de un tema de SQL** (los pasos de proyecto, y los de `inyeccion-sql` y `n-mas-1-y-orm`) no lo ejecuta `verificar.ts`: se ejecuta a mano contra el mismo contenedor, con el entorno de `scripts/check/entorno/` (`uv run --project scripts/check/entorno python <archivo>`). Lo que se pega de un registro (el de SQLAlchemy con `echo=True`, o el de PostgreSQL con `log_statement`) va en un bloque ` ```text ` después del de Python, que el script no compara, y el texto dice qué líneas se dejaron fuera.
 
 ## Entradas de proyecto
 

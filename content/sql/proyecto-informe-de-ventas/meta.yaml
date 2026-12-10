@@ -1,0 +1,11 @@
+id: proyecto-informe-de-ventas
+track: sql
+order: 9
+group: consultas
+kind: project
+covers:
+  - joins
+  - group-by-y-having
+  - ctes-y-union
+  - window-functions
+  - tablas-tipos-y-null

@@ -1,0 +1,13 @@
+id: group-by-y-having
+track: sql
+order: 5
+freq: always
+group: consultas
+concepts:
+  - funciones-de-agregacion
+  - group-by
+  - where-vs-having
+related:
+  - orden-de-ejecucion-sql
+  - null-sql
+  - window-function
