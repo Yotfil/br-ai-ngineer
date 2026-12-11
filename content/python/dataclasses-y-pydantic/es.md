@@ -47,7 +47,7 @@ Las filas del archivo del proveedor llegan como texto y pueden venir mal escrita
 
 ### Paso 1. `@dataclass` escribe el `__init__` por ti
 
-En una clase, `__init__` es el método que recibe los datos al crear un objeto y los guarda en él: el `constructor` de TypeScript. `@dataclass`, del módulo `dataclasses`, lo escribe a partir de las anotaciones: cada línea con un nombre y su tipo es un **campo**, y aquí `ProductoImportado` tiene dos, `nombre` y `precio`. También escribe `__repr__`, el texto que muestra `print`, y `__eq__`, lo que usa `==`, que compara campo por campo.
+En una clase ([[clases-y-objetos]]), `__init__` es el método que recibe los datos al crear un objeto y los guarda en él: el `constructor` de TypeScript. `@dataclass`, del módulo `dataclasses`, lo escribe a partir de las anotaciones: cada línea con un nombre y su tipo es un **campo**, y aquí `ProductoImportado` tiene dos, `nombre` y `precio`. También escribe `__repr__`, el texto que muestra `print`, y `__eq__`, lo que usa `==`, que compara campo por campo.
 
 ```python
 from dataclasses import dataclass

@@ -110,7 +110,7 @@ print(b)                       # b es otra lista: no se entera
 
 ### Paso 3. Los inmutables no cambian: se crea otro objeto
 
-Un objeto **inmutable** no se puede cambiar después de creado. Lo son los números (`int` y `float`), los textos (`str`), las tuplas (`tuple`) y `frozenset`, la versión inmutable de un `set`. Las operaciones que parecen cambiarlos crean un objeto nuevo. Son mutables, en cambio, `list`, `dict` y `set`.
+Un objeto **inmutable** no se puede cambiar después de creado ([[inmutabilidad]]). Lo son los números (`int` y `float`), los textos (`str`), las tuplas (`tuple`) y `frozenset`, la versión inmutable de un `set`. Las operaciones que parecen cambiarlos crean un objeto nuevo. Son mutables, en cambio, `list`, `dict` y `set`.
 
 ```python
 texto = "café"

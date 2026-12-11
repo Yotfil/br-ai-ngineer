@@ -197,7 +197,7 @@ describe('15.6 tamaño del nodo de una entrada de proyecto', () => {
     const { graph } = await import('../data/content.ts')
     const { nodeRadius } = await import('./canvas-renderer/scene.ts')
     const projects = graph.nodes.filter((n) => n.kind === 'project')
-    expect(projects).toHaveLength(7) // las cinco de Python y FastAPI y, desde pista-sql, el informe de ventas y el esquema de la tienda
+    expect(projects).toHaveLength(9) // las cinco de Python y FastAPI; desde pista-sql, el informe de ventas y el esquema de la tienda; y desde pista-poo, las clases de la tienda y la regla del stock
     const always = nodeRadius({ type: 'topic', freq: 'always' })
     expect(always).toBeGreaterThan(nodeRadius({ type: 'topic', freq: 'often' }))
     expect(always).toBeGreaterThan(nodeRadius({ type: 'topic', freq: 'sometimes' }))

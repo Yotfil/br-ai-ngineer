@@ -48,9 +48,9 @@ describe('6.1 búsqueda', () => {
   })
 
   it('una pista "Próximamente" no produce resultados', () => {
+    // Desde pista-poo, la única pista sin temas es Git: "POO" encuentra ya el concepto "pilares de la POO".
     expect(es.search('Git')).toEqual([])
-    expect(es.search('POO')).toEqual([])
-    expect(en.search('OOP')).toEqual([])
+    expect(en.search('Git')).toEqual([])
   })
 
   it('en inglés también encuentra por el nombre en español', () => {

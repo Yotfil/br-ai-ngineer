@@ -181,7 +181,7 @@ def comprobar_stock(producto: Producto, cantidad: int) -> None:
         raise StockInsuficiente(producto.id, producto.stock)
 ```
 
-Su `__init__` guarda en el objeto qué producto falta y cuántas unidades quedan, como `Carrito` guardaba el cliente. El objeto se crea en la última línea, `StockInsuficiente(producto.id, producto.stock)`, cuando una línea de un pedido pide más unidades de las que hay: `crear_pedido` llama a `comprobar_stock` una vez por cada línea. Cómo llega ese error al cliente como un 409 se explica en la pista Python ([[errores-y-httpexception]]). El `(Exception)` que va junto al nombre de la clase dice que `StockInsuficiente` es, además, un error que se puede lanzar con `raise`: eso es la herencia, que se explica con su ejemplo en un tema posterior de la pista.
+Su `__init__` guarda en el objeto qué producto falta y cuántas unidades quedan, como `Carrito` guardaba el cliente. El objeto se crea en la última línea, `StockInsuficiente(producto.id, producto.stock)`, cuando una línea de un pedido pide más unidades de las que hay: `crear_pedido` llama a `comprobar_stock` una vez por cada línea. Cómo llega ese error al cliente como un 409 se explica en la pista Python ([[errores-y-httpexception]]). El `(Exception)` que va junto al nombre de la clase dice que `StockInsuficiente` es, además, un error que se puede lanzar con `raise`: eso es la herencia, que se explica con su ejemplo en un tema posterior de la pista ([[herencia]]).
 
 ## bad
 

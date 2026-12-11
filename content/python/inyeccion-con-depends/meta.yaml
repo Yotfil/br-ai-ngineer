@@ -9,3 +9,4 @@ concepts:
 related:
   - pytest-y-testclient
   - orm-y-sesiones
+  - inyeccion-de-dependencias

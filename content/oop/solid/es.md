@@ -173,7 +173,7 @@ Un descuento nuevo, como uno de aniversario, es otra clase con su `aplicar`: ni 
 
 ### Paso 3. L, sustitución de Liskov: una hija funciona donde funciona su padre
 
-Una clase puede **heredar** de otra: `class ArchivoSoloLectura(Archivo)` recibe todos los métodos de `Archivo`, y puede cambiar los que quiera. La herencia se explica con su ejemplo en un tema posterior de la pista. El principio dice que donde funciona la clase padre tiene que funcionar cualquier hija, sin sorpresas. Sin él, la hija hereda `escribir` y no lo cumple:
+Una clase puede **heredar** de otra: `class ArchivoSoloLectura(Archivo)` recibe todos los métodos de `Archivo`, y puede cambiar los que quiera. La herencia se explica con su ejemplo en un tema posterior de la pista ([[herencia]]). El principio dice que donde funciona la clase padre tiene que funcionar cualquier hija, sin sorpresas. Sin él, la hija hereda `escribir` y no lo cumple:
 
 ```python
 class Archivo:
@@ -218,7 +218,7 @@ guardar_nota(ArchivoEditable())
 
 ### Paso 4. I, segregación de interfaces: contratos pequeños
 
-Un **contrato** es la lista de métodos que un objeto tiene que tener para que otro código pueda usarlo. En TypeScript se escribe con `interface`, y por eso al contrato también se le llama **interfaz**. En Python se escribe con `Protocol`: una clase que solo describe qué métodos debe tener un objeto, sin decir qué hacen (por eso su cuerpo es `...`). `Protocol` tiene su propio tema más adelante en la pista. El principio dice que es mejor tener varios contratos pequeños que uno gigante. Sin él, un solo contrato pide tres cosas:
+Un **contrato** es la lista de métodos que un objeto tiene que tener para que otro código pueda usarlo. En TypeScript se escribe con `interface`, y por eso al contrato también se le llama **interfaz**. En Python se escribe con `Protocol`: una clase que solo describe qué métodos debe tener un objeto, sin decir qué hacen (por eso su cuerpo es `...`). `Protocol` tiene su propio tema más adelante en la pista ([[clases-abstractas-y-protocolos]]). El principio dice que es mejor tener varios contratos pequeños que uno gigante. Sin él, un solo contrato pide tres cosas:
 
 ```python
 from typing import Protocol
@@ -304,7 +304,7 @@ ServicioDeFacturas(RepoEnArchivo()).facturar([38000, 25000])
 # guardado en facturas.txt: 63000
 ```
 
-Ahora sirve cualquier objeto que tenga `guardar`: en una prueba se le puede dar uno que guarde en una lista, sin tocar archivos. Pasar el objeto desde fuera, como aquí por el constructor, se llama **inyección de dependencias**: la D es el principio, y la inyección, la técnica para aplicarlo, que tiene su tema más adelante en la pista.
+Ahora sirve cualquier objeto que tenga `guardar`: en una prueba se le puede dar uno que guarde en una lista, sin tocar archivos. Pasar el objeto desde fuera, como aquí por el constructor, se llama **inyección de dependencias**: la D es el principio, y la inyección, la técnica para aplicarlo, que tiene su tema más adelante en la pista ([[inyeccion-de-dependencias]]).
 
 ### Paso 6. En el proyecto: la regla del stock, en tres piezas con una razón cada una
 

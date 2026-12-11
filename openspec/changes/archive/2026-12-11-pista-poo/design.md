@@ -194,6 +194,66 @@ Decidido por el usuario el 2026-12-10, en la misma ronda. El resumen está en `d
 - **`clases-y-objetos` es el tema modelo de POO** desde hoy (decisiones 10 y 12): el usuario no le puso ninguna pega. Ya figura en la tabla de temas modelo de la guía.
 - **La marca gris discontinua** (`2px dashed var(--muted)`, decisión 6) queda aprobada por el usuario en el piloto.
 
+### 17. Revisión de la bitácora de los grupos 1B y 2
+
+Decidido por el usuario el 2026-12-10, en una sola ronda ("Todo como recomiendas"). Fable leyó los seis `es.md` del grupo 2, sus fichas y el test de la guía original. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 de los grupos 1B y 2".
+
+**1. Ratificadas las dieciséis entradas `[por ratificar]` del grupo 2** (lista en `decisiones.md`, 2.8). Ninguna obligaba a detenerse y ninguna entrada sin marca debió llevarla. El grupo 1B no deja nada por decidir: el usuario ya leyó y aprobó la lista de `solid`.
+
+**2. Los cinco puntos que Opus dejó a criterio de Fable:**
+
+- **El enlace a `polimorfismo` de la entrada `proyecto-las-clases-de-la-tienda` se queda en la parte 5.** `session.add` recibe un `Pago` con la misma llamada con que `guardar_cliente` recibe un `Cliente` (publicado en `orm-y-sesiones`), y cada clase de tabla lleva su descripción. La alternativa de la ficha (un `except Exception` que atrapa `StockInsuficiente`) enseña herencia.
+- **La lista de tres puntos en `definition` de `atributos-y-metodos-de-clase` se queda.** La regla general de las fichas (`content-map.md`, sección 4, "Entender en un tema que reúne varias ideas") ya la cubría: vale para todo tema con tres ideas o más con nombre propio, lo diga o no su ficha, y no necesita marca.
+- **Los nombres del paso marcado de `herencia` no chocan con la ficha de la tienda.** La tabla "Ejemplos fuera de la tienda en la pista POO" pide "un padre común para los errores de la tienda": las hijas son `StockInsuficiente` y `EmailYaRegistrado`, el paso va marcado y dice qué hace la tienda. El 400 por defecto del padre, tomado del original, se queda.
+- **Opciones incorrectas que nombran una idea de otro tema.** Regla para toda la pista, escrita en `content-map.md`, sección 6, y en la guía ("Temas de POO"): una opción incorrecta que nombra una idea con tema propio en la pista y que el tema del ejercicio no presenta se cambia por otra que el tema sí presenta, con la misma respuesta correcta en la misma posición. El vocabulario de `clases-y-objetos` (clase, objeto, método, atributo, constructor) se da por sabido en toda la pista y no cuenta como idea de otro tema. Es un ajuste que la ficha cubre: se anota sin marca.
+- **Los títulos van sin comillas invertidas.** La tabla de títulos de `content-map.md` queda como lo publicado, y el de `clases-abstractas-y-protocolos` pasa a "Clase abstracta frente a interfaz: ABC y Protocol".
+
+**3. Una corrección en `herencia`** (tarea nueva al principio del grupo 3). El segundo malentendido nombra `except ErrorDeTienda` y `EmailYaRegistrado` sin decir que el padre común es del ejemplo aparte; fuera del paso marcado, puede leerse como si la tienda lo tuviera. Pasa a decir "en el ejemplo del padre común", en los dos idiomas, sin cambiar ninguna otra palabra.
+
+**4. Fichas de los grupos 3 y 4, corregidas** (`content-map.md`, sección 6 y fichas):
+
+- El cuestionario "¿Es un o tiene un?" de `composicion-vs-herencia` no usa `Pedido` (clase de la tienda, que no tiene dirección de envío) ni clases que la pista no presenta: sus parejas pasan a la familia de ejemplos aislados.
+- La pregunta 5 del test (`strategy-y-factory`) no ofrece "Singleton", y la 9 (`observer-y-singleton`) no ofrece "Factory" ni "Strategy".
+- El paso de proyecto de `observer-y-singleton` avisa de que un bloque con `Settings()` no se ejecuta sin su `.env`.
+
+**5. Qué lleva la marca `[por ratificar]`, aclarado.** No la lleva, y se anota igual: ajustar el enunciado, un caso o una opción de un ejercicio a los nombres que el tema presenta (misma pregunta, misma respuesta); la lista de `definition` en un tema con tres ideas o más; un título sin comillas invertidas; un malentendido que solo repite lo que un paso ya muestra. Sí la lleva: una frase que añade un dato que la ficha no pide (en un puente, un malentendido o un paso), un paso de proyecto distinto del de la ficha y todo lo demás de la regla del 2026-12-09.
+
+### 18. Revisión de la bitácora del grupo 3
+
+Decidido por el usuario el 2026-12-10, en una sola ronda ("Todo como recomiendas"). Fable leyó los seis `es.md` del grupo 3, sus fichas y lo publicado de la tienda en `content/`. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 del grupo 3".
+
+**1. Ratificadas las diez entradas `[por ratificar]` del grupo 3** (lista en `decisiones.md`, 3.9). Ninguna obligaba a detenerse y ninguna entrada sin marca debió llevarla.
+
+**2. Dos fichas estaban mal, y Opus escribió la versión fiel:**
+
+- **C# no tiene `implements`.** La clase nombra sus interfaces tras los dos puntos de su declaración (Microsoft Learn). La ficha de `clases-abstractas-y-protocolos` queda corregida.
+- **El manejador de `EmailYaRegistrado` con `{"detail": …}` no está publicado en `content/`.** Solo está publicado en formato Problem Details, en `proyecto-api-completa`; la versión con `detail` vive solo en `openspec/proyecto-tienda.md`. La parte 5 de `proyecto-la-regla-del-stock` se queda con `EmailYaRegistrado` y `guardar_cliente`, de `orm-y-sesiones`. Corregidas la ficha de la entrada y una nota en la ficha de la tienda. Las fichas del grupo 4 no arrastran el error: Fable comprobó en `content/` que `tareas.add_task(enviar_confirmacion, …)`, `settings = Settings()`, `crear_descuento(10)` y `diez_por_ciento` están publicados donde las fichas dicen.
+
+**3. Comentarios en el paso de proyecto.** La regla "el código es el publicado, sin cambiar nada" se aclara: el código no cambia, pero el paso puede añadir a una línea publicada un comentario que señale la idea del tema (como "tiene líneas" en `composicion-vs-herencia` o "el precio de ese día, copiado del producto" en `inmutabilidad-por-diseno`). Se anota sin marca. Escrito en `content-map.md`, sección 4.
+
+**4. Dos retoques, tarea nueva al principio del grupo 4** (4.0), en los dos idiomas y sin cambiar ninguna otra palabra:
+
+- **`acoplamiento-y-cohesion`, paso 2.** El paso 1 muestra un `Carrito` completo y el paso 2 lo redefine reducido a su lista sin avisar. La frase que presenta el bloque pasa a decir que es el carrito del paso anterior, reducido a su lista de precios. Es el motivo de la regla de los nombres, aplicado dentro de un tema: el lector no ve dos clases del mismo nombre y distinto cuerpo sin aviso. Las redefiniciones siguientes del tema ya lo dicen ("si el carrito cambia por dentro").
+- **`clases-abstractas-y-protocolos`, `bad` y `good`.** Al acortar el nombre de la hija a `Resumen`, los comentarios de sus líneas quedaron en otra columna que los del resto del bloque. Se alinean.
+
+**5. Lo que se deja como está.** `NotificadorEmail` aparece en `composicion-vs-herencia` (hija de `Notificador`) y en `solid` (clase suelta): cada tema la define entera y no es una clase de la tienda. La frase de los `import` del paso de proyecto de `acoplamiento-y-cohesion` se queda.
+
+**6. Regla para lo que falta y para Git.** Cuando un tema redefine en un paso una clase aislada que ya mostró con otro cuerpo, la frase que presenta el bloque lo dice. Se anota sin marca.
+
+### 19. Revisión de la bitácora del grupo 4
+
+Decidido por el usuario el 2026-12-11, en una sola ronda ("Todo como recomiendas"). Fable leyó los `es.md` de `strategy-y-factory` y `observer-y-singleton`, sus fichas y lo publicado de la tienda en `content/`. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 del grupo 4".
+
+**1. Ratificadas las seis entradas `[por ratificar]` del grupo 4** (lista en `decisiones.md`, 4.8): la frase del `None` en el paso 5 de `strategy-y-factory`, su segundo malentendido, las dos frases del puente sobre `implements`, `good` sin volver a definir las clases de `bad`, el ejemplo de reponer un producto agotado en `observer-y-singleton` y los dos enlaces a concepto entre paréntesis en la pista Python. Ninguna obligaba a detenerse.
+
+**2. Una entrada sin marca debió llevarla, y queda aceptada.** En `bad` y `good` de `observer-y-singleton`, `Config` es una clase normal con la instancia única creada en el módulo. La ficha no decía cómo era esa instancia, y es un hueco de forma que el usuario ve.
+
+**3. Enlace a un concepto entre paréntesis.** La decisión 9 decía que un enlace a un concepto va en lugar de la palabra y que, si no cabe, se pone solo el `related`. Se corrige: va en lugar de la palabra solo si la frase usa el nombre exacto del concepto; si usa otra forma ("inmutable" frente a "inmutabilidad", `typing.Protocol` frente a "Protocol"), va entre paréntesis, detrás. La regla queda en `openspec/guia-de-contenido.md`, regla 2, para todas las pistas.
+
+**4. `classmethod` se queda en `related` de `strategy-y-factory`** sin frase en el texto: Opus no encontró una fuente que llame fábrica a un constructor alternativo y no lo afirmó.
+
+**5. Sin correcciones.** No hay grupo nuevo en `tasks.md`: 39 de 39, listo para archivar.
+
 ## Risks / Trade-offs
 
 - **Dos mundos en un tema: las clases aisladas y la tienda.** El lector puede no saber cuál está leyendo. Mitigación: la regla de los nombres (decisión 2), la marca en todo "si la tienda lo hiciera" y la pregunta 2 del piloto.

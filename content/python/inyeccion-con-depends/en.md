@@ -161,7 +161,7 @@ Each request receives its own session, which is closed when it finishes, and in 
 
 ## bridge:typescript
 
-In the frontend you already inject dependencies when you pass a function what it needs (for example, the HTTP client) instead of creating it inside. The difference that confuses most: in FastAPI you do not register anything in a container or mark classes; the dependency is a function, it is requested in the parameters with `Depends` and it runs on every request. For tests, `app.dependency_overrides` plays the role of `vi.mock`: it swaps one piece for another without touching the code that uses it.
+In the frontend you already inject dependencies ([[inyeccion-de-dependencias]]) when you pass a function what it needs (for example, the HTTP client) instead of creating it inside. The difference that confuses most: in FastAPI you do not register anything in a container or mark classes; the dependency is a function, it is requested in the parameters with `Depends` and it runs on every request. For tests, `app.dependency_overrides` plays the role of `vi.mock`: it swaps one piece for another without touching the code that uses it.
 
 ## interview
 

@@ -11,3 +11,6 @@ concepts:
   - inversion-de-dependencias
 related:
   - capas
+  - protocol
+  - inyeccion-de-dependencias
+  - cohesion

@@ -51,6 +51,12 @@ Los términos que el lector necesita reconocer en una entrevista (wrapper, closu
 
 Si el tema depende de un concepto que vive en otro tema, se enlaza con `[[id]]` y se resume en una frase, para que el lector pueda seguir sin salir.
 
+**Dónde va el enlace en la frase** (decidido por el usuario el 2026-12-11, al revisar el cierre de la pista POO). La app muestra un enlace a un tema con su título completo, y uno a un concepto con el nombre del concepto; ninguno admite otro texto. Por eso:
+
+- Un enlace a un tema va entre paréntesis, al final de la idea: "…porque solo hay un interesado ([[tareas-en-segundo-plano]])".
+- Un enlace a un concepto va en lugar de la palabra solo si la frase usa el nombre exacto del concepto: "es un [[closure]]".
+- Si la frase usa otra forma de la palabra, el enlace al concepto va entre paréntesis, detrás: "no se puede cambiar después de creado ([[inmutabilidad]])", donde la frase dice "inmutable"; "hereda de `typing.Protocol` ([[protocol]])".
+
 **Lo que se enseña en un tema posterior** (decidido por el usuario el 2026-12-07, tras el piloto de la pista SQL). Una cláusula, una sentencia o una idea que tiene su propio tema más adelante solo se nombra si el paso la necesita, con esa frase que dice qué hace y con su enlace. Si el paso no la muestra en ninguno de sus bloques, la frase dice además que se explica, con su ejemplo, en un tema posterior de la pista (decidido tras la segunda lectura del piloto: nombrarla sin ejemplo y sin ese aviso confunde). Mientras ese tema no exista, la frase va sin enlace; cuando exista, esa misma frase lleva el enlace. No se cuenta un detalle, una excepción ni un caso límite suyo: eso va en su tema, con su ejemplo.
 
 - Mal: "PostgreSQL acepta el alias también en `GROUP BY`, como excepción, pero no en `HAVING`", en un tema que no ha mostrado ni `GROUP BY` ni `HAVING`.
@@ -197,7 +203,7 @@ Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo
 
 ## Temas de POO
 
-Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo anterior vale igual; esto es lo propio de un tema de programación orientada a objetos. El detalle está en `openspec/changes/pista-poo/design.md`, decisiones 2 y 10 (tras archivar, en `openspec/changes/archive/`).
+Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo anterior vale igual; esto es lo propio de un tema de programación orientada a objetos. El detalle está en `openspec/changes/archive/2026-12-11-pista-poo/design.md`, decisiones 2 y 10.
 
 - **La tienda no tiene clases de negocio:** está hecha con funciones y módulos, y la pista no la cambia. Un tema de POO tiene por eso tres clases de paso:
   - **Pasos con código mínimo y aislado**, con clases pequeñas del mundo de una tienda que la tienda no tiene (un carrito, un inventario, un notificador). Sin marca.
@@ -210,6 +216,8 @@ Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo
 - **Sin tablas:** las comparaciones del original (encapsulamiento frente a abstracción, clase abstracta frente a interfaz) van en la prosa de los pasos o como lista.
 - **Otros lenguajes.** Lo que se pregunta en entrevista sobre Java, C# o TypeScript se cuenta en una frase, confirmada en la documentación de ese lenguaje.
 - **Puente con TypeScript:** compara con el lenguaje (`class`, `private`, `interface`, `extends`), sin frameworks de frontend.
+- **Opciones de los ejercicios** (2026-12-10, `design.md` de `pista-poo`, decisión 17). Una opción incorrecta que nombra una idea con tema propio en la pista y que el tema del ejercicio no presenta se cambia por otra que el tema sí presenta, con la misma respuesta correcta. El vocabulario de `clases-y-objetos` (clase, objeto, método, atributo, constructor) se da por sabido en toda la pista. Ningún caso ni opción usa el nombre de una clase de la tienda para algo que la tienda no tiene.
+- **Títulos sin comillas invertidas:** la app las muestra tal cual en el lector, en los relacionados y en los botones. Vale para todas las pistas.
 - **No se usan** `code:wire`, `code:server` ni `engines`.
 - **Un tema que reúne varias ideas con nombre propio las explica ya en Entender** (decidido por el usuario el 2026-12-10, tras leer el piloto: en `solid`, "una frase que explique mejor el concepto" de cada letra). `definition` dice de cada idea qué es o qué pide y qué evita, con una sola frase en palabras llanas, antes del código. Con tres ideas o más (los cinco principios de SOLID, los cuatro pilares), en una lista de un punto por idea, sin subpuntos: es la única excepción a las 2 a 4 frases de `definition`. Con dos (dos patrones, o dos ideas que se comparan), en dos frases seguidas dentro de esa extensión. Una palabra que el tema define más abajo, en un paso, no aparece en esas frases sin decir ahí mismo qué es (regla 2).
 - **En `solid`, la versión española lleva el nombre en inglés de cada principio entre paréntesis**, tras el nombre en español, para que se vea de dónde sale la letra: "**S**, responsabilidad única (*Single Responsibility*)". La versión inglesa no lo necesita. Pedido por el usuario el 2026-12-10.
@@ -719,6 +727,7 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Pista SQL (2026-12-07) | 16 temas y 2 entradas de proyecto; usa las tablas de la tienda sin cambiarla; resultado real bajo cada consulta; sección "En otros motores". Ver [Temas de SQL](#temas-de-sql). |
 | Varias ideas en un tema de POO (2026-12-10) | Un tema que reúne varias ideas con nombre propio explica cada una con una frase ya en Entender; con tres o más, en lista. En `solid`, en español, con el nombre en inglés entre paréntesis. Ver [Temas de POO](#temas-de-poo). |
 | Pista POO (2026-12-10) | 14 temas y 2 entradas de proyecto; la tienda no cambia y sigue hecha con funciones; pasos con clases aisladas, paso de proyecto y paso "Si la tienda lo hiciera"; la marca del ejemplo fuera de la tienda pasa a un borde discontinuo de color neutro en todas las pistas. Ver [Temas de POO](#temas-de-poo). |
+| Dónde va un enlace en la frase (2026-12-11) | A un tema, entre paréntesis. A un concepto, en lugar de la palabra solo si la frase usa su nombre exacto; si usa otra forma ("inmutable" frente a "inmutabilidad"), entre paréntesis, detrás. Ver la regla 2. |
 
 ## Para quien retome esto
 

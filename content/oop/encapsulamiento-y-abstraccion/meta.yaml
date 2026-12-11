@@ -1,0 +1,15 @@
+id: encapsulamiento-y-abstraccion
+track: oop
+order: 3
+freq: often
+group: clases
+concepts:
+  - encapsulamiento
+  - abstraccion
+  - property
+  - name-mangling
+related:
+  - objeto
+  - pilares-de-la-poo
+  - decorador
+  - acoplamiento

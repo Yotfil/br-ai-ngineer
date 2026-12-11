@@ -1,6 +1,6 @@
 # AI Engineer Path
 
-Aplicación web estática de estudio para entrevistas: un "cerebro" 3D de conceptos de fondo, paneles de cristal y el contenido de las pistas (hoy, HTTP y REST, Python y FastAPI, y SQL) en español e inglés. Es una SPA hecha con Vite, React y TypeScript; no tiene backend ni base de datos.
+Aplicación web estática de estudio para entrevistas: un "cerebro" 3D de conceptos de fondo, paneles de cristal y el contenido de las pistas (hoy, HTTP y REST, Python y FastAPI, SQL y POO) en español e inglés. Es una SPA hecha con Vite, React y TypeScript; no tiene backend ni base de datos.
 
 ## Requisitos
 
@@ -60,7 +60,7 @@ Ejecuta oxlint. Incluye la regla que impide importar `src/graph/canvas-renderer/
 
 ## Contenido
 
-Cómo está organizado el contenido y cómo añadir un tema o una pista: [`content/README.md`](content/README.md). Las consultas de la pista SQL se comprueban contra PostgreSQL 17 en Docker, fuera de `npm test`: el comando está en ese mismo archivo, en "Temas de SQL".
+Cómo está organizado el contenido y cómo añadir un tema o una pista: [`content/README.md`](content/README.md). Las consultas de la pista SQL se comprueban contra PostgreSQL 17 en Docker, fuera de `npm test`: el comando está en ese mismo archivo, en "Temas de SQL". Los bloques de Python de las pistas Python y POO se ejecutan con `scripts/check/python-blocks.py`, también fuera de `npm test`: el comando está en "Temas de POO".
 
 ## Despliegue
 
@@ -152,7 +152,7 @@ No hace falta ninguna variable de entorno ni servidor de aplicación.
 
 ```
 content/            # pistas y temas en Markdown y YAML (ver content/README.md)
-scripts/            # compilación de contenido (build-content.ts y content/), datos de la línea de versión (build-info.ts) y comprobaciones (check/, entre ellas la de la pista SQL)
+scripts/            # compilación de contenido (build-content.ts y content/), datos de la línea de versión (build-info.ts) y comprobaciones (check/: las consultas de la pista SQL y los bloques de Python)
 src/
   content/model.ts  # tipos compartidos entre la compilación y la app
   data/             # acceso a los datos generados
