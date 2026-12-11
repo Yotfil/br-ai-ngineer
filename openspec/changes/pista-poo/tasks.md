@@ -49,29 +49,31 @@ Sesión propia y corta de Opus, antes del grupo 2 (`design.md`, decisión 15). N
 
 ## 2. Clases y pilares
 
-- [ ] 2.1 [opus] Escribir `atributos-y-metodos-de-clase`
-- [ ] 2.2 [opus] Escribir `encapsulamiento-y-abstraccion`; fija el patrón del paso "Si la tienda lo hiciera" en la pista
-- [ ] 2.3 [opus] Escribir `herencia`
-- [ ] 2.4 [opus] Escribir `polimorfismo`
-- [ ] 2.5 [opus] Escribir `cuatro-pilares`, después de los tres anteriores y enlazándolos
-- [ ] 2.6 [opus] Escribir la entrada `proyecto-las-clases-de-la-tienda` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, copiando el código de los temas publicados que la ficha nombra; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
-- [ ] 2.7 [sonnet: como 1.5] Traducir las seis piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta `python-blocks.py` sobre el resultado
-- [ ] 2.8 [opus] Verificación del grupo; además, comprobar los escenarios "Tema de herencia" y "Clases del proyecto de ejemplo" de specs/content-model, y "Paso marcado en un tema de POO" de specs/app-shell sobre `encapsulamiento-y-abstraccion`
+- [x] 2.1 [opus] Escribir `atributos-y-metodos-de-clase`
+- [x] 2.2 [opus] Escribir `encapsulamiento-y-abstraccion`; fija el patrón del paso "Si la tienda lo hiciera" en la pista
+- [x] 2.3 [opus] Escribir `herencia`
+- [x] 2.4 [opus] Escribir `polimorfismo`
+- [x] 2.5 [opus] Escribir `cuatro-pilares`, después de los tres anteriores y enlazándolos
+- [x] 2.6 [opus] Escribir la entrada `proyecto-las-clases-de-la-tienda` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, copiando el código de los temas publicados que la ficha nombra; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
+- [x] 2.7 [sonnet: como 1.5] Traducir las seis piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta `python-blocks.py` sobre el resultado
+- [x] 2.8 [opus] Verificación del grupo; además, comprobar los escenarios "Tema de herencia" y "Clases del proyecto de ejemplo" de specs/content-model, y "Paso marcado en un tema de POO" de specs/app-shell sobre `encapsulamiento-y-abstraccion`
 
 ## 3. Diseño de clases
 
-- [ ] 3.1 [opus] Escribir `clases-abstractas-y-protocolos`
-- [ ] 3.2 [opus] Escribir `composicion-vs-herencia`
-- [ ] 3.3 [opus] Escribir `inyeccion-de-dependencias`
-- [ ] 3.4 [opus] Escribir `acoplamiento-y-cohesion`
-- [ ] 3.5 [opus] Escribir `inmutabilidad-por-diseno`, enlazando y sin volver a explicar lo que vive en la pista Python (ficha del tema)
-- [ ] 3.6 [opus] Escribir la entrada `proyecto-la-regla-del-stock` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
-- [ ] 3.7 [sonnet: como 1.5] Traducir las seis piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta `python-blocks.py` sobre el resultado
-- [ ] 3.8 [opus] Poner en `solid`, en los dos idiomas, los enlaces que quedaron pendientes en el piloto y que ya tienen destino, sin cambiar ninguna otra palabra; verificar con `git diff`
-- [ ] 3.9 [opus] Verificación del grupo; además, comprobar los escenarios "Concepto compartido con Python" y "Argumento por defecto mutable" de specs/content-model
+- [x] 3.0 [opus] Corregir el segundo malentendido de `herencia`, en `es.md` y `en.md` (`design.md`, decisión 17, punto 3): la frase dice que el padre común es del ejemplo aparte ("en el ejemplo del padre común, `except ErrorDeTienda` atrapa un `EmailYaRegistrado`"), sin cambiar ninguna otra palabra; verificar con `git diff` que solo cambia esa línea en cada idioma y con `npm run content` en verde
+- [x] 3.1 [opus] Escribir `clases-abstractas-y-protocolos`
+- [x] 3.2 [opus] Escribir `composicion-vs-herencia`
+- [x] 3.3 [opus] Escribir `inyeccion-de-dependencias`
+- [x] 3.4 [opus] Escribir `acoplamiento-y-cohesion`
+- [x] 3.5 [opus] Escribir `inmutabilidad-por-diseno`, enlazando y sin volver a explicar lo que vive en la pista Python (ficha del tema)
+- [x] 3.6 [opus] Escribir la entrada `proyecto-la-regla-del-stock` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada
+- [x] 3.7 [sonnet: como 1.5] Traducir las seis piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta `python-blocks.py` sobre el resultado
+- [x] 3.8 [opus] Poner en `solid`, en los dos idiomas, los enlaces que quedaron pendientes en el piloto y que ya tienen destino, sin cambiar ninguna otra palabra; verificar con `git diff`
+- [x] 3.9 [opus] Verificación del grupo; además, comprobar los escenarios "Concepto compartido con Python" y "Argumento por defecto mutable" de specs/content-model
 
 ## 4. Patrones, enlaces y cierre
 
+- [ ] 4.0 [opus] Dos retoques del grupo 3, en `es.md` y `en.md` (`design.md`, decisión 18, punto 4), sin cambiar ninguna otra palabra: en el paso 2 de `acoplamiento-y-cohesion`, la frase que presenta el primer bloque dice que el `Carrito` es el del paso anterior, reducido a su lista de precios; en `bad` y `good` de `clases-abstractas-y-protocolos`, alinear los comentarios de las líneas de `Resumen` con los demás del bloque. Verificar con `npm run content` y `python-blocks.py` en verde sobre las cuatro piezas; si las carpetas siguen sin seguimiento, con reemplazos que exijan una sola coincidencia
 - [ ] 4.1 [opus] Escribir `strategy-y-factory`
 - [ ] 4.2 [opus] Escribir `observer-y-singleton`
 - [ ] 4.3 [sonnet: como 1.5] Traducir las dos piezas del grupo; un subagente por pieza. Solo Opus ejecuta `python-blocks.py` sobre el resultado

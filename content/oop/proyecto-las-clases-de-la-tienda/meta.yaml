@@ -1,0 +1,11 @@
+id: proyecto-las-clases-de-la-tienda
+track: oop
+order: 7
+group: clases
+kind: project
+covers:
+  - clases-y-objetos
+  - atributos-y-metodos-de-clase
+  - encapsulamiento-y-abstraccion
+  - herencia
+  - polimorfismo

@@ -1,0 +1,13 @@
+id: atributos-y-metodos-de-clase
+track: oop
+order: 2
+freq: sometimes
+group: clases
+concepts:
+  - atributo-de-clase
+  - classmethod
+  - staticmethod
+related:
+  - constructor
+  - decorador
+  - pydantic

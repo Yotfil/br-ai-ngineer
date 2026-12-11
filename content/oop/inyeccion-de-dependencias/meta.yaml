@@ -1,0 +1,13 @@
+id: inyeccion-de-dependencias
+track: oop
+order: 11
+freq: often
+group: diseno-de-clases
+concepts:
+  - doble-de-prueba
+related:
+  - inversion-de-dependencias
+  - composicion
+  - depends
+  - dependency-overrides
+  - fixture

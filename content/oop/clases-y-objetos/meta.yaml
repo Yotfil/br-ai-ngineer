@@ -8,5 +8,7 @@ concepts:
   - objeto
   - constructor
 related:
+  - atributo-de-clase
+  - encapsulamiento
   - dataclass
   - is-vs-igual

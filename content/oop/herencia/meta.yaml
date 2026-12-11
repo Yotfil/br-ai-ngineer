@@ -1,0 +1,14 @@
+id: herencia
+track: oop
+order: 4
+freq: always
+group: clases
+concepts:
+  - super
+  - sobrescritura
+related:
+  - sustitucion-de-liskov
+  - try-except
+  - modelos-de-entrada-y-salida
+  - composicion
+  - clase-abstracta

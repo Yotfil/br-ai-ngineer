@@ -1,0 +1,12 @@
+id: polimorfismo
+track: oop
+order: 5
+freq: always
+group: clases
+concepts:
+  - duck-typing
+  - sobrecarga
+related:
+  - sobrescritura
+  - abierto-cerrado
+  - protocol

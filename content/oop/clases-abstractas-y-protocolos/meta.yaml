@@ -1,0 +1,13 @@
+id: clases-abstractas-y-protocolos
+track: oop
+order: 8
+freq: always
+group: diseno-de-clases
+concepts:
+  - clase-abstracta
+  - protocol
+related:
+  - duck-typing
+  - herencia
+  - segregacion-de-interfaces
+  - type-hints

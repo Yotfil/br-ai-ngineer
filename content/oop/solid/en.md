@@ -173,7 +173,7 @@ A new discount, such as an anniversary one, is another class with its `aplicar`:
 
 ### Step 3. L, Liskov substitution: a child works wherever its parent works
 
-A class can **inherit** from another: `class ArchivoSoloLectura(Archivo)` receives all of `Archivo`'s methods, and can change any of them. Inheritance is explained with its example in a later topic of the track. The principle says that wherever the parent class works, any child has to work too, without surprises. Without it, the child inherits `escribir` and does not fulfill it:
+A class can **inherit** from another: `class ArchivoSoloLectura(Archivo)` receives all of `Archivo`'s methods, and can change any of them. Inheritance is explained with its example in a later topic of the track ([[herencia]]). The principle says that wherever the parent class works, any child has to work too, without surprises. Without it, the child inherits `escribir` and does not fulfill it:
 
 ```python
 class Archivo:
@@ -218,7 +218,7 @@ guardar_nota(ArchivoEditable())
 
 ### Step 4. I, interface segregation: small contracts
 
-A **contract** is the list of methods an object has to have so that other code can use it. In TypeScript it is written with `interface`, and that is why a contract is also called an **interface**. In Python it is written with `Protocol`: a class that only describes which methods an object must have, without saying what they do (that is why its body is `...`). `Protocol` has its own topic later in the track. The principle says it is better to have several small contracts than one giant one. Without it, a single contract asks for three things:
+A **contract** is the list of methods an object has to have so that other code can use it. In TypeScript it is written with `interface`, and that is why a contract is also called an **interface**. In Python it is written with `Protocol`: a class that only describes which methods an object must have, without saying what they do (that is why its body is `...`). `Protocol` has its own topic later in the track ([[clases-abstractas-y-protocolos]]). The principle says it is better to have several small contracts than one giant one. Without it, a single contract asks for three things:
 
 ```python
 from typing import Protocol
@@ -304,7 +304,7 @@ ServicioDeFacturas(RepoEnArchivo()).facturar([38000, 25000])
 # saved to facturas.txt: 63000
 ```
 
-Now any object that has `guardar` will do: in a test you can give it one that saves to a list, without touching files. Passing the object from outside, as here through the constructor, is called **dependency injection**: the D is the principle, and injection is the technique for applying it, which has its own topic later in the track.
+Now any object that has `guardar` will do: in a test you can give it one that saves to a list, without touching files. Passing the object from outside, as here through the constructor, is called **dependency injection**: the D is the principle, and injection is the technique for applying it, which has its own topic later in the track ([[inyeccion-de-dependencias]]).
 
 ### Step 6. In the project: the stock rule, in three pieces with one reason each
 
