@@ -1,0 +1,13 @@
+id: acoplamiento-y-cohesion
+track: oop
+order: 12
+freq: sometimes
+group: diseno-de-clases
+concepts:
+  - acoplamiento
+  - cohesion
+related:
+  - responsabilidad-unica
+  - encapsulamiento
+  - inyeccion-de-dependencias
+  - capas

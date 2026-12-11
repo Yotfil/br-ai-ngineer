@@ -167,7 +167,7 @@ def client(session):                      # una fixture puede pedir otra: la ses
     app.dependency_overrides = {}                                    # 3. y se deja como estaba
 ```
 
-La fixture `client` entrega un `TestClient` de la tienda. `app.dependency_overrides` es el diccionario de [[inyeccion-con-depends]]: cada vez que un endpoint pide `get_session`, FastAPI ejecuta `get_session_de_prueba`, que devuelve la sesión en memoria. Los endpoints no cambian: siguen pidiendo `SessionDep`. Cuando la prueba termina, `app.dependency_overrides = {}` lo vacía.
+La fixture `client` entrega un `TestClient` de la tienda. `app.dependency_overrides` es el diccionario de [[inyeccion-con-depends]]: cada vez que un endpoint pide `get_session`, FastAPI ejecuta `get_session_de_prueba`, que devuelve la sesión en memoria. Los endpoints no cambian ([[inyeccion-de-dependencias]]): siguen pidiendo `SessionDep`. Cuando la prueba termina, `app.dependency_overrides = {}` lo vacía.
 
 ### Paso 5. pytest tiene que encontrar la carpeta `app`
 

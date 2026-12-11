@@ -79,4 +79,25 @@ describe('Etiqueta del ejemplo fuera de la tienda', () => {
     expect(tag).not.toMatch(/overflow|ellipsis|nowrap/)
     expect(rule('.steps > [data-fuera] > h4')).toContain('overflow-wrap: anywhere')
   })
+
+  // pista-poo, decisión 6: el mismo borde y la misma etiqueta en todas las pistas, y que en POO, cuyo color es el
+  // violeta, el paso marcado se distinga de la raya de los títulos normales.
+  it('Mismo aspecto en todas las pistas y paso marcado en POO: borde discontinuo y etiqueta de un gris neutro, que no es el color de ninguna pista', () => {
+    const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), 'utf8')
+    const css = read('src/shell/Reader.module.css')
+    const rule = (sel: string) => css.slice(css.indexOf(`${sel} {`), css.indexOf('}', css.indexOf(`${sel} {`)))
+    const box = rule('.steps > [data-fuera]')
+    const tag = rule('.steps > [data-fuera] > [data-fuera-tag]')
+    expect(box).toMatch(/border-left: \d+px dashed var\(--muted\)/)
+    expect(tag).toContain('color: var(--muted)')
+    // Ni el borde ni la etiqueta dependen de la pista: se ven igual en SQL, en HTTP y REST y en POO.
+    for (const r of [box, tag]) expect(r).not.toMatch(/--track|--violet|--cyan|--green/)
+    // La raya de un título normal sigue siendo continua y del color de la pista.
+    expect(rule('.steps > h4')).toMatch(/border-left: \d+px solid color-mix\(in srgb, var\(--track\)/)
+    // El gris no es el color de ninguna pista declarada.
+    const muted = /--muted: (#[0-9a-f]{6});/i.exec(read('src/styles/tokens.css'))![1].toLowerCase()
+    const trackColors = [...read('content/tracks.yaml').matchAll(/color: "(#[0-9a-f]{6})"/gi)].map((m) => m[1].toLowerCase())
+    expect(trackColors.length).toBeGreaterThanOrEqual(5)
+    expect(trackColors).not.toContain(muted)
+  })
 })

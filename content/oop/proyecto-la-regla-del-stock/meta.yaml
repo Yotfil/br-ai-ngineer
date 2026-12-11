@@ -1,0 +1,10 @@
+id: proyecto-la-regla-del-stock
+track: oop
+order: 14
+group: diseno-de-clases
+kind: project
+covers:
+  - solid
+  - inyeccion-de-dependencias
+  - acoplamiento-y-cohesion
+  - composicion-vs-herencia

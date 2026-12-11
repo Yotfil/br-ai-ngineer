@@ -1,0 +1,13 @@
+id: strategy-y-factory
+track: oop
+order: 15
+freq: often
+group: patrones
+concepts:
+  - strategy
+  - factory
+related:
+  - polimorfismo
+  - abierto-cerrado
+  - classmethod
+  - closure

@@ -1,0 +1,12 @@
+id: composicion-vs-herencia
+track: oop
+order: 9
+freq: always
+group: diseno-de-clases
+concepts:
+  - composicion
+related:
+  - herencia
+  - inyeccion-de-dependencias
+  - acoplamiento
+  - sqlmodel

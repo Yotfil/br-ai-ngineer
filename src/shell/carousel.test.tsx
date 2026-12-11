@@ -135,7 +135,7 @@ describe('5.11 barra inferior de pistas en teléfono', () => {
     // Hacia la izquierda: copia 1, última pista.
     slideTo(scrollFor(N - 1, PAD, WIDTH))
     expect(carousel().scrollLeft).toBe(scrollFor(2 * N - 1, PAD, WIDTH))
-    expect(centered()).toHaveAccessibleName('POO · Próximamente')
+    expect(centered()).toHaveAccessibleName('POO')
     expect(brain.props?.focus.selected).toBe('oop')
   })
 

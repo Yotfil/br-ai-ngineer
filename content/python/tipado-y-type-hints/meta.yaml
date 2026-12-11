@@ -8,3 +8,4 @@ concepts:
   - type-hints
 related:
   - dataclasses-y-pydantic
+  - protocol

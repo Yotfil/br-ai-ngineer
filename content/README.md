@@ -241,6 +241,24 @@ Lo propio de la pista SQL; el resto de este documento vale igual. La redacción 
   Termina con código 1 si un resultado no coincide, si un bloque sin resultado escrito da un error o si los dos idiomas no tienen los mismos bloques y resultados.
 - **El código de Python de un tema de SQL** (los pasos de proyecto, y los de `inyeccion-sql` y `n-mas-1-y-orm`) no lo ejecuta `verificar.ts`: se ejecuta a mano contra el mismo contenedor, con el entorno de `scripts/check/entorno/` (`uv run --project scripts/check/entorno python <archivo>`). Lo que se pega de un registro (el de SQLAlchemy con `echo=True`, o el de PostgreSQL con `log_statement`) va en un bloque ` ```text ` después del de Python, que el script no compara, y el texto dice qué líneas se dejaron fuera.
 
+## Temas de POO
+
+Lo propio de la pista POO (`content/oop/`); el resto de este documento vale igual. La redacción sigue `openspec/guia-de-contenido.md`, sección "Temas de POO". El tema que fija el patrón es `clases-y-objetos`.
+
+- **Tres clases de paso.** La tienda está hecha con funciones y módulos, y la pista no la cambia:
+  - **Pasos con código aislado**, con clases pequeñas que la tienda no tiene (`Carrito`, `Factura`, `Inventario`…). Sin marca.
+  - **El paso de proyecto** (`### Paso N. En el proyecto: …`), el último numerado, con código ya publicado de la tienda copiado de su tema, que empieza con el comentario de la ruta del archivo.
+  - **El paso "Si la tienda lo hiciera: …"**, con la marca ` {fuera}`, para una idea que la tienda no usa. Uno por tema como máximo, justo antes del paso de proyecto.
+- **Regla de los nombres.** Fuera de un paso marcado ` {fuera}` y del paso de proyecto, ningún bloque (tampoco `bad`, `good` ni el código de un ejercicio) define una clase con el nombre de una de la tienda: `Producto`, `Cliente`, `Pedido`, `LineaPedido`, `Pago`, `Settings`, `StockInsuficiente`, `EmailYaRegistrado` ni sus modelos de entrada y salida. Lo comprueba `scripts/content/pista-poo-completa.test.ts`, que fija además las 16 piezas de la pista, sus tres grupos, el hogar de cada concepto y los enlaces desde la pista Python.
+- **Secciones:** las de un tema de Python, sin `code:wire`, `code:server` ni `engines`.
+- **Comprobación.** `scripts/check/python-blocks.py` ejecuta cada bloque de Python de un tema y compara su salida con la escrita debajo (`# …`); de un error, solo la última línea del traceback, y una dirección de memoria se escribe `0x...`. En `code:example` los bloques se acumulan: un paso ve las clases y los objetos de los anteriores. No entra en `npm test`. Desde la raíz del repositorio, con el entorno de uv de `scripts/check/entorno/`:
+
+  ```bash
+  uv run --project scripts/check/entorno python scripts/check/python-blocks.py content/oop/<tema>/es.md content/oop/<tema>/en.md
+  ```
+
+  Termina con código 1 si una salida no coincide o un bloque pasa de 15 líneas. Un comentario en la columna 0 de un bloque se lee como salida: lo que no es salida va al final de una línea de código o en el texto. Un ejemplo de varios archivos se escribe como en la pista Python: cada archivo en un bloque cuya primera línea es su ruta (`# config.py`), y la ejecución en un bloque `bash` (`python3 main.py`) con su salida debajo.
+
 ## Entradas de proyecto
 
 Una entrada de proyecto muestra, parte por parte, una funcionalidad completa del proyecto de ejemplo (la tienda) y enlaza el tema donde se estudia cada parte. Es una carpeta más de la pista, con su `meta.yaml`, `es.md` y `en.md`, y `kind: project`:

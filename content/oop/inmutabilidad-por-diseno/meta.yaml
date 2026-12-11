@@ -1,0 +1,14 @@
+id: inmutabilidad-por-diseno
+track: oop
+order: 13
+freq: sometimes
+group: diseno-de-clases
+concepts:
+  - inmutabilidad
+  - dataclass-congelada
+related:
+  - objeto
+  - mutabilidad
+  - dataclass
+  - default-mutable
+  - copia-superficial-y-profunda

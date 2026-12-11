@@ -1,0 +1,16 @@
+id: solid
+track: oop
+order: 10
+freq: always
+group: diseno-de-clases
+concepts:
+  - responsabilidad-unica
+  - abierto-cerrado
+  - sustitucion-de-liskov
+  - segregacion-de-interfaces
+  - inversion-de-dependencias
+related:
+  - capas
+  - protocol
+  - inyeccion-de-dependencias
+  - cohesion

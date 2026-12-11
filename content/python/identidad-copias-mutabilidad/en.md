@@ -110,7 +110,7 @@ print(b)                       # b is another list: it does not find out
 
 ### Step 3. Immutables do not change: another object is created
 
-An **immutable** object cannot be changed after it is created. Numbers (`int` and `float`), texts (`str`), tuples (`tuple`) and `frozenset`, the immutable version of a `set`, are immutable. The operations that seem to change them create a new object. `list`, `dict` and `set`, on the other hand, are mutable.
+An **immutable** object cannot be changed after it is created ([[inmutabilidad]]). Numbers (`int` and `float`), texts (`str`), tuples (`tuple`) and `frozenset`, the immutable version of a `set`, are immutable. The operations that seem to change them create a new object. `list`, `dict` and `set`, on the other hand, are mutable.
 
 ```python
 texto = "café"
