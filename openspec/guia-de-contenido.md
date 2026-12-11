@@ -203,7 +203,7 @@ Acordado con el usuario el 2026-12-07, al definir el cambio `pista-sql`. Todo lo
 
 ## Temas de POO
 
-Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo anterior vale igual; esto es lo propio de un tema de programación orientada a objetos. El detalle está en `openspec/changes/pista-poo/design.md`, decisiones 2 y 10 (tras archivar, en `openspec/changes/archive/`).
+Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo anterior vale igual; esto es lo propio de un tema de programación orientada a objetos. El detalle está en `openspec/changes/archive/2026-12-11-pista-poo/design.md`, decisiones 2 y 10.
 
 - **La tienda no tiene clases de negocio:** está hecha con funciones y módulos, y la pista no la cambia. Un tema de POO tiene por eso tres clases de paso:
   - **Pasos con código mínimo y aislado**, con clases pequeñas del mundo de una tienda que la tienda no tiene (un carrito, un inventario, un notificador). Sin marca.
