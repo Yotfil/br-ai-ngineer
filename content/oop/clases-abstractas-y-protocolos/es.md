@@ -223,10 +223,10 @@ class Reporte:                          # «abstracta» a mano, sin ABC
     def cuerpo(self):
         raise NotImplementedError       # el hueco: solo avisa al llamarlo
 
-class Resumen(Reporte):          # olvida escribir cuerpo
+class Resumen(Reporte):                 # olvida escribir cuerpo
     pass
 
-reporte = Resumen()              # se crea sin error
+reporte = Resumen()                     # se crea sin error
 reporte.generar()
 # NotImplementedError
 ```
@@ -245,10 +245,10 @@ class Reporte(ABC):
     @abstractmethod
     def cuerpo(self): ...               # el hueco, marcado como abstracto
 
-class Resumen(Reporte):          # olvida escribir cuerpo
+class Resumen(Reporte):                 # olvida escribir cuerpo
     pass
 
-reporte = Resumen()              # no llega a crearse
+reporte = Resumen()                     # no llega a crearse
 # TypeError: Can't instantiate abstract class Resumen without an implementation for abstract method 'cuerpo'
 ```
 

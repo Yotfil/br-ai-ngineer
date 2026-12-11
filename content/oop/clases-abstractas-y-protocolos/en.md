@@ -223,10 +223,10 @@ class Reporte:                          # "abstract" by hand, without ABC
     def cuerpo(self):
         raise NotImplementedError       # the gap: it only warns when called
 
-class Resumen(Reporte):          # forgets to write cuerpo
+class Resumen(Reporte):                 # forgets to write cuerpo
     pass
 
-reporte = Resumen()              # it is created without error
+reporte = Resumen()                     # it is created without error
 reporte.generar()
 # NotImplementedError
 ```
@@ -245,10 +245,10 @@ class Reporte(ABC):
     @abstractmethod
     def cuerpo(self): ...               # the gap, marked as abstract
 
-class Resumen(Reporte):          # forgets to write cuerpo
+class Resumen(Reporte):                 # forgets to write cuerpo
     pass
 
-reporte = Resumen()              # it never gets created
+reporte = Resumen()                     # it never gets created
 # TypeError: Can't instantiate abstract class Resumen without an implementation for abstract method 'cuerpo'
 ```
 

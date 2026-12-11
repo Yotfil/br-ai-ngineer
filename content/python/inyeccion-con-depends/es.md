@@ -161,7 +161,7 @@ Cada petición recibe su propia sesión, que se cierra al terminar, y en los tes
 
 ## bridge:typescript
 
-En el frontend ya inyectas dependencias cuando le pasas a una función lo que necesita (por ejemplo, el cliente HTTP) en lugar de crearlo dentro. La diferencia que más confunde: en FastAPI no registras nada en un contenedor ni marcas clases; la dependencia es una función, se pide en los parámetros con `Depends` y se ejecuta en cada petición. Para los tests, `app.dependency_overrides` cumple el papel de `vi.mock`: cambia una pieza por otra sin tocar el código que la usa.
+En el frontend ya inyectas dependencias ([[inyeccion-de-dependencias]]) cuando le pasas a una función lo que necesita (por ejemplo, el cliente HTTP) en lugar de crearlo dentro. La diferencia que más confunde: en FastAPI no registras nada en un contenedor ni marcas clases; la dependencia es una función, se pide en los parámetros con `Depends` y se ejecuta en cada petición. Para los tests, `app.dependency_overrides` cumple el papel de `vi.mock`: cambia una pieza por otra sin tocar el código que la usa.
 
 ## interview
 

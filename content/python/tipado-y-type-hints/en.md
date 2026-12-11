@@ -172,7 +172,7 @@ A single change: `int()` converts the text as soon as it arrives, and the annota
 
 ## bridge:typescript
 
-Annotations are written almost the same as in TypeScript: `precio: int` versus `precio: number`. TypeScript interfaces' **structural typing** also exists, where an object is valid if it has the requested shape even if it does not declare it: in Python that shape is described with a class that inherits from `typing.Protocol`, and mypy accepts any object that has its methods, even if its class does not inherit from it. The difference that confuses people most: TypeScript checks the types when it compiles and then erases them from the JavaScript that runs; Python never checks them by itself, but keeps them in the function while the program runs. That is why FastAPI can convert and validate from `id: int`, something that in TypeScript needs separate code that checks the data when it runs.
+Annotations are written almost the same as in TypeScript: `precio: int` versus `precio: number`. TypeScript interfaces' **structural typing** also exists, where an object is valid if it has the requested shape even if it does not declare it: in Python that shape is described with a class that inherits from `typing.Protocol` ([[protocol]]), and mypy accepts any object that has its methods, even if its class does not inherit from it. The difference that confuses people most: TypeScript checks the types when it compiles and then erases them from the JavaScript that runs; Python never checks them by itself, but keeps them in the function while the program runs. That is why FastAPI can convert and validate from `id: int`, something that in TypeScript needs separate code that checks the data when it runs.
 
 ## interview
 

@@ -1,0 +1,13 @@
+id: observer-y-singleton
+track: oop
+order: 16
+freq: often
+group: patrones
+concepts:
+  - observer
+  - singleton
+related:
+  - acoplamiento
+  - atributo-de-clase
+  - settings
+  - modulo

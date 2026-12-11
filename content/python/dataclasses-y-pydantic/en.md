@@ -47,7 +47,7 @@ The rows of the supplier's file arrive as text and can be badly written. With a 
 
 ### Step 1. `@dataclass` writes the `__init__` for you
 
-In a class, `__init__` is the method that receives the data when an object is created and stores it in the object: TypeScript's `constructor`. `@dataclass`, from the `dataclasses` module, writes it from the annotations: each line with a name and its type is a **field**, and here `ProductoImportado` has two, `nombre` and `precio`. It also writes `__repr__`, the text that `print` shows, and `__eq__`, what `==` uses, which compares field by field.
+In a class ([[clases-y-objetos]]), `__init__` is the method that receives the data when an object is created and stores it in the object: TypeScript's `constructor`. `@dataclass`, from the `dataclasses` module, writes it from the annotations: each line with a name and its type is a **field**, and here `ProductoImportado` has two, `nombre` and `precio`. It also writes `__repr__`, the text that `print` shows, and `__eq__`, what `==` uses, which compares field by field.
 
 ```python
 from dataclasses import dataclass

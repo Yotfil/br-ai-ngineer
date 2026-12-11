@@ -99,7 +99,7 @@ Quien abre `Carrito` sabe qué va a encontrar, y la clase solo cambia si cambia 
 
 ### Paso 2. Acoplamiento: cuánto sabe una clase de las demás
 
-`Caja` cobra un carrito sumando su lista de precios, y la lee directamente:
+`Caja` cobra un carrito sumando su lista de precios, y la lee directamente; el `Carrito` es el del paso anterior, reducido a esa lista:
 
 ```python
 class Carrito:

@@ -99,7 +99,7 @@ Whoever opens `Carrito` knows what they will find, and the class only changes if
 
 ### Step 2. Coupling: how much a class knows about the others
 
-`Caja` charges a cart by adding up its list of prices, and it reads the list directly:
+`Caja` charges a cart by adding up its list of prices, and it reads the list directly; the `Carrito` is the one from the previous step, reduced to that list:
 
 ```python
 class Carrito:

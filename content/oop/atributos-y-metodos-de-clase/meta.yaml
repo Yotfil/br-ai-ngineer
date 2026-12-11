@@ -11,3 +11,4 @@ related:
   - constructor
   - decorador
   - pydantic
+  - singleton
