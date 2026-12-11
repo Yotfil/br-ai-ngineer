@@ -474,3 +474,15 @@ Descargadas con `curl` y buscadas en su texto; las citas son literales.
 - `npm run content` en verde: 88 temas, 287 nodos, 765 enlaces. `npm run typecheck` en verde. `npm test`: **416 pruebas en 24 archivos** (eran 405; las 11 nuevas son de `pista-poo-completa.test.ts`), ninguna adaptada. `npm run lint`: sin errores, los 14 avisos de siempre. `npm run build` en verde, con el aviso de tamaño de siempre. `openspec validate pista-poo --strict`: válido.
 - `exercises.ts` sobre los dos temas nuevos: ningún nombre "no presentado". Los avisos "es nuevo" y "los conceptos cambian" son los de todo tema nuevo (el script compara con `HEAD`).
 - **Entradas `[por ratificar]` de esta sesión (6):** en `strategy-y-factory`, la frase del `None` del paso 5, el malentendido de la clase hija, las dos frases del puente sobre `implements` y `good` sin volver a definir las clases; en `observer-y-singleton`, el suceso y las funciones del ejemplo aislado; en la pista Python, los dos enlaces a concepto entre paréntesis.
+
+## Revisión de Fable 5.2 del grupo 4 (2026-12-11)
+
+Hecha con el usuario en una sola ronda ("Todo como recomiendas"). Fable leyó los `es.md` de `strategy-y-factory` y `observer-y-singleton`, sus fichas y lo publicado de la tienda. El detalle está en `design.md`, decisión 19.
+
+- **Ratificadas las seis entradas `[por ratificar]` del grupo 4** (lista en 4.8). Ninguna obligaba a detenerse.
+- **Una entrada sin marca debió llevarla, y queda aceptada:** en `bad` y `good` de `observer-y-singleton`, `Config` es una clase normal con la instancia única creada en el módulo (4.2). La ficha no decía cómo era la instancia única: es un hueco de forma que el usuario ve. La nota de `bad` avisa del cambio respecto al paso 4 y la forma es la que enseña el paso 5.
+- **El resto de lo anotado sin marca está bien sin ella:** lo cubren las fichas, la decisión 17 (opciones de los ejercicios) y la decisión 18 (comentarios añadidos a código publicado, clase redefinida).
+- **Comprobado contra `content/`:** el bloque del paso de proyecto de `strategy-y-factory` es el de `proyecto-total-del-pedido` más los dos comentarios anotados; `settings = Settings()` y los tres archivos que lo importan están en `estructura-del-proyecto`; `tareas.add_task(enviar_confirmacion, …)`, en `tareas-en-segundo-plano` y `proyecto-pedidos-con-login`.
+- **La regla del enlace a un concepto entre paréntesis pasa a la guía** (`openspec/guia-de-contenido.md`, regla 2 y tabla de decisiones).
+- **`classmethod` se queda en `related` de `strategy-y-factory`**, sin frase en el texto.
+- **Sin correcciones:** no hay grupo nuevo en `tasks.md`. El cambio queda listo para archivar.

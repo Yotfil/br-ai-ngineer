@@ -240,6 +240,20 @@ Decidido por el usuario el 2026-12-10, en una sola ronda ("Todo como recomiendas
 
 **6. Regla para lo que falta y para Git.** Cuando un tema redefine en un paso una clase aislada que ya mostró con otro cuerpo, la frase que presenta el bloque lo dice. Se anota sin marca.
 
+### 19. Revisión de la bitácora del grupo 4
+
+Decidido por el usuario el 2026-12-11, en una sola ronda ("Todo como recomiendas"). Fable leyó los `es.md` de `strategy-y-factory` y `observer-y-singleton`, sus fichas y lo publicado de la tienda en `content/`. El resumen está en `decisiones.md`, "Revisión de Fable 5.2 del grupo 4".
+
+**1. Ratificadas las seis entradas `[por ratificar]` del grupo 4** (lista en `decisiones.md`, 4.8): la frase del `None` en el paso 5 de `strategy-y-factory`, su segundo malentendido, las dos frases del puente sobre `implements`, `good` sin volver a definir las clases de `bad`, el ejemplo de reponer un producto agotado en `observer-y-singleton` y los dos enlaces a concepto entre paréntesis en la pista Python. Ninguna obligaba a detenerse.
+
+**2. Una entrada sin marca debió llevarla, y queda aceptada.** En `bad` y `good` de `observer-y-singleton`, `Config` es una clase normal con la instancia única creada en el módulo. La ficha no decía cómo era esa instancia, y es un hueco de forma que el usuario ve.
+
+**3. Enlace a un concepto entre paréntesis.** La decisión 9 decía que un enlace a un concepto va en lugar de la palabra y que, si no cabe, se pone solo el `related`. Se corrige: va en lugar de la palabra solo si la frase usa el nombre exacto del concepto; si usa otra forma ("inmutable" frente a "inmutabilidad", `typing.Protocol` frente a "Protocol"), va entre paréntesis, detrás. La regla queda en `openspec/guia-de-contenido.md`, regla 2, para todas las pistas.
+
+**4. `classmethod` se queda en `related` de `strategy-y-factory`** sin frase en el texto: Opus no encontró una fuente que llame fábrica a un constructor alternativo y no lo afirmó.
+
+**5. Sin correcciones.** No hay grupo nuevo en `tasks.md`: 39 de 39, listo para archivar.
+
 ## Risks / Trade-offs
 
 - **Dos mundos en un tema: las clases aisladas y la tienda.** El lector puede no saber cuál está leyendo. Mitigación: la regla de los nombres (decisión 2), la marca en todo "si la tienda lo hiciera" y la pregunta 2 del piloto.

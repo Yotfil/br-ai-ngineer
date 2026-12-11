@@ -51,6 +51,12 @@ Los términos que el lector necesita reconocer en una entrevista (wrapper, closu
 
 Si el tema depende de un concepto que vive en otro tema, se enlaza con `[[id]]` y se resume en una frase, para que el lector pueda seguir sin salir.
 
+**Dónde va el enlace en la frase** (decidido por el usuario el 2026-12-11, al revisar el cierre de la pista POO). La app muestra un enlace a un tema con su título completo, y uno a un concepto con el nombre del concepto; ninguno admite otro texto. Por eso:
+
+- Un enlace a un tema va entre paréntesis, al final de la idea: "…porque solo hay un interesado ([[tareas-en-segundo-plano]])".
+- Un enlace a un concepto va en lugar de la palabra solo si la frase usa el nombre exacto del concepto: "es un [[closure]]".
+- Si la frase usa otra forma de la palabra, el enlace al concepto va entre paréntesis, detrás: "no se puede cambiar después de creado ([[inmutabilidad]])", donde la frase dice "inmutable"; "hereda de `typing.Protocol` ([[protocol]])".
+
 **Lo que se enseña en un tema posterior** (decidido por el usuario el 2026-12-07, tras el piloto de la pista SQL). Una cláusula, una sentencia o una idea que tiene su propio tema más adelante solo se nombra si el paso la necesita, con esa frase que dice qué hace y con su enlace. Si el paso no la muestra en ninguno de sus bloques, la frase dice además que se explica, con su ejemplo, en un tema posterior de la pista (decidido tras la segunda lectura del piloto: nombrarla sin ejemplo y sin ese aviso confunde). Mientras ese tema no exista, la frase va sin enlace; cuando exista, esa misma frase lleva el enlace. No se cuenta un detalle, una excepción ni un caso límite suyo: eso va en su tema, con su ejemplo.
 
 - Mal: "PostgreSQL acepta el alias también en `GROUP BY`, como excepción, pero no en `HAVING`", en un tema que no ha mostrado ni `GROUP BY` ni `HAVING`.
@@ -721,6 +727,7 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Pista SQL (2026-12-07) | 16 temas y 2 entradas de proyecto; usa las tablas de la tienda sin cambiarla; resultado real bajo cada consulta; sección "En otros motores". Ver [Temas de SQL](#temas-de-sql). |
 | Varias ideas en un tema de POO (2026-12-10) | Un tema que reúne varias ideas con nombre propio explica cada una con una frase ya en Entender; con tres o más, en lista. En `solid`, en español, con el nombre en inglés entre paréntesis. Ver [Temas de POO](#temas-de-poo). |
 | Pista POO (2026-12-10) | 14 temas y 2 entradas de proyecto; la tienda no cambia y sigue hecha con funciones; pasos con clases aisladas, paso de proyecto y paso "Si la tienda lo hiciera"; la marca del ejemplo fuera de la tienda pasa a un borde discontinuo de color neutro en todas las pistas. Ver [Temas de POO](#temas-de-poo). |
+| Dónde va un enlace en la frase (2026-12-11) | A un tema, entre paréntesis. A un concepto, en lugar de la palabra solo si la frase usa su nombre exacto; si usa otra forma ("inmutable" frente a "inmutabilidad"), entre paréntesis, detrás. Ver la regla 2. |
 
 ## Para quien retome esto
 
