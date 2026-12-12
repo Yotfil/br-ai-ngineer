@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import i18n from '../i18n/index.ts'
 import { DEFAULT_PREFS, loadPrefs, PREFS_KEY, savePrefs } from '../prefs/store.ts'
-import { brain, mockMedia, renderApp } from './renderApp.tsx'
+import { brain, mockMedia, renderApp, withEmptyTrack } from './renderApp.tsx'
 
 const shellCss = fs.readFileSync(`${process.cwd()}/src/shell/Shell.module.css`, 'utf8')
 
@@ -108,14 +108,14 @@ describe('4.8 cerebro conectado con la navegación (renderizador falso)', () => 
     expect(brain.props?.readerOpen).toBe(true)
   })
   it('clic en una pista la despliega en el sidebar; en una pista Próximamente no abre nada', () => {
-    renderApp('/es')
+    renderApp('/es', withEmptyTrack())
     const side = screen.getByRole('navigation', { name: 'Pistas' })
     const rest = within(side).getByRole('button', { name: /HTTP y REST/ })
     fireEvent.click(rest) // la cierra
     expect(rest).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(screen.getByTestId('node-rest'))
     expect(rest).toHaveAttribute('aria-expanded', 'true')
-    fireEvent.click(screen.getByTestId('node-git'))
+    fireEvent.click(screen.getByTestId('node-prueba'))
     expect(loc()).toBe('/es')
     expect(brain.props?.focus.selected).toBe('rest')
   })
@@ -163,12 +163,12 @@ describe('5.2 sidebar', () => {
     expect(screen.getByRole('button', { name: 'Caché HTTP: Cache-Control, ETag y 304' })).toHaveAttribute('aria-current', 'page')
   })
   it('una pista Próximamente aparece atenuada, con la etiqueta, y no se despliega', () => {
-    renderApp('/es')
-    const git = screen.getByRole('button', { name: /^Git\s*Próximamente$/ })
-    expect(git).toHaveAttribute('aria-disabled', 'true')
-    fireEvent.click(git)
-    expect(git).not.toHaveAttribute('aria-expanded')
-    expect(git).toHaveClass('soon')
+    renderApp('/es', withEmptyTrack())
+    const soon = screen.getByRole('button', { name: /^Pista de prueba\s*Próximamente$/ })
+    expect(soon).toHaveAttribute('aria-disabled', 'true')
+    fireEvent.click(soon)
+    expect(soon).not.toHaveAttribute('aria-expanded')
+    expect(soon).toHaveClass('soon')
   })
 })
 
@@ -249,7 +249,7 @@ describe('5.4 tema no encontrado', () => {
     expect(brain.props?.readerOpen).toBe(false)
   })
   it('un tema de una pista Próximamente tampoco existe', () => {
-    renderApp('/es/git/rebase')
+    renderApp('/es/prueba/rebase', withEmptyTrack())
     expect(screen.getByRole('status')).toHaveTextContent('No se encontró el tema.')
   })
 })

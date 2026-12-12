@@ -30,6 +30,8 @@ export const SECTION_KEYS = [
   'myths',
   /** Diferencias con otros motores (decisión 8 de pista-sql): opcional, en la pestaña En la entrevista. */
   'engines',
+  /** Prácticas de equipo (decisión 6 de pista-git): opcional, en la pestaña En la entrevista, después de `engines`. */
+  'team',
 ] as const
 export type SectionKey = (typeof SECTION_KEYS)[number]
 
@@ -67,6 +69,7 @@ export const SECTION_TAB: Record<SectionKey, Exclude<Tab, 'practice'>> = {
   interview: 'interview',
   myths: 'interview',
   engines: 'interview',
+  team: 'interview',
 }
 
 // ---------- Salida generada (src/generated) ----------

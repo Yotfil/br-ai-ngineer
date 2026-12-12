@@ -420,7 +420,7 @@ describe('Pista Python y FastAPI completa (specs/content-model; contenido-claro 
   it('La pista deja de estar pendiente', async () => {
     const { graph } = await build()
     expect(graph.tracks.find((t) => t.id === 'python')!.empty).toBe(false)
-    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id)).toEqual(['git'])
+    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id)).toEqual([])
   })
 
   it('La pista HTTP y REST no lleva entradas de proyecto: sus 20 temas', async () => {

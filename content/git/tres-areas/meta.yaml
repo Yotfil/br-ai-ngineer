@@ -1,0 +1,10 @@
+id: tres-areas
+track: git
+order: 1
+freq: always
+group: modelo
+concepts:
+  - working-directory
+  - staging
+  - commit
+related: []

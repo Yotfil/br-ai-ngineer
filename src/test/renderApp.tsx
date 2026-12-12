@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
-import App from '../App.tsx'
+import App, { type AppData } from '../App.tsx'
+import { graph as generatedGraph, searchDocs } from '../data/content.ts'
 import { BrainImplementation } from '../graph/Brain.tsx'
 import type { BrainRendererProps } from '../graph/types.ts'
 import { PrefsProvider } from '../prefs/PrefsContext.tsx'
@@ -66,15 +67,32 @@ export function setMedia(state: MediaState) {
   for (const l of [...mediaListeners]) l.cb()
 }
 
-export function renderApp(path: string) {
+/** Renderiza la app en `path`, con el contenido generado o con `data`. */
+export function renderApp(path: string, data?: AppData) {
   return render(
     <PrefsProvider>
       <MemoryRouter initialEntries={[path]}>
         <BrainImplementation.Provider value={FakeBrain}>
-          <App />
+          <App data={data} />
           <LocationProbe />
         </BrainImplementation.Provider>
       </MemoryRouter>
     </PrefsProvider>,
   )
+}
+
+/**
+ * El contenido generado más una pista vacía de prueba al final ("Pista de prueba", id `prueba`), para las pruebas
+ * de una pista "Próximamente": desde pista-git ya no queda ninguna en el contenido real (design.md, decisión 13).
+ */
+export function withEmptyTrack(): AppData {
+  const order = Math.max(...generatedGraph.tracks.map((t) => t.order)) + 1
+  return {
+    graph: {
+      ...generatedGraph,
+      tracks: [...generatedGraph.tracks, { id: 'prueba', abbr: 'PR', color: '#94a3b8', order, name: { es: 'Pista de prueba', en: 'Test track' }, empty: true }],
+      nodes: [...generatedGraph.nodes, { id: 'prueba', type: 'track', track: 'prueba', empty: true, x: 0, y: 0, z: 0 }],
+    },
+    docs: searchDocs,
+  }
 }

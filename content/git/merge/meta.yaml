@@ -1,0 +1,10 @@
+id: merge
+track: git
+order: 4
+freq: always
+group: integrar
+concepts:
+  - fast-forward
+  - merge-commit
+  - merge-base
+related: []

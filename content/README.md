@@ -168,11 +168,12 @@ Tres tipos de grupo, cada uno con su `prompt` (enunciado del grupo). En los tres
 | `interview` | sí | En la entrevista | respuesta modelo para decir en voz alta |
 | `myths` | sí | En la entrevista | malentendidos comunes, como lista |
 | `engines` | no | En la entrevista | "En otros motores": diferencias con otros motores de base de datos, como lista (pista SQL) |
+| `team` | no | En la entrevista | "En el equipo": de 2 a 4 prácticas que acordaría un equipo, como lista (pista Git) |
 
 - El orden de las secciones dentro de cada pestaña es el de la tabla.
 - Los bloques de código van entre vallas de tres comillas invertidas. Lenguaje de resaltado:
   - Si la valla declara un lenguaje (` ```python `), ese lenguaje manda, en cualquier sección. Admitidos: `python` (`py`), `http`, `json`, `bash` (`sh`), `typescript` (`ts`), `sql` y `text` (`txt`), que se muestra con la tipografía y el fondo de código pero sin colores. Cualquier otro lenguaje en la valla es un error de compilación que nombra el archivo y el lenguaje.
-  - Solo cuenta la primera palabra de la valla. Lo que va después es una marca para los scripts de verificación, que el lector no ve: ` ```sql sin-ejecutar ` (ver [Temas de SQL](#temas-de-sql)).
+  - Solo cuenta la primera palabra de la valla. Lo que va después es una marca para los scripts de verificación, que el lector no ve: ` ```sql sin-ejecutar ` (ver [Temas de SQL](#temas-de-sql)), ` ```bash sin-ejecutar ` y ` ```text grafo ` (ver [Temas de Git](#temas-de-git)).
   - Si no lo declara: en `code:server`, Python; en `code:wire`, `bad` y `good`, Python si el bloque contiene `def `, `@app.` o `import `, y HTTP en otro caso; en el resto, HTTP.
   - En `code:example` (y en `walkthrough` de una entrada de proyecto) cada valla debe declarar su lenguaje; si no, la compilación falla.
 - La nota de `bad` o `good` es Markdown normal tras el bloque de código:
@@ -258,6 +259,27 @@ Lo propio de la pista POO (`content/oop/`); el resto de este documento vale igua
   ```
 
   Termina con código 1 si una salida no coincide o un bloque pasa de 15 líneas. Un comentario en la columna 0 de un bloque se lee como salida: lo que no es salida va al final de una línea de código o en el texto. Un ejemplo de varios archivos se escribe como en la pista Python: cada archivo en un bloque cuya primera línea es su ruta (`# config.py`), y la ejecución en un bloque `bash` (`python3 main.py`) con su salida debajo.
+
+## Temas de Git
+
+Lo propio de la pista Git (`content/git/`); el resto de este documento vale igual. La redacción sigue `openspec/guia-de-contenido.md`, sección "Temas de Git". El tema que fija el patrón es `tres-areas`.
+
+- **El repositorio de ejemplo.** Todos los comandos se ejecutan en una copia reducida del repositorio de la tienda, `tienda-api`, con una historia fija de seis commits hechos con código publicado: A, B y E en `main`; C y D en la rama `descuento`; y F, de Diego, en `main`, solo en algunos estados. Quien teclea es el lector, como Carla. Está definido en `scripts/check/git/historia.ts`, y lo que contiene, en `openspec/proyecto-tienda.md` ("El repositorio de la tienda en la pista Git"). No hay paso "En el proyecto:".
+- **Un paso** lleva una o dos frases, el grafo dibujado de antes y de después si el paso cambia la historia, un bloque ` ```bash ` con los comandos y, debajo, un bloque ` ```text ` con la salida real, tal como la dio Git. Un bloque `bash` lleva como mucho un comando que imprime algo, y es el último: si dos imprimen, se parte en dos bloques. La salida no se retoca: se acorta con una opción del comando (`-s`, `--oneline`, `--stat`) y, si aun así pasa de 15 líneas, se corta por el final con una última línea `[...]`.
+- **Sin traducir.** Los comandos, los mensajes de commit, los nombres de rama y de archivo, los hashes y las salidas son iguales en los dos idiomas; se traducen el texto y los comentarios `#`.
+- **Marcas**, tras el lenguaje de la valla:
+  - ` ```bash sin-ejecutar `: lo que necesita la red de verdad, una cuenta de GitHub o una herramienta que no está instalada. No lleva salida debajo, y un comentario dice qué hace.
+  - ` ```text grafo `: el dibujo de la historia. Una letra por commit (la misma en toda la pista), unidos por `---`, las ramas en diagonal con `/` y `\`, el nombre de cada rama a la derecha de su punta y `← HEAD` junto a la rama en la que estás. Varios nombres en la misma punta, separados por comas o en la línea de abajo, solos. Como mucho 38 caracteres de ancho.
+- **Secciones:** sin `code:wire`, `code:server`, `engines` ni `bridge:typescript`; con `team` cuando el tema tiene prácticas de equipo.
+- **Comprobación.** `scripts/check/git/verificar.ts` monta el repositorio de ejemplo en una carpeta temporal, ejecuta en orden los bloques `bash` de cada sección dentro de una pseudoterminal de 80 columnas (como la del lector: así salen las etiquetas `(HEAD -> main)` de `git log`) y compara lo que queda en la pantalla con el bloque `text` que sigue. Comprueba también cada grafo contra el repositorio en ese punto (letras, padres, ramas y HEAD), y que los dos idiomas tienen los mismos comandos, salidas y grafos. Autor, fechas, idioma y largo de los hashes son fijos, así que los hashes salen iguales en cada ejecución; no lee ni toca la configuración de Git de la máquina, y borra su carpeta al terminar. Cada pieza declara en `scripts/check/git/piezas/<id>.ts` su estado de partida (`base`, `conflicto`, `remoto` o `vacio`), lo que el lector ya hizo antes de empezar (`preparar`) o antes de un paso (`antes`), y la letra de los commits que crea. Cada sección (`code:example`, `bad`, `good`) empieza en un montaje nuevo. No entra en `npm test`; necesita `git` y `python3`. Desde la raíz del repositorio:
+
+  ```bash
+  npx tsx scripts/check/git/verificar.ts                 # todas las piezas de content/git/
+  npx tsx scripts/check/git/verificar.ts <id> --salida   # una pieza, y lo que dio cada bloque
+  npx tsx scripts/check/git/verificar.ts <id> --grafos   # en cada grafo, git log --graph con la letra de cada commit
+  ```
+
+  Termina con código 1 si una salida o un grafo no coinciden, si un bloque sin salida escrita imprime algo o falla, o si los dos idiomas difieren. Las salidas de la pista se obtuvieron con Git 2.54.0.
 
 ## Entradas de proyecto
 

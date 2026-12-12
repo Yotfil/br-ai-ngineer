@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import i18n from '../i18n/index.ts'
 import { DEFAULT_PREFS, loadPrefs, savePrefs, type ReaderMode } from '../prefs/store.ts'
-import { brain, mockMedia, renderApp } from '../test/renderApp.tsx'
+import { brain, mockMedia, renderApp, withEmptyTrack } from '../test/renderApp.tsx'
 import { centeredIndex, ITEM, relocate, scaleFor, scrollFor, STEP, trackIndex } from './carousel.ts'
 
 const bottomBarCss = fs.readFileSync(`${process.cwd()}/src/shell/BottomBar.module.css`, 'utf8')
@@ -84,8 +84,8 @@ beforeEach(() => {
 })
 
 /** Renderiza en teléfono y deja terminar el posicionamiento inicial del carrusel. */
-const renderPhone = (path: string) => {
-  const r = renderApp(path)
+const renderPhone = (path: string, data?: Parameters<typeof renderApp>[1]) => {
+  const r = renderApp(path, data)
   act(() => {
     vi.advanceTimersByTime(500)
   })
@@ -202,10 +202,11 @@ describe('5.11 barra inferior de pistas en teléfono', () => {
   })
 
   it('una pista Próximamente centrada abre la hoja con "Próximamente"', () => {
-    renderPhone('/es')
-    slideTo(scrollFor(N + 3, PAD, WIDTH))
+    // Una pista vacía de prueba, la sexta y última: el contenido real ya no tiene ninguna (pista-git, decisión 13).
+    renderPhone('/es', withEmptyTrack())
+    slideTo(scrollFor(N + 1 + N, PAD, WIDTH))
     fireEvent.click(centered()!)
-    const sheet = screen.getByRole('dialog', { name: 'Temas de Git' })
+    const sheet = screen.getByRole('dialog', { name: 'Temas de Pista de prueba' })
     expect(sheet).toHaveTextContent('Próximamente')
     expect(within(sheet).queryAllByRole('button')).toHaveLength(0)
   })

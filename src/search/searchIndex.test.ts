@@ -47,10 +47,15 @@ describe('6.1 búsqueda', () => {
     expect(ids('cors')).toContain('cors-concepto')
   })
 
-  it('una pista "Próximamente" no produce resultados', () => {
-    // Desde pista-poo, la única pista sin temas es Git: "POO" encuentra ya el concepto "pilares de la POO".
-    expect(es.search('Git')).toEqual([])
-    expect(en.search('Git')).toEqual([])
+  it('una pista "Próximamente" no produce resultados: el buscador indexa temas y conceptos, no pistas', () => {
+    // Desde pista-git ninguna pista real está vacía (design.md de pista-git, decisión 13): se comprueba sobre
+    // "Git" que el nombre de una pista no es un resultado; lo que aparece son sus temas y sus conceptos.
+    for (const idx of [es, en]) {
+      const hits = idx.search('Git')
+      expect(hits.length).toBeGreaterThan(0)
+      expect(hits.every((h) => h.type === 'topic' || h.type === 'concept')).toBe(true)
+      expect(hits.some((h) => h.id === 'git')).toBe(false)
+    }
   })
 
   it('en inglés también encuentra por el nombre en español', () => {
