@@ -1412,3 +1412,88 @@ Cada uno ocupa un solo paso, con la marca ` {fuera}`.
 
 - Estos ejemplos no fijan nada de la tienda: los estados y sus transiciones son los que ya implican las reglas 4 y 5 (el paso de `enviado` no lo hace ninguna ruta, y el ejemplo no afirma lo contrario); el código HTTP de cada error es el publicado (409 en los dos).
 - El nombre de la clase de cada ejemplo no puede ser el de una clase de la tienda ni parecer que la reemplaza: `PedidoConEstados`, `ErrorDeTienda`, `Pasarela`, `Evento`.
+
+## El repositorio de la tienda en la pista Git
+
+Añadido por Fable 5.2 el 2026-12-11 para el cambio `pista-git`, con las decisiones del usuario de ese día ("Todo como recomiendas"). Vale para los 19 temas y las 2 entradas de proyecto de la pista Git.
+
+- **Fable ejecutó, con Git 2.54.0, la historia de esta sección y los comportamientos que las fichas fijan** (la tabla "Lo que Fable ejecutó" de `content-map.md` de `pista-git`). Los hashes que obtuvo son orientativos: cambian con un solo byte de un archivo o de un mensaje. Los definitivos son los que obtenga Opus al escribir el comprobador (`scripts/check/git/`), y quedan anotados en `decisiones.md`.
+
+### La pista no cambia la tienda publicada
+
+Decidido por el usuario el 2026-12-11.
+
+1. **El repositorio de ejemplo es una copia reducida del de `tienda-api`:** pocos archivos y una historia corta, lo justo para que se lean los comandos. Es una foto propia de la pista Git, como las filas de ejemplo de la pista SQL. Ningún tema de otra pista la da por hecha, y no fija en qué orden se escribió de verdad la tienda.
+2. **Todo su código es código ya publicado,** copiado del tema que cada fila de "La historia de ejemplo" nombra, sin los comentarios de la lección. No se añade ninguna función, clase, ruta ni regla de negocio. La versión de un archivo en un commit puede combinar dos cambios publicados por separado (el cuerpo de `calcular_total` de `comprehensions` con el decorador de `decoradores`, por ejemplo): la historia cuenta cómo se llega al código final, que sí es el publicado.
+3. **Ningún archivo nuevo en el árbol de la tienda.** El `.gitignore` ya existe (lo crea `uv init`, según `entornos-y-dependencias`); su contenido en el repositorio de ejemplo son las dos líneas de abajo, las únicas que lo publicado justifica.
+4. **Lo que la tienda no tiene va como ejemplo aparte,** con la convención 9 de esta ficha, que desde hoy vale también para la pista Git: el título del paso dice que no es la tienda ("En otro equipo: …", "En otro repositorio: …", "Si la tienda lo hiciera: …", "Si la tienda mantuviera …") y termina con la marca ` {fuera}`, y la frase que lo acompaña dice qué hace la tienda en su lugar. Si ocupa varios pasos seguidos, todos llevan la marca. Los casos previstos están en "Ejemplos fuera de la tienda en la pista Git"; otro del mismo tipo lo decide Opus como `[por ratificar]`.
+5. **Lo que se hace con Git puro dentro del repositorio de ejemplo es la tienda** y no lleva marca: una rama, un tag, un stash, un merge, un rebase, o un accidente que el propio tema deshace.
+
+### Las personas
+
+- **Carla** (`carla@example.com`) es quien teclea: el lector. Los temas le hablan de tú; su nombre aparece solo en las salidas de Git.
+- **Diego** (`diego@example.com`) es su compañero: el autor de los commits que llegan de fuera.
+- Ana, Luis, Marta y Pedro son clientes de la tienda (convención 6): no son autores de ningún commit.
+
+### Cómo trabaja el equipo
+
+GitHub Flow: una sola rama permanente, `main`, protegida (sin push directo ni push forzado); ramas cortas, una por cambio; cada cambio entra por un pull request, que se integra con squash; los mensajes siguen Conventional Commits, en español. Es lo que un tema dice cuando necesita afirmar "en la tienda se hace así". No hay rama `develop`, ramas de versión, forks ni hooks.
+
+El remoto se llama `origin`. En los ejemplos es una carpeta junto al repositorio (`../tienda-api.git`), no una dirección de GitHub: el tema `remotos` lo dice en su primer paso.
+
+### La historia de ejemplo
+
+Los archivos del repositorio de ejemplo:
+
+```text
+tienda-api/
+├── .gitignore              # dos líneas: .venv/ y .env
+└── app/
+    ├── __init__.py         # vacío
+    ├── core/
+    │   ├── __init__.py     # vacío
+    │   └── registro.py     # el decorador registrar (desde el commit E)
+    └── pedidos/
+        ├── __init__.py     # vacío
+        └── service.py      # calcular_total, en la versión de cada commit
+```
+
+Los commits, con la letra que llevan en los dibujos:
+
+| Letra | Rama | Autor | Mensaje | Qué cambia | El código está publicado en |
+|---|---|---|---|---|---|
+| A | `main` | Carla | `chore: estructura inicial de la tienda` | `.gitignore`, `app/__init__.py` y `app/pedidos/__init__.py` | `entornos-y-dependencias` y `estructura-del-proyecto` (qué no se sube); `modulos-y-paquetes` (los `__init__.py`) |
+| B | `main` | Carla | `feat(pedidos): calcular el total` | Crea `app/pedidos/service.py` con `calcular_total` hecha con una comprehension: `subtotales = […]` y `return sum(subtotales)` | `comprehensions`, paso de proyecto |
+| C | `descuento` | Carla | `feat(pedidos): crear_descuento` | Añade `crear_descuento` encima de `calcular_total` | `closures-y-lambdas`; "Versión final de `calcular_total` y de `registrar`" |
+| D | `descuento` | Carla | `feat(pedidos): descuento desde 100000` | Añade `MINIMO_PARA_DESCUENTO` y `diez_por_ciento`, y cambia el final de `calcular_total`: `subtotal = sum(subtotales)`, el `if` y los dos `return` | `proyecto-total-del-pedido` (con la suma aún sobre la lista `subtotales`) |
+| E | `main` | Diego | `feat(core): decorador registrar` | Crea `app/core/__init__.py` y `app/core/registro.py` | "Versión final de `calcular_total` y de `registrar`"; `proyecto-total-del-pedido` |
+| F | `main` | Diego | `refactor(pedidos): sumar sin crear la lista` | Cambia las dos líneas del cuerpo de `calcular_total` por `return sum(… for linea in lineas)` | `generadores`, paso de proyecto |
+
+- C y D salen de B; E, y F cuando está, siguen a B en `main`.
+- **E no toca `service.py`:** por eso `descuento` se integra en `main` sin conflicto en el estado `base` (ejecutado: merge de tres vías, rebase y squash, los tres limpios).
+- **F y D cambian las mismas líneas de `calcular_total`:** es el conflicto de la pista (ejecutado: `CONFLICT (content)` en `app/pedidos/service.py`). Su resolución combina las dos intenciones, `subtotal = sum(… for linea in lineas)` seguido del `if`, y el resultado es el `calcular_total` de "Versión final de `calcular_total` y de `registrar`", sin la línea `@registrar`.
+- D se publica aquí con la suma sobre la lista (`subtotal = sum(subtotales)`), que es el paso intermedio entre `comprehensions` y la versión final. Ningún tema publicado muestra exactamente ese cuerpo: es la combinación de dos publicados, y solo vive en la rama `descuento` del repositorio de ejemplo.
+- Cada commit tiene su propia fecha, fija, un día después del anterior, a partir del 2026-10-01 a las 10:00 UTC.
+
+Los estados de partida:
+
+| Estado | Qué contiene | Dónde está HEAD |
+|---|---|---|
+| `vacio` | La carpeta `tienda-api/` con los archivos del commit A, sin repositorio | — |
+| `base` | A, B y E en `main`; C y D en `descuento` | `main` |
+| `conflicto` | `base`, con F en `main` | `main` |
+| `remoto` | `base`, con el remoto `origin` (`../tienda-api.git`), `main` subida y enlazada con `origin/main`, y un clon de Diego (`../diego`) desde el que la preparación de un tema puede subir F u otro commit | `main` |
+
+Un tema puede partir de un estado propio si su ficha lo dice (`bisect-blame-y-log` usa uno más largo), con las mismas reglas: solo código publicado, y descrito en `decisiones.md`.
+
+### Ejemplos fuera de la tienda en la pista Git
+
+| Tema | Qué se muestra aparte | Qué hace la tienda en su lugar |
+|---|---|---|
+| `estrategias-de-ramas` | Git Flow (`develop`, `release/…`, `hotfix/…`) y trunk-based development con feature flags; un paso cada uno | GitHub Flow: una rama permanente y ramas cortas |
+| `cherry-pick-y-stash` | Llevar un arreglo de `main` a una rama `release/1.0` con `cherry-pick -x` | No mantiene versiones anteriores: no tiene ramas de versión |
+| `hooks-y-ci` | Un hook `pre-commit` que impide confirmar el `.env`, compartirlo con `core.hooksPath` y saltárselo con `--no-verify`; tres pasos seguidos | No tiene hooks; el `.env` no se sube porque está en `.gitignore` |
+| `repos-grandes` | Monorepo y multirepo, submódulos, Git LFS, clon parcial y `sparse-checkout`; cuatro pasos seguidos | Es un solo repositorio pequeño, sin submódulos ni archivos pesados |
+
+- Se cuentan en prosa, sin paso propio y sin marca: `upstream` y los forks (`remotos`), el pull request y las ramas protegidas, que son de la plataforma (`pull-requests`), y la integración continua (`hooks-y-ci`).
+- Estos ejemplos no fijan nada de la tienda, y ningún otro tema los trata después como si existieran en ella.

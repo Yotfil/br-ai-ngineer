@@ -223,6 +223,28 @@ Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo
 - **En `solid`, la versión española lleva el nombre en inglés de cada principio entre paréntesis**, tras el nombre en español, para que se vea de dónde sale la letra: "**S**, responsabilidad única (*Single Responsibility*)". La versión inglesa no lo necesita. Pedido por el usuario el 2026-12-10.
 - **El tema modelo** de POO es `clases-y-objetos`, publicado en `content/oop/` y leído por el usuario en el piloto (2026-12-10), que no le puso ninguna pega.
 
+## Temas de Git
+
+Acordado con el usuario el 2026-12-11, al definir el cambio `pista-git`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son comandos de terminal. El detalle está en `openspec/changes/pista-git/design.md`, decisiones 2 a 6 y 8 (tras archivar, en `openspec/changes/archive/`).
+
+- **El proyecto está en todos los pasos:** los comandos se ejecutan en una copia reducida del repositorio de la tienda, con una historia corta y fija hecha con código publicado (`openspec/proyecto-tienda.md`, "El repositorio de la tienda en la pista Git"). No hay paso "En el proyecto:". Quien teclea es el lector, como Carla; su compañero es Diego.
+- **Un paso** lleva una o dos frases, un bloque `bash` con los comandos y, debajo, un bloque `text` con la salida real, tal como la dio Git. Sustituye al comentario con la salida de la regla 3. La salida queda en inglés en los dos idiomas, y la frase dice qué significa.
+- **Un bloque `bash`** lleva como mucho un comando cuya salida se muestra, y es el último. Sus comentarios `#` siguen la regla 4 y se traducen.
+- **El grafo dibujado.** Un paso que cambia la historia la dibuja antes y después, con una letra por commit, siempre la misma en toda la pista, en un bloque ` ```text grafo `. La marca no se ve. El dibujo no pasa de 38 caracteres de ancho y corresponde a lo que `git log --oneline --graph --all` muestra en ese punto.
+- **La salida no se retoca.** Se acorta con una opción del comando (`-s`, `--oneline`, `--stat`). Si aun así pasa de 15 líneas, se corta por el final con una última línea `[...]`, y la frase dice que sigue.
+- **Lo que no se puede ejecutar** (necesita la red de verdad, una cuenta de GitHub o una herramienta que no está instalada) va en un bloque ` ```bash sin-ejecutar `, sin salida, con un comentario que dice qué hace, y confirmado en su documentación.
+- **Los mensajes de commit, los nombres de rama y los de archivo no se traducen:** son parte del repositorio. Las salidas son idénticas en los dos idiomas.
+- **El término en inglés.** Git se dice en inglés en el trabajo (commit, merge, staging, stash): el texto español usa esos términos y los explica en palabras llanas la primera vez. Si usa una palabra española ("rama", "remoto"), pone la inglesa entre paréntesis la primera vez, porque es la del comando.
+- **Lo que la tienda no tiene** se muestra en un paso aparte cuyo título lo dice ("En otro equipo: …", "En otro repositorio: …", "Si la tienda lo hiciera: …") y termina con la marca ` {fuera}`; si ocupa varios pasos seguidos, todos la llevan. Lo que se hace con Git puro dentro del repositorio de ejemplo (una rama, un tag, un merge, un accidente que el tema deshace) es la tienda y no lleva marca.
+- **El rescate** de un tema ("Hice add de un archivo que no debía") es su último paso numerado, con el título "Si te pasa: …" ("If it happens to you: …").
+- **Sección `team`, "En el equipo"**, opcional, en la pestaña En la entrevista: de 2 a 4 prácticas que acordaría un equipo, de una o dos frases, con el porqué. Lo que nombren de GitHub o de una herramienta se confirma en su documentación.
+- **`bad` y `good`** son secuencias de comandos, cada una con su nota.
+- **Sin tablas:** las comparaciones del original van como lista o en la prosa de los pasos.
+- **No se usan** `code:wire`, `code:server`, `engines` ni `bridge:typescript`: Git es igual en cualquier lenguaje.
+- **En una entrada de proyecto de Git,** cada parte es una sesión de terminal sobre el repositorio de la tienda: su bloque empieza con un comentario que dice dónde se ejecuta y en qué estado (`# en tienda-api/, en la rama main`) y lleva debajo su salida real. Es la excepción a la regla de una sola parte que el lector ejecuta a mano.
+- **Un tema que reúne varias ideas con nombre propio** las explica ya en Entender, como en POO: con tres o más, en lista; con dos, en dos frases seguidas.
+- **El tema modelo** de Git será `tres-areas`, cuando el usuario haya leído el piloto. Hasta entonces, el Modelo 3 (Caché HTTP).
+
 ## Entradas de proyecto
 
 Una entrada de proyecto no explica un concepto: muestra varios temas trabajando juntos en la tienda. No tiene definición, analogía, entrevista ni malentendidos. Tiene dos secciones:
@@ -233,7 +255,7 @@ Una entrada de proyecto no explica un concepto: muestra varios temas trabajando 
 | `walkthrough` | El código real, dividido en partes (`### Parte 1. …`, `### Part 1. …`). Cada parte es un bloque de código que empieza con un comentario con la ruta del archivo, y una nota que explica qué hace y enlaza con `[[id]]` el tema donde se estudia. | 3 a 6 partes, bloques de 25 líneas como máximo, notas de 1 a 3 frases |
 
 - Todo el código es de la tienda; aquí no hay pasos con código aislado.
-- Excepción a la ruta del archivo (decidida por el usuario el 2026-11-17): una parte que no es un archivo de la tienda, sino algo que el lector ejecuta a mano para ver el resultado, empieza con un comentario que dice dónde se ejecuta (`# en la consola de Python, abierta en la carpeta tienda-api/`). Una entrada tiene como máximo una parte así, y es la última.
+- Excepción a la ruta del archivo (decidida por el usuario el 2026-11-17): una parte que no es un archivo de la tienda, sino algo que el lector ejecuta a mano para ver el resultado, empieza con un comentario que dice dónde se ejecuta (`# en la consola de Python, abierta en la carpeta tienda-api/`). Una entrada tiene como máximo una parte así, y es la última. En la pista Git todas las partes son así ([Temas de Git](#temas-de-git)).
 - Cada tema que la entrada declara reunir aparece enlazado al menos una vez.
 - La nota no vuelve a explicar el concepto: dice qué hace esa parte y envía al tema.
 - Las reglas 2, 3 y 4 se aplican igual: términos explicados o enlazados, código corto y comentarios que dicen el porqué.
@@ -728,6 +750,7 @@ Tomadas por el usuario el 2026-11-13, salvo la de los ejercicios, del 2026-11-14
 | Varias ideas en un tema de POO (2026-12-10) | Un tema que reúne varias ideas con nombre propio explica cada una con una frase ya en Entender; con tres o más, en lista. En `solid`, en español, con el nombre en inglés entre paréntesis. Ver [Temas de POO](#temas-de-poo). |
 | Pista POO (2026-12-10) | 14 temas y 2 entradas de proyecto; la tienda no cambia y sigue hecha con funciones; pasos con clases aisladas, paso de proyecto y paso "Si la tienda lo hiciera"; la marca del ejemplo fuera de la tienda pasa a un borde discontinuo de color neutro en todas las pistas. Ver [Temas de POO](#temas-de-poo). |
 | Dónde va un enlace en la frase (2026-12-11) | A un tema, entre paréntesis. A un concepto, en lugar de la palabra solo si la frase usa su nombre exacto; si usa otra forma ("inmutable" frente a "inmutabilidad"), entre paréntesis, detrás. Ver la regla 2. |
+| Pista Git (2026-12-11) | 19 temas y 2 entradas de proyecto; los comandos se ejecutan en una copia reducida del repositorio de la tienda; salida real bajo cada comando; grafo dibujado con letras; sección "En el equipo"; sin puente con TypeScript. Ver [Temas de Git](#temas-de-git). |
 
 ## Para quien retome esto
 
