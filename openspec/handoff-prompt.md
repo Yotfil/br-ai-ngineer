@@ -1,47 +1,48 @@
-Este prompt es para **Opus 5.5**, en una sesión corta de Git; después sigue **Fable 5.2**, que define la pista Git. El cambio `pista-poo` está **terminado y archivado** (`openspec/changes/archive/2026-12-11-pista-poo/`) y no hay ningún cambio en curso. Respóndeme en español.
+Este prompt es para **Fable 5.2**. Te toca **definir la pista Git**, el punto 5 de `plan-de-cambios`, con el usuario. Respóndeme en español.
 
-## Reglas que te aplican
+**Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto:
 
-Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` (puntos 4 y 5 y la tabla de compromisos) y `explicaciones-sin-numeros-de-tarea.md`, y en el repositorio `openspec/git-workflow.md` (pasos 6 y 7 del ciclo y la tabla de versiones). En resumen:
+- `reglas-fable-specs-opus-implementa.md`. La regla de grupos grandes y margen `[por ratificar]` vale para todos los cambios.
+- `plan-de-cambios.md`, sobre todo "How to apply — cómo arranca Fable la definición de una pista" y la tabla de compromisos pendientes.
+- `contenido-nivel-junior.md` y `explicaciones-sin-numeros-de-tarea.md`.
 
-- Pull requests, tags, ramas y commits, solo cuando el usuario los pida en esta sesión. Nunca push a `main` ni a `develop`. Los merges los hace el usuario en GitHub.
-- No defines ningún cambio: eso es de Fable.
-- Al hablarle, sin números de tarea: qué se hizo, qué revisar y qué sigue, con palabras.
+Lee también `openspec/guia-de-contenido.md`, `openspec/proyecto-tienda.md` y `openspec/git-workflow.md`.
 
-## Qué comprobar antes de escribir nada
+Trabajas solo sobre `openspec/**` y la memoria, y no ejecutas comandos de Git que modifiquen el repositorio. Propones con recomendación; no decides sola.
 
-- `git branch --show-current` da `feature/pista-poo`. Sus últimos commits son los del cierre, ya subidos: `7c436a6` (`feat`, grupo de patrones y cierre), `79655ac` (`docs`, revisión de Fable del grupo 4), `449d78b` (`docs: archivar pista-poo`) y el de este relevo (`docs: relevo tras el cierre de pista-poo`).
-- `git status --short` muestra solo `openspec/aprendizaje-mcp-playwright.md`, sin seguimiento: es del usuario y no se toca ni entra en ningún commit. Si ves otra cosa, detente y díselo al usuario.
-- `openspec list --json` no da ningún cambio en curso, y `openspec validate --specs --strict` da 6 de 6.
-- El pull request #27 (https://github.com/Yotfil/br-ai-ngineer/pull/27), de `feature/pista-poo` a `develop`: `gh pr view 27 --json state,mergeCommit`. **Si sigue abierto, el usuario aún no lo ha fusionado:** no hagas nada de lo de abajo y recuérdale el botón "Create a merge commit", no "Squash and merge".
+## Dónde estamos (2026-12-11)
 
-## Estado
+- `pista-poo` está **cerrado**:
+  - archivado el 2026-12-11 en `openspec/changes/archive/2026-12-11-pista-poo/`;
+  - fusionado en `develop` (PR #26, merge `320c04f`, y PR #27, merge `a640f27`) y en `main` (PR #28, merge `1c6a9e8`);
+  - con el tag **`v0.4.0`** sobre `1c6a9e8`, ya en GitHub;
+  - en producción: su línea de versión dice `v0.4.0 · 1c6a9e8 · 11 dic 2026` (comprobado por Opus el mismo día).
+- `main` solo tiene de más los merge commits de los PR a `main`; no trae cambios propios.
+- No hay ningún cambio de OpenSpec activo (`openspec list --json`). Specs principales: 6 de 6 válidas con `openspec validate --specs --strict`.
 
-- **`pista-poo`, 39 de 39 tareas, archivado el 2026-12-11** por Opus con `openspec archive`. Las specs principales recibieron sus deltas: `app-shell` (1 requisito modificado), `concept-graph` (1 modificado) y `content-model` (1 nuevo y 1 modificado).
-- **Verificación final** (2026-12-11, antes y después de archivar): `npm run typecheck` y `npm run build` en verde; `npm run lint` sin errores y 14 avisos; `npm test`, 416 pruebas en 24 archivos; `openspec validate --specs --strict`, 6 de 6. `python-blocks.py` sobre las 32 piezas de la pista (304 bloques) y el recorrido en el navegador a 1280 y 390 px, el mismo día, al cerrar el grupo 4.
-- **Vista previa de Cloudflare de la rama, comprobada el 2026-12-11** tras subir el archivado: "Workers Builds: br-ai-ngineer" en verde para `449d78b`; en `feature-pista-poo-br-ai-ngineer.jefryeguevarav.workers.dev`, la línea de versión dice `v0.4.0 · feature/pista-poo · 449d78b`, y cargan con su contenido `observer-y-singleton`, `encapsulamiento-y-abstraccion` en inglés (con "Not in the store" en el paso 6), `proyecto-la-regla-del-stock` e `inyeccion-de-dependencias`.
-- **El pull request #27 a `develop`**, para fusionar con merge commit, trae los grupos 2, 3 y 4, las revisiones de Fable y el archivado. La definición y el piloto ya entraron con el #26 (merge `320c04f`). `version` ya está en `0.4.0`.
-- **Tabla de compromisos:** las filas de inyección de dependencias, inmutabilidad, dataclasses y color de la marca quedan marcadas como hechas en la memoria `plan-de-cambios.md`.
-- En el commit del archivado, `openspec/guia-de-contenido.md` cambió solo la ruta del diseño de `pista-poo` a la del archivo, como ya hacía con `pista-sql`.
+**Antes de escribir nada**, comprueba la rama con `git branch --show-current`: debe ser `feature/pista-git`. Opus la creó el 2026-12-11 desde `develop` (`a640f27`), a petición del usuario. Su primer commit anota `1c6a9e8` en la tabla de versiones de `openspec/git-workflow.md` y trae este relevo; la rama está solo en local, sin push.
 
-## Qué hacer, en orden, cuando el usuario lo pida
+Mira también `git status --short`: lo esperado es solo `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca. Cualquier otra diferencia, díselo al usuario.
 
-1. **Tras el merge a `develop`:** pull request de `develop` a `main` con merge commit, con título como los anteriores ("pista-poo a main (v0.4.0)"). Recuérdale el botón justo antes: "Create a merge commit".
-2. **Tras el merge a `main`:** tag anotado `v0.4.0` ("v0.4.0: pista-poo") sobre ese merge commit, y push del tag.
-3. **Rama del cambio siguiente**, como se hizo con `c925331` en `pista-poo`: pregunta al usuario el nombre del cambio de Git (por analogía, `pista-git`), crea `feature/<nombre>` desde `develop` actualizado y haz un primer commit `docs` con la fila `v0.4.0` (el merge de `main`) en la tabla de versiones de `openspec/git-workflow.md` y el relevo para Fable. Sube la rama solo si el usuario lo pide.
+El nombre del cambio, `pista-git`, lo aprobó el usuario al pedir la rama. Su versión será `v0.5.0`: el último commit del cambio sube `version` en `package.json` a `0.5.0`.
 
-## Preguntas abiertas para Fable
+## Lo que la pista Git debe llevar (de `plan-de-cambios`)
 
-Ninguna.
+- **Fuente:** `legacy/Git a fondo.html`, con 19 temas según el plan, que dice además que tiene los laboratorios interactivos más complejos. Cruza sus campos con el modelo de contenido antes de cerrar las specs, y cuenta los temas, las demos y los laboratorios con `grep`, no a ojo.
+- **Redacción:** se redacta directamente con la guía de contenido, usando la guía original solo como fuente de temas y datos. Usa la tienda (`openspec/proyecto-tienda.md`), y tú decides con el usuario qué entradas de proyecto lleva.
+- **Laboratorios y demos:** el punto 6 del plan reúne las demos de todas las pistas, y ni SQL ni POO migraron las suyas. Decide con el usuario si los laboratorios de Git siguen esa regla y, si quedan fuera, añade su fila a la tabla de compromisos, como las de SQL y POO. Lo mismo con el simulacro final de la guía, si lo tiene (punto 7).
+- **Compromisos de la tabla:** ninguna fila le toca hoy a Git, pero se revisa igual al definirla.
+- **Lo que hoy da la pista Git por vacía:** el escenario "La pista POO ya tiene contenido" de `openspec/specs/concept-graph/spec.md` termina en "y la pista Git sigue atenuada y sin hijos", y hay pruebas en `scripts/content/` que nombran la pista `git`. Una spec `MODIFIED` obliga a copiar el requisito entero; busca los escenarios y las pruebas que haya que cambiar, como se hizo en `pista-poo` (su `design.md`, decisión 13).
+- **Cómo se comprueba el código:** en `scripts/check/` están `python-blocks.py` (Python) y `sql/verificar.ts` (PostgreSQL en Docker); para Git no hay comprobador. Decide con el usuario cómo se ejecutan y se fijan las salidas de los comandos de Git antes de que Opus escriba.
+- **Lo aprendido en SQL y POO para fijar fichas** está en la lista "How to apply" de `plan-de-cambios`; varias entradas dicen expresamente que valen para Git. Destacan:
+  - qué crea `uv init` con uv 0.13.9 (un proyecto empaquetado, con `.git` y `.gitignore`);
+  - mirar de qué está hecho lo publicado antes de proponer cómo usa la pista la tienda, y buscar en `content/` cada término de la pista nueva;
+  - ejecutar en el scratchpad lo que la ficha fija y poner la tabla en el mapa de contenido;
+  - leer las opciones y los casos de los ejercicios del original, no solo contarlos;
+  - decir en la ficha la forma de `bad` y `good` cuando el tema enseña dos, y qué ajustes van sin marca;
+  - dónde va un enlace en la frase (ya en la guía, regla 2).
+- La regla de no inventar información va al inicio del `tasks.md` de la pista, y cada tarea se etiqueta `[opus]` o `[sonnet: como N.M]`.
 
-## Entradas de `decisiones.md` que el usuario aún no ha revisado
+## Restos de la integración
 
-Ninguna: Fable ratificó con el usuario las del grupo 4 el 2026-12-11, y el cierre no dejó decisiones nuevas.
-
-## Lo que sigue después
-
-Fable define la pista Git (punto 5 del plan). Recordatorios para ese relevo:
-
-- Ninguna fila de la tabla de compromisos le toca a Git, pero se revisa igual al definirla. Las demos y el simulacro de POO siguen en la tabla, para los puntos 6 y 7.
-- La memoria `plan-de-cambios.md` reúne, en "How to apply", lo aprendido en SQL y POO que vale para Git: entre otras cosas, qué crea `uv init` con uv 0.13.9 (con `.git` y `.gitignore`), dónde va un enlace en la frase (ya en la guía, regla 2) y que la ficha diga la forma de `bad` y `good` cuando el tema enseña dos.
-- La regla de grupos grandes y margen `[por ratificar]` vale para todos los cambios (memoria de reglas).
+- Las ramas `feature/pista-poo` y `feature/pista-sql` siguen en local, y en GitHub siguen esas dos y otras seis ya fusionadas (`chore/flujo-git`, `chore/sistema-de-modelos`, `feature/contenido-claro`, `feature/despliegue-automatico`, `feature/rendimiento-movil` y `feature/version-visible`); el usuario puede borrarlas.
