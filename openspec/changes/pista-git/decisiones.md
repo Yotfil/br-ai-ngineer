@@ -158,3 +158,17 @@ Deshacer: borrar `scripts/check/git/`.
 - **"La pista deja de estar pendiente"** (content-model): ninguna pista vacía, por las tres pruebas de `scripts/content/` que ahora esperan `[]`. **"La pista Git ya tiene contenido"** (concept-graph): en el cerebro, el nodo `git` tiene `empty: false` y ocho nodos de su color (dos temas y seis conceptos), y ninguna pista tiene `empty: true`. Las animaciones no se detuvieron.
 - **Enlaces pendientes:** ninguno se puede poner todavía; la lista está en 1.7.
 - **Entradas `[por ratificar]` de la sesión:** seis en `tres-areas` (1.6) y cinco en `merge` (1.7).
+
+### 1.10 Parada del piloto
+
+- Con el sí del usuario ("Sí, commit y push"): commit `4e7029e` (`feat`, el grupo 1) y la rama subida por primera vez, sin pull request. Compilación de Cloudflare en verde ("Workers Builds: br-ai-ngineer", `success`); la vista previa (`feature-pista-git-br-ai-ngineer.jefryeguevarav.workers.dev`) sirve `v0.4.0 · feature/pista-git · 4e7029e · 12 dic 2026`.
+- Respuestas del usuario, pregunta a pregunta (`design.md`, decisión 9):
+  1. ¿Entendiste cada paso leyendo de arriba abajo, sin teclear nada? **"Sí".** Favorable.
+  2. ¿Los grafos con letras te ayudan a ver qué cambió, y se leen bien también en el teléfono? **"Sí, las dos cosas".** Favorable.
+  3. ¿Se entiende qué es lo que tecleas y qué es lo que Git responde? **"Sí".** Favorable.
+  4. ¿Que la salida de Git esté en inglés te estorba, o la frase que la explica basta? **"Basta la frase".** Favorable.
+  5. ¿Queda claro que el repositorio es el de la tienda y quiénes son Carla y Diego? **"Sí".** Favorable.
+  6. ¿La sección "En el equipo" te sirve tal como está? **"Sí".** Favorable.
+  7. ¿Algún ejercicio preguntó algo que el tema no explicó? **"Ninguno".** Favorable.
+- **Las siete, favorables.** Por la decisión 9, el grupo 2 empieza sin pasar por Fable. Pendiente de Fable, sin bloquear: añadir `tres-areas` a la tabla de temas modelo de la guía, y revisar la bitácora de este grupo (once entradas `[por ratificar]`, en 1.6 y 1.7) junto con la del grupo 2 o cuando el usuario quiera.
+- Las respuestas quedan sin commit.

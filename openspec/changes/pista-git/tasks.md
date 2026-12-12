@@ -38,7 +38,7 @@ Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambia
 - [x] 1.7 [opus] Escribir y traducir `merge`, con los enlaces a temas que aún no existen como frases sin enlace (`design.md`, decisión 9) y la lista de pendientes en `decisiones.md`; es el primer tema con grafos dibujados
 - [x] 1.8 [opus] Actualizar `content/README.md` con lo propio de un tema de Git (el formato de un paso, las marcas `sin-ejecutar` y `grafo`, la sección `team`, el repositorio de ejemplo y el comando del comprobador); verificar que lo que dice coincide con lo que hay
 - [x] 1.9 [opus] Verificación del grupo; además, comprobar el escenario "La pista deja de estar pendiente" de specs/content-model y "La pista Git ya tiene contenido" de specs/concept-graph
-- [ ] 1.10 [opus] Parada del piloto (`design.md`, decisión 9): pedir al usuario que publique la rama y lea los dos temas en la vista previa; leerle el guion de siete preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si todas son favorables, la sesión 2 puede empezar; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
+- [x] 1.10 [opus] Parada del piloto (`design.md`, decisión 9): pedir al usuario que publique la rama y lea los dos temas en la vista previa; leerle el guion de siete preguntas, una a una, y registrar sus respuestas en `decisiones.md`. Si todas son favorables, la sesión 2 puede empezar; si alguna no lo es, anotar el detalle, dejarlo en el relevo como pregunta para Fable 5.2 y no empezar el grupo 2
 
 ## 2. Modelo interno e Integrar cambios
 

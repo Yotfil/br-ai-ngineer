@@ -1,42 +1,68 @@
-Este prompt es para **Opus 5.5**. Te toca el **grupo 1 de `pista-git`**: el comprobador de Git, la sección nueva "En el equipo" y el piloto de dos temas. Respóndeme en español.
+Este prompt es para **Opus 5.5**. Te toca el **grupo 2 de `pista-git`** (Modelo interno e Integrar cambios): cinco temas en español e inglés y los enlaces pendientes del piloto. Respóndeme en español.
 
 **Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto:
 
-- `reglas-fable-specs-opus-implementa.md`. La regla de grupos grandes y margen `[por ratificar]` vale para este cambio.
-- `plan-de-cambios.md`, el punto 5 y las entradas de "How to apply" que dicen que valen para Git.
+- `reglas-fable-specs-opus-implementa.md`. Implementas tú las tareas `[opus]` y delegas las `[sonnet]` al subagente `repetidor`; revisas su diff y ejecutas tú la verificación. Las decisiones no críticas se anotan en `decisiones.md` y sigues; la regla de grupos grandes y margen `[por ratificar]` vale para este cambio (todo cambio visible que la ficha no cubre lleva la marca). Una sesión, un grupo: el 2. No sigas con el 3 aunque te sobre contexto.
+- `plan-de-cambios.md`: el punto 5 y las entradas de "How to apply" que dicen que valen para Git, sobre todo la última, "Lo aprendido por Opus el 2026-12-12 en el grupo 1 de `pista-git`".
 - `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md`, `verificar-en-el-navegador.md` y `aprender-tecleando-guiado-por-opus.md`.
 
-Lee también `openspec/git-workflow.md` y, del cambio `pista-git`: `proposal.md`, `design.md`, `content-map.md` y `tasks.md`. Y `openspec/guia-de-contenido.md` ("Temas de Git") y `openspec/proyecto-tienda.md` ("El repositorio de la tienda en la pista Git").
+Lee también `openspec/git-workflow.md` y, del cambio `pista-git`: `design.md`, `content-map.md` (secciones 2, 3, 4 con las fichas de los cinco temas, y 6), `tasks.md` y `decisiones.md` (el grupo 1 entero: cómo funciona el comprobador y las decisiones de forma de los dos temas del piloto). Y `openspec/guia-de-contenido.md` ("Temas de Git") y `openspec/proyecto-tienda.md` ("El repositorio de la tienda en la pista Git").
 
-Una sesión, un grupo: el 1. No sigas con el 2 aunque te sobre contexto.
+## Antes de escribir nada
 
-## Dónde estamos (2026-12-11)
+- `git branch --show-current` debe ser `feature/pista-git`. Si no, detente y avisa.
+- `git status --short` debe mostrar solo: `openspec/changes/pista-git/decisiones.md` y `tasks.md` modificados (las respuestas del piloto y la marca de la tarea 1.10, sin commit), `openspec/handoff-prompt.md` modificado (este relevo) y `openspec/aprendizaje-mcp-playwright.md` sin seguimiento, que es del usuario y no se toca ni entra en ningún commit.
+- `npm test` en verde (424 pruebas) y `npx tsx scripts/check/git/verificar.ts` en verde (las dos piezas del piloto, en los dos idiomas).
+- **Lo primero, pregúntale al usuario** si quiere un commit `docs` con lo pendiente (las respuestas del piloto y este relevo). Solo lo haces si lo pide.
 
-- Fable definió `pista-git` con el usuario ("Todo como recomiendas", ocho decisiones). **Todo está sin commit:** la carpeta `openspec/changes/pista-git/`, la sección "Temas de Git" de la guía, la sección "El repositorio de la tienda en la pista Git" de la ficha y este relevo.
-- `openspec validate pista-git --strict` da el cambio por válido. 0 de 40 tareas.
-- La rama es `feature/pista-git`, solo en local, sin push. Compruébala con `git branch --show-current` antes de escribir nada.
-- `git status --short` debe mostrar, además de lo anterior, `openspec/aprendizaje-mcp-playwright.md` sin seguimiento: es del usuario y no se toca ni entra en ningún commit.
+## Estado (2026-12-12)
 
-**Lo primero, pregúntale al usuario** si quiere un commit `docs` con lo que dejó Fable antes de empezar ("docs: definición de pista-git"). Solo lo haces si lo pide.
+- **Grupo 1 hecho y verificado (10 de 40).** Commits `de09f14` (`docs`, la definición de Fable) y `4e7029e` (`feat`, el grupo), rama subida a GitHub y al día con `origin`, sin pull request. La vista previa de Cloudflare compiló en verde y sirve `4e7029e` (`feature-pista-git-br-ai-ngineer.jefryeguevarav.workers.dev`).
+- Hecho: el comprobador de Git (`scripts/check/git/`: `historia.ts` con el repositorio de ejemplo, `grafo.ts`, `terminal.py`, `verificar.ts` y `piezas/<id>.ts`, uno por pieza); la sección `team`; los cinco grupos en `content/tracks.yaml`; las pruebas de "Próximamente" pasadas a una pista vacía de prueba; `tres-areas` y `merge` en ES/EN; `content/README.md`, sección "Temas de Git".
+- **Piloto leído por el usuario: siete de siete favorables.** Por eso el grupo 2 empieza sin pasar por Fable. El formato de `tres-areas` y `merge` es el patrón.
+- Sin verificar: nada pendiente del grupo 1.
 
 ## Lo que tienes que saber antes de empezar
 
-- **Nada de esto toca el repositorio del proyecto.** El comprobador trabaja en una carpeta temporal y no lee ni escribe la configuración de Git del usuario (`design.md`, decisión 4, punto 8). Compruébalo con `git status` y `git config --global --list` antes y después.
-- **La historia de ejemplo** (commits A a F, estados `base`, `conflicto`, `remoto`, `vacio`) está en la ficha de la tienda. Fable la ejecutó con un script de prueba, que no está en el repositorio: la escribes tú. Sus hashes fueron `bce4b0e`, `b3c6970`, `d065f90`, `3dc7ef7`, `b97e202` y `b2798a9`; los tuyos serán otros si un byte difiere, y no pasa nada: anótalos.
-- **Lo que Fable comprobó ejecutando** está en `content-map.md`, "Lo que Fable ejecutó". Vuelve a obtenerlo.
-- **La sección `team`** se hace como se hizo `engines` en `pista-sql`: busca `engines` en `src/` y en `scripts/content/`.
-- **`text grafo` y `bash sin-ejecutar`** usan la regla ya existente de que solo cuenta la primera palabra de la valla (`scripts/content/markdown.ts`, `codeLanguage`). Comprueba que la validación de `sections.ts` y la paridad entre idiomas no las rechazan.
-- **Pruebas que cambian:** `design.md`, decisión 13. `src/test/app.test.tsx` usa la pista Git real como ejemplo de "Próximamente" y `/es/git/rebase` como tema que no existe; ahora existirá.
-- **`merge` se escribe antes que `ramas-y-head`:** lleva frases sin enlace y una lista de pendientes en `decisiones.md`.
+- **Cómo se escribe una pieza:** como `content/git/tres-areas/` y `content/git/merge/`, con su declaración en `scripts/check/git/piezas/`. Escribe los bloques `bash`, ejecuta `npx tsx scripts/check/git/verificar.ts <id> --salida` y pega las salidas reales; `--grafos` muestra en cada grafo `git log --graph` con la letra de cada commit. Cada sección (`code:example`, `bad`, `good`) empieza desde el estado de la pieza; una preparación en mitad de un paso va en `antes` (`paso-4`, `paso-2.2`).
+- **Los hashes de los commits que crea un tema dependen de cuántos bloques `bash` hay antes en su sección:** si añades o quitas uno, vuelve a pegar los hashes que cambien.
+- **Letras:** las de la historia (A a F) se reconocen solas; un merge commit es `M`; una copia de rebase, `C'`; un revert, `R`; cualquier otro commit que cree el tema (G, H, el `S` de un squash) se declara en `letras` de la pieza, por su mensaje. El comprobador falla si un commit alcanzable no tiene letra.
+- **Dos ramas en la misma punta:** el segundo nombre va en la línea de abajo, solo, para no pasar de 38 caracteres (como en el paso 4 de `merge`).
+- **Un comando que abre un editor** falla a la vista en el comprobador (`GIT_EDITOR=false`): `git merge` sin `--no-edit` y `git commit` sin `-m`. `merge-rebase-squash` tiene `git merge --squash` y `git commit`: escribe el `commit` con `-m`, o añade al comprobador una marca para un editor preparado (`design.md`, decisión 4, punto 4) y anótala.
+- **`ramas-y-head`** fija el patrón del paso de rescate "Si te pasa: …" y del detached HEAD en el grafo: el comprobador lee `HEAD` sin flecha a la derecha de un commit como HEAD separado; si necesitas otra notación, cámbialo en `scripts/check/git/grafo.ts` y anótalo. Su rama del paso 3 se llama `registro-en-total`, como la del paso 4 de `merge`.
+- **`conflictos`** parte del estado `conflicto` (F en `main`); la resolución tiene que dejar `calcular_total` como el publicado en `proyecto-total-del-pedido`, sin la línea `@registrar` (tarea 2.5).
+- **`git rebase` en la pseudoterminal** muestra solo `Successfully rebased and updated refs/heads/descuento.`: el comprobador ya reduce los avisos de progreso a lo que queda en la pantalla.
 
-## Al terminar
+## Qué hacer, en orden (grupo 2 de `tasks.md`)
 
-Resumen de cierre, la parada del piloto con sus siete preguntas (`design.md`, decisión 9) y `/relevo`. Si las siete son favorables, el relevo es para Opus, grupo 2. Si alguna no lo es, para Fable.
+1. **2.1** `objetos-de-git` [opus].
+2. **2.2** `ramas-y-head` [opus].
+3. **2.3** `rebase` [opus].
+4. **2.4** `merge-rebase-squash` [opus], después de `rebase`.
+5. **2.5** `conflictos` [opus].
+6. **2.6** [sonnet: como 1.6] Las cinco traducciones: un subagente `repetidor` por pieza, lanzado al terminar su español, con `tres-areas` y `merge` (ES y EN) como patrón. Los subagentes no ejecutan el comprobador: lo ejecutas tú al revisar.
+7. **2.7** [opus] Los enlaces pendientes del piloto que ya tengan destino: la tabla está al final de la entrada 1.7 de `decisiones.md`. En este grupo tienen destino `ramas-y-head`, `hash-de-git`, `conflictos`, `rebase`, `merge-rebase-squash` y `tree`, y los `related` de `merge` (`rama`, `rebase`, `conflictos`, `squash-merge`) y el `tree` de `tres-areas`. Las frases de `merge` que hoy dicen "se explica en un tema posterior" de un tema que ya exista conservan esa frase y ganan el enlace (guía, regla 2). Verifica con `git diff` que no cambió ninguna otra palabra.
+8. **2.8** [opus] Verificación del grupo (la definición está en `tasks.md`), con el escenario "Mismos comandos en los dos idiomas" sobre las siete piezas.
 
-## Pendiente de Fable, sin bloquear
+Al terminar: resumen de cierre y `/relevo`. El grupo 3 es de Opus; si el usuario quiere, Fable puede revisar antes la bitácora de los grupos 1 y 2.
 
-- Añadir `tres-areas` a la tabla de temas modelo de la guía cuando el usuario haya leído el piloto.
-- Revisar la bitácora por tandas, al cerrar cada grupo o cada dos.
+## Preguntas abiertas para Fable
+
+Ninguna que bloquee. Pendiente de Fable, sin bloquear:
+
+- Añadir `tres-areas` a la tabla de temas modelo de `openspec/guia-de-contenido.md` (el piloto ya está leído y aprobado).
+- Revisar con el usuario la bitácora del grupo 1, junto con la del grupo 2 o cuando el usuario quiera.
+
+## Entradas de `decisiones.md` que el usuario aún no ha revisado
+
+Todas las del grupo 1 (de 1.0 a 1.10). Las once `[por ratificar]`:
+
+- **1.6 `tres-areas`:** (1) grafos antes y después del commit del paso 4, con la frase de las letras, la rama `descuento` y HEAD; (2) la segunda edición del paso 5 es un comentario en `.gitignore`; (3) el rescate usa `.gitignore` y avisa de `git restore` sin `--staged`; (4) una frase sobre Conventional Commits en el paso 4; (5) los alias "index de Git" / "Git index" en lugar de "index", y "atomic commit"; (6) `git ls-files` en el segundo malentendido.
+- **1.7 `merge`:** (1) la rama y G del paso 4 los prepara el comprobador y el texto lo cuenta; (2) el paso 5 parte de una copia del estado inicial y explica las sugerencias de `--ff-only`; (3) la frase que explica el hash en el paso 1; (4) las frases de `--no-edit` y `ort` en el paso 2; (5) la frase de `git merge --abort` en el paso 2.
+
+## Para el grupo 3, sin resolver
+
+En la pseudoterminal, la salida de `git push` trae `Delta compression using up to 14 threads` (los núcleos de la máquina) y la velocidad (`1.10 MiB/s`), que cambian de una ejecución a otra: `remotos` tendrá que decidir cómo mostrarla y compararla.
 
 ## Restos de la integración
 
