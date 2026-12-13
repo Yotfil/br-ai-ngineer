@@ -45,6 +45,7 @@ export function leerReal(r: Repo, letrasPieza: Record<string, string> = {}): Rea
     real.padres.set(hash, padres ? padres.split(' ') : [])
     const l =
       deHash.get(hash) ??
+      letrasPieza[hash.slice(0, 7)] ??
       letrasPieza[mensaje] ??
       ((real.padres.get(hash) ?? []).length >= 2 ? 'M' : porMensaje.has(mensaje) ? `${porMensaje.get(mensaje)}'` : mensaje.startsWith('Revert "') ? 'R' : undefined)
     if (!l) {

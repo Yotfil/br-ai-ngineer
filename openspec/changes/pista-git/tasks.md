@@ -53,13 +53,13 @@ Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambia
 
 ## 3. Deshacer y reescribir, y Remotos y equipo
 
-- [ ] 3.1 [opus] Escribir `deshacer-cambios`
-- [ ] 3.2 [opus] Escribir `reflog`
-- [ ] 3.3 [opus] Escribir `reescribir-historia`; fija cómo se muestra y se ejecuta un comando que abre un editor
-- [ ] 3.4 [opus] Escribir `remotos`; fija cómo se cuenta que el remoto es una carpeta y lo que hace Diego entre paso y paso
-- [ ] 3.5 [opus] Escribir `estrategias-de-ramas`; fija el patrón del paso aparte "En otro equipo: …" en la pista
-- [ ] 3.6 [opus] Escribir `pull-requests`
-- [ ] 3.7 [opus] Escribir `tags-y-versiones`
+- [x] 3.1 [opus] Escribir `deshacer-cambios`
+- [x] 3.2 [opus] Escribir `reflog`
+- [x] 3.3 [opus] Escribir `reescribir-historia`; fija cómo se muestra y se ejecuta un comando que abre un editor
+- [x] 3.4 [opus] Escribir `remotos`; fija cómo se cuenta que el remoto es una carpeta y lo que hace Diego entre paso y paso
+- [x] 3.5 [opus] Escribir `estrategias-de-ramas`; fija el patrón del paso aparte "En otro equipo: …" en la pista
+- [x] 3.6 [opus] Escribir `pull-requests`
+- [x] 3.7 [opus] Escribir `tags-y-versiones`
 - [ ] 3.8 [opus] Escribir la entrada `proyecto-un-cambio-de-la-rama-al-merge` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, copiando el código de la regla del stock del tema publicado que la ficha nombra; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada y con `npx tsx scripts/check/project-entry.ts`
 - [ ] 3.9 [sonnet: como 1.6] Traducir las ocho piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta el comprobador sobre el resultado
 - [ ] 3.10 [opus] Verificación del grupo; además, comprobar el escenario "Ejemplo fuera de la tienda" de specs/content-model sobre `estrategias-de-ramas`, y en el navegador que sus pasos marcados muestran la etiqueta "No está en la tienda"

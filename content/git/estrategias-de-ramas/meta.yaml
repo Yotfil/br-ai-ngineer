@@ -1,0 +1,12 @@
+id: estrategias-de-ramas
+track: git
+order: 12
+freq: always
+group: equipo
+concepts:
+  - git-flow
+  - github-flow
+  - trunk-based
+  - feature-flag
+related:
+  - rama

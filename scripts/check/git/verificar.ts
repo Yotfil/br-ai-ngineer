@@ -10,8 +10,14 @@
  *
  * Marcas tras el lenguaje de la valla, que el lector no ve: `bash sin-ejecutar` (necesita la red, una cuenta o
  * una herramienta que no está instalada: no se ejecuta y no lleva salida) y `text grafo` (un dibujo, no una salida).
+ * Un comando que abre un editor (`git rebase -i`, un `reword`) va en un bloque `bash editor`, y lo siguen, antes
+ * de su salida, un bloque por cada vez que se abre el editor: `text editor`, lo que muestra al abrirse (se compara
+ * con lo que Git le pasó; admite `[...]`), y `text editado`, lo que el lector deja escrito al guardar (se escribe
+ * en el archivo). Un `text editado` detrás de un `text editor` es la misma vez; si no, una vez nueva cuyo contenido
+ * al abrirse no se muestra. Una vez sin `text editado` se guarda sin tocar nada.
  * Un bloque `bash` sin `text` detrás se ejecuta y no debe imprimir nada. Si la salida escrita termina en una línea
- * `[...]`, se compara solo lo anterior.
+ * `[...]`, se compara solo lo anterior. Dos datos de `git push` y `git fetch` que cambian en cada ejecución (los hilos
+ * de `Delta compression` y la velocidad de envío) no cuentan al comparar (`VARIABLES`).
  *
  * Reproducible: autor, fechas, rama inicial, idioma (LC_ALL=C), zona horaria (UTC), largo de los hashes (7) y
  * ancho de la terminal (80) fijos, sin paginador y sin leer la configuración de Git de la máquina. Nada sale de su
@@ -36,7 +42,7 @@ import { type Pieza, Repo } from './historia.ts'
 const GIT_DIR = path.join(CONTENT, 'git')
 const PIEZAS_DIR = path.join(ROOT, 'scripts', 'check', 'git', 'piezas')
 /** Atributos que admite la valla de cada lenguaje, después del lenguaje. */
-const ATRIBUTOS: Record<string, Set<string>> = { bash: new Set(['sin-ejecutar']), text: new Set(['grafo']) }
+const ATRIBUTOS: Record<string, Set<string>> = { bash: new Set(['sin-ejecutar', 'editor']), text: new Set(['grafo', 'editor', 'editado']) }
 
 interface Bloque {
   lang: string
@@ -118,7 +124,49 @@ function comandos(code: string): string {
 }
 
 const esGrafo = (b: Bloque) => b.lang === 'text' && b.attrs.includes('grafo')
-const esSalida = (b: Bloque | undefined) => !!b && (b.lang === 'text' || b.lang === 'txt') && !b.attrs.includes('grafo')
+const esEditor = (b: Bloque | undefined) => !!b && b.lang === 'text' && (b.attrs.includes('editor') || b.attrs.includes('editado'))
+const esSalida = (b: Bloque | undefined) => !!b && (b.lang === 'text' || b.lang === 'txt') && !b.attrs.includes('grafo') && !esEditor(b)
+
+/** Una vez que se abre el editor: lo que muestra (si el texto lo enseña) y lo que el lector guarda (si lo cambia). */
+interface Sesion {
+  vista?: Bloque
+  editado?: Bloque
+}
+
+/** Las veces que se abre el editor de un bloque `bash editor`, por los bloques `text editor`/`text editado` que lo siguen. */
+function sesiones(todos: Bloque[], desde: number): { sesiones: Sesion[]; siguiente: number } {
+  const out: Sesion[] = []
+  let j = desde
+  for (; esEditor(todos[j]); j++) {
+    const b = todos[j]
+    const ultima = out[out.length - 1]
+    if (b.attrs.includes('editor')) out.push({ vista: b })
+    else if (ultima && ultima.vista && !ultima.editado) ultima.editado = b
+    else out.push({ editado: b })
+  }
+  return { sesiones: out, siguiente: j }
+}
+
+/**
+ * Lo que cambia de una ejecución a otra en la salida de `git push` y `git fetch`, sin que cambie el contenido: los
+ * hilos de `Delta compression using up to N threads` (los núcleos de la máquina) y la velocidad de `Writing objects`
+ * o `Unpacking objects` (`… | 1.15 MiB/s`). El texto muestra lo que salió en la máquina con la que se escribió la
+ * pista, y su frase dice que esos dos datos varían; al comparar, no cuentan.
+ */
+const VARIABLES: [RegExp, string][] = [
+  [/(Delta compression using up to )\d+( threads?)/g, '$1N$2'],
+  [/(\| )\d+(?:\.\d+)? (?:bytes|[KMG]iB)\/s/g, '$1V/s'],
+]
+const sinVariables = (s: string) => VARIABLES.reduce((acc, [re, por]) => acc.replace(re, por), s)
+
+/** Compara una salida escrita con la real; si la escrita termina en `[...]`, solo hasta ahí. */
+function coincide(escritoCrudo: string, obtenidoCrudo: string): boolean {
+  const escrito = sinVariables(normalizar(escritoCrudo))
+  const obtenido = sinVariables(obtenidoCrudo)
+  const lineas = escrito.split('\n')
+  if (lineas[lineas.length - 1] !== '[...]') return escrito === obtenido
+  return lineas.slice(0, -1).join('\n') === obtenido.split('\n').slice(0, lineas.length - 1).join('\n')
+}
 const indent = (s: string) => s.split('\n').map((l) => `      ${l}`).join('\n')
 
 interface Informe {
@@ -163,6 +211,9 @@ function verificarArchivo(file: string, pieza: Pieza, raiz: string, ver: { salid
     }
   }
 
+  /** Bloques `text editor`/`text editado` que ya tienen su bloque `bash editor`. */
+  const deEditor = new Set<Bloque>()
+
   todos.forEach((b, i) => {
     const admitidos = ATRIBUTOS[b.lang]
     for (const a of b.attrs) {
@@ -176,28 +227,44 @@ function verificarArchivo(file: string, pieza: Pieza, raiz: string, ver: { salid
       if (ver.grafos) console.log(`--- ${rel}:${b.line} (grafo real)\n${grafoConLetras(r, real)}\n`)
       return
     }
+    if (esEditor(b)) {
+      if (!deEditor.has(b)) inf.problemas.push(`${rel}:${b.line}: un bloque text ${b.attrs.join(' ')} va detrás de un bloque bash editor`)
+      return
+    }
     if (b.lang !== 'bash' && b.lang !== 'sh') return
-    const sig = todos[i + 1]
+    const conEditor = b.attrs.includes('editor')
+    const ed = conEditor ? sesiones(todos, i + 1) : { sesiones: [], siguiente: i + 1 }
+    for (const s of ed.sesiones) for (const x of [s.vista, s.editado]) if (x) deEditor.add(x)
+    const sig = todos[ed.siguiente]
     if (b.attrs.includes('sin-ejecutar')) {
+      if (conEditor) inf.problemas.push(`${rel}:${b.line}: un bloque no puede ser a la vez sin-ejecutar y editor`)
       inf.sinEjecutar++
       if (esSalida(sig)) inf.problemas.push(`${rel}:${sig.line}: un bloque sin ejecutar no lleva salida`)
       return
     }
     asegurar(b)
     bashEnPaso.set(b.paso, (bashEnPaso.get(b.paso) ?? 0) + 1)
-    const res = r.terminal(b.code, { cwd, fecha: r.tic() })
+    const res = r.terminal(b.code, { cwd, fecha: r.tic(), editor: conEditor ? ed.sesiones.map((s) => (s.editado ? s.editado.code : null)) : undefined })
     cwd = res.cwd
     inf.ejecutados++
     const salida = normalizar(res.out)
     if (ver.salida) console.log(`--- ${rel}:${b.line} (${b.paso}, código ${res.status})\n${salida}\n`)
+    if (conEditor) {
+      if (ver.salida) res.vistas.forEach((v, k) => console.log(`--- ${rel}:${b.line} (editor, vez ${k + 1})\n${normalizar(v)}\n`))
+      if (res.vistas.length !== ed.sesiones.length) {
+        inf.problemas.push(`${rel}:${b.line}: el editor se abrió ${res.vistas.length} veces y el texto cuenta ${ed.sesiones.length}`)
+      }
+      ed.sesiones.forEach((s, k) => {
+        if (!s.vista || res.vistas[k] === undefined) return
+        inf.comparados++
+        if (!coincide(s.vista.code, normalizar(res.vistas[k]))) {
+          inf.problemas.push(`${rel}:${s.vista.line}: lo que muestra el editor no coincide.\n  escrito:\n${indent(normalizar(s.vista.code))}\n  Git:\n${indent(normalizar(res.vistas[k]))}`)
+        }
+      })
+    }
     if (esSalida(sig)) {
       inf.comparados++
-      const escrito = normalizar(sig.code)
-      const lineas = escrito.split('\n')
-      const cortado = lineas[lineas.length - 1] === '[...]'
-      const esperado = cortado ? lineas.slice(0, -1).join('\n') : escrito
-      const obtenido = cortado ? salida.split('\n').slice(0, lineas.length - 1).join('\n') : salida
-      if (esperado !== obtenido) inf.problemas.push(`${rel}:${b.line}: la salida no coincide.\n  escrita (línea ${sig.line}):\n${indent(escrito)}\n  Git:\n${indent(salida)}`)
+      if (!coincide(sig.code, salida)) inf.problemas.push(`${rel}:${b.line}: la salida no coincide.\n  escrita (línea ${sig.line}):\n${indent(normalizar(sig.code))}\n  Git:\n${indent(salida)}`)
     } else if (salida) {
       inf.problemas.push(`${rel}:${b.line}: el bloque imprime algo y no tiene salida escrita:\n${indent(salida)}`)
     } else if (res.status !== 0) {

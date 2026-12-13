@@ -1,0 +1,15 @@
+id: remotos
+track: git
+order: 11
+freq: always
+group: equipo
+concepts:
+  - remoto
+  - fetch
+  - pull
+  - rama-de-seguimiento
+  - force-with-lease
+related:
+  - rama
+  - merge
+  - rebase

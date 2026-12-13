@@ -1,57 +1,44 @@
-Este prompt es para **Opus 5.5**. Te toca el **grupo 3 de `pista-git`** (Deshacer y reescribir, y Remotos y equipo): siete temas y una entrada de proyecto, en español e inglés. Respóndeme en español.
+Este prompt es para **Opus 5.5**. Te toca **terminar el grupo 3 de `pista-git`** (Deshacer y reescribir, y Remotos y equipo), que empezó otra sesión de Opus: queda la entrada de proyecto, su traducción, los enlaces pendientes y la verificación del grupo. Respóndeme en español.
 
 **Reglas que te aplican.** Antes de actuar, lee en la memoria del proyecto:
 
-- `reglas-fable-specs-opus-implementa.md`. Implementas tú las tareas `[opus]` y delegas las `[sonnet]` al subagente `repetidor`; revisas su diff y ejecutas tú la verificación. Las decisiones no críticas se anotan en `decisiones.md` y sigues; la regla de grupos grandes y margen `[por ratificar]` vale para este cambio (todo cambio visible que la ficha no cubre lleva la marca). Una sesión, un grupo: el 3. Es el grupo más largo (ocho piezas): si el contexto se llena antes de acabar, haz `/relevo` y otra sesión de Opus sigue con el mismo grupo, sin pasar por Fable.
-- `plan-de-cambios.md`: el punto 5 y las entradas de "How to apply" que valen para Git, sobre todo las dos últimas, "Lo aprendido por Opus el 2026-12-12 en el grupo 1" y "… en el grupo 2 de `pista-git`".
+- `reglas-fable-specs-opus-implementa.md`. Implementas tú las tareas `[opus]` y delegas las `[sonnet]` al subagente `repetidor`; revisas su diff y ejecutas tú la verificación. Las decisiones no críticas se anotan en `decisiones.md` y sigues; la regla de grupos grandes y margen `[por ratificar]` vale para este cambio (todo cambio visible que la ficha no cubre lleva la marca). Una sesión, un grupo: sigues en el 3, sin empezar el 4.
+- `plan-de-cambios.md`: el punto 5 y las entradas de "How to apply" que valen para Git, sobre todo las tres últimas: "Lo aprendido por Opus el 2026-12-12 en el grupo 1", "… en el grupo 2" y "… en el grupo 3 de `pista-git`".
 - `contenido-nivel-junior.md`, `explicaciones-sin-numeros-de-tarea.md`, `verificar-en-el-navegador.md` y `aprender-tecleando-guiado-por-opus.md`.
 
-Lee también `openspec/git-workflow.md` y, del cambio `pista-git`: `design.md`, `content-map.md` (secciones 2, 3, 4 con las fichas de los siete temas del grupo, 5 con la de `proyecto-un-cambio-de-la-rama-al-merge`, y 6), `tasks.md` y `decisiones.md` (1.2, cómo funciona el comprobador, y el grupo 2 entero: es el patrón de cinco temas más y tiene la tabla de enlaces pendientes en 2.7). Y `openspec/guia-de-contenido.md` ("Temas de Git" y "Entradas de proyecto") y `openspec/proyecto-tienda.md` ("El repositorio de la tienda en la pista Git", con "Ejemplos fuera de la tienda en la pista Git").
+Lee también `openspec/git-workflow.md` y, del cambio `pista-git`: `design.md` (decisiones 2, 4, 5 y 8), `content-map.md` (sección 5, la ficha de `proyecto-un-cambio-de-la-rama-al-merge`), `tasks.md` (las definiciones de "Traducir un tema" y "Verificación del grupo") y `decisiones.md` (1.2, cómo funciona el comprobador, y el grupo 3 entero: 3.0 a 3.9 y la tabla "Enlaces pendientes, al cerrar la sesión"). Y `openspec/guia-de-contenido.md` ("Temas de Git" y "Entradas de proyecto") y `openspec/proyecto-tienda.md` ("La regla del stock y su manejador" y "El repositorio de la tienda en la pista Git").
 
 ## Antes de escribir nada
 
 - `git branch --show-current` debe ser `feature/pista-git`. Si no, detente y avisa.
 - `git status --short` debe mostrar, y nada más:
-  - modificados: `content/git/merge/` y `content/git/tres-areas/` (`es.md`, `en.md` y `meta.yaml`: los enlaces del piloto), `openspec/changes/pista-git/decisiones.md`, `tasks.md` y `openspec/handoff-prompt.md`;
-  - sin seguimiento: `content/git/objetos-de-git/`, `ramas-y-head/`, `rebase/`, `merge-rebase-squash/`, `conflictos/`, sus cinco declaraciones en `scripts/check/git/piezas/`, y `openspec/aprendizaje-mcp-playwright.md`, que es del usuario y no se toca ni entra en ningún commit.
-- La rama local va un commit por delante de `origin` (`3042a4c`, `docs`, sin push).
-- `npm test` en verde (424 pruebas) y `npx tsx scripts/check/git/verificar.ts` en verde (siete piezas, dos idiomas).
-- **Lo primero, pregúntale al usuario** si quiere el commit del grupo 2 (recomendación: un commit `feat` con el contenido, las declaraciones, la bitácora y las tareas) y si quiere subir la rama. Solo lo haces si lo pide.
+  - modificados: `content/README.md`, `openspec/changes/pista-git/decisiones.md`, `tasks.md`, `openspec/handoff-prompt.md`, y `scripts/check/git/grafo.ts`, `historia.ts` y `verificar.ts`;
+  - sin seguimiento: `content/git/deshacer-cambios/`, `reflog/`, `reescribir-historia/`, `remotos/`, `estrategias-de-ramas/`, `pull-requests/` y `tags-y-versiones/`; `scripts/check/git/editor.py` y las siete declaraciones nuevas de `scripts/check/git/piezas/`; y `openspec/aprendizaje-mcp-playwright.md`, que es del usuario y no se toca ni entra en ningún commit.
+- La rama local está igual que `origin` (`9e5efd2`).
+- `npm test` en verde (424 pruebas) y `npx tsx scripts/check/git/verificar.ts` en verde (catorce piezas, dos idiomas).
+- **Lo primero, pregúntale al usuario** si quiere el commit de lo hecho en el grupo 3 antes de seguir (recomendación: un commit `feat` con los siete temas, el comprobador, las declaraciones, el README, la bitácora, las tareas y este relevo) y si quiere subir la rama. Solo lo haces si lo pide.
 
 ## Estado (2026-12-12)
 
-- **Grupos 1 y 2 hechos y verificados (18 de 40).** Grupo 1: commits `de09f14` y `4e7029e`, ya en GitHub. Grupo 2: todo sin commit, y el `docs` `3042a4c` sin push.
-- Del grupo 2 se escribieron `objetos-de-git`, `ramas-y-head`, `rebase`, `merge-rebase-squash` y `conflictos`, en español e inglés. Se añadieron los enlaces del piloto que ya tenían destino y los enlaces entre los temas nuevos.
-- Verificado: el comprobador sobre las siete piezas en los dos idiomas, typecheck, 424 pruebas, lint (0 errores, los 15 avisos de siempre), build y el navegador a 1280 y 390 px (todos los grafos caben; el bloque más ancho, 497 px, por debajo del máximo de la pista Python). Sin verificar: la vista previa de Cloudflare del grupo 2, que no se ha subido.
-- El comprobador no cambió en el grupo 2.
-
-## Lo que tienes que saber antes de empezar
-
-- **Cómo se escribe una pieza:** como las del grupo 2. Declara `scripts/check/git/piezas/<id>.ts` con su estado, su preparación (`preparar`, `antes` por paso o por bloque: `paso-4`, `paso-4.2`, `bad`, `good`) y las letras de sus commits.
-- **Cómo se pegan las salidas sin copiarlas a mano:** escribe los bloques `text` de salida con solo `TODO` y ejecuta `npx tsx scripts/check/git/verificar.ts <id> --salida > salida.txt`. Después, un script corto (en el scratchpad) sustituye cada `TODO` por la salida del bloque `bash` de justo antes, buscándola por el número de línea de su valla. Así se conservan los TAB. El script del grupo 2 se borró con el scratchpad: escríbelo de nuevo.
-- **Los hashes de los commits que crea un tema** dependen de cuántos bloques `bash` hay antes en su sección. Cada sección (`code:example`, `bad`, `good`) vuelve a empezar el reloj.
-- **Los nombres de un grafo se pegan a la última letra de su línea.** Cada commit con nombre tiene que terminar una línea. Un HEAD separado se dibuja `main, HEAD` o `HEAD` detrás de la letra, sin flecha (patrón de `ramas-y-head`).
-- **Un grafo de lo que tiene otra persona puede ser real.** Con el estado `remoto` y la rama subida antes de reescribirla, `origin/<rama>` conserva los originales (paso 5 de `rebase`). Sirve para `remotos` y `reescribir-historia`.
-- **Un comando que abre un editor** falla a la vista en el comprobador (`GIT_EDITOR=false`). `reescribir-historia` (tarea 3.3) fija cómo se muestra y se ejecuta: hace falta una marca para un editor preparado (`design.md`, decisión 4, punto 4). Añádela en `scripts/check/git/` y en `content/README.md`, y anótala.
-- **Para `remotos` (3.4), sin resolver:** en la pseudoterminal, `git push` muestra `Delta compression using up to 14 threads` (los núcleos de la máquina) y la velocidad (`1.10 MiB/s`), que cambian de una ejecución a otra. Decide allí cómo se muestran y se comparan, y anótalo. Un push rechazado no trae esas líneas (visto en el grupo 2).
-- **`estrategias-de-ramas`** (3.5) estrena el paso aparte con ` {fuera}` en la pista. La tabla "Ejemplos fuera de la tienda en la pista Git" dice cuáles van marcados.
-- **Enlaces pendientes:** la tabla de `decisiones.md`, 2.7. En este grupo tienen destino `reflog`, `remotos`, `force-with-lease`, `git-reset`, `git-revert`, `git-restore`, `reescribir-historia`, `tags-y-versiones`/`tag`, `conventional-commits`, `rama-protegida`, `github-flow`, `pull-request` y `rebase-interactivo`. Ponlos al terminar cada tema, en los dos idiomas, cambiando solo el enlace (guía, regla 2), y verifica con `git diff --word-diff`.
-- **Antes de escribir un tema, cuenta los pasos de su ficha** contra el máximo de cinco antes del rescate y del paso avanzado. La de `conflictos` pedía seis.
-- **`scripts/check/exercises.ts`** busca la frase literal. El nombre de una categoría y cada nombre del enunciado tienen que estar en la prosa; lo que solo sale en una salida de Git no cuenta. Pásalo con un `en.md` provisional (copia del `es.md`) si la traducción aún no existe, y bórralo después.
-- **`npm run content` falla mientras una pieza solo tiene `es.md`.** Para revisar una traducción, aparta un momento la carpeta de la pieza que esté a medias.
+- **Grupos 1 y 2 hechos, en GitHub** (`4e7029e`, `9e5efd2`). **Grupo 3: 7 de 10 tareas hechas y verificadas (25 de 40 en el cambio), todo sin commit.**
+- Escritos y traducidos (siete subagentes `repetidor`, revisados por Opus): `deshacer-cambios`, `reflog`, `reescribir-historia`, `remotos`, `estrategias-de-ramas`, `pull-requests` y `tags-y-versiones`.
+- **El comprobador cambió en este grupo** (detalle en `decisiones.md`, 3.3 y 3.4):
+  - marcas ` ```bash editor `, ` ```text editor ` y ` ```text editado ` para un comando que abre un editor, con `scripts/check/git/editor.py`; las preparaciones usan `r.git([...], { editor: [...] })`;
+  - los hilos de `Delta compression` y la velocidad de `push` y `fetch` no cuentan al comparar (`VARIABLES` en `verificar.ts`): el texto muestra los de esta máquina y su frase dice que cambian;
+  - en `letras` de una pieza, una letra se puede declarar por el hash abreviado (para G' tras un rebase).
+  - Todo está escrito en `content/README.md`.
+- Verificado: el comprobador sobre las catorce piezas en los dos idiomas, `npm run content` (102 temas), `npm run typecheck` y `npm test` (424). **Sin verificar:** `npm run lint`, `npm run build`, el navegador y la vista previa de Cloudflare.
 
 ## Qué hacer, en orden (grupo 3 de `tasks.md`)
 
-1. **3.1** `deshacer-cambios` [opus].
-2. **3.2** `reflog` [opus].
-3. **3.3** `reescribir-historia` [opus]; fija cómo se muestra y se ejecuta un comando que abre un editor.
-4. **3.4** `remotos` [opus]; fija cómo se cuenta que el remoto es una carpeta y lo que hace Diego entre paso y paso.
-5. **3.5** `estrategias-de-ramas` [opus]; fija el patrón del paso aparte "En otro equipo: …".
-6. **3.6** `pull-requests` [opus].
-7. **3.7** `tags-y-versiones` [opus].
-8. **3.8** [opus] La entrada `proyecto-un-cambio-de-la-rama-al-merge` en español (`content-map.md`, sección 5), con el código publicado de la regla del stock (`errores-y-httpexception`); verificar con `npx tsx scripts/check/project-entry.ts`.
-9. **3.9** [sonnet: como 1.6] Las ocho traducciones: un subagente `repetidor` por pieza, lanzado al terminar su español, con el encargo del grupo 2 como patrón (reglas, conceptos dictados exactamente, verificación propia sin el comprobador). Los ejecutas tú al revisar.
-10. **3.10** [opus] Verificación del grupo (la definición está en `tasks.md`), con el escenario "Ejemplo fuera de la tienda" sobre `estrategias-de-ramas` y la etiqueta "No está en la tienda" en el navegador.
+1. **3.8** [opus] La entrada `proyecto-un-cambio-de-la-rama-al-merge` en español (`content-map.md`, sección 5): parte de `remoto`, y el código de la regla del stock es el publicado en `content/python/errores-y-httpexception/es.md` (`StockInsuficiente` y `comprobar_stock`, sin los comentarios de la lección), añadido a `app/pedidos/service.py` en dos commits pequeños. Declárala en `scripts/check/git/piezas/` (el comprobador lee las partes `### Parte N.` como `parte-N`). Cada parte empieza con un comentario de dónde y en qué estado se ejecuta (`# en tienda-api/, en la rama main`) y lleva su salida real. **Cuidado:** varias partes de la ficha tienen más de un comando que imprime, y la regla de un tema de Git es un solo comando con salida por bloque. Decide si una parte lleva más de un bloque, compruébalo con la compilación y con `npx tsx scripts/check/project-entry.ts`, y anótalo `[por ratificar]`. Pásale el comprobador de Git y el escenario "Entradas de proyecto de la pista".
+2. **3.9** [sonnet: como 1.6] Su traducción: un subagente `repetidor`, con el encargo de las siete anteriores como patrón (reglas, textos fijados, verificación propia sin el comprobador, y la advertencia de que los mensajes de commit y los bloques `text` no se traducen). La revisas tú con el comprobador, `npm run content` y la lectura entera. Después marcas la 3.9.
+3. **3.10** [opus] La verificación del grupo (definición en `tasks.md`):
+   - Pon los enlaces de la tabla "Enlaces pendientes, al cerrar la sesión" de `decisiones.md` que tienen destino en el grupo 3: en los dos idiomas, cambiando solo el enlace (guía, regla 2), y verificando con `git diff --word-diff`.
+   - Ejecuta el comprobador, typecheck, `npm test`, lint y build.
+   - En el navegador, a 1280 y a 390 px: que los grafos se leen sin desplazarse de lado y que ningún bloque se desplaza más que el máximo de la pista Python (505 px). Mira sobre todo las líneas largas del reflog en `reflog` y `reescribir-historia`, y las salidas de `git push`.
+   - El escenario "Ejemplo fuera de la tienda" sobre `estrategias-de-ramas`, y que sus pasos 3 y 4 muestran la etiqueta "No está en la tienda".
+   - Anota los resultados y lista en el resumen de cierre las entradas `[por ratificar]` del grupo.
 
 Al terminar: resumen de cierre y `/relevo`. El grupo 4 es de Opus.
 
@@ -60,44 +47,21 @@ Al terminar: resumen de cierre y `/relevo`. El grupo 4 es de Opus.
 Ninguna que bloquee. Pendiente de Fable, sin bloquear:
 
 - Añadir `tres-areas` a la tabla de temas modelo de `openspec/guia-de-contenido.md`: el piloto ya está leído y aprobado.
-- Revisar con el usuario la bitácora de los grupos 1 y 2, junto con la del grupo 3 o cuando el usuario quiera. Si el usuario prefiere hacerlo antes de este grupo, abre Fable en lugar de esta sesión.
+- Revisar con el usuario la bitácora de los grupos 1, 2 y 3 cuando el usuario quiera (antes del grupo 4, o con la del grupo 4). Si el usuario prefiere hacerlo antes de terminar este grupo, abre Fable en lugar de esta sesión.
 
 ## Entradas de `decisiones.md` que el usuario aún no ha revisado
 
-Todas las de los grupos 1 y 2. Las `[por ratificar]`:
+Todas las de los grupos 1, 2 y 3. Las `[por ratificar]`:
 
-- **1.6 `tres-areas` (6) y 1.7 `merge` (5):** la lista está en esas dos entradas.
-- **2.1 `objetos-de-git` (6):**
-  1. Los pasos 2 y 3 siguen los punteros por su hash, en lugar de `'HEAD^{tree}'`.
-  2. El paso 1 dibuja el grafo de partida.
-  3. Son tres `__init__.py`, no dos.
-  4. Usa `git ls-tree -r --abbrev` y la forma `<commit>:<ruta>`.
-  5. `definition` es una lista de cuatro puntos.
-  6. Tres nombres se presentan en prosa por los ejercicios.
-- **2.2 `ramas-y-head` (6):**
-  1. El detached HEAD se dibuja `main, HEAD`, sin flecha.
-  2. El paso 4 termina con `git switch main`.
-  3. El paso 5 renombra a `feat/registro-en-total` y comprueba con `git cat-file -t` que G sigue ahí.
-  4. El paso 1 nombra `.git/packed-refs`.
-  5. El rescate parte de una copia con H ya hecho.
-  6. `bad` se queda en el commit hecho en detached HEAD.
-- **2.3 `rebase` (4):**
-  1. El grafo del paso 5 es real: estado `remoto` y `origin/descuento`.
-  2. Usa el reflog de la rama con `--no-decorate`.
-  3. Una frase dice que la salida pone *interactive rebase* aunque no lo sea.
-  4. La nota de `good` añade que en una rama compartida se integra con merge.
-- **2.4 `merge-rebase-squash` (4):**
-  1. Usa `git rebase main descuento`.
-  2. Los pasos 2 a 4 terminan con `git log --oneline --graph`.
-  3. El commit del squash se hace con `-m`, con el mensaje `feat(pedidos): descuento para pedidos grandes`.
-  4. `good` parte de la rama ya borrada.
-- **2.5 `conflictos` (6):**
-  1. Cinco pasos y no seis.
-  2. Usa `tail -n 13`.
-  3. La resolución se muestra como un bloque `python`.
-  4. El paso 4 ejecuta `--ours`.
-  5. "Cómo reducirlos" va en `team`.
-  6. Una frase nueva en `definition`.
+- **Grupos 1 y 2:** las listas de 1.6, 1.7 y 2.1 a 2.5 (37 entradas).
+- **Grupo 3**, una lista por tema en su entrada:
+  - **3.1 `deshacer-cambios` (7):** pasos 3 a 5 desde copias; `git cat-file -t` en el paso 4; orden de las tres órdenes del paso 1; el rescate sin `git switch`; `git merge` tras revertir el merge; `bad` y `good` sobre E con los dos push sin ejecutar; la frase sobre la salida de `git revert`.
+  - **3.2 `reflog` (6):** un clon nuevo tiene una entrada; `HEAD@{1}` sin comillas; `git rev-parse ORIG_HEAD`; la frase de los paréntesis; el reflog de la rama se borra con ella; dónde deja `fsck` lo que encuentra.
+  - **3.3 `reescribir-historia` (9):** las marcas del editor; los pasos 1 y 2 sin G ni H; las letras G, H e I; el mismo cambio en tres formas; un solo `git rebase -i` en dos pasos; el `reword` como `text editado` de una línea; frases sobre lo que se ve; el rescate con `git reflog -4`; `bad` y `good`.
+  - **3.4 `remotos` (9):** el push rechazado en el paso 2; el commit G de Carla; el `git pull` sin opción; frases sobre la salida (incluida `origin/HEAD`); el `--amend` del paso 5; el rescate sin ejecutar; `bad` y `good` ejecutados; sin el alias "origin"; el alias `pushf`.
+  - **3.5 `estrategias-de-ramas` (5):** `git branch -a` en el paso 1; la rama `feat/registro`; el recorrido de Git Flow como lista; la frase de DORA; `bad` y `good` como listas de ramas.
+  - **3.6 `pull-requests` (6):** la rama corta es `descuento`; tres puntos antes que dos; la frase de la `main` protegida de la tienda; `bad` y `good` como listas de pull requests; un tercer malentendido; el resumen acortado.
+  - **3.7 `tags-y-versiones` (5):** `v1.0.0` ligero en E y `v1.1.0` anotado en S; el orden del paso 3; el commit G del paso 5; `bad` y `good` sin ejecutar; solo semantic-release en `team`.
 
 ## Restos de la integración
 

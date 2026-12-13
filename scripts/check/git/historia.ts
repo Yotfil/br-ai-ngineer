@@ -12,6 +12,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const TERMINAL_PY = path.join(path.dirname(fileURLToPath(import.meta.url)), 'terminal.py')
+const EDITOR_PY = path.join(path.dirname(fileURLToPath(import.meta.url)), 'editor.py')
 
 /**
  * Lo que queda a la vista en una terminal: sin secuencias de escape, con `\r\n` como salto de línea, y con cada
@@ -160,6 +161,21 @@ export interface Resultado {
 }
 
 /**
+ * Lo que el lector guarda en el editor cada vez que Git lo abre, en orden (`null`: guarda y cierra sin tocar nada).
+ * Lo usan los bloques ```bash editor y las preparaciones que necesitan un editor (`git rebase -i`, un `reword`).
+ */
+export type Guardados = (string | null)[]
+
+/** Opciones comunes de los comandos de la preparación. */
+export interface Opciones {
+  cwd?: string
+  persona?: Persona
+  fecha?: number
+  /** Si se da, Git abre el editor preparado (`editor.py`) en lugar de fallar, y guarda esto cada vez. */
+  editor?: Guardados
+}
+
+/**
  * Lo que una pieza (`scripts/check/git/piezas/<id>.ts`) declara para el comprobador. Cada sección del texto que
  * tiene bloques `bash` o grafos (`code:example`, `bad`, `good`, `walkthrough`) empieza en un montaje nuevo de
  * `estado`, seguido de `preparar`; dentro de una sección, los bloques se ejecutan seguidos.
@@ -175,8 +191,10 @@ export interface Pieza {
    */
   antes?: Record<string, (r: Repo) => void>
   /**
-   * Letra de los dibujos para los commits que crea el tema, por su mensaje. Los de la historia (A a F) se
-   * reconocen por su hash; un merge commit es `M`; una copia de uno de ellos con otro hash, `C'`; un revert, `R`.
+   * Letra de los dibujos para los commits que crea el tema, por su mensaje o por su hash abreviado (7 caracteres:
+   * para la copia de un commit del tema, como `G'` tras un rebase, que tiene el mismo mensaje). Los de la historia
+   * (A a F) se reconocen por su hash; un merge commit es `M`; una copia de uno de ellos con otro hash, `C'`; un
+   * revert, `R`.
    */
   letras?: Record<string, string>
 }
@@ -207,10 +225,23 @@ export class Repo {
     fs.mkdirSync(this.home, { recursive: true })
   }
 
-  /** Entorno de cada comando: nada de la máquina salvo PATH, salida en inglés, UTC, autor y fecha fijos. */
-  env(persona: Persona = 'carla', fecha = this.reloj): NodeJS.ProcessEnv {
+  /**
+   * Entorno de cada comando: nada de la máquina salvo PATH, salida en inglés, UTC, autor y fecha fijos. Con
+   * `editorDir`, el editor es `editor.py` sobre esa carpeta, y sin el aviso "Waiting for your editor…", que en la
+   * terminal del lector se borra en cuanto el editor se cierra.
+   */
+  env(persona: Persona = 'carla', fecha = this.reloj, editorDir?: string): NodeJS.ProcessEnv {
     const p = PERSONAS[persona]
     const cuando = `@${fecha} +0000`
+    const conEditor: NodeJS.ProcessEnv = editorDir
+      ? {
+          GIT_EDITOR: `python3 -I ${JSON.stringify(EDITOR_PY)}`,
+          PISTA_GIT_EDITOR: editorDir,
+          GIT_CONFIG_COUNT: '3',
+          GIT_CONFIG_KEY_2: 'advice.waitingForEditor',
+          GIT_CONFIG_VALUE_2: 'false',
+        }
+      : {}
     return {
       PATH: process.env.PATH ?? '/usr/bin:/bin',
       HOME: this.home,
@@ -238,7 +269,26 @@ export class Repo {
       GIT_COMMITTER_EMAIL: p.correo,
       GIT_AUTHOR_DATE: cuando,
       GIT_COMMITTER_DATE: cuando,
+      ...conEditor,
     }
+  }
+
+  /** Prepara la carpeta del editor con lo que se guardará cada vez que se abra; devuelve la carpeta. */
+  private prepararEditor(guardados: Guardados): string {
+    const dir = path.join(this.home, '.editor')
+    fs.rmSync(dir, { recursive: true, force: true })
+    fs.mkdirSync(dir, { recursive: true })
+    guardados.forEach((g, i) => {
+      if (g !== null) fs.writeFileSync(path.join(dir, `guardar-${i + 1}`), g.endsWith('\n') ? g : `${g}\n`)
+    })
+    return dir
+  }
+
+  /** Lo que Git le pasó al editor cada vez que lo abrió, en orden. */
+  private vistas(dir: string): string[] {
+    const out: string[] = []
+    for (let n = 1; fs.existsSync(path.join(dir, `vista-${n}`)); n++) out.push(fs.readFileSync(path.join(dir, `vista-${n}`), 'utf8'))
+    return out
   }
 
   /** Avanza el reloj del tema un minuto y devuelve la fecha nueva. */
@@ -265,32 +315,34 @@ export class Repo {
    * Git muestra entonces las etiquetas de `git log --oneline` y los avisos de progreso. Devuelve lo que se vería
    * en la pantalla (`pantalla`) y la carpeta en la que quedó el shell, para que el bloque siguiente empiece ahí.
    */
-  terminal(code: string, opts: { cwd: string; fecha: number }): Resultado & { cwd: string } {
+  terminal(code: string, opts: { cwd: string; fecha: number; editor?: Guardados }): Resultado & { cwd: string; vistas: string[] } {
     const cwdFile = path.join(this.home, '.cwd')
     fs.rmSync(cwdFile, { force: true })
+    const editorDir = opts.editor ? this.prepararEditor(opts.editor) : undefined
     const script = `trap 'pwd -P > ${JSON.stringify(cwdFile)}' EXIT\n${code}`
     const r = spawnSync('python3', ['-I', TERMINAL_PY, '/bin/bash', '--noprofile', '--norc', '-c', script], {
       cwd: opts.cwd,
-      env: this.env('carla', opts.fecha),
+      env: this.env('carla', opts.fecha, editorDir),
       input: '',
       encoding: 'utf8',
       timeout: 30_000,
     })
     if (r.error) throw r.error
     const cwd = fs.existsSync(cwdFile) ? fs.readFileSync(cwdFile, 'utf8').trim() : opts.cwd
-    return { out: pantalla(r.stdout), status: r.status ?? 1, cwd }
+    return { out: pantalla(r.stdout), status: r.status ?? 1, cwd, vistas: editorDir ? this.vistas(editorDir) : [] }
   }
 
   /** Ejecuta git y falla si git falla: para la preparación, que no debe salir mal. */
-  git(args: string[], opts: { cwd?: string; persona?: Persona; fecha?: number } = {}): string {
+  git(args: string[], opts: Opciones = {}): string {
     const r = this.gitResultado(args, opts)
     if (r.status !== 0) throw new Error(`git ${args.join(' ')} falló en ${path.relative(this.raiz, opts.cwd ?? this.dir) || '.'}:\n${r.out}`)
     return r.out
   }
 
   /** Ejecuta git sin fallar: devuelve stdout (y stderr detrás) y el código de salida. */
-  gitResultado(args: string[], opts: { cwd?: string; persona?: Persona; fecha?: number } = {}): Resultado {
-    const r = spawnSync('git', args, { cwd: opts.cwd ?? this.dir, env: this.env(opts.persona, opts.fecha), input: '', encoding: 'utf8' })
+  gitResultado(args: string[], opts: Opciones = {}): Resultado {
+    const editorDir = opts.editor ? this.prepararEditor(opts.editor) : undefined
+    const r = spawnSync('git', args, { cwd: opts.cwd ?? this.dir, env: this.env(opts.persona, opts.fecha, editorDir), input: '', encoding: 'utf8' })
     if (r.error) throw r.error
     return { out: r.stdout + r.stderr, status: r.status ?? 1 }
   }
