@@ -81,7 +81,7 @@ The three-way merge is what lets Git know who changed what: if a line changed on
 
 ### Step 1. Two branches that split
 
-A branch is a name that points to a commit and moves forward on its own with each commit you make on it; HEAD marks the branch you're on. In the drawing, each letter is a commit, from the oldest, on the left, to the newest. `main` has A, B and E: the initial structure, `calcular_total` and the `registrar` decorator, which Diego made. `descuento` split off from B and has C and D, the two commits that add the discount for large orders.
+A branch is a name that points to a commit and moves forward on its own with each commit you make on it; HEAD marks the branch you're on ([[ramas-y-head]]). In the drawing, each letter is a commit, from the oldest, on the left, to the newest. `main` has A, B and E: the initial structure, `calcular_total` and the `registrar` decorator, which Diego made. `descuento` split off from B and has C and D, the two commits that add the discount for large orders.
 
 ```text grafo
       C---D   descuento
@@ -89,7 +89,7 @@ A branch is a name that points to a commit and moves forward on its own with eac
 A---B---E     main ← HEAD
 ```
 
-`git log --oneline --graph --all` shows the same thing from Git: one commit per line, from the newest, at the top, to the oldest, with its hash (its identifier, abbreviated here to seven characters) and its message; in parentheses, the branches that point to it.
+`git log --oneline --graph --all` shows the same thing from Git: one commit per line, from the newest, at the top, to the oldest, with its hash ([[hash-de-git]]: its identifier, abbreviated here to seven characters) and its message; in parentheses, the branches that point to it.
 
 ```bash
 git log --oneline --graph --all
@@ -136,7 +136,7 @@ Merge made by the 'ort' strategy.
 A---B---E---M     main ← HEAD
 ```
 
-If both sides had changed the same area of a file, Git would have stopped with a **conflict**, so that you decide how to combine them; it's explained, with its example, in a later topic of the track. While a merge is stopped like that, `git merge --abort` cancels it and leaves everything as it was before it started.
+If both sides had changed the same area of a file, Git would have stopped with a **conflict**, so that you decide how to combine them; it's explained, with its example, in a later topic of the track ([[conflictos]]). While a merge is stopped like that, `git merge --abort` cancels it and leaves everything as it was before it started.
 
 ### Step 3. M has two parents
 
@@ -229,7 +229,7 @@ hint: Disable this message with "git config set advice.diverging false"
 fatal: Not possible to fast-forward, aborting.
 ```
 
-Git refuses, on the last line, and changes nothing. Before that it suggests two ways out: a merge with `--no-ff`, or a rebase, another way to integrate that copies your commits on top of the other branch and is explained in a later topic of the track. The second-to-last line says how to stop seeing those suggestions.
+Git refuses, on the last line, and changes nothing. Before that it suggests two ways out: a merge with `--no-ff`, or a rebase, another way to integrate that copies your commits on top of the other branch and is explained in a later topic of the track ([[rebase]]). The second-to-last line says how to stop seeing those suggestions.
 
 ## bad
 
@@ -289,5 +289,5 @@ If the branch I'm on is an ancestor of the one I'm merging, Git does a fast-forw
 
 ## team
 
-- Decide which method changes use to get into `main` and allow only that one in the repository: a merge commit, like the one in this topic, or one of the other two ways to integrate, squash (all the branch's commits together in one) and rebase (your commits copied on top of the other branch), which are compared in a later topic of the track.
+- Decide which method changes use to get into `main` and allow only that one in the repository: a merge commit, like the one in this topic, or one of the other two ways to integrate, squash (all the branch's commits together in one) and rebase (your commits copied on top of the other branch), which are compared in a later topic of the track ([[merge-rebase-squash]]).
 - Avoid merge commits that add nothing when you bring a teammate's changes into your branch; how to configure that is explained in a later topic of the track.

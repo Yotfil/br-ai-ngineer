@@ -42,14 +42,14 @@ Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambia
 
 ## 2. Modelo interno e Integrar cambios
 
-- [ ] 2.1 [opus] Escribir `objetos-de-git`
-- [ ] 2.2 [opus] Escribir `ramas-y-head`; fija el patrón del paso de rescate "Si te pasa: …"
-- [ ] 2.3 [opus] Escribir `rebase`
-- [ ] 2.4 [opus] Escribir `merge-rebase-squash`, después de `rebase` y enlazándolo
-- [ ] 2.5 [opus] Escribir `conflictos`; su resolución tiene que dejar `calcular_total` como lo publica `proyecto-total-del-pedido`, sin el decorador
-- [ ] 2.6 [sonnet: como 1.6] Traducir las cinco piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta el comprobador sobre el resultado
-- [ ] 2.7 [opus] Poner en `merge` y en `tres-areas`, en los dos idiomas, los enlaces que quedaron pendientes en el piloto y que ya tienen destino, sin cambiar ninguna otra palabra; verificar con `git diff`
-- [ ] 2.8 [opus] Verificación del grupo; además, comprobar el escenario "Mismos comandos en los dos idiomas" de specs/content-model sobre las siete piezas escritas
+- [x] 2.1 [opus] Escribir `objetos-de-git`
+- [x] 2.2 [opus] Escribir `ramas-y-head`; fija el patrón del paso de rescate "Si te pasa: …"
+- [x] 2.3 [opus] Escribir `rebase`
+- [x] 2.4 [opus] Escribir `merge-rebase-squash`, después de `rebase` y enlazándolo
+- [x] 2.5 [opus] Escribir `conflictos`; su resolución tiene que dejar `calcular_total` como lo publica `proyecto-total-del-pedido`, sin el decorador
+- [x] 2.6 [sonnet: como 1.6] Traducir las cinco piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta el comprobador sobre el resultado
+- [x] 2.7 [opus] Poner en `merge` y en `tres-areas`, en los dos idiomas, los enlaces que quedaron pendientes en el piloto y que ya tienen destino, sin cambiar ninguna otra palabra; verificar con `git diff`
+- [x] 2.8 [opus] Verificación del grupo; además, comprobar el escenario "Mismos comandos en los dos idiomas" de specs/content-model sobre las siete piezas escritas
 
 ## 3. Deshacer y reescribir, y Remotos y equipo
 

@@ -1,0 +1,12 @@
+id: objetos-de-git
+track: git
+order: 2
+freq: often
+group: modelo
+concepts:
+  - blob
+  - tree
+  - hash-de-git
+related:
+  - commit
+  - rama

@@ -81,7 +81,7 @@ El merge de tres vías es lo que le permite a Git saber quién cambió qué: si 
 
 ### Paso 1. Dos ramas que se separaron
 
-Una rama (*branch*) es un nombre que apunta a un commit y avanza sola con cada commit que haces en ella; HEAD marca la rama en la que estás. En el dibujo, cada letra es un commit, del más antiguo, a la izquierda, al más nuevo. `main` tiene A, B y E: la estructura inicial, `calcular_total` y el decorador `registrar`, que hizo Diego. `descuento` salió de B y tiene C y D, los dos commits que añaden el descuento de los pedidos grandes.
+Una rama (*branch*) es un nombre que apunta a un commit y avanza sola con cada commit que haces en ella; HEAD marca la rama en la que estás ([[ramas-y-head]]). En el dibujo, cada letra es un commit, del más antiguo, a la izquierda, al más nuevo. `main` tiene A, B y E: la estructura inicial, `calcular_total` y el decorador `registrar`, que hizo Diego. `descuento` salió de B y tiene C y D, los dos commits que añaden el descuento de los pedidos grandes.
 
 ```text grafo
       C---D   descuento
@@ -89,7 +89,7 @@ Una rama (*branch*) es un nombre que apunta a un commit y avanza sola con cada c
 A---B---E     main ← HEAD
 ```
 
-`git log --oneline --graph --all` muestra lo mismo desde Git: un commit por línea, del más nuevo, arriba, al más antiguo, con su hash (su identificador, aquí abreviado a siete caracteres) y su mensaje; entre paréntesis, las ramas que apuntan a él.
+`git log --oneline --graph --all` muestra lo mismo desde Git: un commit por línea, del más nuevo, arriba, al más antiguo, con su hash ([[hash-de-git]]: su identificador, aquí abreviado a siete caracteres) y su mensaje; entre paréntesis, las ramas que apuntan a él.
 
 ```bash
 git log --oneline --graph --all
@@ -136,7 +136,7 @@ Merge made by the 'ort' strategy.
 A---B---E---M     main ← HEAD
 ```
 
-Si los dos lados hubieran cambiado la misma zona de un archivo, Git se habría detenido con un **conflicto**, para que decidas tú cómo combinarlos; se explica, con su ejemplo, en un tema posterior de la pista. Mientras un merge está detenido así, `git merge --abort` lo cancela y deja todo como estaba antes de empezar.
+Si los dos lados hubieran cambiado la misma zona de un archivo, Git se habría detenido con un **conflicto**, para que decidas tú cómo combinarlos; se explica, con su ejemplo, en un tema posterior de la pista ([[conflictos]]). Mientras un merge está detenido así, `git merge --abort` lo cancela y deja todo como estaba antes de empezar.
 
 ### Paso 3. M tiene dos padres
 
@@ -229,7 +229,7 @@ hint: Disable this message with "git config set advice.diverging false"
 fatal: Not possible to fast-forward, aborting.
 ```
 
-Git se niega, en la última línea, y no cambia nada. Antes sugiere dos salidas: un merge con `--no-ff`, o un rebase, otra forma de integrar que copia tus commits encima de la otra rama y se explica en un tema posterior de la pista. La penúltima línea dice cómo dejar de ver esas sugerencias.
+Git se niega, en la última línea, y no cambia nada. Antes sugiere dos salidas: un merge con `--no-ff`, o un rebase, otra forma de integrar que copia tus commits encima de la otra rama y se explica en un tema posterior de la pista ([[rebase]]). La penúltima línea dice cómo dejar de ver esas sugerencias.
 
 ## bad
 
@@ -289,5 +289,5 @@ Si la rama en la que estoy es ancestro de la que integro, Git hace un fast-forwa
 
 ## team
 
-- Decidir con qué método entran los cambios a `main` y permitir en el repositorio solo ese: un merge commit, como el de este tema, o una de las otras dos formas de integrar, squash (todos los commits de la rama juntos en uno) y rebase (tus commits copiados encima de la otra rama), que se comparan en un tema posterior de la pista.
+- Decidir con qué método entran los cambios a `main` y permitir en el repositorio solo ese: un merge commit, como el de este tema, o una de las otras dos formas de integrar, squash (todos los commits de la rama juntos en uno) y rebase (tus commits copiados encima de la otra rama), que se comparan en un tema posterior de la pista ([[merge-rebase-squash]]).
 - Evitar los merge commits que no aportan nada al traer a tu rama los cambios de un compañero; cómo se configura se explica en un tema posterior de la pista.

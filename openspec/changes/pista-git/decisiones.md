@@ -172,3 +172,179 @@ Deshacer: borrar `scripts/check/git/`.
   7. ¿Algún ejercicio preguntó algo que el tema no explicó? **"Ninguno".** Favorable.
 - **Las siete, favorables.** Por la decisión 9, el grupo 2 empieza sin pasar por Fable. Pendiente de Fable, sin bloquear: añadir `tres-areas` a la tabla de temas modelo de la guía, y revisar la bitácora de este grupo (once entradas `[por ratificar]`, en 1.6 y 1.7) junto con la del grupo 2 o cuando el usuario quiera.
 - Las respuestas quedan sin commit.
+
+## Grupo 2 (2026-12-12)
+
+### 2.0 Punto de partida y commit de lo pendiente
+
+- Con el sí del usuario ("Sí, commit y empieza"): commit `3042a4c` (`docs`, las respuestas del piloto y el relevo). Sin push. Antes de tocar nada: 424 pruebas en verde y el comprobador de Git en verde sobre las dos piezas del piloto.
+- **Cómo se escribió cada tema:** los bloques `bash` con un `text` de salida vacío, el comprobador con `--salida` y un script del scratchpad que pega cada salida real en su bloque (con los TAB intactos). Así ninguna salida se copió a mano.
+- **Lo que el comprobador no necesitó:** ningún cambio en `scripts/check/git/historia.ts`, `grafo.ts`, `terminal.py` ni `verificar.ts`. Cada pieza tiene su declaración en `scripts/check/git/piezas/<id>.ts`, con su preparación comentada.
+
+### 2.1 `objetos-de-git`
+
+- **Estado y preparación:** `base`, en `main`; solo lee objetos, sin preparación.
+- **Fuentes** (consultadas el 2026-12-12):
+  - `https://git-scm.com/docs/git-cat-file`: `-t` "show the object type"; `-p` "Pretty-print the contents of <object> based on its type".
+  - `https://git-scm.com/docs/git-hash-object`: "Computes the object ID value for an object with specified type with the contents of the named file".
+  - `https://git-scm.com/docs/git-ls-tree`: `-r` "Recurse into sub-trees"; `--abbrev` "show the shortest prefix that is at least <n> hexdigits long".
+  - `https://git-scm.com/docs/gitrevisions`: un hash es "The full SHA-1 object name (40-byte hexadecimal string), or a leading substring that is unique within the repository"; `<rev>:<path>` "names the blob or tree at the given path in the tree-ish object".
+  - `https://git-scm.com/docs/gitglossary`: "object type: One of the identifiers "commit", "tree", "tag" or "blob""; el nombre de un objeto "is usually represented by a 40 character hexadecimal string".
+  - `https://git-scm.com/docs/git-init`: `--object-format`, "The valid values are sha1 and (if enabled) sha256. sha1 is the default", y "At present, there is no interoperability between SHA-256 repositories and SHA-1 repositories".
+  - `https://git-scm.com/docs/git-commit` (DATE FORMATS): el formato interno es `<unix-timestamp> <time-zone-offset>`, "the number of seconds since the UNIX epoch".
+  - Pro Git, `https://git-scm.com/book/en/v2/Git-Internals-Git-Objects`: "Git is a content-addressable filesystem"; un tree "contains one or more entries, each of which is the SHA-1 hash of a blob or subtree with its associated mode, type, and filename".
+  - Pro Git, `…/Git-Internals-Packfiles`: los objetos sueltos se empaquetan en un *packfile* "in order to save space", guardando uno "only as the delta between it and the first".
+  - Pro Git, `…/Getting-Started-What-is-Git%3F`: "Everything in Git is checksummed before it is stored"; "a stream of snapshots"; "if files have not changed, Git doesn't store the file again".
+  - Pro Git, `…/Git-Basics-Viewing-the-Commit-History`: "The author is the person who originally wrote the work, whereas the committer is the person who last applied the work".
+  - Pro Git, `…/Git-Basics-Recording-Changes-to-the-Repository`: "Git doesn't explicitly track file movement" (ejecutado además en el scratchpad: tras `git mv`, el tree nuevo tiene otro nombre con el mismo blob, y `git diff` lo muestra como `x.txt => y.txt`).
+  - Pro Git, `…/Git-Basics-Getting-a-Git-Repository`: "Every version of every file for the history of the project is pulled down by default when you run git clone".
+  - `https://git-lfs.com`: Git LFS "replaces large files … with text pointers inside Git, while storing the file contents on a remote server".
+- **Materia de entrevista, dónde quedó:** almacén direccionado por contenido y los cuatro tipos: `definition` (lista), `interview`; un commit es una foto, no un diff: pasos 1 y 5, primer malentendido; lo que no cambia no se duplica: pasos 4 y 5; el hash del commit incluye el del padre y eso es reescribir historia: `problem`, paso 1, `interview`, `analogy`; integridad: `problem`, `interview`; packfiles: primer malentendido; el commit no sabe de ramas: segundo malentendido; los renombres no se guardan: tercer malentendido; SHA-1 y SHA-256: paso 4.
+- **`[por ratificar]` Cambios visibles que la ficha no cubre:**
+  1. **Los pasos 2 y 3 siguen los punteros por su hash** (`git cat-file -p bde3b19`, el tree que dio el paso 1, y `git cat-file -p 055b8c0`, el blob que dio el paso 2) en lugar de `'HEAD^{tree}'`: enseña que cada objeto se pide por su nombre, y evita una sintaxis más. La frase del paso 2 dice que bastan los primeros caracteres.
+  2. **El paso 1 dibuja el grafo de partida** aunque no cambia la historia, para decir qué es cada letra (B y E).
+  3. **Tres `__init__.py`, no dos:** en E hay tres archivos vacíos (`app/`, `app/core/`, `app/pedidos/`), y el paso 4 dice tres.
+  4. **Dos formas que la ficha no nombra:** `git ls-tree -r --abbrev HEAD` en el paso 4, para ver que los tres `__init__.py` comparten blob, y `<commit>:<ruta>` en el paso 5 (`328b2d1:app`, `HEAD:app`), para comparar la carpeta `app` de B y de E. Cada una lleva su frase.
+  5. **`definition` es una lista de cuatro puntos** (blob, tree, commit, tag anotado), por la regla de la guía para un tema que reúne tres ideas o más; la ficha de este tema no la pedía.
+  6. **Tres nombres presentados en prosa por los ejercicios:** el mensaje `feat(core): decorador registrar` (paso 1) y `.venv/` y `.env` (paso 3), que solo estaban en las salidas.
+- **De forma, sin marca:** sin `bad` ni `good`, como dice la ficha.
+- **Enlaces:** `[[ramas-y-head]]` (paso 1 y segundo malentendido) y `[[rebase]]` (primer punto de `team`). Pendientes: `reescribir-historia` (`problem`), `tag` o `tags-y-versiones` (`definition`, el tag anotado), `force-with-lease` (`team`, el push forzado) y `git-lfs` (`team`); `related`: `reescribir-historia`, `git-lfs`.
+- **Ejercicios.**
+  - `MC` 2, qué guarda un tree: opciones con los nombres del tema ("nombres y permisos" pasa a "los nombres de sus archivos y subcarpetas, cada uno con el hash de su blob o de su tree"; "el diff" a "la diferencia con el commit anterior"). Explicado en el paso 2 y el primer malentendido.
+  - Nuevo, clasificación blob, tree o commit: el contenido de `.gitignore` (paso 3), la carpeta `app` (pasos 2 y 5), el mensaje con su autor y su padre (paso 1) y el nombre `.gitignore` junto a su hash (paso 2). El último decía `service.py`, que el tema no presenta en prosa: pasa a `.gitignore`.
+- **Comprobado:** el comprobador en los dos idiomas (8 bloques, 1 grafo); `npm run content` y `scripts/check/exercises.ts` (ningún nombre sin presentar, salvo las categorías con mayúscula). Traducción: un subagente `repetidor`, revisada por Opus; no devolvió nada.
+
+### 2.2 `ramas-y-head`
+
+- **Estado y preparación** (`scripts/check/git/piezas/ramas-y-head.ts`): `base`, en `main`. Paso 3, entre `git switch -c` y el commit: el decorador `registrar` sobre `calcular_total` (como en `tres-areas`); el commit es G (`394cf07`). Paso 6: una copia del estado de partida con HEAD separado en B (`git switch --detach HEAD~1`), la suma sin crear la lista (el paso de proyecto de `generadores`, `SERVICE_F`) y el commit H (`6d80a86`). `bad` y `good`: HEAD separado en B con ese cambio sin confirmar.
+- **Fuentes** (consultadas el 2026-12-12):
+  - `https://git-scm.com/docs/git-switch`: `-c` "Create a new branch named <new-branch> starting at <start-point> before switching to the branch"; `--detach`.
+  - `https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.23.0.adoc`: "Two new commands "git switch" and "git restore" are introduced".
+  - `https://git-scm.com/docs/git-checkout`: `git checkout -b <new-branch>` "Create a new branch … and check out the new branch".
+  - `https://git-scm.com/docs/git-branch`: `-d` "The branch must be fully merged in its upstream branch, or in HEAD if no upstream was set"; `-D` "Shortcut for --delete --force"; `-m` "Move/rename a branch".
+  - `https://git-scm.com/docs/gitrevisions`: `~` "the first parent"; `^<n>` "the <n>th parent".
+  - `https://git-scm.com/docs/git-pack-refs`: "Traditionally, tips of branches and tags … were stored one file per ref in a (sub)directory under $GIT_DIR/refs directory" y el archivo `packed-refs`.
+  - `https://git-scm.com/docs/git-gc`: borra "unreachable objects"; `--prune` "default is 2 weeks ago" (el tema dice "un tiempo", sin el plazo).
+  - `https://git-scm.com/docs/git-fetch`: "set fetch.prune globally … to prune references as part of your normal workflow".
+- **Materia de entrevista, dónde quedó:** puntero móvil y crear es instantáneo: `definition`, pasos 1 y 3, `problem`, primer malentendido; HEAD apunta a una rama y por eso avanza: paso 2, paso 3; `HEAD~1` y `HEAD^2`: paso 4; detached HEAD es normal para mirar y el riesgo es hacer commits e irse: paso 4, paso 6, tercer malentendido, `bad`; borrar una rama borra el puntero y los commits quedan huérfanos y se recuperan un tiempo: paso 5, segundo malentendido; `git switch -c` equivale a `git checkout -b`: paso 3.
+- **`[por ratificar]` Cambios visibles que la ficha no cubre (este tema fija el patrón del detached HEAD en el grafo y del paso "Si te pasa"):**
+  1. **El detached HEAD se dibuja con `HEAD` sin flecha, detrás de una coma** (`main, HEAD` en el paso 4, y `HEAD` solo en el paso 6): es lo que el comprobador ya leía como HEAD separado, sin cambiar `grafo.ts`. La frase del paso 4 explica la diferencia con `← HEAD`.
+  2. **El paso 4 termina con `git switch main`**, para mostrar cómo se sale.
+  3. **El paso 5 renombra a `feat/registro-en-total`** (la convención del equipo, que nombra `team`) **y añade `git cat-file -t 394cf07`**, para que se vea que G sigue en el repositorio después de `-D`.
+  4. **El paso 1 nombra `.git/packed-refs`**, para decir por qué lo seguro es `git rev-parse`.
+  5. **El rescate (paso 6) parte de una copia del estado de partida** en la que la preparación ya hizo el detached HEAD en B y el commit H; el lector ve el aviso real de `git switch main` y `git branch rescate 6d80a86`, con tres grafos (antes, sin H, con `rescate`).
+  6. **`bad` se queda en el commit en detached HEAD** (la salida dice `[detached HEAD 6d80a86]`) y no muestra el aviso al cambiar de rama, que es el paso 6: así no repite un paso. `good` añade `git switch -c suma-sin-lista`.
+- **De forma, sin marca:** dos ramas en la misma punta, el segundo nombre en la línea de abajo; en los grafos con `registro-en-total ← HEAD`, los nombres a dos espacios de la letra, para no pasar de 38 caracteres.
+- **Enlaces:** `[[tres-areas]]` (paso 3), `[[merge-commit]]` (paso 4), `[[generadores]]` (paso 6). Pendientes: `reflog` (pasos 5 y 6), `remotos` (`team`, el repositorio compartido y `fetch.prune`); `related`: `reflog`, `tag`, `github-flow`.
+- **Ejercicios** (nuevos, como pide la sección 6): qué pasa con los commits al borrar una rama con `-D` (paso 5, segundo malentendido; la opción "Git se niega" es la de `-d`, también del paso 5); y un veredicto de cuatro afirmaciones sobre el detached HEAD (pasos 4 y 6, tercer malentendido; la cuarta, `main` en el mismo commit, la explica el paso 4).
+- **Comprobado:** el comprobador en los dos idiomas (16 bloques, 15 comparados, 8 grafos); `exercises.ts` sin nombres sin presentar. Traducción: un subagente `repetidor`, revisada por Opus; no devolvió nada.
+
+### 2.3 `rebase`
+
+- **Estado y preparación** (`piezas/rebase.ts`): `base`, en `descuento`. Paso 5: una copia del estado `remoto` en la que Carla ya había subido `descuento` a `origin` y después hizo el mismo rebase. Paso 6: una copia del estado `conflicto`, en `descuento`. `bad` y `good`: en `main`.
+- **Ejecutado además en el scratchpad** (para las frases del paso 5 y de `team`, que no se muestran): tras el rebase, `git push origin descuento` da `! [rejected] descuento -> descuento (non-fast-forward)`; con `--force` entra; Diego, con C y D, hace `git pull --no-rebase` y su historia lleva C, D, C' y D' a la vez; y `git reset --hard ORIG_HEAD` devuelve la rama a D después de un rebase terminado.
+- **Fuentes** (consultadas el 2026-12-12):
+  - `https://git-scm.com/docs/git-rebase`: `--continue` "Restart the rebasing process after having resolved a merge conflict", `--skip` "skipping the current patch", `--abort` "Abort the rebase operation and reset HEAD to the original branch"; "When starting the rebase, ORIG_HEAD is set to point to the commit at the tip of the to-be-rebased branch"; los commits se reaplican "one by one, in order".
+  - `https://git-scm.com/docs/git-push`: `--force-with-lease` "will protect all remote refs that are going to be updated by requiring their current value to be the same as the remote-tracking branch we have for them".
+  - `https://git-scm.com/docs/git-rerere`: "Reuse recorded resolution of conflicted merges"; hay que activar `rerere.enabled`.
+- **Materia de entrevista, dónde quedó:** reaplica y cada commit es nuevo con otro hash: `definition`, pasos 1 y 2; historia lineal y conflictos en tu rama: `problem`, paso 4; el precio (duplicados, push forzado): `problem`, paso 5, `bad`; no mueve, copia: paso 3, primer malentendido; no evita conflictos: segundo malentendido, paso 6; no es peligroso siempre: tercer malentendido; `--continue`, `--skip`, `--abort`: paso 6; `git reset --hard ORIG_HEAD` y el reflog: final del paso 6.
+- **`[por ratificar]` Cambios visibles que la ficha no cubre:**
+  1. **El paso 5 tiene un grafo real de lo que tiene el equipo:** parte de una copia del estado `remoto` en la que `descuento` estaba subida antes del rebase, así que el grafo muestra `origin/descuento` en D (los originales) y `descuento` en D' (las copias), y el comprobador lo compara con el repositorio. La frase dice qué es `origin` y que se explica después.
+  2. **El paso 3 usa el reflog de la rama**, `git reflog --no-decorate descuento`, en lugar del de HEAD: son cuatro líneas, y `descuento@{1}` y `descuento@{2}` son D y C con sus hashes de antes. `--no-decorate` (quita los nombres de rama) dejaba la primera línea en 497 px de desplazamiento a 390 px; sin él eran 647, más que el máximo de la pista Python (505).
+  3. **Una frase sobre la salida de `git status`:** Git escribe *interactive rebase in progress* también para un rebase normal. Es lo que se ve ejecutado; la causa no se dice, porque la documentación no la explica con esas palabras.
+  4. **La nota de `good`** añade, del original, que para traer los cambios de `main` a una rama compartida se usa un merge.
+- **De forma, sin marca:** la salida de `git status` del paso 6 se corta tras 9 líneas con `[...]`, y la frase dice que sigue.
+- **Enlaces:** `[[fast-forward]]` (`problem`), `[[hash-de-git]]` (paso 2), `[[commit-huerfano]]` (paso 3), `[[merge]]` (paso 4), `[[conflictos]]` (paso 6), `[[rerere]]` (`team`). Pendientes: `reflog` (pasos 3 y 6), `remotos` (paso 5), `force-with-lease` (paso 5 y `team`), `git-reset` (paso 6), `rama-protegida` (`team`); `related`: `force-with-lease`, `rebase-interactivo`.
+- **Ejercicios.**
+  - `EX_GRAPH` 2: el mismo caso, con `descuento ← HEAD`; opciones de una línea ("A---B---E---M, con un merge commit nuevo en main"; la correcta, `A---B---E---C'--D'`, sigue en la posición 1). Explicado en el paso 1.
+  - Nuevo, veredicto sobre hacer rebase de una rama que Diego ya tiene: pasos 2 y 5 (la tercera afirmación, el push rechazado, la dice el paso 5).
+  - El grafo del ejercicio necesita `code: |2`.
+- **Comprobado:** el comprobador en los dos idiomas (11 bloques, 10 comparados, 1 sin ejecutar, 6 grafos); `exercises.ts` sin nombres sin presentar. Traducción: un subagente `repetidor`, revisada por Opus; no devolvió nada.
+
+### 2.4 `merge-rebase-squash`
+
+- **Estado y preparación** (`piezas/merge-rebase-squash.ts`): `base`, en `main`; los pasos 3 y 4 empiezan cada uno desde otra copia del estado de partida, y el 5 sigue al 4. `bad`: tras el squash, Carla siguió en `descuento` e hizo G (la suma sin crear la lista sobre el código de D: el `calcular_total` final de `proyecto-total-del-pedido`, sin el decorador). `good`: tras el squash, `descuento` ya borrada; el mismo cambio se escribe entre `git switch -c` y el commit.
+- **Fuentes** (consultadas el 2026-12-12):
+  - `https://git-scm.com/docs/git-merge`: `--squash` "Produce the working tree and index state as if a real merge happened …, but do not actually make a commit, move the HEAD".
+  - `https://git-scm.com/docs/git-rebase`: "git rebase master topic is a shortcut for git checkout topic && git rebase master".
+  - `https://git-scm.com/docs/git-revert`: `-m parent-number` "specifies the parent number (starting from 1) of the mainline and allows revert to reverse the change relative to the specified parent".
+  - `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github`: "You can allow contributors … to merge their pull requests with different merge options or enforce a specific merge method".
+- **Materia de entrevista, dónde quedó:** las tres integran el mismo código con historias distintas: `definition` (lista de tres puntos, como pide la ficha), pasos 2 a 4, `interview`; merge sin reescribir: paso 2; rebase y fast-forward lineal reescribiendo: paso 3; squash, un commit, revert simple, se pierde detalle y hay que borrar la rama: pasos 4 a 6, segundo malentendido; `git revert -m 1`: paso 6; lineal no es correcta: tercer malentendido; la política defendible: `interview` y tercer punto de `team`.
+- **`[por ratificar]` Cambios visibles que la ficha no cubre:**
+  1. **El paso 3 usa `git rebase main descuento`**, que equivale a cambiar a `descuento` y hacer `git rebase main` (la frase lo dice), en lugar de los dos comandos.
+  2. **Los pasos 2, 3 y 4 terminan con `git log --oneline --graph`**, la historia que queda en `main` con cada forma; la ficha lo pedía solo en el paso 2.
+  3. **El commit del squash se hace con `-m`**, sin añadir al comprobador una marca para un editor (el relevo dejaba elegir), y su mensaje es `feat(pedidos): descuento para pedidos grandes`.
+  4. **`good` parte de la rama ya borrada** (la preparación la borra, para no repetir el paso 5): una rama nueva desde `main`, el commit y `git log --oneline main..suma-sin-lista`, que muestra solo el commit nuevo; `bad` muestra, con el mismo `git log`, que vuelven C, D y G, y el conflicto real del merge.
+- **De forma, sin marca:** el paso 6 es una lista en prosa, sin bloques (la tabla del original). `bad` se ejecutó y el choque se reproduce (`CONFLICT (content)`), así que va ejecutado.
+- **Enlaces:** `[[rebase]]` (paso 3), `[[merge]]` (`bad`). Pendientes: `git-revert` y `bisect` (paso 6); `related`: `pull-request`, `bisect`.
+- **Ejercicios.**
+  - `EX_GRAPH` 5: el mismo caso, con opciones de una línea; el enunciado dice "y después haces el commit" (sin `git commit -m "…"`, que el tema no presenta así). La correcta sigue en la posición 1. Explicado en los pasos 4 y 5.
+  - `MC` 7: "abres otro PR" pasa a "la vuelves a integrar"; "Git rechaza el push" (el push no está presentado) pasa a "Git se niega a integrar la misma rama dos veces". La correcta sigue en la posición 1. Explicado en `bad`.
+- **Comprobado:** el comprobador en los dos idiomas (16 bloques, 5 grafos); `exercises.ts` sin nombres sin presentar (`git merge --squash descuento` lo marca porque busca la frase entera; el comando está presentado en el paso 4). Traducción: un subagente `repetidor`, revisada por Opus; no devolvió nada.
+
+### 2.5 `conflictos`
+
+- **Estado y preparación** (`piezas/conflictos.ts`): `conflicto`, en `main`; el paso 1 pone `merge.conflictStyle zdiff3` en el mismo bloque que el merge. Paso 3: entre el conflicto y el commit, el archivo combinado (el `calcular_total` de `proyecto-total-del-pedido` sin el decorador). Paso 4: una copia con el merge detenido y, antes de su segundo bloque, otra en `descuento` para el rebase. `bad` y `good`: el merge detenido; en `good`, ya combinado.
+- **La resolución del paso 3** deja `calcular_total` igual, línea por línea, que el publicado en `proyecto-total-del-pedido`, sin la línea `@registrar` (comprobado contra el tema publicado).
+- **Ejecutado además en el scratchpad:** borrar un archivo en una rama y modificarlo en la otra da `CONFLICT (modify/delete)`; y cambiar el nombre de `crear_descuento` en una rama mientras otra añade, en otro archivo, una llamada con el nombre viejo se integra sin conflicto (`Merge made by the 'ort' strategy.`) y el programa falla al importar (`ImportError: cannot import name 'crear_descuento'`).
+- **Fuentes** (consultadas el 2026-12-12):
+  - `https://git-scm.com/docs/git-merge` (HOW CONFLICTS ARE PRESENTED): `merge.conflictStyle` puede ser `diff3` o `zdiff3`, que muestran también la versión del ancestro común.
+  - `https://git-scm.com/docs/git-status`: en un conflicto, "X and Y show the state introduced by each head of the merge"; `U U` "unmerged, both modified".
+  - `https://git-scm.com/docs/git-checkout`: `--ours`/`--theirs` "check out stage #2 (ours) or #3 (theirs) for unmerged paths", y "during git rebase … ours and theirs may appear swapped; --ours gives the version from the branch the changes are rebased onto".
+  - `https://git-scm.com/docs/git-rebase`: "the side reported as ours is the so-far rebased series, starting with <upstream>, and theirs is the working branch. In other words, the sides are swapped".
+  - `https://git-scm.com/docs/git-rerere`: "Reuse recorded resolution of conflicted merges"; `rerere.enabled`.
+  - `https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners`: "Code owners are automatically requested for review when someone opens a pull request that modifies code that they own".
+- **Materia de entrevista, dónde quedó:** cuándo hay conflicto (misma zona, o borrado frente a modificación): `definition`, paso 1; Git no adivina, se detiene y marca: `definition`, paso 1; los marcadores y `zdiff3`: pasos 1 y 2; `--ours` y `--theirs` y su inversión en un rebase: paso 4, tercer malentendido; `git merge --abort`: paso 2; los conflictos semánticos: `problem`, paso 5, segundo malentendido; cómo reducirlos y `rerere`: primeros dos puntos de `team`.
+- **`[por ratificar]` Cambios visibles que la ficha no cubre:**
+  1. **Cinco pasos y no seis:** la ficha daba seis, y el máximo es cinco. Se fundieron el 4 y el 5 de la ficha (un lado entero, y la inversión de los lados en un rebase) en el paso 4, que trata los dos de *ours* y *theirs*.
+  2. **El paso 2 muestra el trozo con `tail -n 13`** (las 13 últimas líneas, donde está `calcular_total`), porque el archivo con los marcadores tiene 23 líneas; el paso 4 lo repite para el rebase.
+  3. **El paso 3 muestra la resolución como un bloque `python`** con la ruta (`# app/pedidos/service.py (sigue)`) y sin comentarios: es exactamente lo que queda en el archivo, así que el hash del merge commit es el que tendría el lector.
+  4. **El paso 4 ejecuta `--ours`** (el archivo queda como en `main`, sin el descuento); `--theirs` va en `bad`.
+  5. **"Cómo reducirlos" va en `team`**, su primer punto, y `rerere` se explica en el segundo; la ficha no decía dónde. `team` queda con cuatro puntos.
+  6. **Una frase nueva en `definition`:** si cada rama cambió una zona o un archivo distinto, Git integra sin avisar. Presenta la segunda categoría del ejercicio de clasificación.
+- **Enlaces:** `[[generadores]]` (paso 1), `[[merge]]` (paso 2), `[[proyecto-total-del-pedido]]` (paso 3), `[[rebase]]` (paso 4), `[[pytest]]` (paso 5). Pendientes: ninguno en el texto; `related`: `integracion-continua`, `pull-request`.
+- **Ejercicios.**
+  - `MC` 3: "Al remoto" (no presentado) pasa a "La que tenías sin confirmar en el disco"; "tu commit que se está reaplicando" y "la rama base" con las palabras del tema. La correcta sigue en la posición 1. Explicado en el paso 4.
+  - Nuevo, clasificación "Git se detiene" o "Git integra sin avisar": misma línea (paso 1), archivos distintos (`definition`; el enunciado decía `registro.py`, que el tema no presenta, y pasa a "un archivo nuevo"), conflicto semántico (paso 5) y borrado frente a modificación (`definition`, ejecutado).
+- **Comprobado:** el comprobador en los dos idiomas (10 bloques, 1 sin ejecutar, 2 grafos); `exercises.ts` sin nombres sin presentar. Traducción: un subagente `repetidor`, revisada por Opus; no devolvió nada.
+
+### 2.6 Traducciones
+
+- Cinco subagentes `repetidor`, uno por pieza, lanzados al terminar su español; ninguno devolvió nada. Opus revisó cada una: el comprobador en los dos idiomas (que compara cada comando, salida y grafo), `npm run content`, `exercises.ts` sobre el inglés y la lectura del texto entero. Los enlaces del grupo se añadieron después en los dos idiomas (2.7).
+
+### 2.7 Enlaces del piloto y entre los temas del grupo
+
+- **Del piloto, con destino en este grupo** (tabla de 1.7): `tres-areas`, paso 4 → `([[ramas-y-head]])`; `merge`, paso 1 → `([[ramas-y-head]])` y `([[hash-de-git]]: …)` dentro del paréntesis del hash, que la frase ya tenía; paso 2 → `([[conflictos]])`; paso 5 → `([[rebase]])`; `team`, primer punto → `([[merge-rebase-squash]])`. `related`: `tres-areas` gana `tree`; `merge`, `rama`, `rebase`, `conflictos` y `squash-merge`. Las frases que decían "se explica en un tema posterior" la conservan y ganan el enlace (guía, regla 2). Verificado con `git diff --word-diff`: solo se añaden los enlaces.
+- **Entre los temas nuevos:** `objetos-de-git` enlaza `ramas-y-head` (dos veces) y `rebase`, y gana `rama` en `related`; `rebase` enlaza `conflictos` y `rerere`.
+- **Enlaces pendientes que quedan** (para los grupos 3 y 4):
+
+| Pieza | Dónde | Enlace | Destino (grupo) |
+|---|---|---|---|
+| `tres-areas` | paso 1, la frase de `.gitignore` | `[[gitignore]]` | 4 |
+| `tres-areas` | paso 4, la frase de Conventional Commits | `[[conventional-commits]]` | 3 |
+| `tres-areas` | `team`, la frase del hook | `[[hook]]` | 4 |
+| `tres-areas` | `related` | `git-restore`, `gitignore`, `conventional-commits` | 3, 4, 3 |
+| `merge` | `team`, segundo punto | `([[remotos]])` | 3 |
+| `objetos-de-git` | `definition`, el tag anotado | `([[tags-y-versiones]])` | 3 |
+| `objetos-de-git` | `problem`, reescribir la historia | `([[reescribir-historia]])` | 3 |
+| `objetos-de-git` | `team`, el push forzado | `[[force-with-lease]]` | 3 |
+| `objetos-de-git` | `team`, Git LFS | `[[git-lfs]]` | 4 |
+| `objetos-de-git` | `related` | `reescribir-historia`, `git-lfs` | 3, 4 |
+| `ramas-y-head` | pasos 5 y 6, el reflog | `([[reflog]])` | 3 |
+| `ramas-y-head` | `team`, el repositorio compartido | `([[remotos]])` | 3 |
+| `ramas-y-head` | `related` | `reflog`, `tag`, `github-flow` | 3 |
+| `rebase` | pasos 3 y 6, el reflog | `([[reflog]])` | 3 |
+| `rebase` | paso 5, el repositorio compartido y el push forzado | `([[remotos]])`, `[[force-with-lease]]` | 3 |
+| `rebase` | paso 6, `git reset` | `[[git-reset]]` | 3 |
+| `rebase` | `team`, push forzado y rama protegida | `[[force-with-lease]]`, `[[rama-protegida]]` | 3 |
+| `rebase` | `related` | `force-with-lease`, `rebase-interactivo` | 3 |
+| `merge-rebase-squash` | paso 6, revert y búsqueda de errores | `[[git-revert]]`, `([[bisect-blame-y-log]])` | 3, 4 |
+| `merge-rebase-squash` | `related` | `pull-request`, `bisect` | 3, 4 |
+| `conflictos` | `related` | `integracion-continua`, `pull-request` | 4, 3 |
+
+### 2.8 Verificación del grupo
+
+- **Comprobador de Git:** las siete piezas en los dos idiomas, en verde, y los dos idiomas iguales en comandos, salidas y grafos (escenario "Mismos comandos en los dos idiomas", que el comprobador compara bloque a bloque): `tres-areas` 13 bloques y 2 grafos; `objetos-de-git` 8 y 1; `ramas-y-head` 16 y 8; `merge` 11 y 5; `rebase` 11 y 6; `merge-rebase-squash` 16 y 5; `conflictos` 10 y 2.
+- **`npm run typecheck`** en verde. **`npm test`: 424 pruebas en 26 archivos**, en verde (ninguna prueba nueva ni adaptada en este grupo). **`npm run lint`**: 0 errores y los 15 avisos de siempre. **`npm run build`** en verde, con el aviso de tamaño de siempre. **`npm run content`**: 95 temas, 313 nodos, 818 enlaces.
+- **Navegador** (servidor de desarrollo): a 1280 px, los ocho grafos de `ramas-y-head` caben (0 px de desplazamiento) y solo se desplaza la salida de error de `-d` (51 px), además de `bad` y `good`, en dos columnas, como en las demás pistas. A 390 px, los 22 grafos de las cinco piezas caben enteros (0 px); el bloque que más se desplaza es la primera línea del reflog de `rebase`, 497 px después de añadir `--no-decorate` (antes, 647), por debajo del máximo de la pista Python (505 px, en `decoradores`); los demás, 355 px como mucho. En inglés, los enlaces nuevos de `merge` se muestran con el título del tema o el nombre del concepto. Consola sin errores.
+- **Entradas `[por ratificar]` de la sesión:** seis en `objetos-de-git` (2.1), seis en `ramas-y-head` (2.2), cuatro en `rebase` (2.3), cuatro en `merge-rebase-squash` (2.4) y seis en `conflictos` (2.5).

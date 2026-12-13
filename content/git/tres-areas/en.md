@@ -115,7 +115,7 @@ git diff --staged --stat
 
 ### Step 4. git commit turns the staging area into a commit
 
-In this track's drawings each letter is a commit, from the oldest, on the left, to the newest. A, B and E are the ones on `main`: the initial structure, `calcular_total` and the `registrar` decorator, which Diego wrote. C and D, the ones that add the discount for large orders, are on another branch, `descuento`: a separate line of work. `← HEAD` marks the branch you're on; branches and HEAD are explained in a later topic of the track.
+In this track's drawings each letter is a commit, from the oldest, on the left, to the newest. A, B and E are the ones on `main`: the initial structure, `calcular_total` and the `registrar` decorator, which Diego wrote. C and D, the ones that add the discount for large orders, are on another branch, `descuento`: a separate line of work. `← HEAD` marks the branch you're on; branches and HEAD are explained in a later topic of the track ([[ramas-y-head]]).
 
 ```text grafo
       C---D   descuento

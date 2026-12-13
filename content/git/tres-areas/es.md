@@ -115,7 +115,7 @@ git diff --staged --stat
 
 ### Paso 4. git commit convierte el staging en un commit
 
-En los dibujos de la pista cada letra es un commit, del más antiguo, a la izquierda, al más nuevo. A, B y E son los de `main`: la estructura inicial, `calcular_total` y el decorador `registrar`, que escribió Diego. C y D, los que añaden el descuento de los pedidos grandes, están en otra rama (*branch*), `descuento`: una línea de trabajo aparte. `← HEAD` marca la rama en la que estás; las ramas y HEAD se explican en un tema posterior de la pista.
+En los dibujos de la pista cada letra es un commit, del más antiguo, a la izquierda, al más nuevo. A, B y E son los de `main`: la estructura inicial, `calcular_total` y el decorador `registrar`, que escribió Diego. C y D, los que añaden el descuento de los pedidos grandes, están en otra rama (*branch*), `descuento`: una línea de trabajo aparte. `← HEAD` marca la rama en la que estás; las ramas y HEAD se explican en un tema posterior de la pista ([[ramas-y-head]]).
 
 ```text grafo
       C---D   descuento

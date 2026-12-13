@@ -1,0 +1,12 @@
+id: ramas-y-head
+track: git
+order: 3
+freq: always
+group: modelo
+concepts:
+  - rama
+  - head
+  - detached-head
+  - commit-huerfano
+related:
+  - commit

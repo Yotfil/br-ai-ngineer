@@ -1,0 +1,13 @@
+id: conflictos
+track: git
+order: 7
+freq: always
+group: integrar
+concepts:
+  - marcadores-de-conflicto
+  - ours-y-theirs
+  - conflicto-semantico
+  - rerere
+related:
+  - merge-base
+  - rebase
