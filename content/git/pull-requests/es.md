@@ -194,5 +194,5 @@ Un buen pull request es pequeño, tiene un solo propósito y llega con pruebas y
 
 - Una plantilla de pull request en el repositorio, con qué cambia, por qué y cómo probarlo: GitHub la pone en la descripción de cada pull request nuevo.
 - Una meta de tamaño (por ejemplo, unos cientos de líneas como mucho) y un plazo de respuesta para la revisión (por ejemplo, el mismo día).
-- Comprobar el formato de los mensajes con un hook, un programa que Git ejecuta al hacer el commit, y otra vez en la verificación automática, para que la convención no dependa de la memoria. Los hooks se explican en un tema posterior de la pista.
+- Comprobar el formato de los mensajes con un hook, un programa que Git ejecuta al hacer el commit, y otra vez en la verificación automática, para que la convención no dependa de la memoria. Los hooks se explican en un tema posterior de la pista ([[hook]]).
 - Rotar quién revisa: así el conocimiento de cada parte no se queda en una sola persona.

@@ -202,4 +202,4 @@ Git is a store of objects named by the hash of their content. A blob stores the 
 ## team
 
 - Explain this model to whoever joins the team: a commit with another hash is, for everyone else, a different commit. That's how you understand why changing commits that are already on a shared branch causes problems, with rebase ([[rebase]]) or with a forced push; both are explained in later topics of the track ([[force-with-lease]]).
-- Be careful with heavy binary files, such as images or data: each version is a whole blob, and whoever copies the repository downloads all of them. That's what Git LFS is for, which stores those files outside Git; it's explained in a later topic of the track.
+- Be careful with heavy binary files, such as images or data: each version is a whole blob, and whoever copies the repository downloads all of them. That's what Git LFS is for, which stores those files outside Git; it's explained in a later topic of the track ([[git-lfs]]).

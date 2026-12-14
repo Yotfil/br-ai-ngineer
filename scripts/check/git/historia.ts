@@ -383,12 +383,13 @@ export class Repo {
   }
 
   /**
-   * Borra lo montado (no `.home/`) y monta `estado` desde cero. El reloj del tema vuelve a empezar: así los hashes
+   * Borra todo lo de la carpeta temporal salvo `.home/` (también lo que un tema crea al lado del repositorio, como
+   * los clones de `repos-grandes`) y monta `estado` desde cero. El reloj del tema vuelve a empezar: así los hashes
    * de una sección (`bad`, `good`) no dependen de cuántos bloques tenga la anterior.
    */
   montar(estado: Estado): void {
     this.reloj = FECHA_TEMA
-    for (const d of [this.dir, this.diegoDir, this.remotoDir]) fs.rmSync(d, { recursive: true, force: true })
+    for (const d of fs.readdirSync(this.raiz)) if (d !== '.home') fs.rmSync(path.join(this.raiz, d), { recursive: true, force: true })
     if (estado === 'vacio') {
       for (const [ruta, contenido] of Object.entries(COMMITS[0].archivos)) this.escribir(ruta, contenido)
       return
@@ -409,6 +410,8 @@ export class Repo {
       this.git(['remote', 'add', 'origin', '../tienda-api.git'])
       this.git(['push', '-q', '-u', 'origin', 'main'])
       this.git(['clone', '-q', 'tienda-api.git', 'diego'], { cwd: this.raiz, persona: 'diego' })
+      // El clon guarda la ruta completa de la carpeta temporal, que cambia en cada ejecución: como el de Carla, relativa.
+      this.git(['remote', 'set-url', 'origin', '../tienda-api.git'], { cwd: this.diegoDir })
     }
   }
 }

@@ -195,5 +195,5 @@ A good pull request is small, has a single purpose and arrives with tests and wi
 
 - A pull request template in the repository, with what changes, why and how to test it: GitHub puts it in the description of every new pull request.
 - A size goal (for example, a few hundred lines at most) and a response time for the review (for example, the same day).
-- Check the format of the messages with a hook, a program that Git runs when you make the commit, and again in the automated checks, so that the convention doesn't depend on memory. Hooks are explained in a later topic of the track.
+- Check the format of the messages with a hook, a program that Git runs when you make the commit, and again in the automated checks, so that the convention doesn't depend on memory. Hooks are explained in a later topic of the track ([[hook]]).
 - Rotate who reviews: that way the knowledge of each part doesn't stay with a single person.

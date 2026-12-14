@@ -66,15 +66,15 @@ Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambia
 
 ## 4. Herramientas, enlaces y cierre
 
-- [ ] 4.1 [opus] Escribir `cherry-pick-y-stash`
-- [ ] 4.2 [opus] Escribir `bisect-blame-y-log`, con su estado propio `largo` descrito en `decisiones.md`
-- [ ] 4.3 [opus] Escribir `gitignore-y-secretos`
-- [ ] 4.4 [opus] Escribir `hooks-y-ci`
-- [ ] 4.5 [opus] Escribir `repos-grandes`
-- [ ] 4.6 [opus] Escribir la entrada `proyecto-kit-de-rescate` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada y con `npx tsx scripts/check/project-entry.ts`
-- [ ] 4.7 [sonnet: como 1.6] Traducir las seis piezas del grupo; un subagente por pieza. Solo Opus ejecuta el comprobador sobre el resultado
-- [ ] 4.8 [opus] Enlazar desde la pista Python (`design.md`, decisión 10): los dos temas de la tabla, cada uno con su `related` y su enlace en el texto, en los dos idiomas y sin cambiar ninguna otra palabra; añadir los enlaces pendientes de las sesiones anteriores y comprobar que la lista de `decisiones.md` quedó vacía; adaptar las pruebas que cuenten enlaces o relacionados de esos temas; verificar los escenarios "Hogar de .gitignore" y "Concepto compartido con Python" de specs/content-model y "Enlace entre Python y Git" de specs/concept-graph
-- [ ] 4.9 [opus] Comprobar la pista entera contra specs/content-model: todos los escenarios de "Pista Git completa" y el escenario cambiado de "Pista POO completa"; añadir una prueba de la pista, como `scripts/content/pista-poo-completa.test.ts`, que fije el número de piezas, los grupos, el hogar de los conceptos, que ningún bloque `text` difiere entre idiomas y que los pasos marcados son los de la tabla de la tienda
-- [ ] 4.10 [opus] Recorrer en el navegador, en español e inglés: desplegar la pista Git con sus cinco subtítulos, abrir un tema de cada grupo y las dos entradas de proyecto, responder un ejercicio de cada tipo y uno de grafo, buscar "commit" y comprobar el escenario "Concepto con el mismo nombre en otra pista", saltar a `gitignore-y-secretos` desde el panel de relacionados de `estructura-del-proyecto` y volver; repetir a 390 px; comprobar en el cerebro los escenarios de specs/concept-graph y que ninguna pista aparece atenuada; reanudar las animaciones al terminar
-- [ ] 4.11 [opus] Actualizar `README.md` y `content/README.md` con la pista Git; verificar que lo que dicen coincide con lo que hay; y subir `version` en `package.json` a `0.5.0` (`design.md`, decisión 14)
-- [ ] 4.12 [opus] Verificación del grupo, sobre la pista entera en los dos idiomas; dejar en el relevo, para Fable 5.2, la lista completa de entradas `[por ratificar]` que el usuario aún no haya ratificado
+- [x] 4.1 [opus] Escribir `cherry-pick-y-stash`
+- [x] 4.2 [opus] Escribir `bisect-blame-y-log`, con su estado propio `largo` descrito en `decisiones.md`
+- [x] 4.3 [opus] Escribir `gitignore-y-secretos`
+- [x] 4.4 [opus] Escribir `hooks-y-ci`
+- [x] 4.5 [opus] Escribir `repos-grandes`
+- [x] 4.6 [opus] Escribir la entrada `proyecto-kit-de-rescate` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada y con `npx tsx scripts/check/project-entry.ts`
+- [x] 4.7 [sonnet: como 1.6] Traducir las seis piezas del grupo; un subagente por pieza. Solo Opus ejecuta el comprobador sobre el resultado
+- [x] 4.8 [opus] Enlazar desde la pista Python (`design.md`, decisión 10): los dos temas de la tabla, cada uno con su `related` y su enlace en el texto, en los dos idiomas y sin cambiar ninguna otra palabra; añadir los enlaces pendientes de las sesiones anteriores y comprobar que la lista de `decisiones.md` quedó vacía; adaptar las pruebas que cuenten enlaces o relacionados de esos temas; verificar los escenarios "Hogar de .gitignore" y "Concepto compartido con Python" de specs/content-model y "Enlace entre Python y Git" de specs/concept-graph
+- [x] 4.9 [opus] Comprobar la pista entera contra specs/content-model: todos los escenarios de "Pista Git completa" y el escenario cambiado de "Pista POO completa"; añadir una prueba de la pista, como `scripts/content/pista-poo-completa.test.ts`, que fije el número de piezas, los grupos, el hogar de los conceptos, que ningún bloque `text` difiere entre idiomas y que los pasos marcados son los de la tabla de la tienda
+- [x] 4.10 [opus] Recorrer en el navegador, en español e inglés: desplegar la pista Git con sus cinco subtítulos, abrir un tema de cada grupo y las dos entradas de proyecto, responder un ejercicio de cada tipo y uno de grafo, buscar "commit" y comprobar el escenario "Concepto con el mismo nombre en otra pista", saltar a `gitignore-y-secretos` desde el panel de relacionados de `estructura-del-proyecto` y volver; repetir a 390 px; comprobar en el cerebro los escenarios de specs/concept-graph y que ninguna pista aparece atenuada; reanudar las animaciones al terminar
+- [x] 4.11 [opus] Actualizar `README.md` y `content/README.md` con la pista Git; verificar que lo que dicen coincide con lo que hay; y subir `version` en `package.json` a `0.5.0` (`design.md`, decisión 14)
+- [x] 4.12 [opus] Verificación del grupo, sobre la pista entera en los dos idiomas; dejar en el relevo, para Fable 5.2, la lista completa de entradas `[por ratificar]` que el usuario aún no haya ratificado

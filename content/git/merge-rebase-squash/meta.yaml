@@ -9,3 +9,4 @@ related:
   - merge
   - rebase
   - pull-request
+  - bisect

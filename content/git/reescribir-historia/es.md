@@ -63,7 +63,7 @@ Es corregir el borrador antes de entregarlo: juntar dos párrafos (dos commits e
 
 ## problem
 
-Una rama con commits como "wip" o "ahora sí" es difícil de revisar, porque no dice qué hace cada paso, y casi no sirve después a las herramientas que buscan en qué commit apareció un error, que se explican en un tema posterior de la pista. Limpiarla antes de pedir revisión deja una historia que cuenta qué se hizo y por qué. El precio es que todo esto reescribe: cada commit que tocas cambia de hash, y con él todos los que vienen después ([[hash-de-git]]). Por eso se hace en tu rama y antes de que otros la tengan; lo que ya está en una rama compartida se corrige con un commit nuevo, como `git revert` ([[deshacer-cambios]]).
+Una rama con commits como "wip" o "ahora sí" es difícil de revisar, porque no dice qué hace cada paso, y casi no sirve después a las herramientas que buscan en qué commit apareció un error, que se explican en un tema posterior de la pista ([[bisect-blame-y-log]]). Limpiarla antes de pedir revisión deja una historia que cuenta qué se hizo y por qué. El precio es que todo esto reescribe: cada commit que tocas cambia de hash, y con él todos los que vienen después ([[hash-de-git]]). Por eso se hace en tu rama y antes de que otros la tengan; lo que ya está en una rama compartida se corrige con un commit nuevo, como `git revert` ([[deshacer-cambios]]).
 
 ## code:example
 

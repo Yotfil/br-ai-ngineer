@@ -63,7 +63,7 @@ It's proofreading the draft before handing it in: combining two paragraphs (two 
 
 ## problem
 
-A branch with commits like "wip" or "now it works" is hard to review, because it doesn't say what each step does, and it's almost useless later to the tools that search for the commit where a bug appeared, which are explained in a later topic of the track. Cleaning it up before asking for a review leaves a history that tells what was done and why. The price is that all this rewrites: every commit you touch changes its hash, and so do all the ones that come after it ([[hash-de-git]]). That's why it's done on your branch and before others have it; what is already on a shared branch is fixed with a new commit, like `git revert` ([[deshacer-cambios]]).
+A branch with commits like "wip" or "now it works" is hard to review, because it doesn't say what each step does, and it's almost useless later to the tools that search for the commit where a bug appeared, which are explained in a later topic of the track ([[bisect-blame-y-log]]). Cleaning it up before asking for a review leaves a history that tells what was done and why. The price is that all this rewrites: every commit you touch changes its hash, and so do all the ones that come after it ([[hash-de-git]]). That's why it's done on your branch and before others have it; what is already on a shared branch is fixed with a new commit, like `git revert` ([[deshacer-cambios]]).
 
 ## code:example
 

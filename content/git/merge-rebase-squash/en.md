@@ -234,7 +234,7 @@ All three leave the same code in `main`. What changes:
 - **Rebase and fast-forward.** `main` ends up in one line with all the commits. It rewrites the branch, so its risk is the forced push and the duplicates if the branch was shared. Undoing the whole integration means reverting commit by commit. The bug search gets to the exact commit; it works well for teams that take care of every commit.
 - **Squash.** `main` ends up in one line with one commit per integration. It doesn't rewrite `main`, but the branch's commits don't reach it. Undoing the integration means reverting a single commit, S. The bug search gets to S, not to the exact commit inside. Its risk is continuing to use the branch afterwards; it works well for small changes.
 
-Undoing a commit with `git revert` and looking for the commit that introduced a bug are explained in later topics of the track ([[git-revert]]).
+Undoing a commit with `git revert` and looking for the commit that introduced a bug are explained in later topics of the track ([[git-revert]], [[bisect-blame-y-log]]).
 
 ## bad
 

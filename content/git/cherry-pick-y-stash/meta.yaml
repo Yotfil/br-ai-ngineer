@@ -1,0 +1,13 @@
+id: cherry-pick-y-stash
+track: git
+order: 16
+freq: often
+group: herramientas
+concepts:
+  - cherry-pick
+  - stash
+related:
+  - commit
+  - rama
+  - git-flow
+  - working-directory

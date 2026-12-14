@@ -1,0 +1,13 @@
+id: hooks-y-ci
+track: git
+order: 19
+freq: sometimes
+group: herramientas
+concepts:
+  - hook
+  - integracion-continua
+related:
+  - commit
+  - conventional-commits
+  - rama-protegida
+  - pytest

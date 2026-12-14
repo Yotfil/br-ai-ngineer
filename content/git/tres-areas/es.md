@@ -60,7 +60,7 @@ El staging te deja hacer commits **atómicos**: un commit por cada cambio lógic
 
 ### Paso 1. Git ve tus archivos en tres lugares
 
-Los ejemplos de la pista ocurren en una copia reducida del repositorio de la tienda, `tienda-api`: quien teclea eres tú, como Carla, y tu compañero es Diego. Acabas de editar dos archivos: en `app/pedidos/service.py` le pusiste a `calcular_total` el decorador `registrar` ([[decoradores]]), y en `.gitignore`, la lista de lo que Git no debe mirar, añadiste `__pycache__/`, la carpeta donde Python guarda cada módulo ya compilado para cargarlo más rápido. `.gitignore` se explica en un tema posterior de la pista.
+Los ejemplos de la pista ocurren en una copia reducida del repositorio de la tienda, `tienda-api`: quien teclea eres tú, como Carla, y tu compañero es Diego. Acabas de editar dos archivos: en `app/pedidos/service.py` le pusiste a `calcular_total` el decorador `registrar` ([[decoradores]]), y en `.gitignore`, la lista de lo que Git no debe mirar, añadiste `__pycache__/`, la carpeta donde Python guarda cada módulo ya compilado para cargarlo más rápido. `.gitignore` se explica en un tema posterior de la pista ([[gitignore]]).
 
 ```bash
 git status -s     # -s: una línea por archivo
@@ -258,4 +258,4 @@ Git tiene tres áreas. El working directory son los archivos que edito; el stagi
 
 - Un commit por cambio lógico, revisado con `git diff --staged` antes de hacerlo: así cada commit se revisa y se deshace solo.
 - Enseñar `git add -p` a quien llega al equipo: deja partir en varios commits los cambios de un mismo archivo.
-- Un hook que impida hacer commit de archivos con claves o contraseñas, aunque alguien haga `git add .`. Un hook es un programa que Git ejecuta solo en un momento concreto, como antes de cada commit; se explica en un tema posterior de la pista.
+- Un hook que impida hacer commit de archivos con claves o contraseñas, aunque alguien haga `git add .`. Un hook es un programa que Git ejecuta solo en un momento concreto, como antes de cada commit; se explica en un tema posterior de la pista ([[hook]]).

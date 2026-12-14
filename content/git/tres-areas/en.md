@@ -60,7 +60,7 @@ The staging area lets you make **atomic** commits: one commit per logical change
 
 ### Step 1. Git sees your files in three places
 
-The examples in this track happen in a reduced copy of the store's repository, `tienda-api`: the one typing is you, as Carla, and your teammate is Diego. You've just edited two files: in `app/pedidos/service.py` you put the `registrar` decorator on `calcular_total` ([[decoradores]]), and in `.gitignore`, the list of what Git must not look at, you added `__pycache__/`, the folder where Python keeps each module already compiled so it loads faster. `.gitignore` is explained in a later topic of the track.
+The examples in this track happen in a reduced copy of the store's repository, `tienda-api`: the one typing is you, as Carla, and your teammate is Diego. You've just edited two files: in `app/pedidos/service.py` you put the `registrar` decorator on `calcular_total` ([[decoradores]]), and in `.gitignore`, the list of what Git must not look at, you added `__pycache__/`, the folder where Python keeps each module already compiled so it loads faster. `.gitignore` is explained in a later topic of the track ([[gitignore]]).
 
 ```bash
 git status -s     # -s: one line per file
@@ -258,4 +258,4 @@ Git has three areas. The working directory is the files I edit; the staging area
 
 - One commit per logical change, reviewed with `git diff --staged` before making it: that way each commit can be reviewed and undone on its own.
 - Teach `git add -p` to whoever joins the team: it lets you split the changes in one file into several commits.
-- A hook that prevents committing files with keys or passwords, even if someone runs `git add .`. A hook is a program Git runs on its own at a specific moment, such as before each commit; it's explained in a later topic of the track.
+- A hook that prevents committing files with keys or passwords, even if someone runs `git add .`. A hook is a program Git runs on its own at a specific moment, such as before each commit; it's explained in a later topic of the track ([[hook]]).

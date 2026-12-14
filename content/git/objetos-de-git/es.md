@@ -202,4 +202,4 @@ Git es un almacén de objetos que se llaman por el hash de su contenido. Un blob
 ## team
 
 - Explicar este modelo a quien llega al equipo: un commit con otro hash es, para los demás, un commit distinto. Así se entiende por qué cambiar commits que ya están en una rama compartida da problemas, con el rebase ([[rebase]]) o con un push forzado; los dos se explican en temas posteriores de la pista ([[force-with-lease]]).
-- Cuidado con los archivos binarios pesados, como imágenes o datos: cada versión es un blob entero, y quien copia el repositorio descarga todas. Para eso existe Git LFS, que guarda esos archivos fuera de Git; se explica en un tema posterior de la pista.
+- Cuidado con los archivos binarios pesados, como imágenes o datos: cada versión es un blob entero, y quien copia el repositorio descarga todas. Para eso existe Git LFS, que guarda esos archivos fuera de Git; se explica en un tema posterior de la pista ([[git-lfs]]).

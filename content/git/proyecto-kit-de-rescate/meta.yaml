@@ -1,0 +1,12 @@
+id: proyecto-kit-de-rescate
+track: git
+order: 21
+group: herramientas
+kind: project
+covers:
+  - deshacer-cambios
+  - reflog
+  - rebase
+  - ramas-y-head
+  - remotos
+  - merge
