@@ -132,7 +132,7 @@ git commit -m "feat(pedidos): registrar cada cálculo del total"
  1 file changed, 2 insertions(+)
 ```
 
-The new commit, G, carries what was in the staging area, and `main` moved forward to it. The message follows the store team's format, Conventional Commits: the type of change (`feat`, a new feature) and, in parentheses, the part of the store it touches. It's explained in a later topic of the track.
+The new commit, G, carries what was in the staging area, and `main` moved forward to it. The message follows the store team's format, [[conventional-commits]]: the type of change (`feat`, a new feature) and, in parentheses, the part of the store it touches. It's explained in a later topic of the track.
 
 ```text grafo
       C---D       descuento

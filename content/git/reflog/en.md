@@ -157,7 +157,7 @@ That's why `git reset --hard ORIG_HEAD` undoes the last reset, merge or rebase, 
 
 The reflog has three limits:
 
-- **It's local.** It doesn't travel with `git push` and it isn't in the team's shared repository, which is explained in a later topic of the track. A new clone starts a reflog of its own, with a single entry: the clone's.
+- **It's local.** It doesn't travel with `git push` and it isn't in the team's shared repository, which is explained in a later topic of the track ([[remotos]]). A new clone starts a reflog of its own, with a single entry: the clone's.
 - **It expires.** Git deletes on its own the entries older than 90 days, and those of commits the branch no longer reaches, at 30. These are the default values of `gc.reflogExpire` and `gc.reflogExpireUnreachable`. When no entry points to an orphan commit any more, Git deletes it when it cleans up the repository.
 - **It doesn't keep what never went into a commit.** A change that was only on disk didn't go through HEAD. If you got as far as `git add`, the file's content is in the repository, and `git fsck --lost-found` finds it: it copies it into `.git/lost-found/other/`.
 

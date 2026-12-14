@@ -132,7 +132,7 @@ git commit -m "feat(pedidos): registrar cada cálculo del total"
  1 file changed, 2 insertions(+)
 ```
 
-El commit nuevo, G, lleva lo que había en el staging, y `main` avanzó hasta él. El mensaje sigue el formato del equipo de la tienda, Conventional Commits: el tipo de cambio (`feat`, una funcionalidad nueva) y, entre paréntesis, la parte de la tienda que toca. Se explica en un tema posterior de la pista.
+El commit nuevo, G, lleva lo que había en el staging, y `main` avanzó hasta él. El mensaje sigue el formato del equipo de la tienda, [[conventional-commits]]: el tipo de cambio (`feat`, una funcionalidad nueva) y, entre paréntesis, la parte de la tienda que toca. Se explica en un tema posterior de la pista.
 
 ```text grafo
       C---D       descuento

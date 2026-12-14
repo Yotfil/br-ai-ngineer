@@ -9,3 +9,5 @@ related:
   - merge
   - hash-de-git
   - commit-huerfano
+  - force-with-lease
+  - rebase-interactivo

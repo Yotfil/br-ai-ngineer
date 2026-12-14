@@ -83,7 +83,7 @@ Git has three commands for undoing, and each one works on something different:
 
 ## problem
 
-To undo properly you have to answer one question: is the commit already on a branch the team shares? If it is, you undo it with `revert`, because `reset` would remove it from a history that others already have in their copies, which would stop matching yours. If the commit is only on your machine, you can use `reset`, or `git commit --amend`, which replaces the last commit and is explained in a later topic of the track. And it's worth knowing what can't be undone: Git keeps what went through a commit or through the staging area, but a change that was only on disk and that you discard with `restore` or with `reset --hard` is lost.
+To undo properly you have to answer one question: is the commit already on a branch the team shares? If it is, you undo it with `revert`, because `reset` would remove it from a history that others already have in their copies, which would stop matching yours. If the commit is only on your machine, you can use `reset`, or `git commit --amend`, which replaces the last commit and is explained in a later topic of the track ([[reescribir-historia]]). And it's worth knowing what can't be undone: Git keeps what went through a commit or through the staging area, but a change that was only on disk and that you discard with `restore` or with `reset --hard` is lost.
 
 ## code:example
 
@@ -199,7 +199,7 @@ git cat-file -t f671a8a   # D, by its hash
 commit
 ```
 
-It's an [[commit-huerfano]]: Git keeps it for a while, and it's recovered with the reflog, the record of where HEAD has been, which is explained in the next topic of the track. The change to `calcular_total`, on the other hand, wasn't in any commit or in the staging area: `--hard` deleted it from the disk and there's no way to recover it.
+It's an [[commit-huerfano]]: Git keeps it for a while, and it's recovered with the reflog, the record of where HEAD has been, which is explained in the next topic of the track ([[reflog]]). The change to `calcular_total`, on the other hand, wasn't in any commit or in the staging area: `--hard` deleted it from the disk and there's no way to recover it.
 
 In short, what each mode of `git reset` changes:
 
@@ -322,7 +322,7 @@ HEAD is now at 328b2d1 feat(pedidos): calcular el total
 git push --force          # forces the shared repository to lose E
 ```
 
-You remove from `main` a commit the team already has, and with `git push --force` you force the shared repository to forget it too. Whoever already had E still has it in their copy, which no longer matches the team's. The shared repository and `git push --force` are explained in a later topic of the track.
+You remove from `main` a commit the team already has, and with `git push --force` you force the shared repository to forget it too. Whoever already had E still has it in their copy, which no longer matches the team's. The shared repository and `git push --force` are explained in a later topic of the track ([[remotos]]).
 
 ## good
 
@@ -346,16 +346,16 @@ A new commit undoes E. A normal `git push` is enough: the team receives R withou
 
 ## interview
 
-It depends on whether the commit is already on a shared branch. If it is, I use `git revert`, which creates a new commit that undoes the change without rewriting the history. If it's local, I use `git reset`: `--soft` moves only the branch and leaves the change in the staging area; with no option, which is `--mixed`, it also empties the staging area and the change stays on disk; and `--hard` also leaves the disk like the commit, so it's the only mode with which I can lose uncommitted work. The commits it leaves behind aren't deleted: they become orphans and I recover them with the reflog. For single files I use `git restore`: it discards a change from the disk or, with `--staged`, takes it out of the staging area.
+It depends on whether the commit is already on a shared branch. If it is, I use `git revert`, which creates a new commit that undoes the change without rewriting the history. If it's local, I use `git reset`: `--soft` moves only the branch and leaves the change in the staging area; with no option, which is `--mixed`, it also empties the staging area and the change stays on disk; and `--hard` also leaves the disk like the commit, so it's the only mode with which I can lose uncommitted work. The commits it leaves behind aren't deleted: they become orphans and I recover them with the reflog ([[reflog]]). For single files I use `git restore`: it discards a change from the disk or, with `--staged`, takes it out of the staging area.
 
 ## myths
 
-- **"`git reset --hard` deletes commits forever."** It leaves them without a branch: in step 4, `git cat-file` still finds D after the reset, and the reflog recovers it for a while. What it does destroy is what wasn't in any commit, like the change to `calcular_total`.
+- **"`git reset --hard` deletes commits forever."** It leaves them without a branch: in step 4, `git cat-file` still finds D after the reset, and the reflog ([[reflog]]) recovers it for a while. What it does destroy is what wasn't in any commit, like the change to `calcular_total`.
 - **"`git revert` deletes the commit."** It adds a commit that undoes it. In step 5, `git log` shows D and, on top of it, R.
 - **"`git checkout .` is harmless."** The dot means all the files in the folder, and `git checkout` copies onto them the version from the staging area: it discards without asking all the changes you hadn't added with `git add`, just like `git restore .`.
 
 ## team
 
-- `main` protected against force push (`git push --force`): that way, what's already published can only be undone with `revert`. Protected branches are explained in a later topic of the track.
+- `main` protected against force push (`git push --force`): that way, what's already published can only be undone with `revert`. Protected branches are explained in a later topic of the track ([[rama-protegida]]).
 - Teach whoever joins the rule: is it already published? `revert`; only on your machine? `reset`.
 - Move a branch with `reset --keep` instead of `--hard`: the branch ends up in the same place, but uncommitted changes are kept, and if it would have to overwrite any, it refuses.

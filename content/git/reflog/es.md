@@ -157,7 +157,7 @@ Por eso `git reset --hard ORIG_HEAD` deshace el último reset, merge o rebase, s
 
 El reflog tiene tres límites:
 
-- **Es local.** No viaja con `git push` y no está en el repositorio compartido del equipo, que se explica en un tema posterior de la pista. Un clon nuevo empieza un reflog propio, con una sola entrada: la del clon.
+- **Es local.** No viaja con `git push` y no está en el repositorio compartido del equipo, que se explica en un tema posterior de la pista ([[remotos]]). Un clon nuevo empieza un reflog propio, con una sola entrada: la del clon.
 - **Caduca.** Git borra por su cuenta las entradas de más de 90 días, y las de commits a los que ya no llega la rama, a los 30. Son los valores por defecto de `gc.reflogExpire` y `gc.reflogExpireUnreachable`. Cuando ya ninguna entrada apunta a un commit huérfano, Git lo borra al limpiar el repositorio.
 - **No guarda lo que nunca entró en un commit.** Un cambio que solo estaba en el disco no pasó por HEAD. Si llegaste a hacer `git add`, el contenido del archivo sí está en el repositorio, y `git fsck --lost-found` lo encuentra: lo copia en `.git/lost-found/other/`.
 

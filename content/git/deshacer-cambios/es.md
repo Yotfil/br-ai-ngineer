@@ -83,7 +83,7 @@ Git tiene tres comandos para deshacer, y cada uno trabaja sobre algo distinto:
 
 ## problem
 
-Para deshacer bien hay que responder una pregunta: ¿el commit ya está en una rama que el equipo comparte? Si lo está, se deshace con `revert`, porque `reset` lo quitaría de una historia que otros ya tienen en sus copias, que dejarían de coincidir con la tuya. Si el commit solo está en tu máquina, puedes usar `reset`, o `git commit --amend`, que reemplaza el último commit y se explica en un tema posterior de la pista. Y conviene saber qué no tiene vuelta atrás: Git guarda lo que pasó por un commit o por el staging, pero un cambio que solo estaba en el disco y descartas con `restore` o con `reset --hard` se pierde.
+Para deshacer bien hay que responder una pregunta: ¿el commit ya está en una rama que el equipo comparte? Si lo está, se deshace con `revert`, porque `reset` lo quitaría de una historia que otros ya tienen en sus copias, que dejarían de coincidir con la tuya. Si el commit solo está en tu máquina, puedes usar `reset`, o `git commit --amend`, que reemplaza el último commit y se explica en un tema posterior de la pista ([[reescribir-historia]]). Y conviene saber qué no tiene vuelta atrás: Git guarda lo que pasó por un commit o por el staging, pero un cambio que solo estaba en el disco y descartas con `restore` o con `reset --hard` se pierde.
 
 ## code:example
 
@@ -199,7 +199,7 @@ git cat-file -t f671a8a   # D, por su hash
 commit
 ```
 
-Es un [[commit-huerfano]]: Git lo guarda un tiempo, y se recupera con el reflog, el registro de por dónde pasó HEAD, que se explica en el tema siguiente de la pista. El cambio de `calcular_total`, en cambio, no estaba en ningún commit ni en el staging: `--hard` lo borró del disco y no hay forma de recuperarlo.
+Es un [[commit-huerfano]]: Git lo guarda un tiempo, y se recupera con el reflog, el registro de por dónde pasó HEAD, que se explica en el tema siguiente de la pista ([[reflog]]). El cambio de `calcular_total`, en cambio, no estaba en ningún commit ni en el staging: `--hard` lo borró del disco y no hay forma de recuperarlo.
 
 En resumen, lo que cambia cada modo de `git reset`:
 
@@ -322,7 +322,7 @@ HEAD is now at 328b2d1 feat(pedidos): calcular el total
 git push --force          # obliga al repositorio compartido a perder E
 ```
 
-Quitas de `main` un commit que el equipo ya tiene, y con `git push --force` obligas al repositorio compartido a olvidarlo también. Quien ya tenía E lo sigue teniendo en su copia, que deja de coincidir con la del equipo. El repositorio compartido y `git push --force` se explican en un tema posterior de la pista.
+Quitas de `main` un commit que el equipo ya tiene, y con `git push --force` obligas al repositorio compartido a olvidarlo también. Quien ya tenía E lo sigue teniendo en su copia, que deja de coincidir con la del equipo. El repositorio compartido y `git push --force` se explican en un tema posterior de la pista ([[remotos]]).
 
 ## good
 
@@ -346,16 +346,16 @@ Un commit nuevo deshace E. Basta un `git push` normal: el equipo recibe R sin qu
 
 ## interview
 
-Depende de si el commit ya está en una rama compartida. Si lo está, uso `git revert`, que crea un commit nuevo que deshace el cambio sin reescribir la historia. Si es local, uso `git reset`: `--soft` mueve solo la rama y deja el cambio en el staging; sin opción, que es `--mixed`, también vacía el staging y el cambio queda en el disco; y `--hard` deja además el disco como el commit, así que es el único modo con el que puedo perder trabajo sin commit. Los commits que deja atrás no se borran: quedan huérfanos y los recupero con el reflog. Para archivos sueltos uso `git restore`: descarta un cambio del disco o, con `--staged`, lo saca del staging.
+Depende de si el commit ya está en una rama compartida. Si lo está, uso `git revert`, que crea un commit nuevo que deshace el cambio sin reescribir la historia. Si es local, uso `git reset`: `--soft` mueve solo la rama y deja el cambio en el staging; sin opción, que es `--mixed`, también vacía el staging y el cambio queda en el disco; y `--hard` deja además el disco como el commit, así que es el único modo con el que puedo perder trabajo sin commit. Los commits que deja atrás no se borran: quedan huérfanos y los recupero con el reflog ([[reflog]]). Para archivos sueltos uso `git restore`: descarta un cambio del disco o, con `--staged`, lo saca del staging.
 
 ## myths
 
-- **"`git reset --hard` borra commits para siempre."** Los deja sin rama: en el paso 4, `git cat-file` sigue encontrando D después del reset, y el reflog lo recupera durante un tiempo. Lo que sí destruye es lo que no estaba en ningún commit, como el cambio de `calcular_total`.
+- **"`git reset --hard` borra commits para siempre."** Los deja sin rama: en el paso 4, `git cat-file` sigue encontrando D después del reset, y el reflog ([[reflog]]) lo recupera durante un tiempo. Lo que sí destruye es lo que no estaba en ningún commit, como el cambio de `calcular_total`.
 - **"`git revert` borra el commit."** Añade un commit que lo deshace. En el paso 5, `git log` muestra D y, encima, R.
 - **"`git checkout .` es inofensivo."** El punto significa todos los archivos de la carpeta, y `git checkout` les copia la versión del staging: descarta sin preguntar todos los cambios que no habías añadido con `git add`, igual que `git restore .`.
 
 ## team
 
-- `main` protegida contra el push forzado (`git push --force`): así, lo que ya está publicado solo se puede deshacer con `revert`. Las ramas protegidas se explican en un tema posterior de la pista.
+- `main` protegida contra el push forzado (`git push --force`): así, lo que ya está publicado solo se puede deshacer con `revert`. Las ramas protegidas se explican en un tema posterior de la pista ([[rama-protegida]]).
 - Enseñar a quien llega la regla: ¿ya está publicado? `revert`; ¿solo en tu máquina? `reset`.
 - Mover una rama con `reset --keep` en lugar de `--hard`: la rama llega al mismo sitio, pero los cambios sin commit se conservan, y si tuviera que pisar alguno, se niega.

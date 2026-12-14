@@ -103,7 +103,7 @@ Los hashes de C' y D', `37f92a4` y `e5421f3`, no son los de C y D, `c43326f` y `
 
 ### Paso 3. Los originales no se borraron
 
-`git reflog descuento` muestra por dónde pasó la rama, del movimiento más reciente al más antiguo; `--no-decorate` deja fuera los nombres de rama, para que las líneas sean más cortas. El reflog se explica en un tema posterior de la pista.
+`git reflog descuento` muestra por dónde pasó la rama, del movimiento más reciente al más antiguo; `--no-decorate` deja fuera los nombres de rama, para que las líneas sean más cortas. El reflog se explica en un tema posterior de la pista ([[reflog]]).
 
 ```bash
 git reflog --no-decorate descuento
@@ -150,7 +150,7 @@ A---B---E---C'--D'  main ← HEAD
 
 ### Paso 5. La regla de oro: no hagas rebase de commits que otros ya tienen
 
-Este paso parte de una copia del repositorio en otra situación. Antes del rebase habías subido `descuento` a `origin`, el repositorio compartido del equipo, y Diego ya tiene C y D; después hiciste el mismo rebase del paso 1. `origin/descuento` es la copia de tu rama que tiene el equipo; el repositorio compartido se explica en un tema posterior de la pista.
+Este paso parte de una copia del repositorio en otra situación. Antes del rebase habías subido `descuento` a `origin`, el repositorio compartido del equipo, y Diego ya tiene C y D; después hiciste el mismo rebase del paso 1. `origin/descuento` es la copia de tu rama que tiene el equipo; el repositorio compartido se explica en un tema posterior de la pista ([[remotos]]).
 
 ```text grafo
       C---D       origin/descuento
@@ -160,7 +160,7 @@ A---B---E         main
           C'--D'  descuento ← HEAD
 ```
 
-El equipo tiene C y D, y tú, C' y D': el mismo cambio en commits distintos. Git no te deja subir tu rama así, porque reemplazaría C y D, y para subirla tendrías que forzar el push, que se explica en un tema posterior de la pista. Y si Diego sigue trabajando sobre C y D y después junta su trabajo con el tuyo, la historia lleva las dos versiones del mismo cambio. Por eso el rebase es para los commits que solo tienes tú.
+El equipo tiene C y D, y tú, C' y D': el mismo cambio en commits distintos. Git no te deja subir tu rama así, porque reemplazaría C y D, y para subirla tendrías que forzar el push, que se explica en un tema posterior de la pista ([[force-with-lease]]). Y si Diego sigue trabajando sobre C y D y después junta su trabajo con el tuyo, la historia lleva las dos versiones del mismo cambio. Por eso el rebase es para los commits que solo tienes tú.
 
 ### Paso 6. Si te pasa: el rebase quedó a medias
 
@@ -219,7 +219,7 @@ git rebase --abort
 A---B---E---F     main
 ```
 
-Si el rebase ya terminó y el resultado no te gusta, `git reset --hard ORIG_HEAD` devuelve tu rama a donde estaba: al empezar un rebase, Git guarda en `ORIG_HEAD` el último commit de tu rama. `git reset` y el reflog, que también sirve para esto, se explican en temas posteriores de la pista.
+Si el rebase ya terminó y el resultado no te gusta, `git reset --hard ORIG_HEAD` devuelve tu rama a donde estaba: al empezar un rebase, Git guarda en `ORIG_HEAD` el último commit de tu rama. `git reset` y el reflog, que también sirve para esto, se explican en temas posteriores de la pista ([[git-reset]], [[reflog]]).
 
 ## bad
 
@@ -270,5 +270,5 @@ El rebase toma los commits de mi rama que no están en la rama base y los vuelve
 ## team
 
 - Una regla para todo el equipo: "rebase de tu rama cuanto quieras; nunca de `main` ni de una rama que comparten varias personas".
-- Si tienes que subir una rama tuya después de un rebase, con `git push --force-with-lease`, que se niega si alguien subió algo que no tienes, y con `main` protegida contra el push forzado. Los dos se explican en temas posteriores de la pista.
+- Si tienes que subir una rama tuya después de un rebase, con `git push --force-with-lease`, que se niega si alguien subió algo que no tienes, y con `main` protegida contra el push forzado. Los dos se explican en temas posteriores de la pista ([[force-with-lease]], [[rama-protegida]]).
 - Activar `rerere`, que recuerda cómo resolviste un conflicto y lo vuelve a aplicar si se repite, como pasa a veces al repetir un rebase; se explica en un tema posterior de la pista ([[rerere]]).

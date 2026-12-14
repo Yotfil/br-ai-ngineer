@@ -290,4 +290,4 @@ If the branch I'm on is an ancestor of the one I'm merging, Git does a fast-forw
 ## team
 
 - Decide which method changes use to get into `main` and allow only that one in the repository: a merge commit, like the one in this topic, or one of the other two ways to integrate, squash (all the branch's commits together in one) and rebase (your commits copied on top of the other branch), which are compared in a later topic of the track ([[merge-rebase-squash]]).
-- Avoid merge commits that add nothing when you bring a teammate's changes into your branch; how to configure that is explained in a later topic of the track.
+- Avoid merge commits that add nothing when you bring a teammate's changes into your branch; how to configure that is explained in a later topic of the track ([[remotos]]).

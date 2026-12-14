@@ -9,3 +9,6 @@ concepts:
   - git-revert
 related:
   - staging
+  - reflog
+  - amend
+  - rama-protegida

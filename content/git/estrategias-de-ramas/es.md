@@ -153,7 +153,7 @@ Lo que sigue pasa en GitHub: abres un pull request ([[pull-requests]]), la verif
 
 ### Paso 3. En otro equipo: Git Flow {fuera}
 
-La tienda no trabaja así: tiene una sola rama permanente, `main`, y ramas cortas. En un equipo con Git Flow, una funcionalidad entra en `develop`; cuando toca publicar, se abre una rama de versión desde `develop`, se estabiliza y se integra en `main`, con su tag (que se explica en un tema posterior de la pista), y de vuelta en `develop`. Un arreglo urgente sale de `main` en una rama `hotfix/…` y vuelve a las dos. Es el recorrido de cada cambio, rama por rama:
+La tienda no trabaja así: tiene una sola rama permanente, `main`, y ramas cortas. En un equipo con Git Flow, una funcionalidad entra en `develop`; cuando toca publicar, se abre una rama de versión desde `develop`, se estabiliza y se integra en `main`, con su tag (que se explica en un tema posterior de la pista, [[tags-y-versiones]]), y de vuelta en `develop`. Un arreglo urgente sale de `main` en una rama `hotfix/…` y vuelve a las dos. Es el recorrido de cada cambio, rama por rama:
 
 ```text
 feature/registro --> develop

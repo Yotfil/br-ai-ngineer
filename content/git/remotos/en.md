@@ -389,6 +389,6 @@ Git refuses, because the remote is no longer where you saw it, and H is still th
 
 ## team
 
-- Protected `main`: no force push and no direct push. Protected branches are explained in a later topic of the track.
+- Protected `main`: no force push and no direct push. Protected branches are explained in a later topic of the track ([[rama-protegida]]).
 - Never a bare `--force`. A team alias for the safe form: `git config --global alias.pushf "push --force-with-lease --force-if-includes"`, and `git pushf` in its place.
 - `fetch.prune true`, so that `git fetch` deletes the tracking branches of branches that no longer exist on the remote, and `push.autoSetupRemote true`, so that the first push of a new branch links it with the remote's one without typing `-u`.

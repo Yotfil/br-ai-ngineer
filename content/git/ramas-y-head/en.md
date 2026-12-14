@@ -234,7 +234,7 @@ git cat-file -t 394cf07   # commit G is still there
 commit
 ```
 
-A commit that no branch reaches is an **orphaned commit**. Git keeps it for a while and then deletes it when it cleans up the repository. In the meantime you recover it with its hash or with the reflog, the record of where HEAD has been, which is explained in a later topic of the track.
+A commit that no branch reaches is an **orphaned commit**. Git keeps it for a while and then deletes it when it cleans up the repository. In the meantime you recover it with its hash or with the reflog, the record of where HEAD has been, which is explained in a later topic of the track ([[reflog]]).
 
 ### Step 6. If it happens to you: I made commits in detached HEAD and switched branch
 
@@ -290,7 +290,7 @@ A---B---E     main ← HEAD
       H       rescate
 ```
 
-If the warning is no longer in sight, you look for the hash in the reflog, which is explained in a later topic of the track.
+If the warning is no longer in sight, you look for the hash in the reflog, which is explained in a later topic of the track ([[reflog]]).
 
 ## bad
 
@@ -342,4 +342,4 @@ A branch is a movable pointer to a commit: a file with a hash, so creating it is
 
 - Branch names with the type of change and the subject, like `feat/registro-en-total` or `fix/…`: they are easy to filter and automate.
 - Short-lived branches: a branch that lives for many days drifts further and further from `main`, and joining them costs more.
-- Delete each branch as soon as it's integrated. With the `fetch.prune` option on, Git removes on its own the local copies of the branches that were already deleted in the team's shared repository, which is explained in a later topic of the track.
+- Delete each branch as soon as it's integrated. With the `fetch.prune` option on, Git removes on its own the local copies of the branches that were already deleted in the team's shared repository, which is explained in a later topic of the track ([[remotos]]).

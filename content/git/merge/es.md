@@ -290,4 +290,4 @@ Si la rama en la que estoy es ancestro de la que integro, Git hace un fast-forwa
 ## team
 
 - Decidir con qué método entran los cambios a `main` y permitir en el repositorio solo ese: un merge commit, como el de este tema, o una de las otras dos formas de integrar, squash (todos los commits de la rama juntos en uno) y rebase (tus commits copiados encima de la otra rama), que se comparan en un tema posterior de la pista ([[merge-rebase-squash]]).
-- Evitar los merge commits que no aportan nada al traer a tu rama los cambios de un compañero; cómo se configura se explica en un tema posterior de la pista.
+- Evitar los merge commits que no aportan nada al traer a tu rama los cambios de un compañero; cómo se configura se explica en un tema posterior de la pista ([[remotos]]).

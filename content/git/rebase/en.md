@@ -103,7 +103,7 @@ The hashes of C' and D', `37f92a4` and `e5421f3`, are not those of C and D, `c43
 
 ### Step 3. The originals were not deleted
 
-`git reflog descuento` shows where the branch has been, from the most recent move to the oldest; `--no-decorate` leaves out the branch names, so the lines are shorter. The reflog is explained in a later topic of the track.
+`git reflog descuento` shows where the branch has been, from the most recent move to the oldest; `--no-decorate` leaves out the branch names, so the lines are shorter. The reflog is explained in a later topic of the track ([[reflog]]).
 
 ```bash
 git reflog --no-decorate descuento
@@ -150,7 +150,7 @@ A---B---E---C'--D'  main ← HEAD
 
 ### Step 5. The golden rule: don't rebase commits that others already have
 
-This step starts from a copy of the repository in another situation. Before the rebase you had pushed `descuento` to `origin`, the team's shared repository, and Diego already has C and D; then you did the same rebase as in step 1. `origin/descuento` is the copy of your branch that the team has; the shared repository is explained in a later topic of the track.
+This step starts from a copy of the repository in another situation. Before the rebase you had pushed `descuento` to `origin`, the team's shared repository, and Diego already has C and D; then you did the same rebase as in step 1. `origin/descuento` is the copy of your branch that the team has; the shared repository is explained in a later topic of the track ([[remotos]]).
 
 ```text grafo
       C---D       origin/descuento
@@ -160,7 +160,7 @@ A---B---E         main
           C'--D'  descuento ← HEAD
 ```
 
-The team has C and D, and you have C' and D': the same change in different commits. Git doesn't let you push your branch like this, because it would replace C and D, and to push it you would have to force the push, which is explained in a later topic of the track. And if Diego keeps working on C and D and then joins his work with yours, the history carries both versions of the same change. That's why the rebase is for commits that only you have.
+The team has C and D, and you have C' and D': the same change in different commits. Git doesn't let you push your branch like this, because it would replace C and D, and to push it you would have to force the push, which is explained in a later topic of the track ([[force-with-lease]]). And if Diego keeps working on C and D and then joins his work with yours, the history carries both versions of the same change. That's why the rebase is for commits that only you have.
 
 ### Step 6. If it happens to you: the rebase stopped halfway
 
@@ -219,7 +219,7 @@ git rebase --abort
 A---B---E---F     main
 ```
 
-If the rebase already finished and you don't like the result, `git reset --hard ORIG_HEAD` takes your branch back to where it was: when a rebase starts, Git saves in `ORIG_HEAD` the last commit of your branch. `git reset` and the reflog, which also works for this, are explained in later topics of the track.
+If the rebase already finished and you don't like the result, `git reset --hard ORIG_HEAD` takes your branch back to where it was: when a rebase starts, Git saves in `ORIG_HEAD` the last commit of your branch. `git reset` and the reflog, which also works for this, are explained in later topics of the track ([[git-reset]], [[reflog]]).
 
 ## bad
 
@@ -270,5 +270,5 @@ The rebase takes the commits of my branch that aren't in the base branch and app
 ## team
 
 - One rule for the whole team: "rebase your branch as much as you want; never `main` or a branch that several people share".
-- If you have to push a branch of yours after a rebase, use `git push --force-with-lease`, which refuses if someone pushed something you don't have, and with `main` protected against the forced push. Both are explained in later topics of the track.
+- If you have to push a branch of yours after a rebase, use `git push --force-with-lease`, which refuses if someone pushed something you don't have, and with `main` protected against the forced push. Both are explained in later topics of the track ([[force-with-lease]], [[rama-protegida]]).
 - Turn on `rerere`, which remembers how you resolved a conflict and applies it again if it repeats, as sometimes happens when you repeat a rebase; it's explained in a later topic of the track ([[rerere]]).

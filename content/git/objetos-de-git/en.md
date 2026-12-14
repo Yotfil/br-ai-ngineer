@@ -58,7 +58,7 @@ Git stores what you commit as **objects** inside the `.git` folder, and names ea
 - **blob**: the content of a file, without its name.
 - **tree**: a folder. It lists the names of its files and subfolders, each with the hash of its blob or its tree.
 - **commit**: a version of the project. It points to the tree of the root folder and to the previous commit (its parent), with the author, the date and the message.
-- **annotated tag**: a fixed name for a commit, with its own author and message. It's explained in a later topic of the track.
+- **annotated tag**: a fixed name for a commit, with its own author and message. It's explained in a later topic of the track ([[tags-y-versiones]]).
 
 ## analogy
 
@@ -66,7 +66,7 @@ It's like an album of complete photos of the project in which each cut-out is st
 
 ## problem
 
-This model explains almost everything else about Git. Since the content of a commit includes the hash of its parent, changing an old commit gives a new hash to that commit and to all the ones that follow it: that is rewriting history, and it's explained in a later topic of the track. And since the name of each object comes from its content, if a byte gets corrupted the hash no longer matches and Git detects it.
+This model explains almost everything else about Git. Since the content of a commit includes the hash of its parent, changing an old commit gives a new hash to that commit and to all the ones that follow it: that is rewriting history, and it's explained in a later topic of the track ([[reescribir-historia]]). And since the name of each object comes from its content, if a byte gets corrupted the hash no longer matches and Git detects it.
 
 ## code:example
 
@@ -201,5 +201,5 @@ Git is a store of objects named by the hash of their content. A blob stores the 
 
 ## team
 
-- Explain this model to whoever joins the team: a commit with another hash is, for everyone else, a different commit. That's how you understand why changing commits that are already on a shared branch causes problems, with rebase ([[rebase]]) or with a forced push; both are explained in later topics of the track.
+- Explain this model to whoever joins the team: a commit with another hash is, for everyone else, a different commit. That's how you understand why changing commits that are already on a shared branch causes problems, with rebase ([[rebase]]) or with a forced push; both are explained in later topics of the track ([[force-with-lease]]).
 - Be careful with heavy binary files, such as images or data: each version is a whole blob, and whoever copies the repository downloads all of them. That's what Git LFS is for, which stores those files outside Git; it's explained in a later topic of the track.

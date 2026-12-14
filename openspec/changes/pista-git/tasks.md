@@ -60,9 +60,9 @@ Se detiene en esa tarea, y sigue con las demás, solo si habría que: (a) cambia
 - [x] 3.5 [opus] Escribir `estrategias-de-ramas`; fija el patrón del paso aparte "En otro equipo: …" en la pista
 - [x] 3.6 [opus] Escribir `pull-requests`
 - [x] 3.7 [opus] Escribir `tags-y-versiones`
-- [ ] 3.8 [opus] Escribir la entrada `proyecto-un-cambio-de-la-rama-al-merge` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, copiando el código de la regla del stock del tema publicado que la ficha nombra; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada y con `npx tsx scripts/check/project-entry.ts`
-- [ ] 3.9 [sonnet: como 1.6] Traducir las ocho piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta el comprobador sobre el resultado
-- [ ] 3.10 [opus] Verificación del grupo; además, comprobar el escenario "Ejemplo fuera de la tienda" de specs/content-model sobre `estrategias-de-ramas`, y en el navegador que sus pasos marcados muestran la etiqueta "No está en la tienda"
+- [x] 3.8 [opus] Escribir la entrada `proyecto-un-cambio-de-la-rama-al-merge` en español, con el alcance, las partes y los `covers` de `content-map.md`, sección 5, copiando el código de la regla del stock del tema publicado que la ficha nombra; verificar el escenario "Entradas de proyecto de la pista" de specs/content-model para esta entrada y con `npx tsx scripts/check/project-entry.ts`
+- [x] 3.9 [sonnet: como 1.6] Traducir las ocho piezas del grupo; un subagente por pieza, lanzado al terminar el español de esa pieza. Solo Opus ejecuta el comprobador sobre el resultado
+- [x] 3.10 [opus] Verificación del grupo; además, comprobar el escenario "Ejemplo fuera de la tienda" de specs/content-model sobre `estrategias-de-ramas`, y en el navegador que sus pasos marcados muestran la etiqueta "No está en la tienda"
 
 ## 4. Herramientas, enlaces y cierre
 

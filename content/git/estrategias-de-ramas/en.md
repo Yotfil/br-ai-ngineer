@@ -153,7 +153,7 @@ What comes next happens on GitHub: you open a pull request ([[pull-requests]]), 
 
 ### Step 3. On another team: Git Flow {fuera}
 
-The store doesn't work this way: it has a single permanent branch, `main`, and short branches. On a team with Git Flow, a feature goes into `develop`; when it's time to release, a version branch is opened from `develop`, stabilized and integrated into `main`, with its tag (which is explained in a later topic of the track), and back into `develop`. An urgent fix comes out of `main` in a `hotfix/…` branch and goes back into both. This is the path of each change, branch by branch:
+The store doesn't work this way: it has a single permanent branch, `main`, and short branches. On a team with Git Flow, a feature goes into `develop`; when it's time to release, a version branch is opened from `develop`, stabilized and integrated into `main`, with its tag (which is explained in a later topic of the track, [[tags-y-versiones]]), and back into `develop`. An urgent fix comes out of `main` in a `hotfix/…` branch and goes back into both. This is the path of each change, branch by branch:
 
 ```text
 feature/registro --> develop

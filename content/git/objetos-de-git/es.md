@@ -58,7 +58,7 @@ Git guarda lo que confirmas como **objetos** dentro de la carpeta `.git`, y llam
 - **blob**: el contenido de un archivo, sin su nombre.
 - **tree**: una carpeta. Lista los nombres de sus archivos y subcarpetas, cada uno con el hash de su blob o de su tree.
 - **commit**: una versión del proyecto. Apunta al tree de la carpeta raíz y al commit anterior (su padre), con el autor, la fecha y el mensaje.
-- **tag anotado**: un nombre fijo para un commit, con su propio autor y mensaje. Se explica en un tema posterior de la pista.
+- **tag anotado**: un nombre fijo para un commit, con su propio autor y mensaje. Se explica en un tema posterior de la pista ([[tags-y-versiones]]).
 
 ## analogy
 
@@ -66,7 +66,7 @@ Es como un álbum de fotos completas del proyecto en el que cada recorte se guar
 
 ## problem
 
-Este modelo explica casi todo lo demás de Git. Como el contenido de un commit incluye el hash de su padre, cambiar un commit antiguo da un hash nuevo a ese commit y a todos los que lo siguen: eso es reescribir la historia, y se explica en un tema posterior de la pista. Y como el nombre de cada objeto sale de su contenido, si un byte se corrompe el hash deja de coincidir y Git lo detecta.
+Este modelo explica casi todo lo demás de Git. Como el contenido de un commit incluye el hash de su padre, cambiar un commit antiguo da un hash nuevo a ese commit y a todos los que lo siguen: eso es reescribir la historia, y se explica en un tema posterior de la pista ([[reescribir-historia]]). Y como el nombre de cada objeto sale de su contenido, si un byte se corrompe el hash deja de coincidir y Git lo detecta.
 
 ## code:example
 
@@ -201,5 +201,5 @@ Git es un almacén de objetos que se llaman por el hash de su contenido. Un blob
 
 ## team
 
-- Explicar este modelo a quien llega al equipo: un commit con otro hash es, para los demás, un commit distinto. Así se entiende por qué cambiar commits que ya están en una rama compartida da problemas, con el rebase ([[rebase]]) o con un push forzado; los dos se explican en temas posteriores de la pista.
+- Explicar este modelo a quien llega al equipo: un commit con otro hash es, para los demás, un commit distinto. Así se entiende por qué cambiar commits que ya están en una rama compartida da problemas, con el rebase ([[rebase]]) o con un push forzado; los dos se explican en temas posteriores de la pista ([[force-with-lease]]).
 - Cuidado con los archivos binarios pesados, como imágenes o datos: cada versión es un blob entero, y quien copia el repositorio descarga todas. Para eso existe Git LFS, que guarda esos archivos fuera de Git; se explica en un tema posterior de la pista.

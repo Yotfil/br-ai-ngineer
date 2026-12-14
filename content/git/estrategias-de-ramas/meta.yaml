@@ -10,3 +10,5 @@ concepts:
   - feature-flag
 related:
   - rama
+  - pull-request
+  - tag

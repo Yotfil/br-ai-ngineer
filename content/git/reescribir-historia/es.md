@@ -298,7 +298,7 @@ git commit --amend -m "feat(pedidos): descuento para pedidos grandes"
 git push --force   # Diego ya había traído descuento
 ```
 
-Reemplazas un commit que Diego ya trajo de `descuento` y obligas al repositorio compartido a tomar el nuevo. Su copia tiene D y la tuya D': las dos historias ya no coinciden, y lo que Diego haga encima de D choca con la tuya. El repositorio compartido y el push forzado se explican en un tema posterior de la pista.
+Reemplazas un commit que Diego ya trajo de `descuento` y obligas al repositorio compartido a tomar el nuevo. Su copia tiene D y la tuya D': las dos historias ya no coinciden, y lo que Diego haga encima de D choca con la tuya. El repositorio compartido y el push forzado se explican en un tema posterior de la pista ([[remotos]]).
 
 ## good
 
@@ -307,7 +307,7 @@ git push                      # durante la revisión: solo commits fixup nuevos,
 git push --force-with-lease   # al final, después de --autosquash, si nadie más usa la rama
 ```
 
-Mientras dura la revisión, cada arreglo es un commit `fixup` nuevo que se sube con un push normal: nadie pierde nada y quien revisa ve solo lo nuevo. Al final, cuando ya nadie más trabaja en la rama, juntas los arreglos con `--autosquash` (el paso 5) y subes la rama con `--force-with-lease`, que se niega si alguien subió algo que no tienes y se explica en un tema posterior de la pista.
+Mientras dura la revisión, cada arreglo es un commit `fixup` nuevo que se sube con un push normal: nadie pierde nada y quien revisa ve solo lo nuevo. Al final, cuando ya nadie más trabaja en la rama, juntas los arreglos con `--autosquash` (el paso 5) y subes la rama con `--force-with-lease`, que se niega si alguien subió algo que no tienes y se explica en un tema posterior de la pista ([[force-with-lease]]).
 
 ## interview
 
@@ -321,5 +321,5 @@ Para el último commit uso `git commit --amend`, que lo reemplaza por uno nuevo 
 
 ## team
 
-- "Limpia tu historia antes de pedir revisión", si el equipo integra los commits tal como están en la rama. La tienda integra cada pull request con squash ([[merge-rebase-squash]]): a `main` solo llega un commit por cambio, y los de la rama se ven solo durante la revisión.
+- "Limpia tu historia antes de pedir revisión", si el equipo integra los commits tal como están en la rama. La tienda integra cada [[pull-request]] con squash ([[merge-rebase-squash]]): a `main` solo llega un commit por cambio, y los de la rama se ven solo durante la revisión.
 - Durante la revisión, solo commits `fixup` nuevos: quien revisa no tiene que volver a leer todo después de cada push forzado.

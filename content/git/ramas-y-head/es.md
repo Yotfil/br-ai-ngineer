@@ -234,7 +234,7 @@ git cat-file -t 394cf07   # el commit G sigue ahí
 commit
 ```
 
-Un commit al que no llega ninguna rama es un **commit huérfano**. Git lo guarda un tiempo y después lo borra al limpiar el repositorio. Mientras tanto se recupera con su hash o con el reflog, el registro de por dónde pasó HEAD, que se explica en un tema posterior de la pista.
+Un commit al que no llega ninguna rama es un **commit huérfano**. Git lo guarda un tiempo y después lo borra al limpiar el repositorio. Mientras tanto se recupera con su hash o con el reflog, el registro de por dónde pasó HEAD, que se explica en un tema posterior de la pista ([[reflog]]).
 
 ### Paso 6. Si te pasa: hice commits en detached HEAD y me cambié de rama
 
@@ -290,7 +290,7 @@ A---B---E     main ← HEAD
       H       rescate
 ```
 
-Si el aviso ya no está a la vista, el hash se busca en el reflog, que se explica en un tema posterior de la pista.
+Si el aviso ya no está a la vista, el hash se busca en el reflog, que se explica en un tema posterior de la pista ([[reflog]]).
 
 ## bad
 
@@ -342,4 +342,4 @@ Una rama es un puntero móvil a un commit: un archivo con un hash, así que crea
 
 - Nombres de rama con el tipo de cambio y el asunto, como `feat/registro-en-total` o `fix/…`: se filtran y se automatizan fácilmente.
 - Ramas de vida corta: una rama que vive muchos días se separa cada vez más de `main`, y juntarlas cuesta más.
-- Borrar cada rama en cuanto se integra. Con la opción `fetch.prune` activada, Git quita por su cuenta las copias locales de las ramas que ya se borraron en el repositorio compartido del equipo, que se explica en un tema posterior de la pista.
+- Borrar cada rama en cuanto se integra. Con la opción `fetch.prune` activada, Git quita por su cuenta las copias locales de las ramas que ya se borraron en el repositorio compartido del equipo, que se explica en un tema posterior de la pista ([[remotos]]).

@@ -234,7 +234,7 @@ Las tres dejan el mismo código en `main`. Lo que cambia:
 - **Rebase y fast-forward.** `main` queda en una línea con todos los commits. Reescribe la rama, así que su riesgo es el push forzado y los duplicados si la rama era compartida. Deshacer la integración entera es revertir commit a commit. La búsqueda de errores llega al commit exacto; va bien para equipos que cuidan cada commit.
 - **Squash.** `main` queda en una línea con un commit por integración. No reescribe `main`, pero los commits de la rama no llegan a ella. Deshacer la integración es revertir un solo commit, S. La búsqueda de errores llega a S, no al commit exacto de dentro. Su riesgo es seguir usando la rama después; va bien para cambios pequeños.
 
-Deshacer un commit con `git revert` y buscar el commit que metió un error se explican en temas posteriores de la pista.
+Deshacer un commit con `git revert` y buscar el commit que metió un error se explican en temas posteriores de la pista ([[git-revert]]).
 
 ## bad
 

@@ -298,7 +298,7 @@ git commit --amend -m "feat(pedidos): descuento para pedidos grandes"
 git push --force   # Diego had already fetched descuento
 ```
 
-You replace a commit that Diego already fetched from `descuento` and force the shared repository to take the new one. His copy has D and yours has D': the two histories no longer match, and what Diego does on top of D clashes with yours. The shared repository and the force push are explained in a later topic of the track.
+You replace a commit that Diego already fetched from `descuento` and force the shared repository to take the new one. His copy has D and yours has D': the two histories no longer match, and what Diego does on top of D clashes with yours. The shared repository and the force push are explained in a later topic of the track ([[remotos]]).
 
 ## good
 
@@ -307,7 +307,7 @@ git push                      # during the review: only new fixup commits, nothi
 git push --force-with-lease   # at the end, after --autosquash, if nobody else uses the branch
 ```
 
-While the review lasts, each fix is a new `fixup` commit that is pushed with a normal push: nobody loses anything and the reviewer sees only what's new. At the end, when nobody else works on the branch, you combine the fixes with `--autosquash` (step 5) and push the branch with `--force-with-lease`, which refuses if someone pushed something you don't have and is explained in a later topic of the track.
+While the review lasts, each fix is a new `fixup` commit that is pushed with a normal push: nobody loses anything and the reviewer sees only what's new. At the end, when nobody else works on the branch, you combine the fixes with `--autosquash` (step 5) and push the branch with `--force-with-lease`, which refuses if someone pushed something you don't have and is explained in a later topic of the track ([[force-with-lease]]).
 
 ## interview
 
@@ -321,5 +321,5 @@ For the last commit I use `git commit --amend`, which replaces it with a new one
 
 ## team
 
-- "Clean up your history before asking for a review", if the team integrates the commits as they are on the branch. The store integrates each pull request with squash ([[merge-rebase-squash]]): only one commit per change reaches `main`, and the branch's ones are seen only during the review.
+- "Clean up your history before asking for a review", if the team integrates the commits as they are on the branch. The store integrates each [[pull-request]] with squash ([[merge-rebase-squash]]): only one commit per change reaches `main`, and the branch's ones are seen only during the review.
 - During the review, only new `fixup` commits: the reviewer doesn't have to read everything again after each force push.

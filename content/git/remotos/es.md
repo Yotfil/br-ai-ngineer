@@ -389,6 +389,6 @@ Git se niega, porque el remoto ya no está donde lo viste, y H sigue allí. `--f
 
 ## team
 
-- `main` protegida: sin push forzado y sin push directo. Las ramas protegidas se explican en un tema posterior de la pista.
+- `main` protegida: sin push forzado y sin push directo. Las ramas protegidas se explican en un tema posterior de la pista ([[rama-protegida]]).
 - Nunca `--force` a secas. Un alias del equipo para la forma segura: `git config --global alias.pushf "push --force-with-lease --force-if-includes"`, y `git pushf` en su lugar.
 - `fetch.prune true`, para que `git fetch` borre las ramas de seguimiento de ramas que ya no existen en el remoto, y `push.autoSetupRemote true`, para que el primer push de una rama nueva la enlace con la del remoto sin escribir `-u`.
