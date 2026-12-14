@@ -182,6 +182,23 @@ Es un cambio de las pruebas, no del comportamiento.
 - Los commits de lo que Fable escribe en `openspec/` los hace Opus al empezar su sesión, con tipo `docs`, si el usuario lo pide.
 - El orden de `tracks.yaml` no cambia: Git sigue entre SQL y POO.
 
+### 15. Revisión de la bitácora antes de archivar
+
+Hecha por Fable 5.2 con el usuario el 2026-12-13, sobre los cuatro grupos de `decisiones.md`. El usuario respondió "Todo como recomiendas".
+
+- **Ratificadas todas las entradas `[por ratificar]`** de los cuatro grupos (unas 110). Ninguna decisión obligaba a detenerse: no se quitó materia de entrevista de ninguna ficha, no se tocó la tienda publicada ni otra pista más allá de los enlaces de la decisión 10, y el formato de la app no cambió más allá de las decisiones 3, 4 y 6.
+- **Sin correcciones de contenido y sin grupo nuevo de tareas.**
+- **Cuatro entradas sin marca debieron llevarla** y quedan aceptadas: los comandos de más que cierran un paso (`git log --oneline --all` en `reflog`, `git log --oneline -3` en `deshacer-cambios`, `git log --oneline -2` en `reescribir-historia`), el grafo de partida del paso 1 de `remotos`, y el comentario del hook de `hooks-y-ci` que pasó a la frase del paso.
+- **`gitignore-y-secretos`, el orden del rescate.** Vale la versión de la fuente, que corrige la ficha de `content-map.md`: primero se cambia la clave; la historia solo se limpia si lo filtrado no se puede cambiar. Fable leyó la página de GitHub "Removing sensitive data from a repository" el 2026-12-13: "Once the secret has been revoked or rotated and can no longer be used for access, you generally don't need to rewrite repository history" y "we only recommend rewriting repository history for data that can't be revoked or rotated, such as personal data or intellectual property".
+- **`reflog`.** Un clon nuevo tiene una entrada en su reflog, la del clon; la ficha decía que empezaba vacío.
+- **`cherry-pick-y-stash`, `notas.txt`.** Aceptado como excepción a "ningún archivo nuevo en el árbol de la tienda"; la excepción queda escrita en `openspec/proyecto-tienda.md`, junto con la línea `print(subtotal)` de `reescribir-historia` y el `.env` confirmado con `git add -f`.
+- **`hooks-y-ci`.** El texto del `echo` del hook va en español en los dos idiomas, como un mensaje de commit; la regla general (el contenido de un archivo creado en un bloque no se traduce) pasa a la guía.
+- **Entradas de proyecto de Git.** Varios bloques por parte, notas de hasta cuatro frases cortas y, en la de rescate, un estado propio por parte: pasa a la guía ("Temas de Git").
+- **Marcas del editor** (`bash editor`, `text editor`, `text editado`): pasan a la guía.
+- **`repos-grandes`, "un archivo pesado que ya está en la historia sigue en ella".** Opus lo dedujo; Fable lo contrastó el 2026-12-13 con la página de GitHub "Moving a file in your repository to Git Large File Storage", que para ese caso pide quitar el archivo de la historia con `filter-repo` o usar `git lfs migrate`. La frase se queda.
+- **Herramientas que el original nombra y la pista no:** Changesets, Nx y Turborepo. No eran materia de ninguna ficha; se queda así.
+- **Guía y ficha de la tienda actualizadas el mismo día:** `tres-areas` es el tema modelo de Git; los hashes definitivos de A a F, el estado `largo` y las excepciones están en `openspec/proyecto-tienda.md`, que no se archiva.
+
 ## Risks / Trade-offs
 
 - **Las salidas dependen de la versión de Git.** Los textos de ayuda (`hint: …`) cambian entre versiones. Mitigación: el comprobador se ejecuta con el Git de la máquina del usuario y `decisiones.md` anota la versión; un tema no afirma en prosa el texto exacto de una ayuda, solo lo muestra.

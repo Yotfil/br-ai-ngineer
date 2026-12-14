@@ -241,9 +241,13 @@ Acordado con el usuario el 2026-12-11, al definir el cambio `pista-git`. Todo lo
 - **`bad` y `good`** son secuencias de comandos, cada una con su nota.
 - **Sin tablas:** las comparaciones del original van como lista o en la prosa de los pasos.
 - **No se usan** `code:wire`, `code:server`, `engines` ni `bridge:typescript`: Git es igual en cualquier lenguaje.
-- **En una entrada de proyecto de Git,** cada parte es una sesión de terminal sobre el repositorio de la tienda: su bloque empieza con un comentario que dice dónde se ejecuta y en qué estado (`# en tienda-api/, en la rama main`) y lleva debajo su salida real. Es la excepción a la regla de una sola parte que el lector ejecuta a mano.
+- **Un comando que abre un editor** (ratificado por el usuario el 2026-12-13; `reescribir-historia` es el ejemplo publicado) va en un bloque ` ```bash editor `. Antes de su salida lleva un bloque por cada vez que Git abre el editor: ` ```text editor `, lo que el editor muestra al abrirse (se corta con `[...]`), y ` ```text editado `, lo que el lector deja escrito al guardar. Un `editado` detrás de un `editor` es la misma vez; una vez sin `editado` es guardar y cerrar sin tocar nada. Las marcas no se ven. El comprobador abre un editor de prueba, compara lo mostrado y cuenta las veces.
+- **Lo que cambia en cada ejecución** (los hilos y la velocidad de `git push` y `git fetch`) se muestra tal como salió y la frase dice que depende de la máquina; el comprobador no cuenta esos dos datos.
+- **El contenido de un archivo que el lector crea en un bloque** (un heredoc) es parte del repositorio, como un mensaje de commit: no se traduce, tampoco sus comentarios ni el texto de un `echo`, porque cambiaría el hash del commit y la salida. Lo que haya que explicar de ese archivo va en la frase del paso.
+- **Un bloque `text` que no es salida de Git** (el dibujo de las ramas de otro equipo, una lista de pull requests en `bad` y `good`) va sin palabras en español: solo nombres de rama, versiones y mensajes de commit, porque los bloques `text` son idénticos en los dos idiomas.
+- **En una entrada de proyecto de Git,** cada parte es una sesión de terminal sobre el repositorio de la tienda: su primer bloque empieza con un comentario que dice dónde se ejecuta y en qué estado (`# en tienda-api/, en la rama main`) y cada bloque lleva debajo su salida real. Es la excepción a la regla de una sola parte que el lector ejecuta a mano. Ratificado por el usuario el 2026-12-13, con las dos entradas ya publicadas: una parte puede llevar varios bloques `bash`, uno por cada comando cuya salida se muestra, con una frase corta entre ellos donde haga falta; la nota de una parte puede llegar a cuatro frases cortas; y en una entrada que reúne accidentes (`proyecto-kit-de-rescate`) cada parte arranca de su propio estado, con el accidente ya hecho, y su comentario inicial dice qué acaba de pasar.
 - **Un tema que reúne varias ideas con nombre propio** las explica ya en Entender, como en POO: con tres o más, en lista; con dos, en dos frases seguidas.
-- **El tema modelo** de Git será `tres-areas`, cuando el usuario haya leído el piloto. Hasta entonces, el Modelo 3 (Caché HTTP).
+- **El tema modelo** de Git es `tres-areas`, publicado en `content/git/` y leído por el usuario en el piloto (2026-12-12), con las siete preguntas favorables. Para un comando que abre un editor, `reescribir-historia`; para una entrada de proyecto, `proyecto-un-cambio-de-la-rama-al-merge`.
 
 ## Entradas de proyecto
 
@@ -280,17 +284,18 @@ FastAPI compara lo que envía el cliente con `PedidoCrear` antes de ejecutar el 
 
 ## Temas modelo
 
-Cuatro temas completos, de cuatro tipos distintos, y los temas modelo de SQL y de POO, que no se copian aquí: valen tal como están publicados (los dos de SQL, añadidos el 2026-12-08; el de POO, el 2026-12-10). Un tema nuevo se escribe imitando el que más se le parezca.
+Cuatro temas completos, de cuatro tipos distintos, y los temas modelo de SQL, de POO y de Git, que no se copian aquí: valen tal como están publicados (los dos de SQL, añadidos el 2026-12-08; el de POO, el 2026-12-10; el de Git, el 2026-12-13). Un tema nuevo se escribe imitando el que más se le parezca.
 
 | Modelo | Tipo | Sirve de referencia para |
 |---|---|---|
 | 1. Decoradores | Concepto del lenguaje que se construye por capas | Python (lenguaje) |
 | 2. Closures | Concepto que hoy comparte tema con otros tres | Temas con varios conceptos |
-| 3. Caché HTTP | Protocolo: lo importante es la conversación por la red | REST, y Git (secuencias de comandos) |
+| 3. Caché HTTP | Protocolo: lo importante es la conversación por la red | REST |
 | 4. Inyección con `Depends` | Mecanismo de un framework: lo importante es quién llama a quién y cuándo | FastAPI, SQL con ORM |
 | `select-y-orden-de-ejecucion` (publicado en `content/sql/`) | Consulta de SQL: la consulta, su resultado real debajo y qué significa | SQL: temas de consultas |
 | `claves-y-constraints` (publicado en `content/sql/`) | Diseño de tablas: la restricción, el error real, el ejemplo fuera de la tienda y el paso de proyecto | SQL: temas de diseño, índices y transacciones |
 | `clases-y-objetos` (publicado en `content/oop/`) | Tema de POO: pasos con clases aisladas que la tienda no tiene, el paso de proyecto con código publicado y el puente con TypeScript | POO |
+| `tres-areas` (publicado en `content/git/`) | Tema de Git: la frase, el grafo dibujado, el comando y su salida real, el rescate "Si te pasa" y la sección "En el equipo" | Git |
 
 Los modelos muestran las secciones Entender, En código y Malentendidos. Las secciones `bridge:typescript`, `interview`, `bad` y `good` siguen la tabla anterior. Los modelos se escribieron antes de acordar la regla 6: a cada uno le falta su paso de proyecto, que se añade al reescribir el tema.
 

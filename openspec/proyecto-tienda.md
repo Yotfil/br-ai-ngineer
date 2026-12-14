@@ -1417,7 +1417,7 @@ Cada uno ocupa un solo paso, con la marca ` {fuera}`.
 
 Añadido por Fable 5.2 el 2026-12-11 para el cambio `pista-git`, con las decisiones del usuario de ese día ("Todo como recomiendas"). Vale para los 19 temas y las 2 entradas de proyecto de la pista Git.
 
-- **Fable ejecutó, con Git 2.54.0, la historia de esta sección y los comportamientos que las fichas fijan** (la tabla "Lo que Fable ejecutó" de `content-map.md` de `pista-git`). Los hashes que obtuvo son orientativos: cambian con un solo byte de un archivo o de un mensaje. Los definitivos son los que obtenga Opus al escribir el comprobador (`scripts/check/git/`), y quedan anotados en `decisiones.md`.
+- **Fable ejecutó, con Git 2.54.0, la historia de esta sección y los comportamientos que las fichas fijan** (la tabla "Lo que Fable ejecutó" de `content-map.md` de `pista-git`). Los hashes que obtuvo son orientativos: cambian con un solo byte de un archivo o de un mensaje. Los definitivos son los que obtuvo Opus al escribir el comprobador (`scripts/check/git/`), y están en la tabla "Hashes definitivos" de abajo.
 
 ### La pista no cambia la tienda publicada
 
@@ -1475,6 +1475,19 @@ Los commits, con la letra que llevan en los dibujos:
 - D se publica aquí con la suma sobre la lista (`subtotal = sum(subtotales)`), que es el paso intermedio entre `comprehensions` y la versión final. Ningún tema publicado muestra exactamente ese cuerpo: es la combinación de dos publicados, y solo vive en la rama `descuento` del repositorio de ejemplo.
 - Cada commit tiene su propia fecha, fija, un día después del anterior, a partir del 2026-10-01 a las 10:00 UTC.
 
+**Hashes definitivos** (añadido por Fable el 2026-12-13, al revisar la bitácora de `pista-git`; obtenidos por Opus con Git 2.54.0, iguales en cada ejecución). La fuente de verdad es `scripts/check/git/historia.ts`: si cambia un byte de un archivo o de un mensaje, cambian, y con ellos todas las salidas publicadas.
+
+| Letra | Hash |
+|---|---|
+| A | `bce4b0e` |
+| B | `328b2d1` |
+| C | `c43326f` |
+| D | `f671a8a` |
+| E | `f2e6e9b` |
+| F | `f386dee` |
+
+Las demás letras las fija cada tema en su declaración (`scripts/check/git/piezas/<id>.ts`): G, H e I para los commits que el tema añade, `M` para un merge, `S` para un squash, `R` para un revert y la letra con `'` para la copia de un commit.
+
 Los estados de partida:
 
 | Estado | Qué contiene | Dónde está HEAD |
@@ -1484,7 +1497,13 @@ Los estados de partida:
 | `conflicto` | `base`, con F en `main` | `main` |
 | `remoto` | `base`, con el remoto `origin` (`../tienda-api.git`), `main` subida y enlazada con `origin/main`, y un clon de Diego (`../diego`) desde el que la preparación de un tema puede subir F u otro commit | `main` |
 
-Un tema puede partir de un estado propio si su ficha lo dice (`bisect-blame-y-log` usa uno más largo), con las mismas reglas: solo código publicado, y descrito en `decisiones.md`.
+Un tema puede partir de un estado propio si su ficha lo dice, con las mismas reglas: solo código publicado, y descrito en `decisiones.md`. El único es `largo`, de `bisect-blame-y-log` (vive en `scripts/check/git/piezas/bisect-blame-y-log.ts`): `base` más seis commits en `main` (el squash de `descuento`, la suma sin crear la lista, el decorador sobre `calcular_total`, los comentarios del descuento, `__pycache__/` en `.gitignore` y los comentarios de `registrar`). El commit de los comentarios del descuento lleva el error que el tema busca, `MINIMO_PARA_DESCUENTO = 10000`, con un cero de menos: es el único valor del repositorio de ejemplo que difiere a propósito del publicado, y no sale de ese tema.
+
+**Excepciones a "ningún archivo nuevo"** (ratificadas por el usuario el 2026-12-13, al revisar la bitácora de `pista-git`). Ninguna entra en la historia de ejemplo ni la usa otro tema:
+
+- `notas.txt`, en `cherry-pick-y-stash`: una línea de apuntes de Carla, sin rastrear, para que `git stash -u` tenga un archivo nuevo que guardar. Un tema puede crear un archivo de notas desechable así cuando el comando que enseña lo exige; no es código.
+- La línea `print(subtotal)` del commit "print para depurar" de `reescribir-historia`, que existe para tener algo que quitar con el rebase interactivo.
+- El `.env` de `estructura-del-proyecto`, con sus valores de ejemplo, que `gitignore-y-secretos` y `hooks-y-ci` llevan a un commit con `git add -f` para mostrar el accidente.
 
 ### Ejemplos fuera de la tienda en la pista Git
 

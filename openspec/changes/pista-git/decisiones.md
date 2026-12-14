@@ -815,3 +815,16 @@ Destino en el grupo 4 (4.8): `tres-areas` (`[[gitignore]]` en el paso 1, `[[hook
 - `npm run content`: 109 temas, 361 nodos, 987 enlaces. `npm run typecheck`: en verde. `npm test`: 27 archivos, 437 pruebas (424 antes del grupo, más las 13 de `pista-git-completa.test.ts`). `npm run lint`: sin errores; 15 avisos, todos en archivos de `src/` que este grupo no tocó (`Shell.tsx`, `Reader.tsx`, `Brain.tsx`, `PrefsContext.tsx`, `renderApp.tsx`). `npm run build`: en verde.
 - **La lista de enlaces pendientes**, vacía (4.8).
 - **Las 40 tareas del cambio, hechas.** Sigue Fable 5.2: revisar `decisiones.md` con el usuario antes de archivar.
+
+## Revisión de Fable antes de archivar (2026-12-13)
+
+Resolución de Fable 5.2 con el usuario, que respondió "Todo como recomiendas". El detalle está en `design.md`, decisión 15.
+
+- **Todas las entradas `[por ratificar]` de los grupos 1 a 4, ratificadas.** Ninguna decisión debió escalarse. Sin correcciones de contenido.
+- **Debieron llevar la marca y quedan aceptadas:** en "De forma, sin marca" de 3.1 (`git log --oneline -3`), 3.2 (`git log --oneline --all`), 3.3 (`git log --oneline -2`) y 3.4 (el grafo de partida del paso 1, que en 2.1 sí la llevó), y el comentario del hook de 4.7. Son cambios visibles que la ficha no cubría; la lista de lo que va sin marca está en `content-map.md`, sección 4.
+- **4.3, el orden del rescate del secreto:** ratificado; Fable leyó la fuente el mismo día y dice lo que Opus escribió.
+- **4.1, `notas.txt`:** aceptado; contradecía "ningún archivo nuevo en el árbol de la tienda" de `openspec/proyecto-tienda.md`, que ahora recoge la excepción.
+- **4.5, la frase de LFS deducida sin fuente:** contrastada por Fable con la documentación de GitHub; se queda.
+- **3.8 y 4.6, la forma de las entradas de proyecto, y 3.3, las marcas del editor:** ratificadas y llevadas a `openspec/guia-de-contenido.md`, "Temas de Git".
+- **Cambiado por Fable fuera de este cambio:** `openspec/guia-de-contenido.md` ("Temas de Git" y la tabla de temas modelo, con `tres-areas`) y `openspec/proyecto-tienda.md` (hashes definitivos, estado `largo`, excepciones).
+- **El cambio queda listo para archivar.**
