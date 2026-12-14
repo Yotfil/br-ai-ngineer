@@ -170,6 +170,10 @@ Cuando un tema de una pista se relaciona con un tema o concepto de otra, el cere
 - **WHEN** el usuario pasa el cursor sobre el nodo del tema "Inyección de dependencias con Depends"
 - **THEN** entre sus vecinos resaltados está el tema "Inyección de dependencias", con el color de la pista POO
 
+#### Scenario: Enlace entre Python y Git
+- **WHEN** el usuario pasa el cursor sobre el nodo del tema "Estructura de un proyecto real"
+- **THEN** entre sus vecinos resaltados está el tema ".gitignore, archivos ya rastreados y secretos subidos por error", con el color de la pista Git
+
 #### Scenario: La pista Python ya tiene contenido
 - **WHEN** el usuario abre la aplicación
 - **THEN** el nodo de la pista Python y FastAPI aparece con su color pleno y rodeado de sus temas
@@ -180,7 +184,11 @@ Cuando un tema de una pista se relaciona con un tema o concepto de otra, el cere
 
 #### Scenario: La pista POO ya tiene contenido
 - **WHEN** el usuario abre la aplicación
-- **THEN** el nodo de la pista POO aparece con su color pleno y rodeado de sus temas, y la pista Git sigue atenuada y sin hijos
+- **THEN** el nodo de la pista POO aparece con su color pleno y rodeado de sus temas
+
+#### Scenario: La pista Git ya tiene contenido
+- **WHEN** el usuario abre la aplicación
+- **THEN** el nodo de la pista Git aparece con su color pleno y rodeado de sus temas, y ninguna pista aparece atenuada
 
 ### Requirement: Coste de dibujo acotado
 El grafo SHALL dibujarse con una densidad de píxeles de 2x como máximo, sea cual sea la del dispositivo. El resplandor de los nodos y de los pulsos y la legibilidad de los nombres sobre el fondo SHALL conservarse con un aspecto equivalente al anterior: mismos colores por pista, pistas con más resplandor que los temas, nodo señalado o seleccionado destacado y nombres legibles sobre nodos y conexiones.

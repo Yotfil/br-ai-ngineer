@@ -67,7 +67,7 @@ Al abrir un tema, el sistema SHALL mostrarlo en un panel central con su pista, s
 - **THEN** el lector muestra el siguiente tema de la misma pista
 
 ### Requirement: Pestaña de entrevista en cada tema
-Todo tema SHALL incluir la pestaña En la entrevista, con una respuesta modelo redactada para decirse en voz alta y los malentendidos comunes sobre el tema con su corrección, presentados como consejos para superar la entrevista. Cuando el tema tiene diferencias con otros motores, la pestaña SHALL mostrarlas después de los malentendidos, bajo el rótulo "En otros motores"; cuando no las tiene, no SHALL mostrar ese rótulo ni un espacio vacío.
+Todo tema SHALL incluir la pestaña En la entrevista, con una respuesta modelo redactada para decirse en voz alta y los malentendidos comunes sobre el tema con su corrección, presentados como consejos para superar la entrevista. Cuando el tema tiene diferencias con otros motores, la pestaña SHALL mostrarlas después de los malentendidos, bajo el rótulo "En otros motores"; cuando no las tiene, no SHALL mostrar ese rótulo ni un espacio vacío. Cuando el tema tiene prácticas de equipo, la pestaña SHALL mostrarlas después de los malentendidos, bajo el rótulo "En el equipo"; cuando no las tiene, no SHALL mostrar ese rótulo ni un espacio vacío.
 
 #### Scenario: Preparar la respuesta
 - **WHEN** el usuario abre la pestaña En la entrevista de un tema
@@ -88,6 +88,18 @@ Todo tema SHALL incluir la pestaña En la entrevista, con una respuesta modelo r
 #### Scenario: Rótulo en inglés
 - **WHEN** el usuario tiene la aplicación en inglés y abre la pestaña de entrevista de un tema con diferencias entre motores
 - **THEN** el rótulo es "In other engines"
+
+#### Scenario: Tema con prácticas de equipo
+- **WHEN** el usuario abre la pestaña En la entrevista de un tema de la pista Git que tiene prácticas de equipo
+- **THEN** ve, después de los malentendidos, el rótulo "En el equipo" y la lista de prácticas
+
+#### Scenario: Tema sin prácticas de equipo
+- **WHEN** el usuario abre la pestaña En la entrevista de un tema de la pista SQL
+- **THEN** no aparece el rótulo "En el equipo"
+
+#### Scenario: Rótulo de equipo en inglés
+- **WHEN** el usuario tiene la aplicación en inglés y abre la pestaña de entrevista de un tema con prácticas de equipo
+- **THEN** el rótulo es "On a team"
 
 ### Requirement: Enlaces a otros temas dentro del texto
 Cuando el texto de un tema remite a otro tema o concepto, la referencia SHALL mostrarse como un enlace con el título del tema o el nombre del concepto de destino en el idioma activo, y activarlo SHALL abrir ese tema. El contenido no SHALL referirse a otros temas por su número.

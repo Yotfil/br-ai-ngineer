@@ -225,7 +225,7 @@ Acordado con el usuario el 2026-12-10, al definir el cambio `pista-poo`. Todo lo
 
 ## Temas de Git
 
-Acordado con el usuario el 2026-12-11, al definir el cambio `pista-git`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son comandos de terminal. El detalle está en `openspec/changes/pista-git/design.md`, decisiones 2 a 6 y 8 (tras archivar, en `openspec/changes/archive/`).
+Acordado con el usuario el 2026-12-11, al definir el cambio `pista-git`. Todo lo anterior vale igual; esto es lo propio de un tema cuyo código son comandos de terminal. El detalle está en `openspec/changes/archive/2026-12-13-pista-git/design.md`, decisiones 2 a 6 y 8.
 
 - **El proyecto está en todos los pasos:** los comandos se ejecutan en una copia reducida del repositorio de la tienda, con una historia corta y fija hecha con código publicado (`openspec/proyecto-tienda.md`, "El repositorio de la tienda en la pista Git"). No hay paso "En el proyecto:". Quien teclea es el lector, como Carla; su compañero es Diego.
 - **Un paso** lleva una o dos frases, un bloque `bash` con los comandos y, debajo, un bloque `text` con la salida real, tal como la dio Git. Sustituye al comentario con la salida de la regla 3. La salida queda en inglés en los dos idiomas, y la frase dice qué significa.
