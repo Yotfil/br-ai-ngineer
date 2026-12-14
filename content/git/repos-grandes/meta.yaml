@@ -1,0 +1,14 @@
+id: repos-grandes
+track: git
+order: 20
+freq: sometimes
+group: herramientas
+concepts:
+  - monorepo
+  - submodulo
+  - git-lfs
+  - clon-superficial
+related:
+  - blob
+  - remoto
+  - integracion-continua

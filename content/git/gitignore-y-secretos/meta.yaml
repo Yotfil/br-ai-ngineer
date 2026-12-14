@@ -1,0 +1,13 @@
+id: gitignore-y-secretos
+track: git
+order: 18
+freq: often
+group: herramientas
+concepts:
+  - gitignore
+  - secreto-filtrado
+related:
+  - staging
+  - force-with-lease
+  - hook
+  - settings

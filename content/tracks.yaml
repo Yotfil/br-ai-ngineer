@@ -27,6 +27,12 @@
   color: "#fb7a4a"
   order: 4
   name: { es: Git, en: Git }
+  groups:
+    - { id: modelo, name: { es: Modelo interno, en: Internal model } }
+    - { id: integrar, name: { es: Integrar cambios, en: Integrating changes } }
+    - { id: deshacer, name: { es: Deshacer y reescribir, en: Undoing & rewriting } }
+    - { id: equipo, name: { es: Remotos y equipo, en: Remotes & teamwork } }
+    - { id: herramientas, name: { es: Herramientas, en: Tools } }
 - id: oop
   abbr: OO
   color: "#a78bfa"

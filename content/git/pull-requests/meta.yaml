@@ -1,0 +1,14 @@
+id: pull-requests
+track: git
+order: 13
+freq: often
+group: equipo
+concepts:
+  - pull-request
+  - conventional-commits
+  - rama-protegida
+related:
+  - squash-merge
+  - github-flow
+  - semver
+  - hook

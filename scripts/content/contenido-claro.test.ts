@@ -458,7 +458,7 @@ describe('2.2 entradas de proyecto: salida, buscador y grafo', () => {
     // Las cinco entradas de proyecto de este cambio; se escriben a partir del grupo 4 (piloto).
     // Desde pista-sql, también las dos de la pista SQL: proyecto-informe-de-ventas (grupo 2) y proyecto-esquema-de-la-tienda (grupo 3).
     // Desde pista-poo, las dos de la pista POO: proyecto-las-clases-de-la-tienda (grupo 2) y proyecto-la-regla-del-stock (grupo 3).
-    const PROJECTS = new Set(['proyecto-total-del-pedido', 'proyecto-importar-catalogo', 'proyecto-crear-pedido', 'proyecto-pedidos-con-login', 'proyecto-api-completa', 'proyecto-informe-de-ventas', 'proyecto-esquema-de-la-tienda', 'proyecto-las-clases-de-la-tienda', 'proyecto-la-regla-del-stock'])
+    const PROJECTS = new Set(['proyecto-total-del-pedido', 'proyecto-importar-catalogo', 'proyecto-crear-pedido', 'proyecto-pedidos-con-login', 'proyecto-api-completa', 'proyecto-informe-de-ventas', 'proyecto-esquema-de-la-tienda', 'proyecto-las-clases-de-la-tienda', 'proyecto-la-regla-del-stock', 'proyecto-un-cambio-de-la-rama-al-merge', 'proyecto-kit-de-rescate'])
     const out = await buildContent(new URL('../../content', import.meta.url).pathname)
     for (const t of out.topics.es) {
       const esperado = PROJECTS.has(t.id) ? { kind: 'project', conFreq: false } : { kind: undefined, conFreq: true }

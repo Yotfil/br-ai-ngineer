@@ -1,0 +1,13 @@
+id: bisect-blame-y-log
+track: git
+order: 17
+freq: often
+group: herramientas
+concepts:
+  - bisect
+  - blame
+  - pickaxe
+related:
+  - squash-merge
+  - commit
+  - conventional-commits

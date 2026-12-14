@@ -1,0 +1,11 @@
+id: proyecto-un-cambio-de-la-rama-al-merge
+track: git
+order: 15
+group: equipo
+kind: project
+covers:
+  - tres-areas
+  - ramas-y-head
+  - remotos
+  - pull-requests
+  - merge-rebase-squash

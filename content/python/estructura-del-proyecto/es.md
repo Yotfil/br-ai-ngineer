@@ -159,7 +159,7 @@ except ValidationError as error:
 
 ### Paso 6. En el proyecto: `app/core/config.py` y el archivo `.env`
 
-Escribir las variables a mano cada vez sería incómodo. La tienda guarda sus valores en un archivo `.env`, en la carpeta `tienda-api/`, y nunca lo sube al repositorio: lleva la contraseña de la base de datos y la clave que firma los tokens.
+Escribir las variables a mano cada vez sería incómodo. La tienda guarda sus valores en un archivo `.env`, en la carpeta `tienda-api/`, y nunca lo sube al repositorio ([[gitignore-y-secretos]]): lleva la contraseña de la base de datos y la clave que firma los tokens.
 
 ```text
 # .env
