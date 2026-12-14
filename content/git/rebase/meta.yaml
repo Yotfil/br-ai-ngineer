@@ -1,0 +1,13 @@
+id: rebase
+track: git
+order: 5
+freq: always
+group: integrar
+concepts:
+  - historia-lineal
+related:
+  - merge
+  - hash-de-git
+  - commit-huerfano
+  - force-with-lease
+  - rebase-interactivo

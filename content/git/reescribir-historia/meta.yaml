@@ -1,0 +1,14 @@
+id: reescribir-historia
+track: git
+order: 10
+freq: often
+group: deshacer
+concepts:
+  - amend
+  - rebase-interactivo
+  - fixup
+related:
+  - rebase
+  - hash-de-git
+  - force-with-lease
+  - pull-request

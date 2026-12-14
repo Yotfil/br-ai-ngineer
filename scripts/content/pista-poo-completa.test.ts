@@ -221,10 +221,10 @@ describe('Pista POO completa (specs/content-model; pista-poo 4.5)', () => {
     expect(pair('inyeccion-con-depends', 'inyeccion-de-dependencias')).toBe(true)
   })
 
-  it('La pista deja de estar pendiente: POO ya no figura como pista sin temas, y Git sí', async () => {
+  it('La pista deja de estar pendiente: POO ya no figura como pista sin temas (desde pista-git, no queda ninguna)', async () => {
     const { graph } = await build()
     expect(graph.tracks.find((t) => t.id === 'oop')!.empty).toBe(false)
-    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id)).toEqual(['git'])
+    expect(graph.tracks.filter((t) => t.empty).map((t) => t.id)).toEqual([])
   })
 
   it('Sin menciones a frameworks de frontend: ningún texto fuera de los bloques de código menciona Angular, NgRx ni RxJS', () => {

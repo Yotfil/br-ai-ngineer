@@ -1,0 +1,14 @@
+id: deshacer-cambios
+track: git
+order: 8
+freq: always
+group: deshacer
+concepts:
+  - git-restore
+  - git-reset
+  - git-revert
+related:
+  - staging
+  - reflog
+  - amend
+  - rama-protegida

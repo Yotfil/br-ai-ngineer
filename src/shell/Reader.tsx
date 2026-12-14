@@ -208,6 +208,12 @@ export default function Reader({ locale, topicId, kind, track, tab, onTab, layou
           <div className={styles.myths} data-section="engines" dangerouslySetInnerHTML={html(s.engines)} />
         </>
       )}
+      {s.team && (
+        <>
+          <h3>{t('section.team')}</h3>
+          <div className={styles.myths} data-section="team" dangerouslySetInnerHTML={html(s.team)} />
+        </>
+      )}
     </>
   )
 

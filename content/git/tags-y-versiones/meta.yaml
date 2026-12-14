@@ -1,0 +1,13 @@
+id: tags-y-versiones
+track: git
+order: 14
+freq: sometimes
+group: equipo
+concepts:
+  - tag
+  - semver
+related:
+  - rama
+  - hash-de-git
+  - conventional-commits
+  - versionado-de-api

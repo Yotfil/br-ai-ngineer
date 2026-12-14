@@ -1,0 +1,12 @@
+id: reflog
+track: git
+order: 9
+freq: often
+group: deshacer
+concepts:
+  - orig-head
+related:
+  - git-reset
+  - commit-huerfano
+  - detached-head
+  - rebase

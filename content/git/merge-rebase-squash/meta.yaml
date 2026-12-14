@@ -1,0 +1,12 @@
+id: merge-rebase-squash
+track: git
+order: 6
+freq: always
+group: integrar
+concepts:
+  - squash-merge
+related:
+  - merge
+  - rebase
+  - pull-request
+  - bisect

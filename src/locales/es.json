@@ -62,7 +62,8 @@
     "bridge:typescript": "Puente con el frontend (TypeScript)",
     "interview": "Para decir en la entrevista",
     "myths": "Malentendidos comunes",
-    "engines": "En otros motores"
+    "engines": "En otros motores",
+    "team": "En el equipo"
   },
   "exercise": {
     "right": "Correcto.",
