@@ -1,40 +1,46 @@
-Este prompt es para **Opus 5.5**. Cambio de OpenSpec en curso: **`pista-git`** (la pista Git: 19 temas y 2 entradas de proyecto), con **las 40 tareas hechas** y la bitácora revisada por Fable con el usuario el 2026-12-13. Te toca **el cierre**: archivar y, cuando el usuario lo pida, los pull requests y el tag `v0.5.0`. Es una sesión corta. Respóndeme en español.
+# Proyecto en pausa desde el 2026-12-13
 
-## Reglas que te aplican
+El usuario pausó el proyecto el 2026-12-13, con sus palabras: "por ahora deja el proyecto en pausa […] suficiente para estudiar por ahora". No hay ningún cambio de OpenSpec en curso ni trabajo a medias. Este archivo dice en qué estado quedó todo y cómo retomarlo. Respóndeme en español.
 
-Antes de actuar, lee en la memoria del proyecto `reglas-fable-specs-opus-implementa.md` y `plan-de-cambios.md` (el punto 5), y `explicaciones-sin-numeros-de-tarea.md`. Lee también `openspec/git-workflow.md`. En resumen:
+## Qué está publicado
 
-- Haces commits, push y pull requests solo cuando el usuario lo pide en esta sesión. Nunca haces push a `main` ni a `develop`; los merges los hace el usuario en GitHub.
-- No hay contenido que escribir ni corregir: la revisión de Fable no dejó correcciones. Si al archivar aparece algo que cambie lo que el usuario ve, o una spec que no valida y cuyo arreglo no sea evidente, es una pregunta para Fable: detente y dilo.
-- Al usuario le hablas sin números de tarea, y al cerrar le das una lista corta de qué revisar, con la ruta de cada archivo.
+- Producción (Cloudflare Workers, Worker `br-ai-ngineer`) sirve la versión **`v0.5.0`**, sobre el merge `1d0d087` de `main`.
+- Contenido: cinco pistas completas en español e inglés, reescritas a nivel junior, con sus entradas de proyecto sobre la tienda: HTTP y REST, Python y FastAPI, SQL, POO y Git.
+- La app: el cerebro (grafo de temas), el lector, el buscador de conceptos, los ejercicios, el despliegue automático con vistas previas por rama y la línea de versión visible.
+- Todos los cambios de OpenSpec están archivados en `openspec/changes/archive/` (el último, `2026-12-13-pista-git`); `openspec/changes/` no tiene ninguno abierto. Las specs principales están en `openspec/specs/` y validan en estricto.
+- `main` y `develop` están al día entre sí (pull requests #29 y #30 fusionados). La última verificación completa fue la del cierre de `pista-git`: typecheck, 437 pruebas, lint y build en verde.
 
-## Antes de escribir nada
+## Qué falta, en el orden acordado
 
-- `git branch --show-current` debe ser `feature/pista-git`. Si no, detente y avisa.
-- La rama en GitHub está en `01ea3aa` (`feat: herramientas, kit de rescate y cierre de la pista Git`). `git status --short` debe mostrar, sin commit, lo que dejó Fable:
-  - modificados: `openspec/changes/pista-git/decisiones.md` (sección final, "Revisión de Fable antes de archivar"), `openspec/changes/pista-git/design.md` (decisión 15), `openspec/guia-de-contenido.md` ("Temas de Git" y la tabla de temas modelo), `openspec/proyecto-tienda.md` (hashes definitivos, estado `largo`, excepciones) y este archivo;
-  - sin seguimiento: `openspec/aprendizaje-mcp-playwright.md`, que es del usuario y no se toca ni entra en ningún commit.
-- Comprueba que todo sigue en verde antes de archivar: `npm run typecheck`, `npm test` (437 pruebas), `npx tsx scripts/check/git/verificar.ts` ("Todo coincide", 42 ✓), `npm run lint`, `npm run build` y `openspec validate pista-git --strict`.
+Ninguno de estos bloques está definido (no tienen propuesta, diseño ni tareas). El orden y el detalle están en la memoria del proyecto, `plan-de-cambios.md`.
 
-## Qué hacer, en orden (cada paso que cambia el repositorio, con el sí del usuario)
+1. **Demos y Casos.** Las piezas interactivas de las guías originales (`legacy/`), que no se migraron a propósito: 17 demos de REST, las de Python (con el simulador N+1 y el de `Depends`), 14 de SQL y el constructor "Arma la query", 11 de POO y los cinco laboratorios de Git. Con el rediseño que pidió el usuario: más interactivas, con ejemplos reales en código y texto. Más la sección "Casos": dos escenarios complejos (fintech y logística) que cruzan las pistas.
+2. **Modos Repasar y Simulacro.** Incluye migrar el simulacro final (preguntas abiertas y test) de cada una de las cinco guías originales.
+3. **Conexiones por semejanza con embeddings y, sobre ellas, IA para consultas.** Puede necesitar una función de servidor, y eso condiciona el hosting.
+4. **Tema claro.**
+5. **Despliegue final, `v1.0.0`.** Nombre del producto ("CEREBRO" es un marcador) y dominio: preguntárselos al usuario entonces.
 
-1. **Commit `docs`** de la revisión de Fable (los cinco archivos de arriba).
-2. **Archivar:** `openspec archive pista-git`. Después, `openspec validate --specs --strict` (deben validar todas las specs principales) y `npm test` otra vez. Como en `pista-poo`: specs `app-shell`, `concept-graph` y `content-model` actualizadas. Commit del archivado.
-3. **Memoria `plan-de-cambios.md`:** anota el cierre en el punto 5. En la tabla de compromisos no hay filas de Git que marcar como hechas (los laboratorios y el simulacro siguen pendientes para los puntos 6 y 7).
-4. **Comprobar la vista previa de Cloudflare** de la rama (no se verificó para el último grupo): compilación en verde y la línea de versión con `v0.5.0 · feature/pista-git` y el commit. Dirección y forma de comprobarlo, en la memoria `verificar-en-el-navegador.md`.
-5. **Pull request a `develop`**, con merge commit (cambio por tandas; pero ojo: esta pista no abrió ningún pull request intermedio, así que es uno solo con toda la rama; va igualmente con merge commit, como `pista-sql`). Recuérdale al usuario el botón correcto justo antes.
-6. Cuando el usuario lo haya fusionado: **pull request de `develop` a `main`**, con merge commit.
-7. Cuando lo haya fusionado: **tag anotado `v0.5.0`** ("v0.5.0: pista-git") sobre el merge de `main`, subido; comprobar producción (la línea de versión); y añadir la fila a la tabla de versiones de `openspec/git-workflow.md` en el primer commit de la rama del cambio siguiente, como se hizo con las pistas anteriores.
-8. **Relevo para Fable:** el punto siguiente del plan es el 6, Demos y Casos (`plan-de-cambios.md`). Pregunta al usuario el nombre del cambio y si creas ya la rama desde `develop`.
+La tabla "Compromisos pendientes entre pistas" de `plan-de-cambios.md` lista, fila por fila, qué demos y qué simulacros hay que retomar y de qué archivo de `legacy/` salen. Es obligatorio revisarla al definir cada bloque.
 
-## Qué decidió el usuario en la revisión (2026-12-13, "Todo como recomiendas")
+## Decisión del usuario sobre el alcance (2026-12-13)
 
-Detalle en `openspec/changes/pista-git/design.md`, decisión 15. En corto: todas las entradas `[por ratificar]` ratificadas; ninguna debió escalarse; sin correcciones; cuatro entradas pequeñas sin marca debieron llevarla y quedan aceptadas; el orden del rescate del secreto vale como lo escribiste (Fable leyó la fuente); `notas.txt` es una excepción aceptada y escrita en la ficha de la tienda; las marcas del editor y la forma de las entradas de proyecto de Git están ya en la guía.
+Fable le propuso recortar para terminar antes (menos demos y sin rediseño, un solo caso, y dejar Repasar, la IA y el tema claro para después de la `v1.0.0`). El usuario lo rechazó: **"no hagamos recortes, mejor la calidad"**. Al retomar, el alcance es el completo del plan. No volver a proponer recortes salvo que él lo pida.
+
+Estimación gruesa que se le dio para lo que falta, al ritmo de las pistas (dos o tres días cada una): tres o cuatro semanas de trabajo. Demos y Casos es, de lejos, el bloque más grande.
+
+## Cómo retomar
+
+1. Sesión de **Fable 5.2** (define; Opus 5.5 implementa). Antes de actuar, leer en la memoria del proyecto `reglas-fable-specs-opus-implementa.md`, `plan-de-cambios.md` y `explicaciones-sin-numeros-de-tarea.md`, y en el repositorio `openspec/git-workflow.md` y `openspec/guia-de-contenido.md`.
+2. Preguntar al usuario si sigue valiendo el orden de arriba; tras una pausa puede querer otro.
+3. Para el bloque elegido: acordar con él el nombre del cambio y crear la rama desde `develop`.
+
+## Cabos sueltos
+
+- Este archivo y la fila `v0.5.0` de la tabla de versiones de `openspec/git-workflow.md` están en la rama `chore/pausa-del-proyecto`, subida a GitHub el 2026-12-13. Si al retomar no está fusionada en `develop`, pedirle al usuario el pull request (con squash) antes de crear la rama del cambio siguiente.
+- `openspec/aprendizaje-mcp-playwright.md` está sin seguimiento: es del usuario, no se toca ni entra en ningún commit.
+- Ramas ya fusionadas que el usuario puede borrar: en local, `feature/pista-git`, `feature/pista-poo` y `feature/pista-sql`; en GitHub, esas y otras seis.
+- REST muestra el título completo en la barra lateral y Python el corto; los títulos cortos de REST quedan para cuando el usuario los pida.
 
 ## Preguntas abiertas para Fable
 
 Ninguna.
-
-## Restos de la integración
-
-- Las ramas `feature/pista-poo` y `feature/pista-sql` siguen en local, y en GitHub siguen esas dos y otras seis ya fusionadas; el usuario puede borrarlas.
